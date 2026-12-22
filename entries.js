@@ -1022,8 +1022,8 @@ const portfolio = {
     "Humanoid robotics · Motion retargeting and whole-body control · In progress"
    ],
    "desc": [
-    "酒店迎宾舞蹈需要机器人从站姿起舞，衔接六段舞步，再稳定收势。转身和换步时，支撑脚与重心同时变化，单段动作跟得上，连起来仍可能失衡。",
-    "A hotel reception routine calls for the G1 to start from standing, link six dance sequences and finish upright. During turns and steps, the support foot and centre of mass change together, making transitions harder than individual moves."
+    "我正在为迎宾机器人编排舞蹈。转身换步时，机器人要把重心从一只脚移到另一只脚，才能平稳衔接动作。我用宇树 G1 测试这些过渡，六段连跳是其中一项 MuJoCo 仿真试验。",
+    "I’m choreographing dances for our reception robot. To link steps smoothly, it needs to shift its weight from one foot to the other as it turns. I test these transitions on a simulated Unitree G1. The six-part routine is one such experiment in MuJoCo."
    ],
    "body": [
     [
