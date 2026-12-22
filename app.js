@@ -331,12 +331,11 @@ function coreTechnologies(){
 }
 function home(){return hero()+coreTechnologies()+selectedProjects()+`
  <section class="wrap history" id="history">${tools('home')}<div id="results"></div></section>`}
-function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1><p>${txt(copy)}</p></div>`}
+function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1>${copy?`<p>${txt(copy)}</p>`:''}</div>`}
 function listPage(k){
  const descriptions={
   projects:['从具身模型评测、运动控制和视觉部署，到管网检测与科学计算。','Embodied AI benchmarks, motion control, robot vision, infrastructure monitoring and scientific computing.'],
   experience:['从计算机与经济学到地球物理，再到机器人研发。','From computer science and economics to geophysics and robotics.'],
-  papers:['期刊论文、会议报告、在审工作与专利申请。摘要根据论文和研究材料整理。','Journal articles, presentations, work under review and a patent application. Abstracts are summaries of the papers and research materials.'],
   articles:['按领域浏览技术文章，查找实验记录、操作步骤和排查方法。','Browse by field to find experiments, step-by-step guides and troubleshooting notes.']
  }
  return `<section class="wrap page">${titleBlock(k,descriptions[k])}${tools(k)}<div id="results"></div></section>`
@@ -977,7 +976,7 @@ function render(reset=false){
   projects:t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.'),
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.'),
   articles:t('机器人部署、真机实测与远程开发技术记录。','Notes on robot deployment, hardware testing and remote development.'),
-  papers:t('程术的期刊论文、会议报告、在审工作与专利申请。','Shu Cheng’s journal articles, conference presentations, manuscripts under review and patent applications.')
+  papers:t('程术的学术研究。','Research by Shu Cheng.')
  })[k]
  $('meta[property="og:title"]').content=document.title
  if(!hasReader())$('meta[property="og:image"]').content=defaultPreview
