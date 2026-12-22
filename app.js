@@ -95,51 +95,9 @@ function tagList(tags,max=20){return `<div class="tags">${tags.slice(0,max).map(
 function cover(x,high=false){
  if(x.id==='g1')return `<img width="1400" height="700" src="assets/g1-six-cover.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
  const ratio=`<img width="506" height="335" src="assets/scene-${x.image}.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
- if(high&&x.id==='arm')return armPreview()
+ if(high&&x.id==='arm')return '<img width="600" height="300" src="assets/arm-preview.svg" loading="eager" decoding="async" alt="">'
  if(x.id==='wsi'||x.id==='arm')return diagram(x.id)
  return ratio
-}
-function armPreview(){
- const joint=(x,y,r)=>`<g transform="translate(${x} ${y})">
-  <circle r="${r}" fill="url(#axis)" stroke="#a6d7ff" stroke-width="1.6"/>
-  <circle r="${r*.77}" fill="#102237" stroke="#426891" stroke-width="3"/>
-  <circle r="${r*.58}" fill="none" stroke="#51bdff" stroke-width="2.6" stroke-dasharray="5 2"/>
-  <circle r="${r*.37}" fill="url(#axis)"/></g>`
- return `<svg class="diagram" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs>
-  <linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#6c8fb1"/><stop offset=".18" stop-color="#ebf7ff"/><stop offset=".48" stop-color="#aec7e0"/><stop offset=".86" stop-color="#476789"/><stop offset="1" stop-color="#1b3859"/></linearGradient>
-  <linearGradient id="axis" x2=".7" y2="1"><stop stop-color="#e8f5ff"/><stop offset=".4" stop-color="#6688ac"/><stop offset="1" stop-color="#192c44"/></linearGradient>
-  <radialGradient id="lab"><stop stop-color="#15446e"/><stop offset="1" stop-color="#041120"/></radialGradient>
-  <pattern id="bench" width="48" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path d="M0 22V0H48" fill="none" stroke="#518ec0" stroke-width="1.3"/></pattern>
- </defs>
- <rect width="600" height="300" fill="url(#lab)"/>
- <path fill="#15345b" d="M0 206H600V300H0z"/><path fill="url(#bench)" opacity=".54" d="M0 206H600V300H0z"/>
- <path stroke="#6cb5e5" opacity=".55" d="M0 206H600"/>
- <g fill="none" stroke="#5799d9" opacity=".5"><circle cx="163" cy="229" r="171" stroke-dasharray="3 6"/><path d="M163 19V249M28 109H545" stroke-dasharray="8 7"/></g>
- <g transform="translate(50 21) scale(.84)">
- <ellipse cx="151" cy="251" rx="98" ry="12" fill="#030b1b" opacity=".7"/>
- <path d="M88 242v-11l20-11 5-32h76l5 32 20 11v11q-63 14-126 0" fill="url(#axis)" stroke="#6e9bb8"/>
- <rect x="105" y="207" width="91" height="14" rx="4" fill="#0c2237" stroke="#507891"/>
- <path d="M109 214h83" stroke="#52cafe" stroke-width="3"/>
- <g stroke="#8ab9e0" stroke-width="1.5">
-  <rect x="-12" y="-28" width="128" height="56" rx="19" fill="url(#alloy)" transform="translate(151 183) rotate(-113)"/>
-  <rect x="-8" y="-25" width="206" height="50" rx="20" fill="url(#alloy)" transform="translate(111 91) rotate(-10)"/>
-  <rect x="-10" y="-19" width="140" height="38" rx="18" fill="url(#alloy)" transform="translate(295 59) rotate(31)"/>
-  <rect x="389" y="118" width="36" height="32" rx="5" fill="url(#axis)"/>
- </g>
- <path d="M150 93l111-20M324 84l54 32" stroke="#233c56" stroke-width="8" stroke-linecap="round"/>
- <path d="M150 91l111-20M324 82l54 32" stroke="#48bbf9" stroke-width="2.5" stroke-linecap="round"/>
- ${joint(151,181,37)}${joint(111,91,35)}${joint(295,59,31)}${joint(407,125,24)}
- <rect x="378" y="150" width="58" height="13" rx="4" fill="#132739" stroke="#90bce3"/>
- <path d="M384 162v23l6 6m40-29v23l-6 6" fill="none" stroke="#bdd6ed" stroke-width="8"/>
- <path d="M390 182l8-9 10 2 10-3 9 9-2 15-10 9-14-2-10-9z" fill="#ffcd83" stroke="#ffe1aa" stroke-width="1.5"/>
- <path d="M392 182l12 5 4-12 6 10 12-4-8 11-3 13-9-8-5 5-1-11z" fill="#ea803b"/>
- <path d="M392 193l9-3 5 7 11-6 8 5-10 9-14-2z" fill="#bc552b"/>
- <path d="M438 184Q481 118 515 174" stroke="#64e8fc" stroke-width="2.6" stroke-dasharray="7 6" fill="none"/>
- <path d="M507 171l10 7 1-12" stroke="#64e8fc" stroke-width="3" fill="none"/>
- <path d="M480 195l9 54q30 10 60 0l9-54" fill="#164466" stroke="#77bbdc" stroke-width="2"/>
- <path d="M497 203l5 41m17-40v42m21-43-5 41" stroke="#3a82a6" stroke-width="3" stroke-linecap="round"/>
- <ellipse cx="519" cy="195" rx="40" ry="9" stroke="#94dfff" stroke-width="3" fill="#0a1a2b"/></g></svg>`
 }
 function diagram(id){
  let grid='',items=''
@@ -163,10 +121,11 @@ function hero(){return `<section class="hero">
  <h1>${t('程术 <small>Shu Cheng</small>','Shu Cheng <small>程术</small>')}</h1>
  <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Embodied AI Engineer <i></i> PhD from UCAS')}</h2>
  <p>${t('我是一名具身智能算法工程师，现于上海从事机器人算法研发。博士毕业于中国科学院大学，曾在香港科技大学、香港理工大学和复旦大学从事科学研究。','I’m an embodied AI engineer developing robotics algorithms in Shanghai. I earned my PhD at the University of Chinese Academy of Sciences and conducted research at the Hong Kong University of Science and Technology (HKUST), The Hong Kong Polytechnic University and Fudan University.')}</p>
+ <p>${t('我为迎宾机器人开发视觉算法，判断访客是否在等候，也为它编排舞蹈。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。我还负责查房机器人的物品检测、垃圾识别与定位，并在仿真中验证单臂拾取与投放。','I choreograph dances for our reception robot and build vision algorithms to identify visitors waiting for help. In one MuJoCo experiment, I tested a six-part routine on a simulated Unitree G1. For our room inspection robot, I develop algorithms to detect objects and locate litter, then test single-arm pickup and disposal in simulation.')}</p>
+ <details class="backgroundNote">
+ <summary>${t('研发与科研经历','Engineering and research background')}</summary>
  <p>${t('我正在为我们的迎宾机器人编排舞蹈，用 Isaac Lab 训练运动控制策略，让它在起舞、转身换步和收尾时保持平衡。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I’m choreographing dances for our reception robot. I train motion policies in Isaac Lab to help it balance as it starts, turns, changes steps and stops. In one experiment, I simulated a six-part dance on the Unitree G1 in MuJoCo.')}</p>
  <p>${t('我研究 VLA、WAM 和世界模型。在查房机器人项目中，我负责从客房图像中识别并定位垃圾。为筛选单臂拾取策略，我搭建了覆盖 50 项通用操作任务的 RoboTwin 2.0 评测环境，按 <span class="introMetric">19 个模型</span>各自支持的任务比较成功率、跨场景表现和 GPU 需求。我在 MuJoCo 中接入 π0.5 和 GR00T，验证单臂抓取、移动和投放垃圾的过程，并通过 ROS 2 将视觉算法部署到商用机器人上。','I study vision-language-action models (VLAs), world action models (WAMs) and world models. For our room inspection robot, I work on identifying and locating litter in guest-room images. To shortlist single-arm pickup policies, I set up RoboTwin 2.0 and compared <span class="introMetric">19 models</span> on the tasks each supported in its 50-task suite. I assessed success rates, generalization and GPU use. In MuJoCo, I integrated π0.5 and GR00T to check how one arm grasps, carries and releases litter. I also deploy vision algorithms on commercial robots using ROS 2.')}</p>
- <details class="backgroundNote">
- <summary>${t('更多研究经历','More research experience')}</summary>
  <p>${t('在香港科技大学，我主导香港创新及科技基金（ITF）资助的智能管网项目的算法研究，对接政府部门和合作企业。我用水力仿真数据预训练模型，再用少量现场数据微调。高层住宅现场测试中，泄漏检测 <span class="introMetric">F1 达到 0.94</span>。','At HKUST, I led algorithm research on a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF) and worked with government and industry partners. I pretrained a leak detector on hydraulic simulations and fine-tuned it on a small set of field observations. It achieved an <span class="introMetric">F1 score of 0.94</span> in a high-rise residential building.')}</p>
  <p>${t('在南方科技大学，我微调 FinBERT，识别招聘文本中的环境与社会信息。在香港理工大学，我研究房地产新闻主题与股价波动的关系。在复旦大学做博士后期间，我按中性粒细胞密度对病理图像块进行分级，也研究了如何从质谱推断分子结构。','At Southern University of Science and Technology, I fine-tuned FinBERT to identify environmental and social information in job postings. At The Hong Kong Polytechnic University, I studied how real estate news topics related to stock price movements. As a postdoctoral researcher at Fudan University, I graded pathology image patches by neutrophil density and studied how to infer molecular structures from mass spectra.')}</p>
  <p>${t('在中国科学院大学读博期间，我研究太阳黑子、泉流量和地震序列，也用卷积网络识别二维渗流的临界状态。我还用自然语言处理方法分析了中文公众评论中的话题和情感。从博士阶段至今，我积累了 8 年以上机器学习研究与工程实践经验。','During my PhD at the University of Chinese Academy of Sciences, I studied sunspot, spring discharge and earthquake records and used convolutional networks to identify phase transitions in two-dimensional percolation. I also used natural language processing to study topics and sentiment in Chinese public comments. Including my doctoral work, I have over eight years of experience in machine learning research and engineering.')}</p>
@@ -175,12 +134,6 @@ function hero(){return `<section class="hero">
  <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 舞蹈试验','G1 dance trial')}<span>${t('41 秒','41s')}</span></button></div>
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
-const featureCopy={
- g1:[['我为迎宾机器人编排舞蹈，测试转身换步时的重心转移。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I test how the robot shifts its weight between dance steps. In one MuJoCo experiment, a simulated Unitree G1 linked six dance sequences.'],['运动控制','Motion control']],
- arm:[['我负责垃圾识别与定位，用 RoboTwin 评测了 19 个候选模型，随后在 MuJoCo 中接入 π0.5 和 GR00T，验证抓取、移动和投放。','I work on litter detection and localization. I evaluated 19 models in RoboTwin, then integrated π0.5 and GR00T in MuJoCo to check grasping, transport and release.'],['视觉与抓取','Vision and grasping']],
- vision:[['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
- inspect:[['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
-}
 // Keep example repositories separate from the full project and its demos.
 const exampleTitles={
  robotwin:['GitHub · 评测示例','GitHub · Evaluation example'],
@@ -194,8 +147,7 @@ function exampleLink(e,compact=false){
  return `<a ${ln} href="${esc(url)}" aria-label="${esc(text+' · '+url.split('/').pop())}" title="${esc(description)}">${icon('github',17)}<span>${esc(text)}</span>${icon('arrow',15)}</a>`
 }
 function tile(x,featured=false){
- const {title}=x
- const [desc,kind]=featured&&featureCopy[x.id]||[x.desc,x.kind]
+ const {title,kind}=x
  const example=exampleLink(x,true)
  const resource=example||(x.links.length&&!featured?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):'')
  return `<article class="tile">
@@ -203,14 +155,14 @@ function tile(x,featured=false){
  <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span>${projectOrg(x)}${projectPeriod(x)}</div>
  <h3>${esc(txt(title))}${icon('arrow',20)}</h3>
  ${projectRole(x,true)}<div class="careerSkills">${x.skills?.slice(0,3).map(pair=>`<span>${esc(txt(pair))}</span>`).join('')||''}</div>
- <p>${esc(txt(desc))}</p></div></a>
+ <p>${featured?outcomeText(x):esc(txt(x.desc))}</p></div></a>
  ${!featured||resource?`<div class="tileBottom">${featured?'':tagList(x.tags,3)}${resource}</div>`:''}
  </article>`
 }
 function sectionHead(key,enTitle,target=''){
  return `<div class="sectionHead"><h2>${label(key)}${en?'':`<small>${enTitle}</small>`}</h2>${target?`<a class="more" href="${go(target)}">${t('全部项目','All projects')}${icon('next',17)}</a>`:''}</div>`
 }
-const featuredIds=Object.keys(featureCopy)
+const featuredIds=['g1','arm','vision','inspect']
 // Keep the project directory in carousel order. Append any future unfeatured work.
 const projectOrder=[...new Set([...featuredIds,...projects.map(e=>e.id)])]
 function selectedProjects(){
@@ -882,15 +834,17 @@ function careerRole(e){
  const [role,focus]=txt(e.sub).split(' · ')
  return `<span class="careerRole"><b>${esc(role)}</b>${focus?`<span>${esc(focus)}</span>`:''}</span>`
 }
+function outcomeText(e,full=false){
+ // In the full view the metric strip already reports the numbers. Use the lead for responsibilities.
+ const text=txt(full&&e.metrics.length?e.desc:e.outcome||e.desc)
+ return Array.isArray(text)?text.map((part,i)=>i%2?`<strong>${esc(part)}</strong>`:esc(part)).join(''):esc(text)
+}
 function careerSummary(e,full=false){
  const byline=e.group==='projects'?projectByline(e):careerRole(e)
  const skills=e.skills?.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')
- // In the full view the metric strip already reports the numbers. Use the lead for responsibilities.
- const text=txt(full&&e.metrics.length?e.desc:e.outcome||e.desc)
- const result=Array.isArray(text)?text.map((part,i)=>i%2?`<strong>${esc(part)}</strong>`:esc(part)).join(''):esc(text)
  return `${byline}
  <div class="careerSkills">${skills||tagList(e.tags)}</div>
- <p class="careerOutcome">${result}</p>`
+ <p class="careerOutcome">${outcomeText(e,full)}</p>`
 }
 function schoolBadges(e){
  return e.distinctions?.length?`<span class="schoolBadges">${e.distinctions.map(pair=>`<span>${txt(pair)}</span>`).join('')}</span>`:''
