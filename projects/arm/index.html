@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
-<title>查房机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证 · 程术 Shu Cheng</title>
-<meta name="description" content="客房清洁涉及两种不同的操作。开关马桶盖时，机械臂需要沿铰链约束的轨迹控制盖体。拾取垃圾时，机械臂要完成抓取、移动和投放。我在 MuJoCo 中搭建了这两类场景，方便在真机测试前重复验证操作策略。">
+<title>查房机器人｜单臂垃圾拾取与投放 · 程术 Shu Cheng</title>
+<meta name="description" content="查房机器人要用一只机械臂捡起客房里的垃圾，移到指定位置再松开夹爪。我在仿真里逐步检查它能否夹稳垃圾、移动时是否掉落，以及松开后垃圾落在何处。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
-<meta property="og:title" content="查房机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证 · 程术 Shu Cheng">
-<meta property="og:description" content="客房清洁涉及两种不同的操作。开关马桶盖时，机械臂需要沿铰链约束的轨迹控制盖体。拾取垃圾时，机械臂要完成抓取、移动和投放。我在 MuJoCo 中搭建了这两类场景，方便在真机测试前重复验证操作策略。">
+<meta property="og:title" content="查房机器人｜单臂垃圾拾取与投放 · 程术 Shu Cheng">
+<meta property="og:description" content="查房机器人要用一只机械臂捡起客房里的垃圾，移到指定位置再松开夹爪。我在仿真里逐步检查它能否夹稳垃圾、移动时是否掉落，以及松开后垃圾落在何处。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-4.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/arm/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/arm/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=0176b75795">
+<link rel="stylesheet" href="style.css?v=18616bb810">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,18 +25,33 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>查房机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证</h1>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>查房机器人｜单臂垃圾拾取与投放</h1>
 <p>研发时期 · 2026.10 – 至今</p>
-<div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="subtitle">算法工程师 · 机械臂操作与物理仿真</span></div>
-<div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">项目代码链接待核实</span></div></div>
-<p class="lead"><span class="projectContext">项目背景</span>客房清洁涉及两种不同的操作。开关马桶盖时，机械臂需要沿铰链约束的轨迹控制盖体。拾取垃圾时，机械臂要完成抓取、移动和投放。我在 MuJoCo 中搭建了这两类场景，方便在真机测试前重复验证操作策略。</p>
-<dl class="metrics"><div><dt>操作场景</dt><dd>2</dd></div><div><dt>渲染相机</dt><dd>2</dd></div><div><dt>接入的策略</dt><dd>2</dd></div></dl>
+<div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="projectRole">算法工程师 · 单臂抓取与策略验证</span></div>
+<div class="careerSkills"><span>MuJoCo</span><span>π0.5</span><span>GR00T</span><span>接触建模</span><span>双相机渲染</span></div>
+<p class="careerOutcome">在 MuJoCo 中接入 <strong>π0.5 和 GR00T</strong>，用两路相机逐步核对单臂抓取、移动和投放垃圾的过程，交付了<strong>可复用的仿真场景和测试代码</strong>。</p>
+<details lang="en"><summary>Read in English</summary>
+<h2>Room inspection robot · Single-arm litter pickup and disposal</h2>
+<div class="affil projectByline"><span class="projectOrg" title="Shanghai Zhonglu Technology Group">Shanghai Zhonglu Technology Group</span><span class="projectRole">Algorithm Engineer · Single-arm grasping and policy evaluation</span></div>
+<div class="careerSkills"><span>MuJoCo</span><span>π0.5</span><span>GR00T</span><span>Contact modeling</span><span>Dual-camera rendering</span></div>
+<p class="careerOutcome">I integrated <strong>π0.5 and GR00T</strong> in MuJoCo, used two camera views to check each stage of litter pickup and disposal, and delivered <strong>reusable scenes and test code</strong>.</p>
+<p class="lead"><span class="projectContext">Background</span>The room inspection robot uses one arm to pick up litter and carry it to a designated spot. In simulation, I checked whether the gripper held the object securely, whether it slipped in transit and where it landed after release.</p>
+<dl class="metrics"><div><dt>Integrated policies</dt><dd>2</dd></div><div><dt>Camera views</dt><dd>2</dd></div><div><dt>Stages checked · Grasp, carry, release</dt><dd>3</dd></div></dl>
 <div class="prose projectStory">
-<section class="projectStep"><h2>个人职责 · 两类操作场景</h2><p>我负责马桶盖开合、垃圾拾取与投放两类场景的建模，配置机械臂与物体的接触关系和两路相机视角，接入控制器以及 π0.5 和 GR00T 两种策略。</p></section>
-<section class="projectStep"><h2>技术方法 · 物理交互与双相机验证</h2><p>开合任务重点检查机械臂接触后盖体的转动，垃圾清理任务逐步核验抓取、移动和释放。我将两路相机的画面与仿真中物体的实际运动对照，分别检查物理交互、视觉输入和控制器执行结果。</p></section>
-<section class="projectStep"><h2>验证结果与交付物</h2><p>完成两类场景的物理交互和双相机渲染验证，交付可复用的仿真代码、场景配置及操作文档，可在相同条件下复测两种策略。当前结果涵盖仿真验证与策略接入，尚无真机任务成功率。</p></section>
+<section class="projectStep"><h3>My role · Building the single-arm pickup scene</h3><p>I built a single-arm litter pickup and disposal scene in MuJoCo, configured contact between the gripper and the object, and set up two camera views. I connected a controller and both policies, π0.5 and GR00T, to the same scene for repeatable tests.</p></section>
+<section class="projectStep"><h3>Method · Grasp, carry and release</h3><p>I compared both camera feeds with the simulated object position. I checked when the gripper made contact, whether the object moved with it and when the object came free. This let me check the visual observations, controller commands and physical interactions separately.</p></section>
+<section class="projectStep"><h3>Simulation deliverables and hardware testing</h3><p>I verified gripper contact and rendering from both cameras, then delivered the simulation code, scene configuration and operating instructions. I am still testing how well litter localization and single-arm grasping work together in real rooms. Hardware pickup success rates have yet to be measured.</p></section>
+</div>
+</details>
+<div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">项目代码链接待核实</span></div></div>
+<p class="lead"><span class="projectContext">项目背景</span>查房机器人要用一只机械臂捡起客房里的垃圾，移到指定位置再松开夹爪。我在仿真里逐步检查它能否夹稳垃圾、移动时是否掉落，以及松开后垃圾落在何处。</p>
+<dl class="metrics"><div><dt>接入的操作策略</dt><dd>2</dd></div><div><dt>相机视角</dt><dd>2</dd></div><div><dt>核对环节 · 抓取、移动、投放</dt><dd>3</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h2>个人职责 · 搭建单臂拾取场景</h2><p>我在 MuJoCo 中搭建单臂垃圾拾取与投放场景，配置夹爪与物体的接触关系，设置两路相机视角。我把控制器和 π0.5、GR00T 两种策略接入同一场景，以便在相同条件下复测。</p></section>
+<section class="projectStep"><h2>验证方法 · 抓取、移动与投放</h2><p>我把两路相机的回放与仿真中的物体位置逐步对照。抓取时看夹爪何时接触物体，移动时看物体能否跟随夹爪，投放时看物体何时脱离夹爪。这样可以分别检查视觉观测、控制指令和物理交互。</p></section>
+<section class="projectStep"><h2>仿真交付与真机验证进度</h2><p>我验证了夹爪与物体的接触以及双相机渲染，交付了仿真代码、场景配置和操作文档。真实客房中的垃圾定位与单臂抓取仍在联调，尚无真机拾取成功率。</p></section>
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=0a1723a1e5"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=d07c3d7380"></script>
+<script src="entries.js?v=68ac5a788a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=4bd5502617"></script>
 </body></html>
