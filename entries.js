@@ -1556,89 +1556,6 @@ const portfolio = {
    ]
   },
   {
-   "id": "robotwin",
-   "from": "2026-10",
-   "to": "present",
-   "kind": [
-    "模型评测",
-    "Policy evaluation"
-   ],
-   "title": [
-    "查房机器人｜RoboTwin 双臂操作模型评测",
-    "Room inspection robot · Bimanual policy evaluation in RoboTwin"
-   ],
-   "sub": [
-    "算法工程师 · 具身智能模型选型与算力评估",
-    "Algorithm Engineer · Model selection and GPU requirements"
-   ],
-   "desc": [
-    "为查房机器人选择操作策略时，需要同时考虑任务适用性、GPU 资源和真机试验成本。我用统一的双臂操作任务集比较候选模型，并记录每个结果实际覆盖的任务。",
-    "Choosing a manipulation policy for a room inspection robot requires balancing task coverage, GPU requirements and the cost of hardware trials. I compared candidates on a common bimanual benchmark and documented the scope of each result."
-   ],
-   "body": [
-    [
-     "我独立搭建 RoboTwin 2.0 评测环境，部署并实测 19 个视觉语言动作模型（VLA）和世界动作模型（WAM），包括 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM 和 Zero-WAM，负责运行任务、分析成功率及评估 GPU 需求。",
-     "I independently set up RoboTwin 2.0 and deployed and tested 19 vision-language-action (VLA) and world action models (WAMs), including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. I ran tasks, analysed success rates and assessed GPU requirements."
-    ],
-    [
-     "任务集包含 50 项操作任务。完整评测在标准和随机化两种场景下逐项运行，每种场景各 10 回合，共 1,000 回合。部分模型只公开了少数任务的权重，我按实际覆盖的任务和回合数单独统计。",
-     "The benchmark comprises 50 tasks. Each full evaluation runs 10 episodes per task in each of two settings, standard and randomized, for 1,000 episodes. When checkpoints were available for only a subset of tasks, I reported the actual task and episode counts separately."
-    ],
-    [
-     "我交付了模型评测报告及 GPU 算力需求分析表，按任务对照成功率、场景变化下的表现和资源需求。完整实测、部分任务实测和论文报告值分开列示，便于根据目标任务筛选候选策略，再决定哪些值得进入机械臂仿真验证。",
-     "I delivered a model comparison report and a GPU requirements table showing task success, performance under scene variation and compute needs. I separated full runs, partial runs and published results so the team could shortlist policies for each target task and prioritize arm simulation trials."
-    ]
-   ],
-   "tags": [
-    "RoboTwin 2.0",
-    "VLA",
-    "WAM",
-    "GPU"
-   ],
-   "metrics": [
-    [
-     "19",
-     "实测候选模型",
-     "Models tested"
-    ],
-    [
-     "50",
-     "任务集规模",
-     "Tasks in the suite"
-    ],
-    [
-     "1,000",
-     "每轮完整评测回合数",
-     "Episodes per full run"
-    ]
-   ],
-   "repositoryUrl": null,
-   "links": [
-    [
-     "GitHub · 用合成数据比较评测成功率",
-     "GitHub · Compare success rates with synthetic episodes",
-     "https://github.com/chengshu228/robotwin-eval-kit"
-    ]
-   ],
-   "group": "projects",
-   "image": 3,
-   "area": "robot",
-   "projectSections": [
-    [
-     "个人职责 · 部署与实测",
-     "My role · Deployment and evaluation"
-    ],
-    [
-     "技术方法 · 统一评测条件",
-     "Method · Comparable evaluation conditions"
-    ],
-    [
-     "评测结果 · 模型选型与资源配置",
-     "Results · Policy selection and compute planning"
-    ]
-   ]
-  },
-  {
    "id": "arm",
    "from": "2026-10",
    "to": "present",
@@ -4646,6 +4563,171 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "robotwin",
+   "area": "vla-wam",
+   "relatedArticle": "robotwin-coverage",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 3,
+   "title": [
+    "RoboTwin 双臂操作模型评测",
+    "Evaluating bimanual manipulation models in RoboTwin"
+   ],
+   "desc": [
+    "VLAct 和 FastWAM 在 1,000 回合里只差 1 次成功。把结果拆到同一项积木排序任务，两者在随机化场景下却分别是 0/10 和 10/10。",
+    "VLAct and FastWAM finished one success apart in 1,000 episodes. On a single randomized block-sorting task, their scores were 0/10 and 10/10."
+   ],
+   "sub": [
+    "RoboTwin 2.0 · 50 项任务实测",
+    "RoboTwin 2.0 · 50 tasks"
+   ],
+   "tags": [
+    "RoboTwin 2.0",
+    "VLA",
+    "WAM",
+    "双臂操作",
+    "模型评测",
+    "随机化场景",
+    "GPU",
+    "bimanual manipulation",
+    "policy evaluation",
+    "demo_clean",
+    "demo_randomized",
+    "blocks_ranking_rgb",
+    "G0.5",
+    "VLAct",
+    "FastWAM",
+    "LingBot-VA",
+    "OpenWAM",
+    "Efficient-WAM",
+    "Motus",
+    "π0.5",
+    "Flash-WAM",
+    "SmolVLA",
+    "X-VLA",
+    "Zero-WAM"
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "怎样得到 1,000 回合的总分？",
+     "How the 1,000 episodes add up"
+    ],
+    [
+     "总分相差 0.1 个百分点，具体差在哪？",
+     "What a 0.1 percentage point gap hides"
+    ],
+    [
+     "哪些结果需要单独报告？",
+     "Which results belong in separate comparisons?"
+    ],
+    [
+     "怎样选择下一轮要测的模型？",
+     "Choosing models for the next round"
+    ]
+   ],
+   "body": [
+    [
+     "为查房机器人挑选双臂操作策略时，我遇到了一个问题。VLAct 成功了 915 次，FastWAM 成功了 914 次。如果机械臂要按颜色排列积木，该先试哪一个？\n\n我从 2026 年 10 月开始搭建 RoboTwin 2.0 评测环境。选型工作涉及 19 个候选模型，涵盖视觉语言动作模型（VLA）和世界动作模型（WAM）。本文从团队的评测记录中选出 12 个完成相同任务、场景和回合数的模型，逐项核对成功次数。",
+     "When choosing a two-arm manipulation policy for a room inspection robot, I faced a close call. VLAct succeeded 915 times and FastWAM succeeded 914 times. Which would I test first if the arms had to arrange blocks by color?\n\nI began setting up the RoboTwin 2.0 benchmark in October 2026. We considered 19 candidates across vision-language-action models (VLAs) and world action models (WAMs). For this comparison I checked the task counts in our team’s records for 12 models that completed the same tasks, conditions and number of episodes."
+    ],
+    [
+     "每个模型跑 50 项任务。每项在标准场景（demo_clean）和随机化场景（demo_randomized）各跑 10 回合。表中两列分别记录 500 回合中的成功次数，合计成功率等于两列之和除以 1,000。以 OpenWAM 为例，(455 + 453) ÷ 1,000 = 90.8%。",
+     "Each model attempted 50 tasks, with 10 episodes per task in each of two conditions, demo_clean and demo_randomized. Each condition contributes 500 episodes. Add the two success counts and divide by 1,000 to get the overall rate. For OpenWAM, (455 + 453) ÷ 1,000 = 90.8%."
+    ],
+    [
+     "标准场景里，VLAct 比 FastWAM 多成功 6 次（469 对 463）。换到随机化场景，FastWAM 多成功 5 次（451 对 446）。合并两组，VLAct 只多成功 1 次。\n\n再看按颜色排列积木的任务 blocks_ranking_rgb。两者在标准场景都成功了 10 次。加入随机化后，VLAct 为 0/10，FastWAM 为 10/10。换句话说，这一项就让 FastWAM 多拿到 10 次成功，而其余 49 项合起来，VLAct 多成功了 11 次。\n\n如果目标任务就是排积木，我会先复测 FastWAM，同时回放 VLAct 的失败轨迹，检查抓取、搬运和放置各发生了什么。每个场景只有 10 次尝试，单次成败就能让该项成功率变化 10 个百分点。",
+     "VLAct had six more successes in clean scenes (469 versus 463). FastWAM had five more in randomized scenes (451 versus 446). Together, that leaves VLAct ahead by one episode.\n\nOn blocks_ranking_rgb, a color-sorting task, both models scored 10/10 in clean scenes. Under randomization VLAct scored 0/10 and FastWAM scored 10/10. FastWAM gained ten successes on this one task, while VLAct gained eleven across the other 49 tasks combined.\n\nFor a block-sorting application, I would retest FastWAM first and replay VLAct’s failures to inspect grasping, transport and placement. With ten attempts per condition, a single episode changes the task score by ten percentage points."
+    ],
+    [
+     "ACT 只跑了 500 个标准场景回合，成功 5 次，随机化成绩留空。CogACT 只覆盖 4 项任务，成功 34/80。比较 CogACT 时，要把其他模型也限制在相同的 4 项任务上。\n\nLingBot-VLA 2.0 每项任务在每种场景各跑 100 回合，合计成功 9,244/10,000。它与表中的 LingBot-VA 是两组不同的记录。TurboWAM 在这份记录中只有论文报告值，另列为参考。",
+     "ACT completed only the clean condition, with 5 successes in 500 episodes. Its randomized score is missing. CogACT succeeded in 34 of 80 episodes across four tasks. A fair comparison would restrict the other models to those same four tasks.\n\nLingBot-VLA 2.0 ran 100 episodes per task and condition, with 9,244 successes in 10,000 episodes. This run is distinct from LingBot-VA in the table. The notes contain only published results for TurboWAM, so I keep it separate from the measured runs."
+    ],
+    [
+     "我会先固定目标任务和一批新的随机种子，让候选模型在相同初始条件下重跑，再按失败阶段查看回放。比如 π0.5 从标准场景的 376/500 降至随机化场景的 263/500，成功率下降了 22.6 个百分点。下一步要查清哪些任务贡献了这 113 次差额。\n\n进入机械臂仿真验证前，我还会在目标 GPU 上记录显存峰值、一次推理耗时和每段动作能执行多久。如果下一段动作还没算好，上一段就已执行完，机械臂会停下来等。下方的开源示例用合成数据演示成功率和覆盖率的计算，表中的实测值来自这次评测记录。",
+     "I would rerun the candidates on the target tasks with a fresh, shared set of initial seeds, then review failures by stage. For example, π0.5 went from 376/500 in clean scenes to 263/500 in randomized scenes, a drop of 22.6 percentage points. I would trace those 113 lost successes back to individual tasks.\n\nBefore arm simulation trials, I also check peak GPU memory, inference time and how much motion each action chunk covers. If a chunk ends before the next one is ready, the arm has to wait. The linked repository uses synthetic episodes to illustrate success and coverage calculations. The table reports measured runs from our evaluation."
+    ]
+   ],
+   "metrics": [],
+   "links": [
+    [
+     "GitHub · 用合成数据比较评测成功率",
+     "GitHub · Compare success rates with synthetic episodes",
+     "https://github.com/chengshu228/robotwin-eval-kit"
+    ]
+   ],
+   "figureAt": 1,
+   "results": [
+    [
+     "G0.5",
+     466,
+     472
+    ],
+    [
+     "VLAct",
+     469,
+     446
+    ],
+    [
+     "FastWAM",
+     463,
+     451
+    ],
+    [
+     "LingBot-VA",
+     461,
+     450
+    ],
+    [
+     "OpenWAM",
+     455,
+     453
+    ],
+    [
+     "Efficient-WAM",
+     422,
+     425
+    ],
+    [
+     "Motus",
+     402,
+     400
+    ],
+    [
+     "π0.5",
+     376,
+     263
+    ],
+    [
+     "Flash-WAM",
+     262,
+     285
+    ],
+    [
+     "SmolVLA",
+     251,
+     243
+    ],
+    [
+     "X-VLA",
+     332,
+     134
+    ],
+    [
+     "Zero-WAM",
+     206,
+     40
+    ]
+   ]
+  },
+  {
    "id": "wsi-map",
    "area": "cv",
    "project": "wsi",
@@ -5314,7 +5396,7 @@ const portfolio = {
   {
    "id": "robotwin-coverage",
    "area": "vla-wam",
-   "project": "robotwin",
+   "relatedArticle": "robotwin",
    "group": "articles",
    "kind": [
     "技术文章",
