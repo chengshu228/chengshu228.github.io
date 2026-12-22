@@ -4018,6 +4018,560 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "shower-geometry",
+   "area": "cv",
+   "project": "inspect",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 2,
+   "title": [
+    "花洒挂好了吗？用两条线段判断是否归位",
+    "Is the shower head in place? A two-segment geometry test"
+   ],
+   "desc": [
+    "用三个坐标示例拆解夹角、交点和距离，再看 31 个支架样本的离线回放验证了什么。",
+    "Three worked examples show how angle, intersection and distance affect the decision, followed by what an offline test on 31 holders established."
+   ],
+   "sub": [
+    "客房巡检 · 几何判定",
+    "Room inspection · Geometric checks"
+   ],
+   "tags": [
+    "计算机视觉",
+    "Computer vision",
+    "几何判定",
+    "花洒",
+    "客房巡检",
+    "目标检测",
+    "ROS 2",
+    "CV",
+    "VLM",
+    "shower head",
+    "room inspection"
+   ],
+   "body": [
+    [
+     "酒店交房前，巡检机器人需要判断花洒有没有放回支架。想象一下，手柄斜靠在支架旁，从相机看过去，两个检测框仍可能重叠。要区分搭在旁边和插进卡口这两种情况，得把视线缩小到手柄与卡口相接的那一小段。",
+     "Before a hotel room is ready for its next guest, the inspection robot needs to tell whether the shower head is back in its holder. A handle resting beside the holder can still overlap it in the camera image. The most useful evidence lies in a much smaller region, where the handle should meet the holder opening."
+    ],
+    [
+     "在客房巡检方案里，视觉语言模型可以辅助识别物品类别，位置关系交给几何规则判断。我把花洒归位的判定逻辑封装成了 ROS 2 服务。离线验证时，输入来自人工标注。沿手柄中线标出一段轴线，再用两个端点标出卡口边缘，保留线段的实际范围。",
+     "In the room inspection design, a vision-language model can help identify the item. Geometric rules check where it sits. I packaged the shower head check as a ROS 2 service. For offline testing, I used manual annotations of a segment along the handle’s centerline and the two endpoints of the holder opening. The endpoints preserve the extent of each segment."
+    ],
+    [
+     "先看手柄轴线与卡口边缘的夹角。两条线接近平行时，标注点稍有偏移，交点就可能移动很远。再算交点沿卡口边缘的相对位置。交点落在端点外侧时，要看偏离量是否超过允许的误差。最后量交点到可见手柄线段的最短距离。即使轴线正对卡口，手柄也可能还悬在上方。",
+     "First check the angle between the handle axis and the opening. If the lines are nearly parallel, a slight shift in an annotation can move their intersection a long way. Next, locate the intersection along the opening. If it falls beyond an endpoint, check how far it lies outside the allowed tolerance. Finally, measure the shortest distance from the intersection to the visible handle segment. A handle can point straight at the opening and still stop well short of it."
+    ],
+    [
+     "下面用假设的像素坐标演算。蓝线表示卡口，从 (20, 60) 到 (80, 60)。三个示例中的手柄都是竖直的，与卡口成 90°。交点的横坐标记为 x，从左端算起的相对位置就是 (x − 20) ÷ 60。0 对应左端，1 对应右端。",
+     "These examples use illustrative pixel coordinates. The blue line marks the opening from (20, 60) to (80, 60). Each vertical handle makes a 90° angle with it. For an intersection with horizontal coordinate x, the fractional position is (x − 20) ÷ 60. A value of 0 marks the left endpoint and 1 marks the right."
+    ],
+    [
+     "人工确认卡口为空时，服务返回“未归位”。如果缺少必要的标注点，或点位无效，就返回“未知”，留待复核。例如，画面里只能看清卡口的一端，便无法确定另一端在哪里，也就无法判断交点是否超出了卡口。",
+     "When a reviewer confirms that the holder is empty, the service returns “unseated.” Missing or invalid points yield “unknown” and leave the case open for review. For example, if only one end of the opening is visible, the missing endpoint makes it impossible to tell whether the intersection falls beyond it."
+    ],
+    [
+     "我按原始场景划分数据，逐个回放支架样本。验证集中的 7 个已归位、9 个未归位全部判对，合计 16/16。测试集中的 10 个已归位、5 个未归位也全部判对，合计 15/15。\n\n这 31 个样本验证了人工标注输入下的几何规则。从原始图像自动定位手柄和卡口，再判断归位，端到端准确率仍未验证。下一步可以在同一批图像上分别输入人工点位和自动检测点位，比对哪些判定发生变化，并单独记录“未知”的数量。",
+     "I split the data by original scene and replayed one holder at a time. The rule classified all 16 validation cases correctly, including 7 seated and 9 unseated handles. It also got all 15 test cases right, with 10 seated and 5 unseated.\n\nThese 31 cases tested the geometric rule with manual annotations. End-to-end accuracy starting from raw images remains unmeasured. A useful next test would run the same images twice, once with manual points and once with automatically detected points, then compare the decisions and count unknowns separately."
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "标出手柄和卡口",
+     "Mark the handle and opening"
+    ],
+    [
+     "依次检查夹角、交点和距离",
+     "Check the angle, intersection and distance"
+    ],
+    [
+     "三个直角，三种位置",
+     "Three right angles, three positions"
+    ],
+    [
+     "区分空卡口和看不清",
+     "An empty holder or an unclear view?"
+    ],
+    [
+     "31 个支架样本的回放结果",
+     "Offline results for 31 holders"
+    ]
+   ],
+   "examples": {
+    "3": [
+     [
+      [
+       "A · 穿过中点",
+       "A · Centered"
+      ],
+      [
+       "手柄从 (50, 25) 到 (50, 85)。交点 (50, 60) 位于卡口的 0.5 处，也在手柄线段上，距离为 0。",
+       "The handle runs from (50, 25) to (50, 85). The intersection at (50, 60) is halfway along the opening and lies on the handle segment. The distance is zero."
+      ]
+     ],
+     [
+      [
+       "B · 偏到右侧",
+       "B · To the right"
+      ],
+      [
+       "把手柄向右平移 48 像素。交点变为 (98, 60)，相对位置为 1.3，超出卡口右端 18 像素。",
+       "Shift the handle 48 pixels to the right. The intersection moves to (98, 60), at a fractional position of 1.3, or 18 pixels past the right endpoint."
+      ]
+     ],
+     [
+      [
+       "C · 对准但悬空",
+       "C · Aligned but short"
+      ],
+      [
+       "可见手柄从 (50, 5) 到 (50, 15)。延长轴线仍穿过卡口中点，但手柄下端离交点还有 45 像素。",
+       "The visible handle runs from (50, 5) to (50, 15). Its extended axis still crosses the midpoint, but the lower end is 45 pixels from the intersection."
+      ]
+     ]
+    ]
+   },
+   "metrics": [],
+   "links": [],
+   "figureAt": 3
+  },
+  {
+   "id": "esg-labeling",
+   "area": "llm",
+   "project": "esg",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 13,
+   "title": [
+    "怎样用大语言模型给招聘文本标注 ESG 议题",
+    "Using an LLM to label ESG topics in job postings"
+   ],
+   "desc": [
+    "从“维护开发环境”这个反例出发，练习让大语言模型提出候选标签、核对原文证据，再看哪些信息可以用于微调 FinBERT。",
+    "Use a misleading keyword in a job posting to explore how an LLM can suggest labels, how to check its evidence and what to include when fine-tuning FinBERT."
+   ],
+   "sub": [
+    "招聘文本分类 · 人工复核",
+    "Job posting classification · Human review"
+   ],
+   "tags": [
+    "大语言模型",
+    "LLM",
+    "ESG",
+    "FinBERT",
+    "提示词设计",
+    "人工复核",
+    "招聘文本",
+    "Text classification",
+    "Prompt design",
+    "Human review"
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "让模型给出原文证据",
+     "Ask the model for evidence"
+    ],
+    [
+     "用三条岗位职责试一遍",
+     "Try three job duties"
+    ],
+    [
+     "摘录正确，判断也可能出错",
+     "An exact quote can still mislead"
+    ],
+    [
+     "一句话涉及两个议题怎么办",
+     "When one sentence covers two topics"
+    ],
+    [
+     "微调 FinBERT 时保留哪些字段",
+     "Which fields belong in fine-tuning data?"
+    ]
+   ],
+   "body": [
+    [
+     "“维护开发环境”和“监测厂区废水排放”这两条岗位职责里，只有前一条写了“环境”。如果靠这个词识别环保工作，两条都会判错。让大语言模型来读，怎样才能看出它读懂了岗位职责？\n\n在南方科技大学的招聘文本研究中，我参与清洗了约 3 TB 原始语料，设计提示词让大语言模型按研究定义提出初始标签，再用人工复核后的样本微调 FinBERT。这里的 3 TB 指原始文本规模，人工复核针对其中的训练样本。",
+     "Consider two job duties. One says “maintain the development environment” and the other says “monitor wastewater discharges at the plant.” Searching for “environment” to identify environmental work gets both wrong. If we ask a large language model to read the duties, how can we check its interpretation?\n\nIn a study at Southern University of Science and Technology, I helped clean about 3 TB of raw job postings. I designed prompts for an LLM to suggest labels using the study’s definitions, then fine-tuned FinBERT on examples reviewed by people. The 3 TB figure describes the source corpus. Human review covered the training examples drawn from it."
+    ],
+    [
+     "这项研究的分类标签是环境、社会和非 ESG，治理没有单列。下面的提示词和例句专为练习编写。为便于核对，练习只看岗位职责，用排放监测和员工安全说明两类议题。实际研究要换成相应的标注规范。",
+     "The study used three labels, environmental, social and non-ESG. Governance had no separate label. I wrote the prompt and examples below for this exercise. It looks only at job duties and uses discharge monitoring and worker safety to illustrate two topics. For a real study, substitute the applicable annotation guidelines."
+    ],
+    [
+     "把提示词最后一行依次换成下面三条岗位职责。先看模型摘出的动作和对象，判断它选的类别是否合理，再展开每一条核对参考答案。",
+     "Replace the last line of the prompt with each duty below. Check whether the action and its object support the suggested label, then expand each example to compare your judgment with the reference answer."
+    ],
+    [
+     "复核分两步。先在原文中找到引文，再把前后几个词读完。把第一句改成“检查设备运行状态，无需监测厂区废水排放”。模型仍然可以逐字摘出“监测厂区废水排放”，但漏掉“无需”就把职责的意思反过来了。按练习规则，实际工作只剩检查设备状态，应改判为非 ESG。",
+     "Review the evidence in two passes. Find the exact quote, then read the words around it. Change the first sentence to “Check equipment status. There is no requirement to monitor wastewater discharges at the plant.” The model can still quote “monitor wastewater discharges at the plant” verbatim. Omitting “no requirement” reverses the meaning. The only assigned duty is checking equipment, so the exercise calls for a non-ESG label."
+    ],
+    [
+     "再试一句“监测厂区废水排放，并组织员工安全培训”。按单项职责标注时，可以拆开判断。若整段只能选一个标签，就要查阅研究规范如何处理多主题文本。规则不明确时，先交给人工讨论。“待复核”只表示处理进度，分类器仍然只有三个类别。",
+     "Now try “Monitor wastewater discharges at the plant and organize safety training for employees.” If each duty is a separate unit, you can label the two duties independently. If the entire passage needs one label, consult the study’s rules for mixed topics. Leave unresolved cases for human review. “Needs review” is a workflow status. The classifier still has three classes."
+    ],
+    [
+     "项目中，微调后的金融领域预训练模型 FinBERT 负责批量分类。准备这类训练数据时，建议用岗位原文作输入，用复核后的标签作训练目标，把候选标签、引文和理由另存供追溯。如果把“建议归为环境”也拼进输入，模型就能直接读到答案。模型处理新招聘文本时，原文里没有这条提示。",
+     "In the project, I fine-tuned FinBERT, a language model pretrained on financial text, for batch classification. When preparing this kind of data, use the original text as input and the reviewed label as the target. Keep the proposed label, quote and rationale separately for later checks. Appending “classify this as environmental” to the input would give the model the answer. New job postings won’t contain that hint."
+    ]
+   ],
+   "examples": {
+    "2": [
+     [
+      [
+       "监测厂区废水排放。",
+       "Monitor wastewater discharges at the plant."
+      ],
+      [
+       "环境。监测对象是工厂排放的废水。",
+       "Environmental. The duty concerns wastewater released by the plant."
+      ]
+     ],
+     [
+      [
+       "组织员工安全培训。",
+       "Organize safety training for employees."
+      ],
+      [
+       "社会。培训直接关系到员工的职业安全。",
+       "Social. The training addresses worker safety."
+      ]
+     ],
+     [
+      [
+       "维护开发环境，更新依赖包。",
+       "Maintain the development environment and update dependencies."
+      ],
+      [
+       "非 ESG。“更新依赖包”说明这里的环境指软件运行条件。",
+       "Non-ESG. Updating dependencies places “environment” in a software development context."
+      ]
+     ]
+    ]
+   },
+   "code": {
+    "1": [
+     "只根据下面的岗位职责提出一个候选标签。\n本练习把污染物排放监测归为环境，把员工职业安全归为社会。职责明确且两者都不涉及时，归为非 ESG。\n逐字摘录包含动作和对象的原文，保留否定词。\n分三行输出候选标签、原文证据和一句理由。\n如果同时涉及两类或信息不足，写“待复核”并说明疑点，暂不选标签。\n\n岗位职责\n维护开发环境，更新依赖包。",
+     "Propose one label using only the job duties below.\nFor this exercise, label monitoring pollutant discharges as environmental and worker safety as social. Use non-ESG when the duties are clear and neither applies.\nQuote the action and its object verbatim. Keep any negation.\nReturn three lines with the proposed label, the quote and a one-sentence reason.\nIf both topics apply or information is missing, write “Needs review” and explain the ambiguity. Leave the label open.\n\nJob duties\nMaintain the development environment and update dependencies."
+    ]
+   },
+   "metrics": [],
+   "links": []
+  },
+  {
+   "id": "robotwin-coverage",
+   "area": "vla-wam",
+   "project": "robotwin",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 3,
+   "title": [
+    "RoboTwin 评测中，83.3% 的成功率一定比 70% 好吗？",
+    "Does 83.3% beat 70% in a RoboTwin evaluation?"
+   ],
+   "desc": [
+    "用两项双臂操作任务的合成记录，追踪 4 个缺失回合如何改变 VLA/WAM 模型的排名。",
+    "A synthetic example with two manipulation tasks shows how four missing episodes can change the ranking of VLA and WAM policies."
+   ],
+   "sub": [
+    "RoboTwin 2.0 · 评测覆盖率",
+    "RoboTwin 2.0 · Evaluation coverage"
+   ],
+   "tags": [
+    "RoboTwin 2.0",
+    "VLA",
+    "WAM",
+    "机器人操作",
+    "双臂操作",
+    "成功率",
+    "覆盖率",
+    "随机化场景",
+    "模型选型",
+    "Python",
+    "policy evaluation",
+    "coverage",
+    "success rate",
+    "randomization"
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "先列出每个模型该跑的回合",
+     "Define a complete run"
+    ],
+    [
+     "用合成记录复算成功率",
+     "Reproduce the scores with synthetic data"
+    ],
+    [
+     "按任务查找缺失回合",
+     "Trace the missing episodes to one task"
+    ],
+    [
+     "补齐后，排名会怎样变化？",
+     "What would change the ranking?"
+    ],
+    [
+     "把评测结果用于模型选型",
+     "Choose which policies to test next"
+    ]
+   ],
+   "body": [
+    [
+     "为客房巡检机器人选双臂操作策略时，有些模型能跑完整套任务，有些只公开了少数任务的权重。看平均成功率，很容易忽略各自测过哪些任务。\n\n在下面的合成示例里，随机化场景下 Jade 成功 5 次，Amber 成功 7 次。为什么表上反而是 Jade 领先？",
+     "While choosing a bimanual manipulation policy for a room inspection robot, I ran into a practical problem. Some models had public checkpoints for only a few tasks. Others could run the whole suite. A single column of average scores hid which tasks each policy had actually attempted.\n\nConsider a synthetic example. In randomized scenes, Jade recorded five successes and Amber recorded seven. Why did Jade top the table?"
+    ],
+    [
+     "我在 RoboTwin 2.0 中部署并实测了 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。一次完整评测包含 50 项任务，每项在标准场景和随机化场景各跑 10 回合，共 1,000 回合。对权重不全的模型，我单列实际任务和回合数。\n\n每个回合由模型、任务、场景和回合编号唯一确定。先查重，再逐项对照计划，区分失败和缺失。",
+     "I deployed and tested 19 vision-language-action (VLA) and world action models (WAMs) in RoboTwin 2.0. A full run covered 50 tasks, with 10 episodes per task in each of two settings, standard and randomized. That adds up to 1,000 episodes. For models with limited checkpoint availability, I reported the actual tasks and episode counts separately.\n\nIdentify each attempt by policy, task, scene condition and episode number. Check for duplicates, then compare those identifiers against the plan. This separates a recorded failure from a missing result."
+    ],
+    [
+     "RoboTwin Eval Kit 中的策略和任务均为虚构，与 19 个模型的实测成绩无关。每个策略计划跑 2 项任务 × 2 种场景 × 5 回合，共 20 回合。\n\n在示例仓库根目录，用 Python 3.10 或更高版本读取计划和回合记录，再运行 12 项测试。只需标准库，无需 GPU。",
+     "The public RoboTwin Eval Kit illustrates the calculation with fictional policies and tasks. Each policy has 20 planned episodes across two tasks and two conditions, with five attempts per task and condition. These figures are independent of the results for the 19 models I tested.\n\nDownload the example repository and run these commands from its root with Python 3.10 or later. The first reads the plan and episode log. The second runs 12 tests. Both use only the Python standard library and run without a GPU."
+    ],
+    [
+     "成功率 = 成功回合数 / 已记录回合数。覆盖率 = 已记录回合数 / 计划回合数。Jade 的总覆盖率为 16/20，但随机化场景只覆盖 6/10。在 examples/episodes.csv 中筛选 randomized，按任务分组即可找到缺口。",
+     "Success rate divides wins by recorded attempts. Coverage divides recorded attempts by planned attempts. Jade has 16 of 20 episodes overall, but only 6 of 10 in randomized scenes. Filter examples/episodes.csv to randomized and group the rows by task to locate the four omissions."
+    ],
+    [
+     "假设缺失的 4 个回合中有 k 次成功，Jade 最终的随机化成功率就是 (5 + k) / 10。它还需成功 2 次才能追平 Amber，至少成功 3 次才能超过 Amber。仅凭目前的 5/6，无法确定最终排名。\n\n工具只在全部回合齐全时计算场景差距，即标准成功率减去随机化成功率。Jade 的标准成绩为 7/10，缺失回合甚至能改变差距的正负号。",
+     "If Jade wins k of the four outstanding episodes, its final randomized score will be (5 + k) / 10. Two more wins would tie Amber, and at least three would put Jade ahead. The observed 5/6 leaves both outcomes open.\n\nThe tool reports the gap between standard and randomized success rates only for complete runs. Jade scored 7/10 in standard scenes. Depending on the missing outcomes, even the sign of its gap could change."
+    ],
+    [
+     "如果只能补跑 4 个回合，我会补齐 Jade 在随机化场景下的 sort_rings，再分任务比较。若缺少权重，就只比较双方都跑完的任务，并列出任务清单。\n\n在客房巡检项目中，我把完整实测、部分任务实测和论文报告值分开列示，结合目标任务与 GPU 需求选择进入机械臂仿真的候选策略。即使补齐回合，这个小样本的排名也不能直接预测真机表现。",
+     "With a budget for four more episodes, I would run Jade on the four missing randomized sort_rings trials and then inspect both tasks separately. If a checkpoint is unavailable, compare the policies on the subset of tasks that both completed and name that subset in the report.\n\nFor the room inspection project, I reported complete runs, partial runs and published figures separately. Target tasks and GPU requirements guided the shortlist for arm simulation. Even with all episodes present, a ranking from this small example cannot predict performance on hardware."
+    ]
+   ],
+   "examples": {
+    "3": [
+     [
+      [
+       "stack_tiles",
+       "stack_tiles"
+      ],
+      [
+       "Jade 和 Amber 均为 4/5，两个策略在这项任务上打平。",
+       "Jade and Amber both scored 4/5 on this task."
+      ]
+     ],
+     [
+      [
+       "sort_rings",
+       "sort_rings"
+      ],
+      [
+       "Amber 为 3/5。Jade 只记录了第 1 回合，成绩为 1/1，第 2 至 5 回合缺失。",
+       "Amber scored 3/5. Jade won its only recorded attempt, episode 1. Episodes 2 through 5 are missing."
+      ]
+     ],
+     [
+      [
+       "合并两项任务",
+       "Across both tasks"
+      ],
+      [
+       "Jade 为 5/6，约 83.3%。Amber 为 7/10，即 70%。两者分母相差 4 个回合。",
+       "Jade scored 5/6 (83.3%) and Amber 7/10 (70%). Their denominators differ by four attempts."
+      ]
+     ]
+    ],
+    "4": [
+     [
+      [
+       "补跑全部失败",
+       "Four losses"
+      ],
+      [
+       "随机化成功率为 50%，场景差距为 +20 个百分点。",
+       "The randomized score falls to 50%, giving a gap of +20 percentage points."
+      ]
+     ],
+     [
+      [
+       "补跑全部成功",
+       "Four wins"
+      ],
+      [
+       "随机化成功率为 90%，场景差距为 −20 个百分点。",
+       "The randomized score rises to 90%, giving a gap of −20 percentage points."
+      ]
+     ]
+    ]
+   },
+   "code": {
+    "2": [
+     "python3 -B evaluate.py\npython3 -B -m unittest -v",
+     "python3 -B evaluate.py\npython3 -B -m unittest -v"
+    ]
+   },
+   "metrics": [],
+   "links": [
+    [
+     "GitHub · 用合成数据比较评测成功率",
+     "GitHub · Compare success rates with synthetic episodes",
+     "https://github.com/chengshu228/robotwin-eval-kit"
+    ]
+   ],
+   "figureAt": 4
+  },
+  {
+   "id": "greeting-agent",
+   "area": "agent",
+   "project": "vision",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 1,
+   "title": [
+    "迎宾 Agent 如何避免向同一位访客反复问好？",
+    "How can a reception agent avoid greeting the same visitor twice?"
+   ],
+   "desc": [
+    "把连续的视觉观测变成一次问候请求，用一段 Python 回放检查计时、重复触发与回执延迟。",
+    "Turn a stream of observations into a single greeting request. A short Python replay tests timing, duplicate triggers and delayed acknowledgments."
+   ],
+   "sub": [
+    "迎宾机器人 · 状态与工具调用",
+    "Reception robots · State and tool calls"
+   ],
+   "tags": [
+    "Agent",
+    "智能体",
+    "状态机",
+    "停留时间",
+    "迎宾机器人",
+    "ROS 2",
+    "去重",
+    "回执",
+    "Python",
+    "工具调用",
+    "dwell time",
+    "state machine",
+    "tool calling",
+    "acknowledgment",
+    "idempotency"
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "先弄清楚是谁在停留",
+     "Whose time are we measuring?"
+    ],
+    [
+     "一次到访，只发一次请求",
+     "One request per visit"
+    ],
+    [
+     "用五次观测做离线回放",
+     "Replay five observations offline"
+    ],
+    [
+     "回执丢了，能重发吗？",
+     "What if the acknowledgment never arrives?"
+    ],
+    [
+     "从日志定位重复问候",
+     "Trace a duplicate greeting"
+    ]
+   ],
+   "body": [
+    [
+     "假设一位访客在酒店大堂停了四秒。第三秒刚过，机器人说了一次“您好”。下一帧里，访客仍然站在原地，停留条件依然成立。机器人为什么不该再说一次？\n\n在商用轮式机器人项目中，我通过 ROS 2 把访客的位置、朝向和停留时间传给交互模块。这里用项目中的远场停留规则，通过状态机实现一个迎宾 Agent 的离线示例。它要解决的问题是，什么时候调用问候工具，什么时候只更新记忆。",
+     "Imagine a visitor pausing in a hotel lobby for four seconds. Just after the third second, the robot says hello. In the next frame, the visitor is still there and still qualifies for a greeting. What stops the robot from saying hello again?\n\nOn a wheeled service robot, I used ROS 2 to pass observations of position, orientation and dwell time to the interaction module. The offline example uses a state machine to build a reception agent around the project’s far-field dwell rule. Its job is to decide when to call the greeting tool and when to update its memory."
+    ],
+    [
+     "远场停留条件要求同一人在距机器人 1.5 至 2.5 米的区域内连续停留超过 3 秒。甲停留两秒后离开，乙接着停留两秒，两个人都没有达到条件。计时应跟着各自的轨迹走。漏检、身份关联不清或时间戳异常时，重新计时。\n\n广角和近场相机分别计时。本例只让广角相机触发问候，用相机、临时轨迹编号和本次入区序号标记一次到访。这样，编号相同的两路观测也不会被误当作同一段轨迹。",
+     "The far-field rule requires the same person to stay between 1.5 and 2.5 metres from the robot for more than three continuous seconds. If one visitor leaves after two seconds and another stays for two, neither qualifies. Each track needs its own clock. A missed detection, ambiguous match or invalid timestamp restarts the timer.\n\nThe wide-angle and near-field cameras keep separate clocks. In this example, only the wide-angle stream can trigger a greeting. The visit key combines the camera, a temporary track number and an entry counter. The same track number on two cameras cannot accidentally join two observations."
+    ],
+    [
+     "我把视觉模块的输出当作观测，把发出问候请求当作动作。Agent 先查这次到访的记录。首次满足条件时，先写入“等待回执”，再调用问候工具。这样，即使下一帧比回执更早到达，Agent 也知道已经发过请求。",
+     "The visual signal is an observation. Requesting a greeting is an action. The agent looks up the visit before acting. On the first eligible observation it records a pending request before calling the tool. If the next frame arrives before the acknowledgment, the agent can see that a request is already outstanding."
+    ],
+    [
+     "下面的 Python 示例用模拟时间代替相机，返回 greet 表示应该发出请求。输入的停留毫秒数已由上游按同一条有效轨迹计算。代码按顺序处理事件，无需大语言模型，不连接机器人，也不播放语音。",
+     "This Python example uses synthetic timestamps and returns greet when a request is due. The upstream tracker has already computed the continuous dwell time in milliseconds for one valid track. The example processes events sequentially. It runs without an LLM, a robot or audio output."
+    ],
+    [
+     "等待回执期间，超时只说明没有及时收到结果。扬声器可能已经播完，回执还在路上。实际接入时，可以给这次问候分配固定的请求编号，先用它查询执行结果。只有执行端也能按编号去重，重试才有保障。无法核实时，保留待确认状态。",
+     "A timeout means no acknowledgment arrived before the deadline. The speaker may have finished playing the greeting. In a live integration, give the request a stable identifier and query its status first. A retry is safe from duplicate playback only if the receiving tool also deduplicates that identifier. If the result cannot be verified, leave it unresolved."
+    ],
+    [
+     "回放同一段观测，按顺序核对轨迹编号、到访编号、工具请求和播放回执。若人没走却换了轨迹编号，先查遮挡和关联。若同一到访发了两次请求，检查状态写入时机。若只发了一次请求却播了两遍，再查播放端。\n\n这个示例只验证单进程内同一次到访的去重。实际运行还需要在确认离场后清理状态，处理进程重启和跨相机交接，并在现场测量重复问候率。",
+     "Replay the observations and line up track numbers, visits, tool requests and playback acknowledgments. If the track number changes while the visitor stays put, check occlusion and tracking. Two requests for one visit point to the timing of the state update. One request followed by two playbacks points to the audio service.\n\nThe example covers deduplication within one process for one visit key. A deployment also needs to retire state after confirmed departures, handle restarts and camera handoffs, and measure duplicate greetings on site."
+    ]
+   ],
+   "examples": {
+    "3": [
+     [
+      [
+       "2,900 / 3,000 ms",
+       "2,900 / 3,000 ms"
+      ],
+      [
+       "两次都返回 wait。恰好 3 秒仍未超过门槛。",
+       "Both calls return wait. Exactly three seconds is still below the trigger condition."
+      ]
+     ],
+     [
+      [
+       "3,100 / 3,200 ms",
+       "3,100 / 3,200 ms"
+      ],
+      [
+       "先返回 greet，再返回 wait。第二帧到达时，请求还在等待回执。",
+       "The calls return greet and then wait. The request is still pending when the second frame arrives."
+      ]
+     ],
+     [
+      [
+       "3,300 ms",
+       "3,300 ms"
+      ],
+      [
+       "回执已把状态改为 done。最后一次返回 wait，五次观测只触发一次问候请求。",
+       "The acknowledgment has changed the state to done. The final call returns wait. Five observations produced one request."
+      ]
+     ]
+    ]
+   },
+   "code": {
+    "3": [
+     "state = {}\n\ndef observe(key, ms):\n    if ms <= 3000:\n        return \"wait\"\n    if key in state:\n        return \"wait\"\n    state[key] = \"pending\"\n    return \"greet\"\n\ndef receipt(key):\n    s = state.get(key)\n    if s == \"pending\":\n        state[key] = \"done\"\n\na = (\"wide\", 7, 1)\ntimes = (2900, 3000,\n         3100, 3200)\nfor ms in times:\n    print(ms, observe(a, ms))\nreceipt(a)\nprint(state[a])\nprint(3300, observe(a, 3300))",
+     "state = {}\n\ndef observe(key, ms):\n    if ms <= 3000:\n        return \"wait\"\n    if key in state:\n        return \"wait\"\n    state[key] = \"pending\"\n    return \"greet\"\n\ndef receipt(key):\n    s = state.get(key)\n    if s == \"pending\":\n        state[key] = \"done\"\n\na = (\"wide\", 7, 1)\ntimes = (2900, 3000,\n         3100, 3200)\nfor ms in times:\n    print(ms, observe(a, ms))\nreceipt(a)\nprint(state[a])\nprint(3300, observe(a, 3300))"
+    ]
+   },
+   "metrics": [],
+   "links": []
+  },
+  {
    "id": "agent-loop",
    "title": [
     "Agent 如何做决策？从视觉模型评测到机器人抓取",
