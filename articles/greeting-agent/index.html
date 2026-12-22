@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>迎宾 Agent 如何避免向同一位访客反复问好？ · 程术 Shu Cheng</title>
+<meta name="description" content="把连续的视觉观测变成一次问候请求，用一段 Python 回放检查计时、重复触发与回执延迟。">
+<meta name="theme-color" content="#070e1a">
+<meta property="og:type" content="article">
+<meta property="article:section" content="Agent">
+<meta property="og:title" content="迎宾 Agent 如何避免向同一位访客反复问好？ · 程术 Shu Cheng">
+<meta property="og:description" content="把连续的视觉观测变成一次问候请求，用一段 Python 回放检查计时、重复触发与回执延迟。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/scene-1.webp">
+<meta property="og:url" content="https://chengshu228.github.io/articles/greeting-agent/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chengshu228.github.io/articles/greeting-agent/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=60d5101aa6">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/greeting-agent">
+<header><div class="wrap bar">
+<a class="brand" href="index.html#home"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page waveGuide articleBody">
+<span class="kicker">Agent</span><h1>迎宾 Agent 如何避免向同一位访客反复问好？</h1>
+<details lang="en"><summary>Read in English</summary><h2>How can a reception agent avoid greeting the same visitor twice?</h2>
+<h2>Background</h2>
+<p>Imagine a visitor pausing in a hotel lobby for four seconds. Just after the third second, the robot says hello. In the next frame, the visitor is still there and still qualifies for a greeting. What stops the robot from saying hello again?</p>
+<p>On a wheeled service robot, I used ROS 2 to pass observations of position, orientation and dwell time to the interaction module. The offline example uses a state machine to build a reception agent around the project’s far-field dwell rule. Its job is to decide when to call the greeting tool and when to update its memory.</p>
+<h2>Whose time are we measuring?</h2>
+<p>The far-field rule requires the same person to stay between 1.5 and 2.5 metres from the robot for more than three continuous seconds. If one visitor leaves after two seconds and another stays for two, neither qualifies. Each track needs its own clock. A missed detection, ambiguous match or invalid timestamp restarts the timer.</p>
+<p>The wide-angle and near-field cameras keep separate clocks. In this example, only the wide-angle stream can trigger a greeting. The visit key combines the camera, a temporary track number and an entry counter. The same track number on two cameras cannot accidentally join two observations.</p>
+<h2>One request per visit</h2>
+<p>The visual signal is an observation. Requesting a greeting is an action. The agent looks up the visit before acting. On the first eligible observation it records a pending request before calling the tool. If the next frame arrives before the acknowledgment, the agent can see that a request is already outstanding.</p>
+<h2>Replay five observations offline</h2>
+<p>This Python example uses synthetic timestamps and returns greet when a request is due. The upstream tracker has already computed the continuous dwell time in milliseconds for one valid track. The example processes events sequentially. It runs without an LLM, a robot or audio output.</p>
+<pre class="promptText"><code>state = {}
+
+def observe(key, ms):
+    if ms &lt;= 3000:
+        return &quot;wait&quot;
+    if key in state:
+        return &quot;wait&quot;
+    state[key] = &quot;pending&quot;
+    return &quot;greet&quot;
+
+def receipt(key):
+    s = state.get(key)
+    if s == &quot;pending&quot;:
+        state[key] = &quot;done&quot;
+
+a = (&quot;wide&quot;, 7, 1)
+times = (2900, 3000,
+         3100, 3200)
+for ms in times:
+    print(ms, observe(a, ms))
+receipt(a)
+print(state[a])
+print(3300, observe(a, 3300))</code></pre>
+<dl class="guideChecks"><div><dt>2,900 / 3,000 ms</dt><dd>Both calls return wait. Exactly three seconds is still below the trigger condition.</dd></div><div><dt>3,100 / 3,200 ms</dt><dd>The calls return greet and then wait. The request is still pending when the second frame arrives.</dd></div><div><dt>3,300 ms</dt><dd>The acknowledgment has changed the state to done. The final call returns wait. Five observations produced one request.</dd></div></dl>
+<h2>What if the acknowledgment never arrives?</h2>
+<p>A timeout means no acknowledgment arrived before the deadline. The speaker may have finished playing the greeting. In a live integration, give the request a stable identifier and query its status first. A retry is safe from duplicate playback only if the receiving tool also deduplicates that identifier. If the result cannot be verified, leave it unresolved.</p>
+<h2>Trace a duplicate greeting</h2>
+<p>Replay the observations and line up track numbers, visits, tool requests and playback acknowledgments. If the track number changes while the visitor stays put, check occlusion and tracking. Two requests for one visit point to the timing of the state update. One request followed by two playbacks points to the audio service.</p>
+<p>The example covers deduplication within one process for one visit key. A deployment also needs to retire state after confirmed departures, handle restarts and camera handoffs, and measure duplicate greetings on site.</p>
+<h2>Related project</h2>
+<a href="projects/vision/index.html">Vision and interaction for a wheeled service robot</a>
+</details>
+<h2>技术背景</h2>
+<p>假设一位访客在酒店大堂停了四秒。第三秒刚过，机器人说了一次“您好”。下一帧里，访客仍然站在原地，停留条件依然成立。机器人为什么不该再说一次？</p>
+<p>在商用轮式机器人项目中，我通过 ROS 2 把访客的位置、朝向和停留时间传给交互模块。这里用项目中的远场停留规则，通过状态机实现一个迎宾 Agent 的离线示例。它要解决的问题是，什么时候调用问候工具，什么时候只更新记忆。</p>
+<h2>先弄清楚是谁在停留</h2>
+<p>远场停留条件要求同一人在距机器人 1.5 至 2.5 米的区域内连续停留超过 3 秒。甲停留两秒后离开，乙接着停留两秒，两个人都没有达到条件。计时应跟着各自的轨迹走。漏检、身份关联不清或时间戳异常时，重新计时。</p>
+<p>广角和近场相机分别计时。本例只让广角相机触发问候，用相机、临时轨迹编号和本次入区序号标记一次到访。这样，编号相同的两路观测也不会被误当作同一段轨迹。</p>
+<h2>一次到访，只发一次请求</h2>
+<p>我把视觉模块的输出当作观测，把发出问候请求当作动作。Agent 先查这次到访的记录。首次满足条件时，先写入“等待回执”，再调用问候工具。这样，即使下一帧比回执更早到达，Agent 也知道已经发过请求。</p>
+<h2>用五次观测做离线回放</h2>
+<p>下面的 Python 示例用模拟时间代替相机，返回 greet 表示应该发出请求。输入的停留毫秒数已由上游按同一条有效轨迹计算。代码按顺序处理事件，无需大语言模型，不连接机器人，也不播放语音。</p>
+<pre class="promptText"><code>state = {}
+
+def observe(key, ms):
+    if ms &lt;= 3000:
+        return &quot;wait&quot;
+    if key in state:
+        return &quot;wait&quot;
+    state[key] = &quot;pending&quot;
+    return &quot;greet&quot;
+
+def receipt(key):
+    s = state.get(key)
+    if s == &quot;pending&quot;:
+        state[key] = &quot;done&quot;
+
+a = (&quot;wide&quot;, 7, 1)
+times = (2900, 3000,
+         3100, 3200)
+for ms in times:
+    print(ms, observe(a, ms))
+receipt(a)
+print(state[a])
+print(3300, observe(a, 3300))</code></pre>
+<dl class="guideChecks"><div><dt>2,900 / 3,000 ms</dt><dd>两次都返回 wait。恰好 3 秒仍未超过门槛。</dd></div><div><dt>3,100 / 3,200 ms</dt><dd>先返回 greet，再返回 wait。第二帧到达时，请求还在等待回执。</dd></div><div><dt>3,300 ms</dt><dd>回执已把状态改为 done。最后一次返回 wait，五次观测只触发一次问候请求。</dd></div></dl>
+<h2>回执丢了，能重发吗？</h2>
+<p>等待回执期间，超时只说明没有及时收到结果。扬声器可能已经播完，回执还在路上。实际接入时，可以给这次问候分配固定的请求编号，先用它查询执行结果。只有执行端也能按编号去重，重试才有保障。无法核实时，保留待确认状态。</p>
+<h2>从日志定位重复问候</h2>
+<p>回放同一段观测，按顺序核对轨迹编号、到访编号、工具请求和播放回执。若人没走却换了轨迹编号，先查遮挡和关联。若同一到访发了两次请求，检查状态写入时机。若只发了一次请求却播了两遍，再查播放端。</p>
+<p>这个示例只验证单进程内同一次到访的去重。实际运行还需要在确认离场后清理状态，处理进程重启和跨相机交接，并在现场测量重复问候率。</p>
+<h2>相关项目</h2>
+<a href="projects/vision/index.html">商用轮式机器人｜视觉感知与多场景智能交互</a>
+</article></main>
+<footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=f23a488924"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
+</body></html>
