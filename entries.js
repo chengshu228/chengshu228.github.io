@@ -4076,7 +4076,7 @@ const portfolio = {
    "from": "2026-12",
    "group": "articles",
    "image": 1,
-   "area": "robot"
+   "area": "practice"
   },
   {
    "id": "g1-wave",
@@ -4139,7 +4139,7 @@ const portfolio = {
    "from": "2026-12",
    "group": "articles",
    "image": 9,
-   "area": "misc"
+   "area": "practice"
   },
   {
    "id": "ssh",
@@ -4204,7 +4204,7 @@ const portfolio = {
    "from": "2026-12",
    "group": "articles",
    "image": 9,
-   "area": "misc"
+   "area": "practice"
   }
  ]
 };
