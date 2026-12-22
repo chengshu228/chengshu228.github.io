@@ -330,11 +330,37 @@ function listPage(k){
  }
  return `<section class="wrap page">${titleBlock(k,descriptions[k])}${k==='articles'?'':tools(k)}<div id="results"></div></section>`
 }
+function releaseCover(){
+ return `<div class="waveCover" aria-hidden="true">
+ <svg viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+   <pattern id="releaseGrid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".85" fill="#619add" opacity=".25"/></pattern>
+   <linearGradient id="releaseFolder" x1="0" x2=".5" y2="1"><stop stop-color="#326dbb"/><stop offset="1" stop-color="#16345c"/></linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#releaseGrid)"/>
+  <g stroke-width="2.3">
+   <path d="M110 91h26q13 0 13-13V61q0-13 13-13h28" stroke="#627fa7" stroke-dasharray="4 6"/>
+   <path d="M110 91h26q13 0 13 13v15q0 13 13 13h28m-7-7 7 7-7 7" stroke="#64e4d0"/>
+   <circle cx="139" cy="91" r="5" stroke="#8cbaff" fill="#0c1c34"/>
+   <path d="M30 67q0-7 7-7h21l9 9h33q7 0 7 7v34q0 7-7 7H37q-7 0-7-7z" fill="#142d50" stroke="#99c6ff"/>
+   <rect x="30" y="78" width="77" height="39" rx="6" fill="url(#releaseFolder)" stroke="#99c6ff"/>
+   <path d="m58 92-7 6 7 6m21-12 7 6-7 6m-8-15-5 18" stroke="#e9f5ff"/>
+   <rect x="202" y="28" width="90" height="40" rx="8" stroke="#4c709e" fill="#112746"/>
+   <rect x="202" y="112" width="90" height="40" rx="8" stroke="#6bdfd4" fill="#103541"/>
+   <circle cx="218" cy="48" r="3" fill="#7796bb"/><path d="m213 132 4 4 7-9" stroke="#6df0d7"/>
+  </g>
+  <g font-family="ui-monospace,monospace" font-size="18" font-weight="600"><text x="234" y="54" fill="#a7c1e1">v0.1</text><text x="234" y="138" fill="#8af5e5">v0.2</text></g>
+ </svg></div>`
+}
 function articleListing(){
+ const covers={
+  'robot-updates':releaseCover,
+  'g1-wave':waveCover,
+  ssh:()=>`<div class="terminal"><b>$</b> ssh user@host<br><b>~</b> hostname<br>ubuntu<span></span></div>`
+ }
  return articles.map(e=>{
-  const isWave=e.id==='g1-wave'
-  const artwork=isWave?waveCover():`<div class="terminal"><b>$</b> ssh user@host<br><b>~</b> hostname<br>ubuntu<span></span></div>`
-  return `<a href="${href(e)}" class="articleLink">${artwork}<div><div class="meta">${date(e.from)} · ${isWave?'Unitree G1 / DDS Router':'Ubuntu / SSH'}</div><h2>${txt(e.title)}</h2><p>${txt(e.desc)}</p><span class="more">${t('阅读全文','Read article')}${icon('next',17)}</span></div></a>`
+  const topic=e.id==='ssh'?'Ubuntu / SSH':e.tags.slice(0,2).join(' / ')
+  return `<a href="${href(e)}" class="articleLink">${covers[e.id]()}<div><div class="meta">${date(e.from)} · ${topic}</div><h2>${txt(e.title)}</h2><p>${txt(e.desc)}</p><span class="more">${t('阅读全文','Read article')}${icon('next',17)}</span></div></a>`
  }).join('')
 }
 let k='home',item=null,filter='all',year='all',q='',reverse=false,expanded=false
@@ -677,6 +703,7 @@ function projectEvidence(e){
  return ''
 }
 function detail(e,embedded=false){
+ if(e.id==='robot-updates')return renderReleaseGuide(e)
  if(e.id==='ssh')return sshPage()
  if(e.id==='g1-wave')return renderWaveGuide(e)
  const other=relatedEntries(e)
@@ -764,6 +791,10 @@ function render(reset=false){
  let [page,id,schoolId]=route.split('/')
  if(page==='experience'&&byId[id]?.kind[0]==='教育'){schoolId=id;id='education'}
  if(articles.some(e=>e.id===page)){id=page;page='articles'}
+ if(page==='articles'&&id==='robot-updates'&&typeof renderReleaseGuide!=='function'){
+  location.replace(new URL(href(byId[id]),document.baseURI))
+  return
+ }
  if(direct&&page==='articles'&&typeof waveCover!=='function'){
   location.replace(new URL(go(id||'articles'),document.baseURI))
   return
