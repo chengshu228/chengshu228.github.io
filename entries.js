@@ -1007,21 +1007,22 @@ const portfolio = {
   {
    "id": "g1",
    "from": "2026-12",
+   "to": "present",
    "kind": [
     "运动控制",
     "Motion control"
    ],
    "title": [
-    "宇树 G1 六段连跳的全身运动控制",
-    "Whole-body control for a six-part Unitree G1 dance"
+    "宇树 G1 机器人舞蹈与全身运动控制",
+    "Robot dance and whole-body control on the Unitree G1"
    ],
    "sub": [
     "人形机器人 · 强化学习与动作跟踪",
     "Humanoid robotics · Reinforcement learning and motion tracking"
    ],
    "desc": [
-    "我用同一套策略控制 G1 的 29 个关节，让它从站立起步，连续完成六段舞步后回到站姿。整段动作持续 41.2 秒，全程在 MuJoCo 中仿真。",
-    "I trained a single policy to control all 29 joints of the Unitree G1. In a 41.2-second MuJoCo simulation, the robot starts from standing, performs six dance sequences and returns to its starting posture."
+    "我正在为酒店迎宾表演开发宇树 G1 的舞蹈动作。我把视频中的人体动作映射到机器人的 29 个关节，用强化学习训练跟踪策略，重点解决起舞、转身换步和收势时的平衡问题。",
+    "I’m developing dance routines for the Unitree G1 to welcome hotel guests. I map human motion from video to the robot’s 29 joints and train a control policy with reinforcement learning. I focus on keeping the robot balanced as it starts, turns, changes steps and comes to a stop."
    ],
    "body": [
     [
@@ -1078,7 +1079,33 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 0,
-   "area": "robot"
+   "area": "robot",
+   "milestones": [
+    {
+     "title": [
+      "六段连跳 · MuJoCo 仿真",
+      "Six-part dance in MuJoCo"
+     ],
+     "date": "2026-12",
+     "summary": [
+      "一套策略控制全部 29 个关节，让 G1 从站立起步，连续完成六段舞步并回到站姿，全程 41.2 秒。这段舞蹈目前只在仿真中验证。",
+      "A single policy controlled all 29 joints as G1 started from standing, danced through six sequences and returned to a standing pose in 41.2 seconds. This routine has only been tested in simulation."
+     ],
+     "video": "assets/g1-six.mp4"
+    },
+    {
+     "title": [
+      "Whip 舞段 · 跨仿真验证",
+      "Whip routine in two simulators"
+     ],
+     "date": "2026-12",
+     "summary": [
+      "我根据支撑脚设计起步与收尾的过渡动作。在三倍中途扰动下，优化后的策略在 Isaac Lab 中有 62 次稳定收尾，在 MuJoCo 中有 56 次。两组各测试 64 次，单独统计 Whip 舞段的表现。",
+      "I designed transitions around the supporting foot. With a threefold perturbation midway through the Whip routine, the updated policy finished stably in 62 of 64 trials in Isaac Lab and 56 of 64 in MuJoCo. These trials cover Whip alone."
+     ],
+     "video": "assets/whip.mp4"
+    }
+   ]
   },
   {
    "id": "vision",
@@ -1351,6 +1378,10 @@ const portfolio = {
    "links": [],
    "metrics": [],
    "from": "2026-09",
+   "periodLabel": [
+    "方案设计",
+    "Concept design"
+   ],
    "group": "projects",
    "image": 4,
    "area": "robot"
@@ -1396,6 +1427,10 @@ const portfolio = {
    ],
    "metrics": [],
    "from": "2026-06",
+   "periodLabel": [
+    "综述附表公开",
+    "Review tables published"
+   ],
    "group": "projects",
    "image": 5,
    "area": "science"
@@ -1567,6 +1602,7 @@ const portfolio = {
    ],
    "metrics": [],
    "from": "2024-02",
+   "to": "present",
    "group": "projects",
    "image": 10,
    "area": "misc"
@@ -1612,6 +1648,10 @@ const portfolio = {
    ],
    "metrics": [],
    "from": "2023-06",
+   "periodLabel": [
+    "源码公开",
+    "Source released"
+   ],
    "group": "projects",
    "image": 11,
    "area": "misc"
@@ -1699,6 +1739,10 @@ const portfolio = {
    ],
    "metrics": [],
    "from": "2022-07",
+   "periodLabel": [
+    "模型开发",
+    "Model development"
+   ],
    "group": "projects",
    "image": 8,
    "area": "ml"
@@ -1746,6 +1790,11 @@ const portfolio = {
    ],
    "metrics": [],
    "from": "2022-07",
+   "to": "2022-10",
+   "periodLabel": [
+    "代码更新",
+    "Code updates"
+   ],
    "group": "projects",
    "image": 6,
    "area": "science"
@@ -1787,6 +1836,10 @@ const portfolio = {
    ],
    "metrics": [],
    "from": "2022-07",
+   "periodLabel": [
+    "代码归档",
+    "Code archived"
+   ],
    "group": "projects",
    "image": 12,
    "area": "science"
@@ -1828,6 +1881,10 @@ const portfolio = {
    ],
    "metrics": [],
    "from": "2022-07",
+   "periodLabel": [
+    "代码公开",
+    "Code released"
+   ],
    "group": "projects",
    "image": 13,
    "area": "ml"
