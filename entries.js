@@ -1791,80 +1791,6 @@ const portfolio = {
    ]
   },
   {
-   "id": "leak",
-   "title": [
-    "管网泄漏检测方法综述",
-    "Mapping methods for leak detection"
-   ],
-   "desc": [
-    "不同管网泄漏研究采用的观测信号、训练数据和评测条件各不相同。我整理机器学习文献，帮助读者按研究问题查找可比较的方法。",
-    "Leak detection studies use different signals, training data and evaluation conditions. I organized the literature so readers can find comparable methods for a given monitoring problem."
-   ],
-   "sub": [
-    "个人项目",
-    "Independent project"
-   ],
-   "kind": [
-    "项目",
-    "Project"
-   ],
-   "tags": [
-    "机器学习",
-    "文献综述"
-   ],
-   "body": [
-    [
-     "我按模型家族梳理文献，整理各类方法处理的泄漏问题和实验设定，负责汇总并公开综述附表。",
-     "I grouped studies by model family, documented their leak detection tasks and experimental settings, and published the supplementary tables."
-    ],
-    [
-     "将支持向量机、树模型、人工神经网络、卷积网络、循环网络和图神经网络分表整理，另列物理信息神经网络和迁移学习，便于追踪物理约束与外部数据的使用方式。",
-     "I separated support vector machines, tree models, feedforward networks, CNNs, recurrent networks and graph neural networks. Two further tables cover physics-informed networks and transfer learning, making it easier to trace how studies use physical constraints and external data."
-    ],
-    [
-     "公开 S1 至 S8 共 8 份电子表格，可按方法查找研究，再结合各自的实验条件比较结果。跨数据集的指标保留原研究语境，不合并排名。",
-     "I released eight spreadsheets, S1 through S8, for tracing methods back to their studies. Readers can compare results in their original settings without combining scores from different datasets into one ranking."
-    ]
-   ],
-   "repositoryUrl": null,
-   "links": [
-    [
-     "综述附表 S1–S8",
-     "Review tables S1–S8",
-     "https://github.com/chengshu228/Challenges-in-Leak-Detection"
-    ]
-   ],
-   "metrics": [
-    [
-     "8",
-     "公开文献附表",
-     "Public review tables"
-    ]
-   ],
-   "from": "2026-06",
-   "periodLabel": [
-    "综述附表公开",
-    "Review tables published"
-   ],
-   "group": "projects",
-   "image": 5,
-   "area": "science",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法",
-     "Review method"
-    ],
-    [
-     "成果 · 8 份可查阅的附表",
-     "Output · Eight reference tables"
-    ]
-   ]
-  },
-  {
    "id": "page",
    "title": [
     "GitHub 个人网站维护",
@@ -2443,6 +2369,16 @@ const portfolio = {
       "在覆盖 **4 层、12 户**的住宅管网仿真中，多任务模型同时预测楼层、住户和泄漏点。无噪声测试中，三项全部判对的样本占 **95.33%**。我还评估了噪声对定位的影响，探索将水力学约束引入神经网络，用于异常检测、故障定位和泄漏量估计。",
       "In a simulated network serving **12 households on 4 floors**, a multitask model identified the floor, household and leak point together in **95.33%** of noise-free test cases. I also assessed how noise affected localization and explored adding hydraulic constraints to neural networks to detect anomalies, locate faults and estimate leak rates."
      ]
+    ],
+    [
+     [
+      "管网泄漏检测方法综述",
+      "Review of water network leak detection methods"
+     ],
+     [
+      "作为第一作者，我系统梳理了 **179 篇同行评议研究**，按泄漏检测、区域定位、漏点精确定位和漏损特征估计四类任务，比较仿真、实验管网与现场数据上的验证结果。2026 年 6 月，我公开了 **8 张文献附表**（S1–S8）。",
+      "As first author, I reviewed **179 peer-reviewed studies** on leak detection, area localization, pinpointing and leak characterization. For each task, I compared results from simulations, test rigs and operating networks. In June 2026, I published **eight supplementary tables** (S1–S8)."
+     ]
     ]
    ],
    "sources": [
@@ -2502,6 +2438,10 @@ const portfolio = {
      [
       "相关成果形成第一作者论文和技术报告。我参与了住宅供水管网泄漏检测发明专利申请，并在新加坡和巴西举办的 IAHR 国际会议上报告研究进展。",
       "I prepared first-author manuscripts and technical reports, contributed to an invention patent application for residential leak detection, and presented findings at IAHR meetings in Singapore and Brazil."
+     ],
+     [
+      "作为第一作者，我系统梳理了 179 篇同行评议研究。能发出泄漏警报的模型，能否进一步指出哪一段管道需要检修？我按泄漏检测、区域定位、漏点精确定位和漏损特征估计四类任务，分别比较水力仿真、实验管网和实际供水系统中的传感器配置、样本来源与验证条件。2026 年 6 月，我公开了 8 张文献附表（S1–S8），按模型类型整理了从支持向量机、树模型到神经网络的研究，并单列物理信息神经网络和迁移学习，方便读者在相近工况下比较结果。",
+      "Can a model that raises a leak alarm also identify the pipe that needs repair? As first author, I reviewed 179 peer-reviewed studies covering detection, area localization, pinpointing and leak characterization. For each task, I compared sensor configurations, data sources and validation conditions across hydraulic simulations, test rigs and operating networks. In June 2026, I published eight supplementary tables (S1–S8) organized by model family, from support vector machines and tree models to neural networks. Separate tables cover physics-informed neural networks and transfer learning so readers can compare results under similar conditions."
      ]
     ],
     "tags": [
@@ -2530,8 +2470,13 @@ const portfolio = {
     "repositoryUrl": null,
     "links": [
      [
-      "综述补充表",
-      "Review tables",
+      "综述论文与引用",
+      "Review paper and citation",
+      "papers/review/"
+     ],
+     [
+      "综述附表 S1–S8",
+      "Review tables S1–S8",
       "https://github.com/chengshu228/Challenges-in-Leak-Detection"
      ]
     ],
@@ -2558,6 +2503,11 @@ const portfolio = {
      [
       "研究产出",
       "Research outputs"
+     ],
+     [
+      "管网泄漏检测方法综述",
+      "Review of water network leak detection methods",
+      "review"
      ]
     ]
    }
@@ -4854,7 +4804,7 @@ const portfolio = {
   {
    "id": "review-retrieval",
    "area": "llm",
-   "project": "leak",
+   "project": "pipes",
    "group": "articles",
    "kind": [
     "技术文章",
@@ -4981,6 +4931,11 @@ const portfolio = {
    },
    "metrics": [],
    "links": [
+    [
+     "综述论文与引用",
+     "Review paper and citation",
+     "papers/review/"
+    ],
     [
      "综述附表 S8 · 迁移学习",
      "Table S8 · Transfer learning",
