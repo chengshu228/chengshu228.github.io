@@ -2281,130 +2281,6 @@ const portfolio = {
    ]
   },
   {
-   "id": "spring",
-   "title": [
-    "龙子祠泉流量预测｜三种模型的时序对比",
-    "Longzici Spring discharge · Comparing three forecasting models"
-   ],
-   "desc": [
-    "降水经过地下岩溶系统后才反映在泉流量上，响应存在滞后。研究利用龙子祠泉 32 年的降水和流量观测，比较不同模型和历史窗口对预测的影响。",
-    "Rainfall reaches a karst spring after a delay. I used 32 years of precipitation and discharge observations from Longzici Spring to compare models and the effects of different input windows."
-   ],
-   "sub": [
-    "个人项目",
-    "Independent project"
-   ],
-   "kind": [
-    "项目",
-    "Project"
-   ],
-   "tags": [
-    "MLP",
-    "LSTM",
-    "SVR",
-    "Python"
-   ],
-   "body": [
-    [
-     "我负责整理多变量水文序列，构建和比较预测模型，分析滞后窗口对误差的影响，撰写第一作者论文并整理研究代码。",
-     "I prepared the multivariate hydrological series, built and compared forecasting models, analysed errors across lag windows and wrote the first-author paper. I also archived the research code."
-    ],
-    [
-     "我在相同观测序列上比较反向传播训练的多层感知机（MLP）、长短期记忆网络（LSTM）和支持向量回归（SVR），改变输入时间窗口，用归一化数据上的均方根误差（RMSE）评估预测。",
-     "I compared a multilayer perceptron trained by backpropagation, an LSTM and support vector regression on the same observations. I varied the input window and measured root mean squared error (RMSE) on normalized data."
-    ],
-    [
-     "MLP 和 LSTM 的归一化 RMSE 分别为 0.0318 和 0.0329，两者均优于 SVR。该实验中 MLP 误差略低，两个神经网络的 RMSE 相差 0.0011。论文发表于 Acta Geophysica，代码于 2022 年 7 月归档。",
-     "Normalized RMSE was 0.0318 for the MLP and 0.0329 for the LSTM. Both outperformed SVR, with the MLP ahead by 0.0011 RMSE in this experiment. The study appeared in Acta Geophysica, and I archived the code in July 2022."
-    ]
-   ],
-   "links": [
-    [
-     "GitHub · 泉流量预测",
-     "GitHub · Spring discharge",
-     "https://github.com/chengshu228/Spring_LSTM",
-     "code"
-    ]
-   ],
-   "metrics": [
-    [
-     "32",
-     "观测记录年数",
-     "Years of observations"
-    ],
-    [
-     "0.0318",
-     "MLP 归一化 RMSE",
-     "MLP normalized RMSE"
-    ],
-    [
-     "0.0329",
-     "LSTM 归一化 RMSE",
-     "LSTM normalized RMSE"
-    ]
-   ],
-   "from": "2022-07",
-   "periodLabel": [
-    "代码归档",
-    "Code archived"
-   ],
-   "group": "projects",
-   "image": 12,
-   "area": "science",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法 · 对齐输入窗口与误差尺度",
-     "Method · Consistent windows and error scales"
-    ],
-    [
-     "实验结果",
-     "Experimental results"
-    ]
-   ],
-   "role": [
-    "论文第一作者 · 水文时序建模",
-    "First author · Hydrological time series modeling"
-   ],
-   "skills": [
-    [
-     "MLP",
-     "MLP"
-    ],
-    [
-     "LSTM",
-     "LSTM"
-    ],
-    [
-     "SVR",
-     "SVR"
-    ],
-    [
-     "滞后窗口分析",
-     "Lag window analysis"
-    ]
-   ],
-   "outcome": [
-    [
-     "用龙子祠泉 ",
-     "32 年降水与流量记录",
-     "比较三种模型，MLP 和 LSTM 的归一化 RMSE 分别为 ",
-     "0.0318 和 0.0329",
-     "，均低于 SVR。"
-    ],
-    [
-     "Using ",
-     "32 years of Longzici Spring data",
-     ", I compared three models and found lower normalized RMSE for ",
-     "MLP (0.0318) and LSTM (0.0329)",
-     " than for SVR."
-    ]
-   ]
-  },
-  {
    "id": "nlp",
    "title": [
     "公众评论分析｜主题建模与情感分析",
@@ -3316,8 +3192,12 @@ const portfolio = {
       "I used convolutional networks and LSTMs to study solar activity, compared multilayer perceptrons, LSTMs and support vector regression for spring discharge, and derived spatiotemporal features from historical seismic catalogues for retrospective testing."
      ],
      [
-      "太阳黑子实验中，LSTM 与一维卷积组合的预测表现略优于单一模型。龙子祠泉实验中，仅使用前一个月的流量就能较好地预测下一个月。南加州地震实验则暴露出过拟合，部分模型在训练集上误差很小，在测试集上误差却明显增大。",
-      "The combined LSTM and one-dimensional CNN performed slightly better than either model alone for sunspots. At Longzici Spring, one month of discharge history supported a one-month forecast. In Southern California, several models fit the training data closely but made much larger errors on held-out earthquake records."
+      "太阳黑子实验中，LSTM 与一维卷积组合的预测表现略优于单一模型。南加州地震实验则暴露出过拟合，部分模型在训练集上误差很小，在测试集上误差却明显增大。",
+      "The combined LSTM and one-dimensional CNN performed slightly better than either model alone for sunspots. In Southern California, several models fit the training data closely but made much larger errors on held-out earthquake records."
+     ],
+     [
+      "降水渗入地下岩溶系统后，需要一段时间才会影响泉流量。为了判断预测下个月的流量需要多长的观测历史，我用龙子祠泉 32 年的降水和流量记录，改变输入时间窗口，在同一组观测数据上比较多层感知机（MLP）、长短期记忆网络（LSTM）和支持向量回归（SVR）。仅用上一个月的流量就能较好地预测下一个月的流量。三种模型在归一化数据上的均方根误差（RMSE）分别为 0.0318、0.0329 和 0.1991。MLP 比 LSTM 低 0.0011，这一差异只适用于本次实验的观测数据和设置。相关论文于 2021 年发表于 Acta Geophysica，我于 2022 年 7 月归档了研究代码。",
+      "Water takes time to travel through a karst aquifer, so spring discharge responds to rainfall with a delay. To find out how much history was needed for a one-month forecast, I varied the input window for three models trained on the same 32 years of rainfall and discharge records at Longzici Spring. The previous month’s discharge alone gave a good forecast. On normalized data, root mean squared error (RMSE) was 0.0318 for a multilayer perceptron (MLP), 0.0329 for a long short-term memory network (LSTM) and 0.1991 for support vector regression (SVR). The MLP’s advantage of 0.0011 over the LSTM was specific to these data and settings. I published the study in Acta Geophysica in 2021 and archived the code in July 2022."
      ]
     ],
     "links": [
@@ -3334,8 +3214,8 @@ const portfolio = {
       "code"
      ],
      [
-      "泉流量预测",
-      "Spring discharge",
+      "龙子祠泉预测代码",
+      "Longzici Spring code",
       "https://github.com/chengshu228/Spring_LSTM",
       "code"
      ],
@@ -3384,6 +3264,11 @@ const portfolio = {
      [
       "主要研究结果",
       "Key findings"
+     ],
+     [
+      "龙子祠泉流量预测",
+      "Forecasting discharge at Longzici Spring",
+      "spring"
      ]
     ],
     "availability": [
@@ -3406,8 +3291,18 @@ const portfolio = {
        "Time-series forecasting"
       ],
       [
-       "博士期间，我以**太阳黑子、泉流量和地震目录**为例，比较不同长度的观测记录对预测结果的影响。在龙子祠泉，仅用上一个月的流量就能较好地预测下一个月的流量。南加州地震目录的回溯检验则显示，部分模型在训练集上误差很小，在测试集上却出现明显偏差。",
-       "During my PhD, I studied how much historical data models needed to forecast **sunspot activity, spring discharge and earthquakes**. At Longzici Spring, one month of discharge data was enough for a useful forecast of the following month. In retrospective tests on Southern California earthquake records, some models showed much larger errors on held-out data than on the training set."
+       "博士期间，我以**太阳黑子、泉流量和地震目录**为例，比较不同长度的观测记录对预测结果的影响。南加州地震目录的回溯检验则显示，部分模型在训练集上误差很小，在测试集上却出现明显偏差。",
+       "During my PhD, I studied how much historical data models needed to forecast **sunspot activity, spring discharge and earthquakes**. In retrospective tests on Southern California earthquake records, some models showed much larger errors on held-out data than on the training set."
+      ]
+     ],
+     [
+      [
+       "龙子祠泉流量预测",
+       "Forecasting discharge at Longzici Spring"
+      ],
+      [
+       "我用龙子祠泉 **32 年的降水和流量记录**，比较不同长度的历史数据对次月流量预测的影响。仅用前一个月的流量就能较好地预测下一个月。在归一化数据上，多层感知机（MLP）、长短期记忆网络（LSTM）和支持向量回归（SVR）的均方根误差分别为 **0.0318、0.0329 和 0.1991**。",
+       "I used **32 years of rainfall and discharge records** at Longzici Spring to test how much history was needed to forecast the next month’s discharge. The previous month’s discharge alone gave a good forecast. On normalized data, root mean squared error was **0.0318 for the MLP, 0.0329 for the LSTM and 0.1991 for support vector regression**."
       ]
      ],
      [
@@ -3431,6 +3326,10 @@ const portfolio = {
      [
       "太阳黑子",
       "Sunspots"
+     ],
+     [
+      "龙子祠泉",
+      "Longzici Spring"
      ],
      [
       "泉流量预测",
