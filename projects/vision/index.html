@@ -27,7 +27,23 @@
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>迎宾机器人｜视觉感知与多场景智能交互</h1>
 <p>研发时期 · 2026.11 – 至今</p>
-<div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="subtitle">酒店迎宾 · 算法工程师</span></div>
+<div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="projectRole">算法工程师 · 视觉感知与意图判断</span></div>
+<div class="careerSkills"><span>相机标定</span><span>地面投影</span><span>OpenCV DNN</span><span>ONNX</span><span>ROS 2</span></div>
+<p class="careerOutcome">结合访客的距离、朝向和停留时间区分路过与等候，并在<strong>视觉测试台、ROS 2 消息和接收端</strong>逐项核对同一次观测。</p>
+<details lang="en"><summary>Read in English</summary>
+<h2>Reception robot · Vision and interaction</h2>
+<div class="affil projectByline"><span class="projectOrg" title="Shanghai Zhonglu Technology Group">Shanghai Zhonglu Technology Group</span><span class="projectRole">Algorithm Engineer · Vision and visitor intent</span></div>
+<div class="careerSkills"><span>Camera calibration</span><span>Ground-plane projection</span><span>OpenCV DNN</span><span>ONNX</span><span>ROS 2</span></div>
+<p class="careerOutcome">I used distance, orientation and dwell time to identify waiting visitors, then checked each observation across <strong>the vision test bench, ROS 2 messages and receiving service</strong>.</p>
+<p class="lead"><span class="projectContext">Background</span>In a hotel lobby, several people may approach, pause or walk past at once. The robot needs to identify who is waiting for service and pass each guest’s position, posture and waiting time to the interaction software.</p>
+<dl class="metrics"><div><dt>Observation zone</dt><dd>1.5–2.5 m</dd></div><div><dt>Dwell threshold</dt><dd>&gt;3 s</dd></div><div><dt>Data checkpoints</dt><dd>3</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h3>My role</h3><p>I calibrated the cameras’ intrinsic and extrinsic parameters and developed modules for age estimation, child detection, personal attributes, facial expression, clothing and animal recognition. I contributed to multi-person observation, pose and distance estimation, and designed approaches to detect wheelchairs, strollers and luggage.</p></section>
+<section class="projectStep"><h3>Method · Distinguishing passersby from waiting guests</h3><p>I ran ONNX models with OpenCV DNN in a ROS 2 node and projected the bottom centre of each person’s bounding box onto the calibrated floor plane. I combined distance, orientation and dwell time, with separate timers for wide-angle and near-field views. In the far field, one visitor must stay 1.5–2.5 m away for over three seconds. A missed detection, ambiguous track or invalid timestamp resets the timer so two visits cannot be added together.</p></section>
+<section class="projectStep"><h3>Integration results · Checking each observation at three points</h3><p>I maintained a virtual lobby and a live camera test setup, saving before-and-after calibration views and representative errors for regression tests. I traced each observation through the vision bench, ROS 2 message and receiving service to locate discrepancies in recognition, serialization or reception. The node publishes structured observations and keeps raw images on the capture device.</p></section>
+<section class="projectStep"><h3>Reception dance · In progress</h3><p>For the reception performance, I retargeted human motion to a separate Unitree G1 humanoid and refined whole-body tracking through the start, turns and finish. The six-part sequence runs continuously for 41.2 seconds in MuJoCo. Hardware validation of the dance is still pending.</p></section>
+</div>
+</details>
 <div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">项目代码链接待核实</span></div></div>
 <p class="lead"><span class="projectContext">项目背景</span>酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要判断谁在等候服务，并把同一位访客的位置、姿态和停留时间准确传给交互模块。</p>
 <dl class="metrics"><div><dt>远场观察区</dt><dd>1.5–2.5 m</dd></div><div><dt>连续停留阈值</dt><dd>&gt;3 s</dd></div><div><dt>观测数据核验环节</dt><dd>3</dd></div></dl>
@@ -39,5 +55,5 @@
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=68ac5a788a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=675db326ad"></script>
+<script src="entries.js?v=5a33e86a49"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9a57ce97ae"></script>
 </body></html>
