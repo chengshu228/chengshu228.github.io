@@ -656,10 +656,14 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  #projectTitle{font-size:20px}
 }
 
-.experienceButton .schoolBadges{margin-top:3px}
+/* Align school distinctions with the date, including collapsed mobile cards. */
+.experienceReader[data-section=education] .experienceButton{display:flex;flex-wrap:wrap;align-items:center;padding-inline-end:19px}
+.experienceReader[data-section=education] .experienceButton>:is(strong,span:not(.schoolBadges)){order:1;flex-basis:100%;padding-inline-end:20px}
+.experienceButton .schoolBadges,.experienceTop .schoolBadges{margin-inline-start:auto;justify-content:flex-end}
 .experienceButton .schoolBadges span{font-weight:550;font-size:12px;color:var(--brand);padding:2px 7px}
 .experienceButton[aria-expanded=true] .schoolBadges span{background:var(--card)}
 @media(max-width:760px){
+ .experienceReader[data-section=education] .experienceButton{padding-inline-end:15px}
  #experiencePanel .schoolBadges{display:none}
  #experiencePanel .schoolBody section:first-child{margin-top:0}
 }
