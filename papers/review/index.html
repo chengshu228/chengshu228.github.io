@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>供水管网智能泄漏检测的挑战与研究方向 · 程术 Shu Cheng</title>
-<meta name="description" content="综述机器学习、深度学习与多模态传感融合在泄漏检测中的应用，整理八组文献补充表。">
+<meta name="description" content="综述纳入 179 篇同行评议研究，分析数据稀缺、噪声干扰与多源不确定性如何影响 AI 泄漏检测从实验室走向真实供水管网。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="供水管网智能泄漏检测的挑战与研究方向 · 程术 Shu Cheng">
-<meta property="og:description" content="综述机器学习、深度学习与多模态传感融合在泄漏检测中的应用，整理八组文献补充表。">
+<meta property="og:description" content="综述纳入 179 篇同行评议研究，分析数据稀缺、噪声干扰与多源不确定性如何影响 AI 泄漏检测从实验室走向真实供水管网。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-5.webp">
 <meta property="og:url" content="https://chengshu228.github.io/papers/review/">
+<meta name="citation_title" content="AI-Based Leak Detection in Water Distribution Systems: A Review of Challenges and Future Directions">
+<meta name="citation_author" content="Shu Cheng">
+<meta name="citation_author" content="Moez Louati">
+<meta name="citation_journal_title" content="Journal of Pipeline Systems Engineering and Practice">
+<meta name="citation_doi" content="10.1061/JPSEA2/PSENG-2298">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/papers/review/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5a5ad36f3a">
+<link rel="stylesheet" href="style.css?v=72d25b758b">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,8 +30,14 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>供水管网智能泄漏检测的挑战与研究方向</h1><p>第一作者 · Journal of Pipeline Systems Engineering and Practice</p><p>当传感器配置、漏损类型和数据来源不同，如何比较检测模型的表现？</p><h2>论文摘要</h2><p>综述按学习方法和观测条件梳理供水管网泄漏检测研究，比较支持向量机、树模型、深度神经网络和物理信息神经网络如何利用压力、流量等信号，并讨论迁移学习如何应对现场样本不足。</p><h2>研究成果</h2><p>整理了 8 张文献补充表，便于按方法和数据条件查阅研究。综述指出，真实漏损样本稀缺、模型跨管网迁移和复杂工况下的稳定性仍是现场应用的主要难点。</p><p>论文已录用，目前可查阅文献补充表，暂无公开全文链接。</p><div class="resources"><a href="https://github.com/chengshu228/Challenges-in-Leak-Detection">综述补充表</a></div></div></main>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>供水管网智能泄漏检测的挑战与研究方向</h1><p lang="en">AI-Based Leak Detection in Water Distribution Systems: A Review of Challenges and Future Directions</p><p>程术（Shu Cheng）、Moez Louati</p><p>Journal of Pipeline Systems Engineering and Practice</p><p>DOI 10.1061/JPSEA2/PSENG-2298</p><p>2026 年已录用，正在校样。ASCE 已分配 DOI，公开检索和 DOI 跳转可能稍后生效。</p><p>为什么在实验室里能准确识别泄漏的模型，到了真实供水管网却容易漏报或误报？</p><div class="resources"><a href="https://github.com/chengshu228/Challenges-in-Leak-Detection">8 张文献补充表</a> <a href="https://scholar.google.com/scholar?q=%22AI-Based%20Leak%20Detection%20in%20Water%20Distribution%20Systems%3A%20A%20Review%20of%20Challenges%20and%20Future%20Directions%22">Google 学术检索</a> <a href="https://search.crossref.org/search/works?q=10.1061%2FJPSEA2%2FPSENG-2298">Crossref 检索</a></div><h2>研究范围与方法</h2><p>我们按照 PRISMA 流程，检索 Web of Science 核心合集和 Scopus 中 2015 年 1 月至 2026 年 5 月的研究，并向前、向后追踪引文。最终纳入 179 篇同行评议文献，覆盖水力仿真、实验管网和实际运行的供水系统。</p><p>数据库检索纳入 138 篇，引文追踪补充 41 篇。</p><h2>现场部署的三大难点</h2><p>模型从实验室转到现场后，性能下降的幅度取决于管网和工况。真实泄漏样本少，管网也可能缺乏正常运行的历史基线。用水需求的变化会改变压力和流量，背景噪声会掩盖微弱的漏水声。管材、运行方式和水力模型假设又会引入额外的不确定性。</p><h2>从发现泄漏到确定开挖点</h2><p>判断是否泄漏、缩小疑似区域、找准开挖点，以及估计漏口大小和类型，是四个不同的任务。一个模型即使能准确报警，也未必能指出该挖哪段路。比较检测模型时要看误报和漏报，比较定位模型时还要看距离误差。</p><h2>怎样比较不同研究的结果</h2><p>先看传感器测量的是压力、流量还是声学信号，再看测试数据来自仿真、实验平台还是真实管网。由于传感器布置、管网结构和验证方法差异很大，我们按任务和观测条件比较代表性研究，没有把各篇论文的准确率合并成一个总分。</p><h2>如何提高现场可靠性</h2><p>供水单位可以先用本地运行数据校准已有模型，再用少量真实漏损样本做迁移学习。综述还讨论了用贝叶斯方法随观测更新风险估计，以及用深度强化学习探索主动控漏。对运维人员而言，报警依据和不确定性有助于决定先到哪里排查。</p><h2>8 张文献补充表</h2><p>S1–S2 整理支持向量机和树模型，S3–S6 分别整理人工神经网络、卷积神经网络、循环神经网络和图神经网络。S7 关注如何引入物理约束，S8 关注如何把模型迁移到新的数据或管网。</p><h2>引用格式 · APA</h2><p>Cheng, S., &amp; Louati, M. (in press). AI-based leak detection in water distribution systems: A review of challenges and future directions. Journal of Pipeline Systems Engineering and Practice. https://doi.org/10.1061/JPSEA2/PSENG-2298</p><details><summary>BibTeX</summary><pre>@article{ChengLouatiLeakDetection,
+  author = {Cheng, Shu and Louati, Moez},
+  title = {{AI}-Based Leak Detection in Water Distribution Systems: A Review of Challenges and Future Directions},
+  journal = {Journal of Pipeline Systems Engineering and Practice},
+  year = {in press},
+  doi = {10.1061/JPSEA2/PSENG-2298}
+}</pre></details></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=352b5085aa"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=0a0272638d"></script>
+<script src="entries.js?v=a9cef4bd60"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=41d93f513a"></script>
 </body></html>
