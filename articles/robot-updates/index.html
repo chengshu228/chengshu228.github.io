@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/articles/robot-updates/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=d6eff6b47f">
+<link rel="stylesheet" href="style.css?v=60d5101aa6">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -29,6 +29,6 @@
 <main id="main" tabindex="-1"><div class="wrap page"><span class="kicker">工程实践</span><h1>机器人代码库的两种更新方式</h1><p>用一次重复问候定位问题，在 ROS 2 工作空间验证改动，再用临时目录演练整套发布、单模块更新和回退。</p><h2>技术背景</h2><p>访客只停留一次，机器人却问候两遍。如何判断应该更新跟踪模块，还是连同下游程序一起发布？</p><h2>实现原理</h2><p>将设备的启动入口与版本目录分开。消息语义或共享依赖发生变化时，整套切换。接口兼容且模块独立时，可单独替换。</p><h2>操作步骤</h2><p>在开发工作空间构建并测试目标包，核对安装路径。保存旧版配置，在维护状态下切换版本并重启受影响的进程，最后回放相同输入。</p><h2>实验结果</h2><p>ROS 2 Jazzy 示例包通过 1 项基础测试。临时目录中的 5 次路径检查均通过，未在真机上发布。</p><h2>常见问题</h2><p>切换后仍在运行旧程序时，检查启动入口、实际进程和配置来源。重复问候则先对照目标 ID 与触发次数。</p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=889b32d50b"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script>
-<script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=b524367f6e"></script>
+<script src="entries.js?v=fc222bdf93"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script>
+<script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
 </body></html>
