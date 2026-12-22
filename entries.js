@@ -1791,8 +1791,8 @@ const portfolio = {
     "Maintaining my personal website on GitHub"
    ],
    "desc": [
-    "我的项目、论文和技术文章原先分散在不同页面。读者需要从一段经历找到对应实验、演示和代码，也需要在手机上方便地切换中英文。",
-    "Projects, papers and technical notes were scattered across pages. I wanted readers to move from a role to its experiments, demos and code, and switch languages easily on a phone."
+    "我在 GitHub Pages 上搭建了个人网站，用来集中展示我的个人经历、工程项目、学术研究和技术文章。我持续维护网站，并同步更新中英文内容。",
+    "I built this site on GitHub Pages to showcase my background, engineering projects, academic research, and technical articles in one place. I maintain the site and keep both the Chinese and English versions up to date."
    ],
    "sub": [
     "个人项目",
