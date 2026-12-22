@@ -252,14 +252,27 @@ function setupShowcase(){
   if(announce)status.textContent=pages.children[i].getAttribute('aria-label')
  }
  // Keep a real card to the left of the viewport, rotating offscreen nodes after each step.
- // No cloned links, duplicate SVG ids, or reverse animation at the end of the list.
+ // When only one card is offscreen, mirror it at the far right for forward swipes.
+ // Keep the four real cards as the only links, focus targets and SVG definitions.
+ let buffer=null
  function center(i){
   clearTimeout(settle)
   moving=false
   base=i
+  buffer?.remove()
+  buffer=null
   const head=cards[wrap(i-1)]
   if(rail.lastElementChild===head)rail.prepend(head)
   else while(rail.firstElementChild!==head)rail.append(rail.firstElementChild)
+  if(n===columns+1){
+   buffer=head.cloneNode(true)
+   buffer.inert=true
+   buffer.setAttribute('aria-hidden','true')
+   buffer.setAttribute('data-buffer','')
+   buffer.querySelectorAll('a').forEach(a=>a.removeAttribute('href'))
+   buffer.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'))
+   rail.append(buffer)
+  }
   rail.scrollTo({left:stride(),behavior:'instant'})
   cards.forEach((c,j)=>{c.inert=wrap(j-i)>=columns})
  }
@@ -360,6 +373,7 @@ function setupShowcase(){
  disposeShowcase=()=>{
   events.abort();size.disconnect();view.disconnect()
   clearTimeout(timer);clearTimeout(settle)
+  buffer?.remove()
  }
 }
 const technologyTopics=[
