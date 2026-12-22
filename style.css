@@ -904,10 +904,13 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 
 /* Research projects and publications share the site's timeline rhythm. */
 .researchPage{overflow-anchor:none}
-.researchHeading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 14px;border-bottom:1px solid var(--line);padding:0 0 13px}
-.researchHeading h2{display:flex;gap:10px;align-items:center;font-size:clamp(21px,1.8vw,26px);letter-spacing:-.015em}
-.researchHeading h2 span{font-size:13px;letter-spacing:0;line-height:1.6;font-weight:600;color:var(--tag);background:var(--chip);padding:1px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
-.researchHeading a{min-height:38px;gap:6px}
+.researchHeading{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(24px,3vw,42px);border-bottom:1px solid var(--line);font-size:clamp(19px,1.6vw,23px);font-weight:630;line-height:1.35;letter-spacing:-.015em}
+.researchHeading h2{font:inherit;letter-spacing:inherit}
+.researchHeading a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:5px 0 13px;position:relative;color:var(--text)}
+.researchHeading a:is([aria-current],:hover,:focus-visible){color:var(--brand)}
+.researchHeading a[aria-current]:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:currentColor;border-radius:3px}
+.researchHeading a span{font-size:13px;letter-spacing:0;line-height:1.6;font-weight:600;color:var(--tag);background:var(--chip);padding:1px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.researchHeading a[aria-current] span{color:inherit;background:var(--soft)}
 .studyRow{display:grid;grid-template-columns:185px 22px minmax(0,1fr);gap:24px}
 .studyRow:first-child .track:before{top:34px}
 .studyRow:last-child .track:before{bottom:auto;height:35px}
@@ -949,9 +952,10 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .studyBody h3{font-size:18px;line-height:1.47;margin:11px 0}
  .studyLinks{gap:0 17px}
  .studyLinks a{min-height:42px;font-size:13px}
- .researchHeading{padding-bottom:9px}
- .researchHeading h2{font-size:20px;gap:7px}
- .researchHeading a{font-size:13px}
+ .researchHeading{gap:0 clamp(15px,6vw,26px);font-size:18px}
+ .researchHeading a{min-height:44px;padding:4px 0 10px;gap:6px}
+ .researchHeading a span{font-size:12px;padding-inline:6px}
+ html[lang=en] .researchHeading{font-size:clamp(13px,3.9vw,17px);column-gap:4vw}
  #academicOutputs{margin-top:23px}
  #academicOutputs .researchHeading{margin-bottom:14px}
  #academicOutputs .search{width:min(66%,246px)}
