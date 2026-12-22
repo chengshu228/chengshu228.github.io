@@ -684,16 +684,16 @@ const portfolio = {
     "Fudan University"
    ],
    "sub": [
-    "博士后 · 计算机视觉与医学影像分析",
-    "Postdoctoral Researcher · Computer vision and medical image analysis"
+    "博士后 · 计算机视觉、医学影像分析与质谱建模",
+    "Postdoctoral Researcher · Computer vision, medical imaging and mass spectral modeling"
    ],
    "location": [
     "上海市杨浦区",
     "Yangpu District, Shanghai"
    ],
    "desc": [
-    "我参与国家级医学影像研究项目，负责开发全视野病理切片（WSI）自动分析系统，依据中性粒细胞密度对局部图像块进行分级。",
-    "I worked on a national medical imaging project at Fudan University, developing a whole-slide image (WSI) analysis system that graded individual patches by neutrophil density."
+    "我在复旦大学参与国家级医学影像研究项目，开发全视野病理切片自动分析系统。此外，我还研究了如何从质谱推断分子结构。",
+    "At Fudan University, I developed a whole-slide imaging system as part of a national medical imaging project. I also studied how to infer molecular structures from mass spectra."
    ],
    "body": [
     [
@@ -707,6 +707,10 @@ const portfolio = {
     [
      "完成 5 万余个病理图像块的自动分级，三级分类准确率达到 96%。评估以图像块为单位，未评估整张切片或患者层面的诊断准确率。",
      "The system graded more than 50,000 pathology image patches and achieved 96% accuracy on the three-class task. This metric applies to individual patches and does not establish diagnostic accuracy for whole slides or patients."
+    ],
+    [
+     "我将谱峰序列与对应分子的 SMILES 字符串配对，用 Seq2Seq 和 Transformer 生成候选分子结构，并公开了两套模型的数据预处理、训练和推理代码。",
+     "I paired peak sequences with SMILES strings and used Seq2Seq and Transformer models to generate candidate molecular structures. I released preprocessing, training and inference code for both models."
     ]
    ],
    "tags": [
@@ -764,6 +768,18 @@ const portfolio = {
        "Three-class patch grading"
       ]
      ]
+    },
+    {
+     "title": [
+      "从质谱推断分子结构",
+      "From mass spectra to molecular structures"
+     ],
+     "topics": [
+      [
+       "质谱序列建模 · 2022.07",
+       "Mass spectral sequence modeling · Jul 2022"
+      ]
+     ]
     }
    ],
    "skills": [
@@ -782,6 +798,10 @@ const portfolio = {
     [
      "图像分类",
      "Image classification"
+    ],
+    [
+     "质谱建模",
+     "Mass spectral modeling"
     ]
    ],
    "outcome": [
@@ -790,14 +810,14 @@ const portfolio = {
      "5 万余个图像块",
      "，图像块三级分类",
      "准确率达到 96%",
-     "。"
+     "。此外，我用 Seq2Seq 和 Transformer 从质谱生成候选分子结构。"
     ],
     [
      "I built a whole-slide image analysis system that graded ",
      "over 50,000 patches",
      " by neutrophil density. The three-class model achieved ",
      "96% accuracy at the patch level",
-     "."
+     ". I also used Seq2Seq and Transformer models to generate candidate molecular structures from mass spectra."
     ]
    ]
   },
@@ -2046,120 +2066,6 @@ const portfolio = {
    ]
   },
   {
-   "id": "spectra",
-   "title": [
-    "从质谱推断分子结构",
-    "From mass spectra to molecular structures"
-   ],
-   "desc": [
-    "质谱记录一组谱峰，分子结构则可以用 SMILES 字符串表示。这个实验探索怎样把两种表示配成训练样本，从谱峰序列生成候选分子表示。",
-    "A mass spectrum records peaks, while SMILES encodes a molecular structure as text. I explored how to pair these representations and generate candidate SMILES sequences from spectral inputs."
-   ],
-   "sub": [
-    "个人项目",
-    "Independent project"
-   ],
-   "kind": [
-    "项目",
-    "Project"
-   ],
-   "tags": [
-    "Transformer",
-    "Seq2Seq"
-   ],
-   "body": [
-    [
-     "我负责质谱与 SMILES 数据准备、词表构建、序列模型训练和预测脚本开发，分别维护 Seq2Seq 和 Transformer 两条实验分支。",
-     "I prepared spectra and SMILES data, built vocabularies and wrote training and prediction scripts for separate Seq2Seq and Transformer branches."
-    ],
-    [
-     "将质谱与对应分子记录配对，分别处理输入谱峰和目标字符串。模型读取质谱序列，逐步预测 SMILES 符号，从而把结构推断转化为序列生成任务。",
-     "I paired spectra with molecular records and prepared the input peaks and target strings separately. The models read spectral sequences and predict SMILES tokens in order, framing structure inference as sequence generation."
-    ],
-    [
-     "公开两个分支的预处理、训练和推理代码，可分别检查输入表示和解码过程。项目展示的是候选结构生成流程，尚未给出经实验确认的分子鉴定准确率。",
-     "I released preprocessing, training and inference code for both branches so that input representation and decoding can be inspected separately. The project demonstrates candidate generation. Experimental identification accuracy has yet to be established."
-    ]
-   ],
-   "links": [
-    [
-     "GitHub · Transformer 分支",
-     "GitHub · Transformer branch",
-     "https://github.com/chengshu228/MassSpectra/tree/transformer",
-     "code"
-    ],
-    [
-     "Seq2Seq 分支",
-     "Seq2Seq branch",
-     "https://github.com/chengshu228/MassSpectra/tree/seq2seq",
-     "code"
-    ]
-   ],
-   "metrics": [
-    [
-     "2",
-     "模型实现分支",
-     "Model branches"
-    ]
-   ],
-   "from": "2022-07",
-   "periodLabel": [
-    "模型开发",
-    "Model development"
-   ],
-   "group": "projects",
-   "image": 8,
-   "area": "ml",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法 · 序列到序列预测",
-     "Method · Sequence prediction"
-    ],
-    [
-     "实验产出",
-     "Experimental output"
-    ]
-   ],
-   "role": [
-    "算法开发者 · 质谱序列建模",
-    "Algorithm developer · Mass spectral sequence modeling"
-   ],
-   "skills": [
-    [
-     "Seq2Seq",
-     "Seq2Seq"
-    ],
-    [
-     "Transformer",
-     "Transformer"
-    ],
-    [
-     "SMILES",
-     "SMILES"
-    ],
-    [
-     "序列解码",
-     "Sequence decoding"
-    ]
-   ],
-   "outcome": [
-    [
-     "将质谱与 SMILES 字符串配对，公开 ",
-     "Seq2Seq 和 Transformer 两套实现",
-     "，涵盖从谱峰预处理到生成候选分子结构的全过程。"
-    ],
-    [
-     "I paired mass spectra with SMILES strings and released ",
-     "Seq2Seq and Transformer implementations",
-     " covering peak preprocessing, training and generation of candidate molecular structures."
-    ]
-   ]
-  },
-  {
    "id": "nlp",
    "title": [
     "公众评论分析｜主题建模与情感分析",
@@ -2875,6 +2781,131 @@ const portfolio = {
      "Patch grading example",
      "articles/wsi-map/"
     ]
+   ],
+   "additionalStudies": [
+    {
+     "id": "spectra",
+     "title": [
+      "从质谱推断分子结构",
+      "From mass spectra to molecular structures"
+     ],
+     "desc": [
+      "质谱记录了分子产生的谱峰，SMILES 则用一串符号描述分子结构。我研究如何让模型从谱峰序列生成候选分子的 SMILES 表示。",
+      "A mass spectrum records peaks produced by a molecule. A SMILES string describes its structure. I studied how to generate candidate SMILES strings from a sequence of spectral peaks."
+     ],
+     "sub": [
+      "博士后研究员 · 质谱序列建模",
+      "Postdoctoral Researcher · Mass spectral sequence modeling"
+     ],
+     "kind": [
+      "博士后研究",
+      "Postdoctoral research"
+     ],
+     "tags": [
+      "Transformer",
+      "Seq2Seq"
+     ],
+     "body": [
+      [
+       "在复旦大学做博士后期间，我将质谱与分子结构数据配对，构建 SMILES 词表，为 Seq2Seq 和 Transformer 两套模型分别编写训练与预测脚本。",
+       "During my postdoctoral research at Fudan University, I paired mass spectra with molecular structures, built a SMILES vocabulary and wrote training and prediction scripts for Seq2Seq and Transformer models."
+      ],
+      [
+       "将质谱与对应分子记录配对，分别处理输入谱峰和目标字符串。模型读取质谱序列，逐步预测 SMILES 符号，从而把结构推断转化为序列生成任务。",
+       "I paired spectra with molecular records and prepared the input peaks and target strings separately. The models read spectral sequences and predict SMILES tokens in order, framing structure inference as sequence generation."
+      ],
+      [
+       "我公开了两套模型的数据预处理、训练和推理代码，可分别查看谱峰如何编码、候选结构如何生成。分子鉴定准确率仍需实验验证。",
+       "I released preprocessing, training and inference code for both models so that others can examine how they encode peaks and generate candidate structures. Molecular identification accuracy still requires experimental validation."
+      ]
+     ],
+     "links": [
+      [
+       "Transformer 分支",
+       "Transformer branch",
+       "https://github.com/chengshu228/MassSpectra/tree/transformer",
+       "code"
+      ],
+      [
+       "Seq2Seq 分支",
+       "Seq2Seq branch",
+       "https://github.com/chengshu228/MassSpectra/tree/seq2seq",
+       "code"
+      ]
+     ],
+     "metrics": [
+      [
+       "2",
+       "模型实现分支",
+       "Model branches"
+      ]
+     ],
+     "from": "2022-07",
+     "periodLabel": [
+      "模型开发",
+      "Model development"
+     ],
+     "group": "studies",
+     "image": 8,
+     "projectSections": [
+      [
+       "复旦大学博士后研究",
+       "Postdoctoral research at Fudan University"
+      ],
+      [
+       "技术方法 · 序列到序列预测",
+       "Method · Sequence prediction"
+      ],
+      [
+       "研究成果",
+       "Research outputs"
+      ]
+     ],
+     "keywords": [
+      [
+       "质谱",
+       "Mass spectrometry"
+      ],
+      [
+       "分子结构",
+       "Molecular structure"
+      ],
+      [
+       "SMILES",
+       "SMILES"
+      ],
+      [
+       "Seq2Seq",
+       "Seq2Seq"
+      ],
+      [
+       "Transformer",
+       "Transformer"
+      ]
+     ],
+     "points": [
+      [
+       [
+        "从谱峰到分子结构",
+        "From peaks to structures"
+       ],
+       [
+        "我将每条质谱与对应分子的 **SMILES 字符串**配对，用这些样本训练 **Seq2Seq 和 Transformer**。两种模型都能根据谱峰序列逐个生成 SMILES 符号，给出候选分子结构。",
+        "I paired each mass spectrum with the **SMILES string** for the corresponding molecule. I trained **Seq2Seq and Transformer** models to read the sequence of peaks and generate candidate structures one SMILES token at a time."
+       ]
+      ],
+      [
+       [
+        "研究成果",
+        "Research outputs"
+       ],
+       [
+        "我公开了两套模型的数据预处理、训练和推理代码，可分别查看谱峰如何编码、候选结构如何生成。分子鉴定准确率仍需实验验证。",
+        "I released preprocessing, training and inference code for both models so that others can examine how they encode peaks and generate candidate structures. Molecular identification accuracy still requires experimental validation."
+       ]
+      ]
+     ]
+    }
    ]
   },
   {
