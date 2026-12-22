@@ -576,15 +576,6 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 
 .projectReader{display:grid;align-items:start;grid-template-columns:minmax(248px,30%) minmax(0,1fr);gap:clamp(18px,2.2vw,32px)}
 .projectChoices{display:grid;min-width:0;gap:9px;position:sticky;top:calc(var(--header-height) + 14px);max-height:calc(100dvh - var(--header-height) - 28px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--grid) transparent;padding-right:5px;overflow-anchor:none}
-.projectChoices>button{display:grid;grid-template-columns:64px minmax(0,1fr) 16px;align-items:center;text-align:left;gap:12px;padding:13px 11px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
-.projectChoices>button:focus-visible{outline-offset:-3px}
-.projectChoices>button>svg{color:var(--quiet)}
-.projectChoices>button[aria-expanded=true]{background:var(--soft);border-color:var(--brand)}
-.projectChoices>button[aria-expanded=true] :is(strong,svg){color:var(--brand)}
-.projectChoices time{display:block;font-size:12px;color:var(--quiet);font-variant-numeric:tabular-nums;margin-bottom:3px}
-.projectChoices strong{display:block;text-wrap:balance;font-size:15px;line-height:1.46;font-weight:615}
-.projectThumb{border-radius:7px;overflow:hidden}
-.projectThumb img{width:100%;height:56px;object-fit:cover}
 #projectPanel{container:project / inline-size;width:100%;max-width:none;margin:0;padding:clamp(20px,2.2vw,32px);border:1px solid var(--line);border-radius:15px;background:var(--card);min-width:0}
 #projectPanel .detailIntro{margin-bottom:22px}
 #projectPanel .meta{justify-content:flex-start;gap:7px 13px;font-size:13px}
@@ -635,17 +626,9 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  #projectPanel .pathway>div svg{align-self:center;transform:rotate(90deg)}
  #projectPanel .waveEvidence{padding-left:12px}
 }
-@media(min-width:761px) and (max-width:1040px){
- .projectChoices>button{grid-template-columns:46px minmax(0,1fr) 14px;gap:8px;padding:11px 8px}
- .projectThumb img{height:47px}
- .projectChoices strong{font-size:14px}
-}
 @media(max-width:760px){
  .projectReader{grid-template-columns:minmax(0,1fr)}
  .projectChoices{position:static;max-height:none;overflow:visible;padding:0}
- .projectChoices>button{grid-template-columns:60px minmax(0,1fr) 16px;gap:11px}
- .projectChoices>button>svg{transform:rotate(90deg)}
- .projectChoices>button[aria-expanded=true]>svg{transform:rotate(-90deg)}
  #projectPanel{padding:15px 13px;margin:-4px 0 5px;border-radius:12px}
  #projectPanel .projectReturn{display:flex;min-height:42px;margin:16px auto 0}
  #projectPanel .detailIntro{margin-bottom:16px}
@@ -657,13 +640,68 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 }
 
 /* Align school distinctions with the date, including collapsed mobile cards. */
-.experienceReader[data-section=education] .experienceButton{display:flex;flex-wrap:wrap;align-items:center;padding-inline-end:19px}
-.experienceReader[data-section=education] .experienceButton>:is(strong,span:not(.schoolBadges)){order:1;flex-basis:100%;padding-inline-end:20px}
 .experienceButton .schoolBadges,.experienceTop .schoolBadges{margin-inline-start:auto;justify-content:flex-end}
 .experienceButton .schoolBadges span{font-weight:550;font-size:12px;color:var(--brand);padding:2px 7px}
 .experienceButton[aria-expanded=true] .schoolBadges span{background:var(--card)}
 @media(max-width:760px){
- .experienceReader[data-section=education] .experienceButton{padding-inline-end:15px}
  #experiencePanel .schoolBadges{display:none}
  #experiencePanel .schoolBody section:first-child{margin-top:0}
+}
+
+.dateRail{gap:0;--rail-date:70px;--rail-width:31px;--rail-pad:19px}
+.dateRail>button{display:grid;grid-template-columns:var(--rail-date) var(--rail-width) minmax(0,1fr) 23px;align-items:stretch;position:relative;gap:0;width:100%;padding:0;background:transparent;border:0;border-radius:0;text-align:left;line-height:1.45}
+.dateRail>button:focus-visible{outline-offset:-2px}
+.dateRail>.experienceButton[aria-expanded=true]{background:transparent}
+.dateRail .railMeta .schoolBadges{gap:4px;line-height:1.3}
+.dateRail .railMeta .schoolBadges span{padding:1px 6px;font-size:11.5px}
+.dateRail>button::after{content:"";position:absolute;bottom:0;left:calc(var(--rail-date) + var(--rail-width));right:0;height:1px;background:var(--line)}
+.dateRail .railDate{padding-top:var(--rail-pad)}
+.dateRail .railDate time{font-size:13px;line-height:20px;font-weight:550;display:block;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dateRail .railDate time+time{font-size:12px;font-weight:450;color:var(--quiet)}
+.dateRail .railTrack{position:relative;display:flex;justify-content:center}
+.railTrack::before,.railTrack::after{content:"";position:absolute}
+.railTrack::before{width:1px;inset-block:0;background:var(--grid)}
+.dateRail>button:first-of-type .railTrack::before{top:calc(var(--rail-pad) + 10px)}
+.dateRail>button:last-of-type .railTrack::before{bottom:calc(100% - var(--rail-pad) - 10px)}
+.railTrack::after{top:calc(var(--rail-pad) + 6px);width:8px;height:8px;background:var(--brand);box-shadow:0 0 0 4px var(--soft);border-radius:50%}
+.dateRail .railContent{grid-template-columns:minmax(0,1fr);display:grid;gap:6px;align-content:start;padding:var(--rail-pad) 4px var(--rail-pad) 10px;min-width:0}
+.dateRail .railMeta{font-size:12px;color:var(--quiet);line-height:20px;display:flex;align-items:center;flex-wrap:wrap;gap:0 10px}
+.dateRail .railMeta>.badge{font-size:12px;gap:5px;color:var(--brand)}
+.dateRail [data-type=papers] .railMeta>.badge{color:var(--violet)}
+.dateRail [data-type=experience] .railMeta>.badge{color:var(--mint)}
+.dateRail .railMeta svg{position:static;transform:none;color:inherit}
+.dateRail .railContent strong{font-size:16px;font-weight:610;line-height:1.47;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.dateRail .degree{font-size:13px;color:var(--text)}
+.dateRail>button>svg{position:static;align-self:center;justify-self:center;color:var(--quiet)}
+.dateRail>button:is(:hover,[aria-expanded=true]) :is(.railDate time,strong),.dateRail>button[aria-expanded=true]>svg{color:var(--brand)}
+.dateRail>button[aria-expanded=true] .railTrack::after{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--brand)}
+.dateRail>button[aria-expanded=true]::after{background:var(--brand)}
+.paperDetail .byline{font-size:14px;color:var(--text);margin-top:6px}
+.paperDetail .paperSection{margin-top:23px}
+.paperDetail h3{font-size:18px;line-height:1.45;margin-bottom:8px}
+.paperSection p{line-height:1.85;font-size:15.5px}
+.paperSection .metrics{margin:18px 0 0;padding:15px 0 0;border-bottom:0}
+.paperDetail .paperSources{border-bottom:1px solid var(--line);padding-bottom:18px;margin-top:-5px}
+.paperSources p{font-size:14px;color:var(--quiet)}
+.paperSources .resources{margin-top:7px;gap:8px 18px}
+.paperSources .resources a{font-size:14px;min-height:38px;display:inline-flex;align-items:center;color:var(--brand)}
+.paperSources .resources a:first-child{border-radius:7px;padding:6px 12px;background:var(--soft)}
+.paperSources .resources a:hover{text-decoration:underline}
+@media(min-width:761px){
+ .projectReader,.experienceReader[data-section=education]{grid-template-columns:minmax(288px,35.5%) minmax(0,1fr);gap:clamp(22px,2.6vw,40px)}
+}
+@media(min-width:761px) and (max-width:1080px),(max-width:480px){
+ .dateRail{--rail-date:59px;--rail-width:23px;--rail-pad:16px}
+ .dateRail .railContent{padding-left:7px;gap:4px}
+ .dateRail .railContent strong{font-size:15px}
+ .dateRail .railDate time,.dateRail .railDate time+time{font-size:11.5px}
+ .dateRail .railMeta{gap:0 6px}
+ html[lang=en] .dateRail [data-type=experience] .railMeta .badge{display:none}
+}
+@media(max-width:760px){
+ .dateRail>button>svg{transform:rotate(90deg)}
+ .dateRail>button[aria-expanded=true]>svg{transform:rotate(-90deg)}
+ .dateRail #experiencePanel,.dateRail #projectPanel{margin:10px 0}
+ .dateRail .paperSection p{font-size:15px}
+ .paperDetail h3{font-size:17px}
 }

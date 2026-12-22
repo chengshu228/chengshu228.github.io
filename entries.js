@@ -1570,7 +1570,23 @@ const portfolio = {
    ],
    "group": "papers",
    "image": 5,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "当传感器配置、漏损类型和数据来源不同，如何比较检测模型的表现？",
+    "How can leak detectors be compared when sensors, leak types and data sources differ?"
+   ],
+   "abstract": [
+    "综述按学习方法和观测条件梳理供水管网泄漏检测研究，比较支持向量机、树模型、深度神经网络和物理信息神经网络如何利用压力、流量等信号，并讨论迁移学习如何应对现场样本不足。",
+    "The review groups studies by learning method and measurement conditions. It compares how support vector machines, tree models, deep networks and physics-informed networks use signals such as pressure and flow, and examines transfer learning when field labels are scarce."
+   ],
+   "findings": [
+    "整理了 8 张文献补充表，便于按方法和数据条件查阅研究。综述指出，真实漏损样本稀缺、模型跨管网迁移和复杂工况下的稳定性仍是现场应用的主要难点。",
+    "Eight supplementary tables organize the evidence by method and data conditions. The review identifies three obstacles to field use. Real leaks are sparsely labelled, models can struggle on unfamiliar networks, and performance may change with operating conditions."
+   ],
+   "availability": [
+    "论文已录用，目前可查阅文献补充表，暂无公开全文链接。",
+    "The paper has been accepted. The supplementary tables are available, but there is no public full-text link yet."
+   ]
   },
   {
    "id": "transfer",
@@ -1611,7 +1627,23 @@ const portfolio = {
    "links": [],
    "group": "papers",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "现场标注有限时，水力仿真中学到的泄漏特征能否迁移到真实高层建筑？",
+    "Can leak signatures learned in simulation transfer to a real high-rise building with few labelled examples?"
+   ],
+   "abstract": [
+    "先用水力仿真产生的信号预训练一维卷积网络，再用少量现场数据微调。实验比较冻结不同网络层的策略，并将开阀与关阀两种工况分开评估。",
+    "A one-dimensional convolutional network was pretrained on hydraulic simulations and adapted with a small labelled field dataset. Experiments varied which layers were frozen and evaluated the valve-open and valve-closed conditions separately."
+   ],
+   "findings": [
+    "两种阀门工况下，现场泄漏检测的 F1 均超过 0.90。该结果来自受测建筑，模型迁移到其他管网时仍需当地数据验证。",
+    "Field F1 exceeded 0.90 in both valve settings at the test building. Performance at other sites still needs to be evaluated against local measurements."
+   ],
+   "availability": [
+    "稿件在审，暂无公开原文链接。",
+    "This manuscript is under review. No public full text is available yet."
+   ]
   },
   {
    "id": "fusion",
@@ -1657,7 +1689,23 @@ const portfolio = {
    "links": [],
    "group": "papers",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "在高层建筑中，增加流量或振动传感器能为压力检测带来多大收益？",
+    "How much do flow or vibration measurements add to a pressure sensor in a high-rise water system?"
+   ],
+   "abstract": [
+    "利用卷积神经网络分别处理压力、振动和流量信号，在相同工况下比较单一信号与多传感器融合方案。实验同时考察分类准确率和泄漏检测 F1。",
+    "Convolutional networks processed pressure, vibration and flow measurements individually and in combination. The experiments compared classification accuracy and leak-detection F1 under matching operating conditions."
+   ],
+   "findings": [
+    "关阀时，单压力模型准确率为 97.53%，F1 为 0.9851。加入流量信号后 F1 提高至 0.9924，绝对增量为 0.0073。这个差值只反映关阀实验。",
+    "With the valve closed, pressure alone yielded 97.53% accuracy and an F1 of 0.9851. Adding flow raised F1 to 0.9924, an absolute gain of 0.0073 in this setting."
+   ],
+   "availability": [
+    "稿件在审，暂无公开原文链接。",
+    "This manuscript is under review. No public full text is available yet."
+   ]
   },
   {
    "id": "patent",
@@ -1692,7 +1740,23 @@ const portfolio = {
    "links": [],
    "group": "papers",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "住宅楼很少发生可供标注的真实泄漏，如何训练适应具体楼宇的检测系统？",
+    "How can a leak detector be adapted to a residential building when few real leaks have been recorded?"
+   ],
+   "abstract": [
+    "这项发明专利申请提出用物理仿真生成住宅楼供水管网的训练样本，先训练深度神经网络，再用实测数据微调，使模型适应现场供水条件。",
+    "The application describes generating training examples with a physical model of a residential water network, pretraining a deep neural network and fine-tuning it on measurements from the building."
+   ],
+   "findings": [
+    "申请将仿真样本生成、模型迁移及现场异常识别组织成一套检测流程，覆盖住宅楼供水管网泄漏检测系统及其使用方法。",
+    "The application covers a residential leak detection system and method that combine simulation, model adaptation and anomaly detection on field measurements."
+   ],
+   "availability": [
+    "此处列出的是专利申请，暂无公开说明书链接。",
+    "This entry refers to a patent application. A public specification link is not yet available."
+   ]
   },
   {
    "id": "percolation",
@@ -1753,7 +1817,23 @@ const portfolio = {
    ],
    "group": "papers",
    "image": 14,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "神经网络能否仅凭二维格点图像识别局部连通转变为整体贯通的临界点？",
+    "Can a model locate the transition from local clusters to a spanning network using only lattice images?"
+   ],
+   "abstract": [
+    "用蒙特卡洛模拟生成二维渗流样本，比较 4 种卷积网络对物理参数和临界状态的识别能力。通过变分自编码器构造扰动样本，检查外推和抗噪表现，并用主成分分析探索无监督识别。",
+    "Monte Carlo simulations generated two-dimensional percolation configurations for four convolutional architectures. Variational autoencoders produced perturbed samples to test extrapolation and noise sensitivity. Principal component analysis provided an unsupervised comparison."
+   ],
+   "findings": [
+    "基于阈值分类的卷积网络能够定位相变区间。主成分分析可以提取与渗透率相关的信息，但未能同样恢复序参量。",
+    "A threshold-based convolutional classifier located the transition region. Principal component analysis recovered information about permeability but did not recover the order parameter."
+   ],
+   "availability": [
+    "下方为 2021 年公开的预印本和研究代码。2026 年的稿件仍在审。",
+    "The links lead to the 2021 preprint and research code. The 2026 manuscript is under review."
+   ]
   },
   {
    "id": "iahr-sg",
@@ -1808,7 +1888,23 @@ const portfolio = {
    "links": [],
    "group": "papers",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "检测到漏水之后，能否同时判断哪一层、哪一户以及具体泄漏位置？",
+    "Can one model identify the floor, household and location of a leak in a building?"
+   ],
+   "abstract": [
+    "在新加坡第 41 届 IAHR 世界大会上报告了建筑供水管道泄漏定位研究。研究用物理仿真构造 4 层、12 户的住宅场景，训练多任务卷积网络，并比较不同噪声水平下的定位表现。",
+    "Presented at the 41st IAHR World Congress in Singapore, this study simulated a four-storey building with 12 households. A multitask convolutional network predicted three location labels, and the experiments varied the level of signal noise."
+   ],
+   "findings": [
+    "在无噪声仿真中，楼层、住户和位置三项同时预测正确的比例为 95.33%。这一结果仅适用于该仿真条件。",
+    "In the noise-free simulation, all three labels were correct in 95.33% of cases. This figure applies to that simulation setting only."
+   ],
+   "availability": [
+    "暂未找到与此次报告题名相符的公开原文。",
+    "No public full text matching this presentation title has been identified."
+   ]
   },
   {
    "id": "iahr-br",
@@ -1842,6 +1938,11 @@ const portfolio = {
    "metrics": [],
    "links": [
     [
+     "会议论文 PDF",
+     "Conference paper (PDF)",
+     "https://files.abrhidro.org.br/Eventos/Trabalhos/277/IAHR0003-1-20260115-223118.pdf"
+    ],
+    [
      "会议记录",
      "Conference record",
      "https://anais.abrhidro.org.br/job.php?Job=18789"
@@ -1854,7 +1955,19 @@ const portfolio = {
    ],
    "group": "papers",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "如何利用管道内的瞬变流动信息，同时判断是否泄漏、泄漏位置和泄漏量？",
+    "How can transient flow signals help detect, locate and quantify leaks?"
+   ],
+   "abstract": [
+    "针对高层建筑供水系统，研究把水力瞬变模拟与卷积网络结合。用仿真信号补充现场传感器观测，通过数据增强覆盖更多工况，再利用水力学约束指导模型学习。",
+    "The study combines transient hydraulic simulation with convolutional networks for high-rise water systems. Synthetic signals augment sensor measurements across operating conditions, while hydraulic constraints guide learning."
+   ],
+   "findings": [
+    "会议论文给出了检测、定位和定量估计的联合诊断方案。文中说明现场验证仍在进行，尚未报告最终的现场准确率。",
+    "The conference paper outlines a joint approach to detection, localization and leak quantification. Field validation was ongoing at the time of publication, so the paper does not report a final field accuracy."
+   ]
   },
   {
    "id": "california",
@@ -1901,7 +2014,23 @@ const portfolio = {
    ],
    "group": "papers",
    "image": 6,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "南加州历史地震目录中的时空变化，能为中期震级预测提供哪些信息？",
+    "What can patterns in the Southern California earthquake catalogue tell us about medium-term magnitude forecasting?"
+   ],
+   "abstract": [
+    "研究从 1932 至 2021 年的南加州地震目录中提取 11 项时空特征，利用 LSTM 建模。模型以截至 2002 年 3 月的数据训练，再对其后至 2021 年 9 月的历史记录进行回溯检验。",
+    "The study derived 11 spatiotemporal indicators from the 1932–2021 Southern California catalogue. An LSTM trained on data through March 2002 was then tested retrospectively on records through September 2021."
+   ],
+   "findings": [
+    "回溯试验中，模型对 2010 年 4 月的 7.2 级地震给出了较强信号。论文使用多项指标评估整体表现，单次历史事件的结果不能证明实时预报能力。",
+    "The model flagged the April 2010 magnitude 7.2 event in the hindcast. The paper evaluates overall performance with several metrics. A single retrospective case cannot establish prospective forecasting skill."
+   ],
+   "authors": [
+    "王艺璇、张怀、石耀霖、程术",
+    "Yixuan Wang, Huai Zhang, Yaolin Shi and Shu Cheng"
+   ]
   },
   {
    "id": "sun",
@@ -1952,11 +2081,6 @@ const portfolio = {
      "https://html.rhhz.net/ZGKXYDXXB/1635324143468-546264003.htm"
     ],
     [
-     "论文 DOI",
-     "DOI",
-     "https://doi.org/10.7523/j.ucas.2021.0068"
-    ],
-    [
      "代码",
      "Code",
      "https://github.com/chengshu228/Sunspot_ANN"
@@ -1964,7 +2088,24 @@ const portfolio = {
    ],
    "group": "papers",
    "image": 7,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "神经网络能否同时刻画太阳活动的周期变化，以及黑子出现的纬度如何随时间迁移？",
+    "Can neural networks capture both the solar cycle and the changing latitudes of sunspot activity?"
+   ],
+   "abstract": [
+    "研究用 LSTM 与一维卷积网络分析自 1700 年起的年均黑子数、1749 年起的月均黑子数及 1874 年起的黑子面积记录。将面积按 13 个纬度带分别建模，重建太阳黑子蝴蝶图。",
+    "LSTM and one-dimensional convolutional models were applied to annual counts from 1700, monthly counts from 1749 and sunspot areas from 1874. Area series in 13 latitude bands were modelled separately to reconstruct the solar butterfly diagram."
+   ],
+   "findings": [
+    "模型重建了黑子活动随时间和纬度的变化。论文对第 25 个太阳活动周的预测为，年均黑子数在 2025 年达到峰值 163.4。该数值为论文发表时的预测值。",
+    "The reconstruction captures how activity shifts in time and latitude. For solar cycle 25, the paper projected a peak annual mean of 163.4 in 2025. This was a forecast at publication time."
+   ],
+   "authors": [
+    "程术、石耀霖、张怀",
+    "Shu Cheng, Yaolin Shi and Huai Zhang"
+   ],
+   "doi": "10.7523/j.ucas.2021.0068"
   },
   {
    "id": "sichuan",
@@ -2009,8 +2150,8 @@ const portfolio = {
    ],
    "links": [
     [
-     "论文 DOI",
-     "DOI",
+     "论文原文（DOI）",
+     "Article via DOI",
      "https://doi.org/10.6038/cjg2022P0086"
     ],
     [
@@ -2021,7 +2162,23 @@ const portfolio = {
    ],
    "group": "papers",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "川滇地区不同区域的地震活动特征，对下一年最大震级有多少预测信息？",
+    "How informative are regional seismicity patterns in Sichuan and Yunnan about the largest earthquake in the following year?"
+   ],
+   "abstract": [
+    "利用滑动时空窗口提取 16 项地震活动特征，在 9 个研究区域构建 LSTM 模型，估计未来一年的最大震级。通过改变训练集与测试集的划分，考察模型在不同历史阶段的表现。",
+    "Moving windows in time and space produced 16 seismicity features across nine regions. LSTM models estimated the maximum magnitude in the following year. Different training and test splits probed performance across historical periods."
+   ],
+   "findings": [
+    "采用 80% 训练、20% 测试的划分时，2010 至 2019 年 6 级及以上地震回溯检验的 R 评分为 0.407。该评分对应特定时间段、阈值及样本划分。",
+    "With an 80/20 training and test split, the retrospective R score was 0.407 for magnitude 6 or larger earthquakes during 2010–2019. This score is specific to that period, threshold and split."
+   ],
+   "authors": [
+    "李林芳、石耀霖、程术",
+    "Linfang Li, Yaolin Shi and Shu Cheng"
+   ]
   },
   {
    "id": "wenchuan",
@@ -2062,7 +2219,23 @@ const portfolio = {
    ],
    "group": "papers",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "改变研究区域和样本权重，模型对汶川地震的回溯结果会怎样变化？",
+    "How sensitive is a hindcast of the Wenchuan earthquake to region selection and sample weighting?"
+   ],
+   "abstract": [
+    "基于 1970 至 2019 年川滇地震目录，研究按滑动窗口计算 16 项指标，用 LSTM 估计随后一年的最大震级。实验改变空间范围和样本权重，检验 2008 年汶川地震个例的稳定性。",
+    "Using the 1970–2019 Sichuan–Yunnan catalogue, the study computed 16 indicators in rolling windows and estimated the largest magnitude in the next year. It varied spatial boundaries and sample weights to test the stability of the 2008 Wenchuan hindcast."
+   ],
+   "findings": [
+    "按 7∶3 划分训练集和测试集时，测试样本中 70.2% 的震级估计误差在 ±0.5 级以内。这一比例针对完整测试集，不能解读为汶川地震的发生概率。",
+    "In the 70/30 split, 70.2% of test estimates were within half a magnitude unit of the observed value. This fraction describes the test set as a whole and does not give the probability of the Wenchuan event."
+   ],
+   "authors": [
+    "石耀霖、李林芳、程术",
+    "Yaolin Shi, Linfang Li and Shu Cheng"
+   ]
   },
   {
    "id": "karst",
@@ -2103,8 +2276,8 @@ const portfolio = {
    ],
    "links": [
     [
-     "期刊论文",
-     "Journal article",
+     "期刊原文",
+     "Publisher page",
      "https://link.springer.com/article/10.1007/s11600-020-00522-0"
     ],
     [
@@ -2115,7 +2288,19 @@ const portfolio = {
    ],
    "group": "papers",
    "image": 12,
-   "area": "misc"
+   "area": "misc",
+   "question": [
+    "降水和泉流量的历史记录能在多大程度上解释华北岩溶泉流量的波动？",
+    "How well can rainfall and discharge histories predict fluctuations in a North China karst spring?"
+   ],
+   "abstract": [
+    "以龙子祠泉 32 年的降水和流量记录为基础，比较多层感知机、长短期记忆网络和支持向量回归。研究改变输入时间窗口，分析不同方法刻画滞后响应和非线性变化的能力。",
+    "The study compared a multilayer perceptron, an LSTM and support vector regression on 32 years of precipitation and discharge records from Longzici Spring. Varying the input window tested how well each method captured lags and nonlinear responses."
+   ],
+   "findings": [
+    "在归一化数据上，多层感知机与 LSTM 的均方根误差分别为 0.0318 和 0.0329。两种神经网络均优于支持向量回归，多层感知机在该实验中略占优势。",
+    "On the normalized scale, root mean squared errors were 0.0318 for the multilayer perceptron and 0.0329 for the LSTM. Both outperformed support vector regression, with a small advantage for the perceptron in this experiment."
+   ]
   }
  ],
  "articles": [

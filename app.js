@@ -325,7 +325,7 @@ function listPage(k){
  const descriptions={
   projects:['从具身模型评测、运动控制和视觉部署，到管网检测与科学计算。','Embodied AI benchmarks, motion control, robot vision, infrastructure monitoring and scientific computing.'],
   experience:['从计算机与经济学到地球物理，再到机器人研发。','From computer science and economics to geophysics and robotics.'],
-  papers:['期刊论文、会议报告、在审工作与专利申请。','Journal articles, conference presentations, manuscripts under review and a patent application.'],
+  papers:['期刊论文、会议报告、在审工作与专利申请。摘要根据论文和研究材料整理。','Journal articles, presentations, work under review and a patent application. Abstracts are summaries of the papers and research materials.'],
   articles:['记录工程实践中可以复用的步骤与排查方法。','Practical notes on building systems and diagnosing problems.']
  }
  return `<section class="wrap page">${titleBlock(k,descriptions[k])}${k==='articles'?'':tools(k)}<div id="results"></div></section>`
@@ -370,7 +370,7 @@ function tools(page){
  <div class="choices" role="group" aria-label="${t('分类','Category')}">${categoriesHtml}</div>
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
- <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${t('搜索项目、机构或技术','Search records')}"></label></div>`
+ <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):t('搜索项目、机构或技术','Search records')}"></label></div>`
 }
 const compactExperience=matchMedia('(max-width:760px)')
 const selectedExperience={education:null,job:null}
@@ -407,11 +407,11 @@ function experienceReader(list){
  if(!active&&(!mobile||list.length===1&&selected!==''))active=list[0]
  selectedExperience[filter]=active?.id??selected
  const panel=experiencePanel(active)
- const choices=list.map(e=>`<button type="button" class="experienceButton" data-record="${e.id}" aria-controls="experiencePanel" aria-expanded="${active===e}">
- <time>${span(e)}</time><strong>${esc(txt(e.title))}</strong><span>${esc(txt(e.sub))}</span>${schoolBadges(e)}${icon('next',18)}</button>${mobile&&active===e?panel:''}`).join('')
+ const choices=list.map(e=>(filter==='education'?timelineChoice(e,active):`<button type="button" class="experienceButton" data-record="${e.id}" aria-controls="experiencePanel" aria-expanded="${active===e}">
+ <time>${span(e)}</time><strong>${esc(txt(e.title))}</strong><span>${esc(txt(e.sub))}</span>${schoolBadges(e)}${icon('next',18)}</button>`)+(mobile&&active===e?panel:'')).join('')
  const group=filter==='education'?t('选择学校','Select a university'):t('选择工作或合作单位','Select an organization')
  return `<div class="experienceReader" data-section="${filter}">
- <div class="experienceChoices" role="group" aria-label="${group}">${choices}</div>
+ <div class="experienceChoices${filter==='education'?' dateRail':''}" role="group" aria-label="${group}">${choices}</div>
  ${mobile&&active?'':panel}</div>`
 }
 function chooseExperience(id){
@@ -435,23 +435,58 @@ function chooseExperience(id){
   button.scrollIntoView({block:'nearest',behavior:'instant'})
 }
 compactExperience.addEventListener('change',()=>{if($('.experienceReader,.projectReader'))result()})
-let selectedProject=null
-function projectReader(list){
+let selectedRecord=null
+const hasReader=()=>k==='projects'||k==='papers'
+function timelineChoice(e,active){
+ const school=e.group==='experience',paper=e.group==='papers'
+ const action=school?`class="experienceButton" data-record="${e.id}"`:`data-project="${e.id}"`
+ const type=school?'experience':paper?'paper':'project'
+ const role=paper&&e.id!=='patent'?txt(e.sub).split(' · ')[0]:''
+ return `<button type="button" ${action} data-type="${e.group}" aria-controls="${school?'experience':'project'}Panel" aria-expanded="${active===e}">
+ <span class="railDate"><time datetime="${e.from}">${date(e.from)}</time>${e.to?`<time>${date(e.to)}</time>`:''}</span>
+ <span class="railTrack" aria-hidden="true"></span>
+ <span class="railContent">
+ <span class="railMeta"><span class="badge">${icon(type,14)}${esc(txt(e.kind))}</span>${school?schoolBadges(e):role&&role!==txt(e.kind)?`<span>${esc(role)}</span>`:''}</span>
+ <strong>${esc(txt(e.title))}</strong>
+ ${school?`<span class="degree">${esc(txt(e.sub))}</span>`:''}</span>
+ ${icon('next',16)}</button>`
+}
+function paperDetail(e){
+ const other=relatedEntries(e)
+ const abstract=e.kind[0]==='会议'?t('会议摘要','Presentation summary'):e.kind[0]==='专利申请'?t('申请概要','Application summary'):t('论文摘要','Abstract')
+ const sources=e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
+ return `<article id="projectPanel" class="detail paperDetail" aria-labelledby="projectTitle">
+ <div class="detailIntro"><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>
+ <button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
+ <h2 id="projectTitle">${esc(txt(e.title))}</h2>
+ <div class="affil">${esc(txt(e.sub))}</div>
+ ${e.authors?`<p class="byline">${esc(txt(e.authors))}</p>`:''}
+ ${e.doi?`<p class="byline">DOI ${esc(e.doi)}</p>`:''}
+ <p class="lead">${esc(txt(e.question))}</p>${tagList(e.tags)}</div>
+ <section class="paperSources" aria-label="${t('原文与资料','Paper and resources')}">
+ ${e.availability?`<p>${esc(txt(e.availability))}</p>`:''}
+ ${sources?`<div class="resources">${sources}</div>`:''}</section>
+ <section class="paperSection"><h3>${abstract}</h3><p>${esc(txt(e.abstract))}</p></section>
+ <section class="paperSection"><h3>${t('研究成果','Findings')}</h3><p>${esc(txt(e.findings))}</p>${metricsList(e)}</section>
+ ${other.length?`<section class="related"><h3>${t('相关研究与项目','Related research and projects')}</h3>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
+ <button class="more projectReturn" data-collapse-project>${icon('up',16)}${t('收起详情','Collapse details')}</button>
+ </article>`
+}
+function recordReader(list){
  const mobile=compactExperience.matches
- let active=list.find(e=>e.id===selectedProject)
- if(!active&&(!mobile||list.length===1&&selectedProject!==''))active=list[0]
- selectedProject=active?.id??(selectedProject===''?'':null)
- const panel=active?detail(active,true):'<article id="projectPanel" hidden></article>'
- const choices=list.map(e=>`<button type="button" data-project="${e.id}" aria-controls="projectPanel" aria-expanded="${active===e}">
- <span class="projectThumb"><img alt="" loading="lazy" src="assets/${e.id==='g1'?'g1-six-cover':'scene-'+e.image}.webp"></span>
- <span><time>${date(e.from)}</time><strong>${esc(txt(e.title))}</strong></span>${icon('next',16)}</button>${mobile&&active===e?panel:''}`).join('')
- return `<div class="projectReader">
- <div class="projectChoices" role="group" aria-label="${t('选择工程项目','Select a project')}">${choices}</div>
+ let active=list.find(e=>e.id===selectedRecord)
+ if(!active&&(!mobile||list.length===1&&selectedRecord!==''))active=list[0]
+ selectedRecord=active?.id??(selectedRecord===''?'':null)
+ const panel=!active?'<article id="projectPanel" hidden></article>':k==='papers'?paperDetail(active):detail(active,true)
+ const choices=list.map(e=>timelineChoice(e,active)+(mobile&&active===e?panel:'')).join('')
+ const group=k==='papers'?t('选择研究成果','Select research'):t('选择工程项目','Select a project')
+ return `<div class="projectReader" data-section="${k}">
+ <div class="projectChoices dateRail" role="group" aria-label="${group}">${choices}</div>
  ${mobile&&active?'':panel}</div>`
 }
-function showProject(out,list){
+function showRecord(out,list){
  const top=$('.projectChoices')?.scrollTop||0
- out.innerHTML=projectReader(list)
+ out.innerHTML=recordReader(list)
  const rail=$('.projectChoices'),current=rail.querySelector('[aria-expanded="true"]')
  if(!compactExperience.matches&&current){
   rail.scrollTop=top
@@ -459,28 +494,28 @@ function showProject(out,list){
   if(row.top<box.top)rail.scrollTop+=row.top-box.top
   if(row.bottom>box.bottom)rail.scrollTop+=row.bottom-box.bottom
  }
- if(selectedProject==='g1')setupDance()
+ if(selectedRecord==='g1')setupDance()
 }
-function chooseProject(id){
+function chooseRecord(id){
  const mobile=compactExperience.matches
- if(!mobile&&selectedProject===id){
+ if(!mobile&&selectedRecord===id){
   $('#projectPanel').scrollIntoView({block:'start',behavior:'instant'})
   return
  }
- selectedProject=mobile&&selectedProject===id?'':id
+ selectedRecord=mobile&&selectedRecord===id?'':id
  result()
  const button=document.querySelector('button[data-project="'+id+'"]')
  button.focus({preventScroll:true})
  const target=mobile?button:$('#projectPanel')
- if(target.getBoundingClientRect().top<$('header').getBoundingClientRect().bottom||mobile&&selectedProject)
+ if(target.getBoundingClientRect().top<$('header').getBoundingClientRect().bottom||mobile&&selectedRecord)
   target.scrollIntoView({block:'start',behavior:'instant'})
 }
-function syncProjectLink(){
- const chosen=byId[selectedProject]
- const next=chosen?'projects/'+chosen.id:'projects'
+function syncRecordLink(){
+ const chosen=byId[selectedRecord]
+ const next=chosen?k+'/'+chosen.id:k
  const route=location.hash.slice(1)||direct
- if(route!==next&&!(route==='projects'&&chosen===projects[0]))history.replaceState(null,'',go(next))
- document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(chosen?txt(chosen.title):label('projects'))
+ if(route!==next&&!(route===k&&chosen===pages[k][0]))history.replaceState(null,'',go(next))
+ document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(chosen?txt(chosen.title):label(k))
  $('meta[property="og:title"]').content=document.title
  $('meta[property="og:url"]').content=location.href
  const summary=chosen?txt(chosen.desc):t('具身智能、机器人视觉、运动控制与跨领域研究。','Embodied AI, robot vision, motion control and interdisciplinary research.')
@@ -500,7 +535,7 @@ function timelineRow(e){
 }
 function filtered(){
  const terms=q.toLowerCase().trim().split(/\s+/)
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions].flat(2).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors].flat(2).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -512,12 +547,12 @@ function result(){
  const limit=k==='home'&&!expanded&&!q&&year==='all'&&filter==='all'?9:list.length
  $('#count').textContent=t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
  if(!list.length){
-  if(k==='projects'){selectedProject=null;syncProjectLink()}
+  if(hasReader()){selectedRecord=null;syncRecordLink()}
   out.innerHTML=`<div class="empty"><p>${t('没有匹配的记录。','No matching records.')}</p><button class="more" data-reset>${t('清除筛选条件','Clear filters')}</button></div>`;return}
  if(k==='experience'&&filter!=='all'){out.innerHTML=experienceReader(list);return}
- if(k==='projects'){
-  showProject(out,list)
-  syncProjectLink()
+ if(hasReader()){
+  showRecord(out,list)
+  syncRecordLink()
   return
  }
  out.innerHTML=`<div class="timeline">${list.slice(0,limit).map(timelineRow).join('')}</div>`+(list.length>limit?`<button class="load" data-expand>${t('展开其余 '+(list.length-limit)+' 条记录','Show '+(list.length-limit)+' more')}${icon('down',16)}</button>`:'')
@@ -734,10 +769,10 @@ function render(reset=false){
   return
  }
  k=navKeys.includes(page)?page:'home'
- item=k==='projects'?null:pages[k]?.find(x=>x.id===id)
+ item=hasReader()?null:pages[k]?.find(x=>x.id===id)
  if(reset){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
-  if(k==='projects')selectedProject=byId[id]?.group==='projects'?id:null
+  if(hasReader())selectedRecord=byId[id]?.group===k?id:null
   if(filter==='education')selectedExperience.education=byId[schoolId]?.kind[0]==='教育'?schoolId:null
   year='all';q='';reverse=false;expanded=false
  }
@@ -753,7 +788,7 @@ function render(reset=false){
   papers:t('程术的期刊论文、会议报告、在审工作与专利申请。','Shu Cheng’s journal articles, conference presentations, manuscripts under review and patent applications.')
  })[k]
  $('meta[property="og:title"]').content=document.title
- if(k!=='projects')$('meta[property="og:image"]').content=defaultPreview
+ if(!hasReader())$('meta[property="og:image"]').content=defaultPreview
  if(summary){
   $('meta[name="description"]').content=summary
   $('meta[property="og:description"]').content=summary
@@ -768,7 +803,7 @@ function render(reset=false){
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
- if(reset&&((k==='projects'&&id)||(filter==='education'&&schoolId))){
+ if(reset&&((hasReader()&&id)||(filter==='education'&&schoolId))){
   requestAnimationFrame(()=>{
    const target=compactExperience.matches?$('.projectChoices [aria-expanded=true],.experienceChoices [aria-expanded=true]'):$('#projectPanel,#experiencePanel')
    target?.scrollIntoView({block:'start',behavior:'instant'})
@@ -808,8 +843,8 @@ demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.cl
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button,a')
  if(!el)return
- if(el.hasAttribute('data-collapse-project')){chooseProject(selectedProject);return}
- if(el.dataset.project){chooseProject(el.dataset.project);return}
+ if(el.hasAttribute('data-collapse-project')){chooseRecord(selectedRecord);return}
+ if(el.dataset.project){chooseRecord(el.dataset.project);return}
  if(el.dataset.record){
   if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return
   ev.preventDefault();chooseExperience(el.dataset.record);return
@@ -824,9 +859,9 @@ document.addEventListener('click',async ev=>{
  if(el.hasAttribute('data-reset'))setFilters(true)
  if(el.hasAttribute('data-expand')){expanded=true;result();document.querySelectorAll('.timelineInfo')[9]?.focus({preventScroll:true})}
  if(el.hasAttribute('data-copy')){
-  const shareURL=k==='projects'&&selectedProject?new URL(href(byId[selectedProject]),document.baseURI).href:location.href
+  const shareURL=hasReader()&&selectedRecord?new URL(href(byId[selectedRecord]),document.baseURI).href:location.href
   try{await navigator.clipboard.writeText(shareURL);el.innerHTML=icon('check',17)+t('已复制','Copied')}
-  catch{let field=document.createElement('input');field.className='linkField';field.readOnly=true;field.value=shareURL;field.ariaLabel=t('项目地址','Project link');el.replaceWith(field);field.select()}
+  catch{let field=document.createElement('input');field.className='linkField';field.readOnly=true;field.value=shareURL;field.ariaLabel=t('分享链接','Share link');el.replaceWith(field);field.select()}
  }
  if(el.tagName==='A'&&el.href===location.href&&el.closest('header,footer')){ev.preventDefault();scrollTo(0,0)}
 })
