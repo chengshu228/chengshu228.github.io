@@ -2160,127 +2160,6 @@ const portfolio = {
    ]
   },
   {
-   "id": "fault",
-   "title": [
-    "断层反演与地震序列建模",
-    "Fault inversion and seismic catalogs"
-   ],
-   "desc": [
-    "测站位移反映地表的空间变形，地震目录记录地震发生的时间和位置。我用前者反演断层参数，用后者研究地震活动的时间依赖性。",
-    "I used the spatial pattern of station displacements to infer fault parameters and historical earthquake catalogues to study how seismic activity changes over time."
-   ],
-   "sub": [
-    "个人项目",
-    "Independent project"
-   ],
-   "kind": [
-    "项目",
-    "Project"
-   ],
-   "tags": [
-    "CNN",
-    "LSTM",
-    "地球物理"
-   ],
-   "body": [
-    [
-     "我独立编写了断层反演和地震序列分析两套代码，并分别维护两个仓库。我将测站位移数据和地震目录整理成模型所需的格式，完成了特征生成、模型训练和结果可视化。",
-     "I wrote both codebases myself and maintained them in separate repositories. I converted station displacement data and earthquake catalogues into model inputs, generated features, trained the models and plotted the results."
-    ],
-    [
-     "在反演任务中，用卷积神经网络学习测站位移分布与断层参数的关系。在时序任务中，按区域筛选和合并历史目录，生成地震活动特征，再用 LSTM 分析其时间依赖。",
-     "For inversion, I used CNNs to relate the spatial pattern of station displacements to fault parameters. For time-series modelling, I filtered and merged regional catalogues, computed seismicity features and used LSTMs to examine temporal dependencies."
-    ],
-    [
-     "公开两个代码仓库，目录处理覆盖南加州、日本和川滇三个区域。相关川滇合作研究中，按 80% 训练、20% 测试划分，2010 至 2019 年 6 级及以上地震的回溯检验 R 评分为 0.407。该结果限定于这项历史检验。",
-     "I published two repositories covering catalogue analysis in Southern California, Japan and Sichuan–Yunnan. In a related collaborative Sichuan–Yunnan study, an 80/20 train–test split yielded an R score of 0.407 for retrospective tests of magnitude 6 or larger events from 2010 to 2019. This score applies to that historical evaluation."
-    ]
-   ],
-   "links": [
-    [
-     "GitHub · 断层反演",
-     "GitHub · Fault inversion",
-     "https://github.com/chengshu228/Fault_Inverse_CNN",
-     "code"
-    ],
-    [
-     "地震序列建模",
-     "Earthquake modelling",
-     "https://github.com/chengshu228/Earthquake_LSTM",
-     "code"
-    ]
-   ],
-   "metrics": [
-    [
-     "2",
-     "公开代码仓库",
-     "Public repositories"
-    ],
-    [
-     "3",
-     "地震目录研究区域",
-     "Catalogue regions"
-    ]
-   ],
-   "from": "2022-07",
-   "to": "2022-10",
-   "periodLabel": [
-    "代码更新",
-    "Code updates"
-   ],
-   "group": "projects",
-   "image": 6,
-   "area": "science",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法 · 空间反演与时序建模",
-     "Method · Spatial inversion and sequence modelling"
-    ],
-    [
-     "代码与研究结果",
-     "Code and research findings"
-    ]
-   ],
-   "role": [
-    "独立开发 · 断层反演与地震时序分析",
-    "Independent developer · Fault inversion and seismic time series"
-   ],
-   "skills": [
-    [
-     "CNN",
-     "CNN"
-    ],
-    [
-     "LSTM",
-     "LSTM"
-    ],
-    [
-     "时空特征提取",
-     "Spatiotemporal features"
-    ],
-    [
-     "回溯检验",
-     "Retrospective testing"
-    ]
-   ],
-   "outcome": [
-    [
-     "独立开发并公开",
-     "两套研究代码",
-     "，用 CNN 从测站位移反演断层参数，用 LSTM 分析南加州、日本和川滇地区的历史地震序列。"
-    ],
-    [
-     "I released ",
-     "two codebases",
-     " that use CNNs to infer fault parameters from station displacements and LSTMs to analyze earthquake records from Southern California, Japan and Sichuan–Yunnan."
-    ]
-   ]
-  },
-  {
    "id": "nlp",
    "title": [
     "公众评论分析｜主题建模与情感分析",
@@ -3344,7 +3223,139 @@ const portfolio = {
       "LSTM"
      ]
     ]
-   }
+   },
+   "doctoralStudies": [
+    {
+     "id": "fault",
+     "title": [
+      "断层反演与地震序列建模",
+      "Fault inversion and earthquake sequence modeling"
+     ],
+     "desc": [
+      "测站位移反映地表的空间变形，地震目录记录地震发生的时间和位置。我用前者反演断层参数，用后者研究地震活动的时间依赖性。",
+      "I used the spatial pattern of station displacements to infer fault parameters and historical earthquake catalogues to study how seismic activity changes over time."
+     ],
+     "sub": [
+      "博士研究生 · 固体地球物理学",
+      "PhD student · Solid Earth Geophysics"
+     ],
+     "kind": [
+      "博士研究",
+      "Doctoral research"
+     ],
+     "tags": [
+      "CNN",
+      "LSTM",
+      "地球物理"
+     ],
+     "body": [
+      [
+       "在中国科学院大学读博期间，我独立编写了断层反演和地震序列分析两套研究代码，分别处理测站位移数据和历史地震目录，完成特征提取、模型训练和结果可视化。",
+       "During my PhD at the University of Chinese Academy of Sciences, I wrote two codebases for fault inversion and earthquake sequence analysis. I processed station displacements and historical earthquake catalogs, extracted features, trained the models and visualized the results."
+      ],
+      [
+       "在反演任务中，用卷积神经网络学习测站位移分布与断层参数的关系。在时序任务中，按区域筛选和合并历史目录，生成地震活动特征，再用 LSTM 分析其时间依赖。",
+       "For inversion, I used CNNs to relate the spatial pattern of station displacements to fault parameters. For time-series modelling, I filtered and merged regional catalogues, computed seismicity features and used LSTMs to examine temporal dependencies."
+      ],
+      [
+       "公开两个代码仓库，目录处理覆盖南加州、日本和川滇三个区域。相关川滇合作研究中，按 80% 训练、20% 测试划分，2010 至 2019 年 6 级及以上地震的回溯检验 R 评分为 0.407。该结果限定于这项历史检验。",
+       "I published two repositories covering catalogue analysis in Southern California, Japan and Sichuan–Yunnan. In a related collaborative Sichuan–Yunnan study, an 80/20 train–test split yielded an R score of 0.407 for retrospective tests of magnitude 6 or larger events from 2010 to 2019. This score applies to that historical evaluation."
+      ]
+     ],
+     "links": [
+      [
+       "断层反演代码",
+       "Fault inversion code",
+       "https://github.com/chengshu228/Fault_Inverse_CNN",
+       "code"
+      ],
+      [
+       "地震序列建模代码",
+       "Earthquake sequence code",
+       "https://github.com/chengshu228/Earthquake_LSTM",
+       "code"
+      ]
+     ],
+     "metrics": [
+      [
+       "2",
+       "公开代码仓库",
+       "Public repositories"
+      ],
+      [
+       "3",
+       "地震目录研究区域",
+       "Catalogue regions"
+      ]
+     ],
+     "from": "2022-07",
+     "to": "2022-10",
+     "periodLabel": [
+      "代码更新",
+      "Code updates"
+     ],
+     "group": "studies",
+     "image": 6,
+     "projectSections": [
+      [
+       "博士期间的研究工作",
+       "My doctoral research"
+      ],
+      [
+       "技术方法 · 空间反演与时序建模",
+       "Method · Spatial inversion and sequence modelling"
+      ],
+      [
+       "代码与研究结果",
+       "Code and research findings"
+      ]
+     ],
+     "keywords": [
+      [
+       "断层反演",
+       "Fault inversion"
+      ],
+      [
+       "地震目录",
+       "Earthquake catalogs"
+      ],
+      [
+       "CNN",
+       "CNN"
+      ],
+      [
+       "LSTM",
+       "LSTM"
+      ],
+      [
+       "回溯检验",
+       "Retrospective testing"
+      ]
+     ],
+     "points": [
+      [
+       [
+        "断层反演",
+        "Fault inversion"
+       ],
+       [
+        "我用卷积神经网络（CNN）学习测站位移的空间分布与断层参数之间的关系，从地表形变观测中反演断层参数。",
+        "I trained a convolutional neural network (CNN) to infer fault parameters from the spatial pattern of ground displacement recorded at monitoring stations."
+       ]
+      ],
+      [
+       [
+        "地震序列建模",
+        "Earthquake sequence modeling"
+       ],
+       [
+        "我整理了**南加州、日本和川滇**的历史地震目录，用 LSTM 分析地震活动的时间依赖性。在川滇合作研究中，我们用 80% 的数据训练、20% 的数据测试，对 2010 至 2019 年 6 级及以上地震进行回溯检验，R 评分为 **0.407**。",
+        "I compiled earthquake catalogs for **Southern California, Japan and the Sichuan–Yunnan region** and used LSTMs to study how seismic activity depends on past events. In a collaborative study of Sichuan–Yunnan, we used an 80/20 training and test split. The retrospective test for earthquakes of magnitude 6 or greater in 2010–2019 yielded an R score of **0.407**."
+       ]
+      ]
+     ]
+    }
+   ]
   }
  ],
  "research": [
