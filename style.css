@@ -755,8 +755,16 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 
 .dateRail [data-type=articles] .railMeta>.badge{color:var(--mint);display:flex;flex-wrap:nowrap;align-items:flex-start}
 .dateRail [data-type=articles] .badge svg{flex:none;margin-top:3px}
-.articleFilters small{margin-left:3px;color:var(--quiet);font-size:12px;font-variant-numeric:tabular-nums}
-.articleFilters [aria-pressed=true] small{color:inherit}
+.articleFilters small{margin-left:3px}
+.choices button small{color:var(--quiet);font-size:12px;font-variant-numeric:tabular-nums}
+.choices [aria-pressed=true] small{color:inherit}
+@media(max-width:730px){
+ .projectFilters .choices{gap:4px 3px}
+ .projectFilters .choices button{padding-inline:7px}
+}
+@media(max-width:360px){
+ .projectFilters .choices button{padding-inline:4px}
+}
 .articleLookup .search{width:min(64%,232px)}
 .articleLookup .search input{width:100%}
 @media(max-width:350px){.articleFilters .choices button{padding-inline:5px}}

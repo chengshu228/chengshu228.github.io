@@ -18,7 +18,7 @@ const labels={
   home:['首页','Home'],experience:['个人经历','Experience'],projects:['工程项目','Projects'],papers:['学术研究','Research'],articles:['技术文章','Articles'],about:['关于我','About'],
   ssh:['通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'],all:['全部','All'],education:['教育','Education'],job:['工作与合作','Work & research'],
   robot:['机器人','Robotics'],science:['科学智能','AI for science'],ml:['视觉与语言','Vision & NLP'],misc:['其他','Other'],
-  featured:['代表项目','Selected projects'],expertise:['核心技术','Core technologies'],history:['时间轴','Timeline'],source:['有公开资料','Public resources']
+  featured:['代表项目','Selected projects'],expertise:['核心技术','Core technologies'],history:['时间轴','Timeline']
 }
 let en=false,dark=true
 try{en=localStorage.getItem('shu-locale')==='en';dark=localStorage.getItem('shu-technical-theme')!=='light'}catch{}
@@ -727,7 +727,7 @@ function allFor(page){return page==='home'?records:pages[page]||[]}
 function categories(page){
  if(page==='home')return ['all','experience','projects','papers','articles']
  if(page==='experience')return ['all','job','education']
- if(page==='projects')return ['all','robot','ml','science','misc','source']
+ if(page==='projects')return ['all','robot','ml','science','misc']
  if(page==='articles')return ['all',...Object.keys(articleAreas)]
  return ['all','已发表','已录用','在审','会议','专利申请'].filter(c=>c==='all'||research.some(x=>x.kind[0]===c))
 }
@@ -742,7 +742,6 @@ function match(e,c){
  if(c==='all')return true
  if(k==='home')return c===e.group
  if(k==='experience')return experienceCategory(e)===c
- if(k==='projects'&&c==='source')return Boolean(e.links.length||e.repositoryUrl)
  return readerCategory(e)===c
 }
 function years(e){
@@ -751,18 +750,23 @@ function years(e){
  return Array.from({length:end-start+1},(_,i)=>String(end-i))
 }
 function tools(page){
+ const list=allFor(page)
+ const writing=page==='articles',projectPage=page==='projects'
+ // Category totals stay stable while the result count reflects search and year.
  const categoriesHtml=categories(page).map(c=>{
-  const count=page==='articles'?` <small>${articles.filter(e=>match(e,c)).length}</small>`:''
+  let count=''
+  if(projectPage||writing){
+   const total=list.filter(e=>match(e,c)).length
+   count=projectPage?`<small>${t('（'+total+'）',' ('+total+')')}</small>`:` <small>${total}</small>`
+  }
   return `<button data-filter="${c}" aria-pressed="${c===filter}">${groupName(c)}${count}</button>`
  }).join('')
- const writing=page==='articles'
  const categoryLabel=writing?t('文章领域','Article fields'):t('分类','Category')
  const searchLabel=writing?t('搜索技术文章','Search articles'):t('搜索记录','Search records')
  const placeholder=writing?t('搜索文章或领域','Search articles'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索学术成果','Search publications'):page==='experience'?t('单位、岗位或算法','Employer, role or skill'):t('搜索项目或机构','Project or org')
- const list=allFor(page)
  const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
  if(!ys.includes(year))year='all'
- return `<div class="controls${writing?' articleFilters':''}">${page==='home'?sectionHead('history','TIMELINE'):''}
+ return `<div class="controls${writing?' articleFilters':projectPage?' projectFilters':''}">${page==='home'?sectionHead('history','TIMELINE'):''}
  <div class="choices" role="group" aria-label="${categoryLabel}">${categoriesHtml}</div>
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
