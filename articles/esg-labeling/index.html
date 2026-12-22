@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>怎样用大语言模型给招聘文本标注 ESG 议题 · 程术 Shu Cheng</title>
+<meta name="description" content="从“维护开发环境”这个反例出发，练习让大语言模型提出候选标签、核对原文证据，再看哪些信息可以用于微调 FinBERT。">
+<meta name="theme-color" content="#070e1a">
+<meta property="og:type" content="article">
+<meta property="article:section" content="大语言模型">
+<meta property="og:title" content="怎样用大语言模型给招聘文本标注 ESG 议题 · 程术 Shu Cheng">
+<meta property="og:description" content="从“维护开发环境”这个反例出发，练习让大语言模型提出候选标签、核对原文证据，再看哪些信息可以用于微调 FinBERT。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/scene-13.webp">
+<meta property="og:url" content="https://chengshu228.github.io/articles/esg-labeling/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chengshu228.github.io/articles/esg-labeling/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=60d5101aa6">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/esg-labeling">
+<header><div class="wrap bar">
+<a class="brand" href="index.html#home"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page waveGuide articleBody">
+<span class="kicker">大语言模型</span><h1>怎样用大语言模型给招聘文本标注 ESG 议题</h1>
+<details lang="en"><summary>Read in English</summary><h2>Using an LLM to label ESG topics in job postings</h2>
+<h2>Background</h2>
+<p>Consider two job duties. One says “maintain the development environment” and the other says “monitor wastewater discharges at the plant.” Searching for “environment” to identify environmental work gets both wrong. If we ask a large language model to read the duties, how can we check its interpretation?</p>
+<p>In a study at Southern University of Science and Technology, I helped clean about 3 TB of raw job postings. I designed prompts for an LLM to suggest labels using the study’s definitions, then fine-tuned FinBERT on examples reviewed by people. The 3 TB figure describes the source corpus. Human review covered the training examples drawn from it.</p>
+<h2>Ask the model for evidence</h2>
+<p>The study used three labels, environmental, social and non-ESG. Governance had no separate label. I wrote the prompt and examples below for this exercise. It looks only at job duties and uses discharge monitoring and worker safety to illustrate two topics. For a real study, substitute the applicable annotation guidelines.</p>
+<pre class="promptText"><code>Propose one label using only the job duties below.
+For this exercise, label monitoring pollutant discharges as environmental and worker safety as social. Use non-ESG when the duties are clear and neither applies.
+Quote the action and its object verbatim. Keep any negation.
+Return three lines with the proposed label, the quote and a one-sentence reason.
+If both topics apply or information is missing, write “Needs review” and explain the ambiguity. Leave the label open.
+
+Job duties
+Maintain the development environment and update dependencies.</code></pre>
+<h2>Try three job duties</h2>
+<p>Replace the last line of the prompt with each duty below. Check whether the action and its object support the suggested label, then expand each example to compare your judgment with the reference answer.</p>
+<dl class="guideChecks"><div><dt>Monitor wastewater discharges at the plant.</dt><dd>Environmental. The duty concerns wastewater released by the plant.</dd></div><div><dt>Organize safety training for employees.</dt><dd>Social. The training addresses worker safety.</dd></div><div><dt>Maintain the development environment and update dependencies.</dt><dd>Non-ESG. Updating dependencies places “environment” in a software development context.</dd></div></dl>
+<h2>An exact quote can still mislead</h2>
+<p>Review the evidence in two passes. Find the exact quote, then read the words around it. Change the first sentence to “Check equipment status. There is no requirement to monitor wastewater discharges at the plant.” The model can still quote “monitor wastewater discharges at the plant” verbatim. Omitting “no requirement” reverses the meaning. The only assigned duty is checking equipment, so the exercise calls for a non-ESG label.</p>
+<h2>When one sentence covers two topics</h2>
+<p>Now try “Monitor wastewater discharges at the plant and organize safety training for employees.” If each duty is a separate unit, you can label the two duties independently. If the entire passage needs one label, consult the study’s rules for mixed topics. Leave unresolved cases for human review. “Needs review” is a workflow status. The classifier still has three classes.</p>
+<h2>Which fields belong in fine-tuning data?</h2>
+<p>In the project, I fine-tuned FinBERT, a language model pretrained on financial text, for batch classification. When preparing this kind of data, use the original text as input and the reviewed label as the target. Keep the proposed label, quote and rationale separately for later checks. Appending “classify this as environmental” to the input would give the model the answer. New job postings won’t contain that hint.</p>
+<h2>Related project</h2>
+<a href="projects/esg/index.html">Identifying environmental and social themes in job postings</a>
+</details>
+<h2>技术背景</h2>
+<p>“维护开发环境”和“监测厂区废水排放”这两条岗位职责里，只有前一条写了“环境”。如果靠这个词识别环保工作，两条都会判错。让大语言模型来读，怎样才能看出它读懂了岗位职责？</p>
+<p>在南方科技大学的招聘文本研究中，我参与清洗了约 3 TB 原始语料，设计提示词让大语言模型按研究定义提出初始标签，再用人工复核后的样本微调 FinBERT。这里的 3 TB 指原始文本规模，人工复核针对其中的训练样本。</p>
+<h2>让模型给出原文证据</h2>
+<p>这项研究的分类标签是环境、社会和非 ESG，治理没有单列。下面的提示词和例句专为练习编写。为便于核对，练习只看岗位职责，用排放监测和员工安全说明两类议题。实际研究要换成相应的标注规范。</p>
+<pre class="promptText"><code>只根据下面的岗位职责提出一个候选标签。
+本练习把污染物排放监测归为环境，把员工职业安全归为社会。职责明确且两者都不涉及时，归为非 ESG。
+逐字摘录包含动作和对象的原文，保留否定词。
+分三行输出候选标签、原文证据和一句理由。
+如果同时涉及两类或信息不足，写“待复核”并说明疑点，暂不选标签。
+
+岗位职责
+维护开发环境，更新依赖包。</code></pre>
+<h2>用三条岗位职责试一遍</h2>
+<p>把提示词最后一行依次换成下面三条岗位职责。先看模型摘出的动作和对象，判断它选的类别是否合理，再展开每一条核对参考答案。</p>
+<dl class="guideChecks"><div><dt>监测厂区废水排放。</dt><dd>环境。监测对象是工厂排放的废水。</dd></div><div><dt>组织员工安全培训。</dt><dd>社会。培训直接关系到员工的职业安全。</dd></div><div><dt>维护开发环境，更新依赖包。</dt><dd>非 ESG。“更新依赖包”说明这里的环境指软件运行条件。</dd></div></dl>
+<h2>摘录正确，判断也可能出错</h2>
+<p>复核分两步。先在原文中找到引文，再把前后几个词读完。把第一句改成“检查设备运行状态，无需监测厂区废水排放”。模型仍然可以逐字摘出“监测厂区废水排放”，但漏掉“无需”就把职责的意思反过来了。按练习规则，实际工作只剩检查设备状态，应改判为非 ESG。</p>
+<h2>一句话涉及两个议题怎么办</h2>
+<p>再试一句“监测厂区废水排放，并组织员工安全培训”。按单项职责标注时，可以拆开判断。若整段只能选一个标签，就要查阅研究规范如何处理多主题文本。规则不明确时，先交给人工讨论。“待复核”只表示处理进度，分类器仍然只有三个类别。</p>
+<h2>微调 FinBERT 时保留哪些字段</h2>
+<p>项目中，微调后的金融领域预训练模型 FinBERT 负责批量分类。准备这类训练数据时，建议用岗位原文作输入，用复核后的标签作训练目标，把候选标签、引文和理由另存供追溯。如果把“建议归为环境”也拼进输入，模型就能直接读到答案。模型处理新招聘文本时，原文里没有这条提示。</p>
+<h2>相关项目</h2>
+<a href="projects/esg/index.html">从招聘文本中识别环境与社会信息</a>
+</article></main>
+<footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=f23a488924"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
+</body></html>
