@@ -665,7 +665,7 @@ function tools(page){
  const writing=page==='articles'
  const categoryLabel=writing?t('文章领域','Article fields'):t('分类','Category')
  const searchLabel=writing?t('搜索技术文章','Search articles'):t('搜索记录','Search records')
- const placeholder=writing?t('搜索文章或领域','Search articles'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):page==='experience'?t('搜索单位、地点或方向','Organization, place or field'):t('搜索项目或机构','Project or org')
+ const placeholder=writing?t('搜索文章或领域','Search articles'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):page==='experience'?t('单位、岗位或算法','Employer, role or skill'):t('搜索项目或机构','Project or org')
  const list=allFor(page)
  const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
  if(!ys.includes(year))year='all'
@@ -680,6 +680,19 @@ const selectedExperience={education:null,job:null}
 const experienceCategory=e=>e.kind[0]==='教育'?'education':'job'
 function experienceLocation(e){
  return e.location?`<span class="experienceLocation">${icon('pin',14)}${esc(txt(e.location))}</span>`:''
+}
+function careerRole(e){
+ const [role,focus]=txt(e.sub).split(' · ')
+ return `<span class="careerRole"><b>${esc(role)}</b>${focus?`<span>${esc(focus)}</span>`:''}</span>`
+}
+function careerSummary(e,full=false){
+ const skills=e.skills?.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')
+ // In the full view the metric strip already reports the numbers. Use the lead for responsibilities.
+ const text=txt(full&&e.metrics.length?e.desc:e.outcome||e.desc)
+ const result=Array.isArray(text)?text.map((part,i)=>i%2?`<strong>${esc(part)}</strong>`:esc(part)).join(''):esc(text)
+ return `${careerRole(e)}
+ <div class="careerSkills">${skills||tagList(e.tags)}</div>
+ <p class="careerOutcome">${result}</p>`
 }
 function schoolBadges(e){
  return e.distinctions?.length?`<span class="schoolBadges">${e.distinctions.map(pair=>`<span>${txt(pair)}</span>`).join('')}</span>`:''
@@ -700,8 +713,7 @@ function workSummary(e,standalone=false){
 }
 function jobBody(e){
  const projects=relatedEntries(e)
- return `<p class="jobIntro">${esc(txt(e.desc))}</p>${tagList(e.tags)}
- ${metricsList(e)}
+ return `${metricsList(e)}
  ${e.workSections?workSummary(e):`<div class="jobBody">${e.body.map(pair=>`<p>${esc(txt(pair))}</p>`).join('')}</div>`}
  ${projects.length?`<section class="jobRelated"><h3>${t('相关项目与研究','Related projects and research')}</h3>
  ${projects.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',16)}</a>`).join('')}</section>`:''}`
@@ -711,7 +723,7 @@ function experiencePanel(entry){
  const school=experienceCategory(entry)==='education'
  return `<article id="experiencePanel" aria-labelledby="experienceTitle">
  <div class="experienceTop"><time>${span(entry)}</time>${experienceLocation(entry)}${school?schoolBadges(entry):`<span class="jobKind">${txt(entry.kind)}</span>`}</div>
- <h2 id="experienceTitle">${esc(txt(entry.title))}</h2><div class="experienceRole">${esc(txt(entry.sub))}</div>
+ <h2 id="experienceTitle">${esc(txt(entry.title))}</h2>${careerSummary(entry,true)}
  ${school?`<div class="schoolBody">${schoolBody(entry)}</div>`:jobBody(entry)}
  ${entry.links.length?`<div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${school&&k!=='home'?'':`<button type="button" class="more jobReturn" data-close-job="${entry.id}">${icon('up',16)}${t('收起详情','Collapse details')}</button>`}</article>`
@@ -786,7 +798,7 @@ function timelineChoice(e,active){
  <span class="railContent">
  <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):note&&note!==category?`<span>${esc(note)}</span>`:''}${projectOrg(e)}</span>
  <strong>${esc(txt(e.title))}</strong>
- ${experience?`<span class="degree">${esc(txt(e.sub))}</span>${experienceLocation(e)}`:''}</span>
+ ${experience?`${careerRole(e)}${experienceLocation(e)}`:''}</span>
  ${icon('next',16)}</button>`
 }
 function paperCitation(e){
@@ -914,11 +926,13 @@ function timelineRow(e){
  const symbol=experience?(job?'work':'experience'):({projects:'project',papers:'paper',articles:'article'})[e.group]
  const context=project&&kind!==label(e.area)?`<span class="experienceLocation">${icon('layers',14)}${esc(label(e.area))}</span>`:experienceLocation(e)
  const url=job?go('experience/job/'+e.id):href(e)
+ const info=`<div class="infoTop"><span class="badge">${icon(symbol,15)}${esc(kind)}</span>${context}${experience?'':project?projectByline(e):`<span class="subtitle">${esc(txt(e.sub))}</span>`}</div>`
+ const heading=`<h3>${esc(txt(e.title))}</h3>`
  return `<article class="timelineRow" data-type="${e.group}">
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
- <a href="${url}" data-record="${e.id}" class="timelineInfo"><div class="infoTop"><span class="badge">${icon(symbol,15)}${esc(kind)}</span>${context}${project?projectByline(e):`<span class="subtitle">${esc(txt(e.sub))}</span>`}</div>
- <h3>${esc(txt(e.title))}</h3><p>${esc(txt(e.desc))}</p>${icon('arrow',19)}</a>
+ <a href="${url}" data-record="${e.id}" class="timelineInfo">
+ ${experience?`<div class="careerHeading">${heading}${info}</div>${careerSummary(e)}`:`${info}${heading}<p>${esc(txt(e.desc))}</p>`}${icon('arrow',19)}</a>
  </article>`
 }
 function filtered(){
@@ -928,7 +942,7 @@ function filtered(){
  // Match an exact affiliation against the host, not incidental words in the description.
  const host=Object.keys(hostLabels).find(id=>[...hostLabels[id],...(byId[id]?.title||[])].some(name=>name.toLowerCase()===query))
  const terms=place||host?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>(!host||e.group!=='projects'||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>(!host||e.group!=='projects'||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.skills,e.outcome?.map(parts=>parts.join('')),projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  // Reverse the editorial order as well when articles share a publication month.
  if(k==='articles'&&reverse)chosen.reverse()
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
@@ -1113,9 +1127,11 @@ function detail(e,embedded=false){
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
- ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil${isProject?' projectByline':''}">${isProject?projectByline(e,true):esc(txt(e.sub))}</div>
+ ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}
+ ${section?careerSummary(e,true):`<div class="affil${isProject?' projectByline':''}">${isProject?projectByline(e,true):esc(txt(e.sub))}</div>
  ${isProject?projectRepository(e):''}
- ${isSchool?schoolBadges(e):`<p class="lead">${isProject?`<span class="projectContext">${t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}</div>
+ <p class="lead">${isProject?`<span class="projectContext">${t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}
+ ${isSchool?schoolBadges(e):''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
  ${metricsList(e)}
@@ -1209,10 +1225,10 @@ function render(reset=false){
   }
   year='all';q='';reverse=false
  }
- const chosen=item?txt(item.title):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
+ const chosen=item?[txt(item.title),item.outcome&&txt(item.sub)].filter(Boolean).join(' · '):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+chosen
  document.documentElement.lang=t('zh-CN','en')
- const summary=item?txt(item.desc):hasReader()?readerSummary():({
+ const summary=item?.outcome?txt(item.outcome).join(''):item?txt(item.desc):hasReader()?readerSummary():({
   home:t('程术，具身智能算法工程师，中国科学院大学博士，曾在香港科技大学、香港理工大学和复旦大学从事科学研究。现于上海研发机器人算法，为迎宾机器人编排舞蹈。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','Shu Cheng, embodied AI engineer in Shanghai and PhD from the University of Chinese Academy of Sciences. I develop dance routines for our reception robot. One experiment simulates a six-part dance on the Unitree G1 in MuJoCo.'),
   about:t('程术的研究与工程经历、八个核心技术方向及联系方式。','Research, engineering experience, eight core technology areas and contact details for Shu Cheng.'),
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.')
