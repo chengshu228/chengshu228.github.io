@@ -188,8 +188,10 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 .affil{color:var(--quiet);font-size:14px}
 .lead{font-size:17px;margin-top:17px;line-height:1.85}
 .detail .tags{margin-top:18px}
-.movie video{width:100%;aspect-ratio:5/3;border-radius:11px;background:#050913}
+.movie video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:11px;background:#050913}
 figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
+.detail .movie{max-width:98dvh;margin-inline:auto}
+.trialTitle{margin-top:36px;font-size:clamp(21px,2vw,26px)}
 .metrics{display:flex;gap:18px 24px;flex-wrap:wrap;border-block:1px solid var(--line);padding:22px 0;margin:26px 0}
 .metrics div{display:flex;flex-direction:column-reverse;justify-content:flex-end;flex:1 1 145px;gap:6px}
 .metrics dd{font-weight:640;font-size:clamp(24px,2.3vw,36px);line-height:1.15;color:var(--brand);letter-spacing:-.025em}
@@ -210,10 +212,16 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .barGraph:last-child i{background:linear-gradient(to right,#387ffb,#62c9ff)}
 .barGraph b{text-align:right;font-variant-numeric:tabular-nums}
 .experiment details{border-top:1px solid var(--line);margin-top:13px;padding-top:15px}summary{color:var(--brand);font-weight:540}details p{margin-top:12px}
-#demo{background:var(--card);border-radius:16px;border:1px solid var(--line);color:var(--ink);padding:16px 23px 18px;width:min(96%,880px,128vh);max-height:95dvh;overscroll-behavior:contain}
+#demo{background:var(--card);border-radius:16px;border:1px solid var(--line);color:var(--ink);padding:16px 23px 18px;width:min(96%,880px,calc(126dvh - 193px));max-height:95dvh;overscroll-behavior:contain}
 #demo::backdrop{background:#020712d9;backdrop-filter:blur(6px)}
 .demoTitle{gap:12px;margin-bottom:14px}.demoTitle h2{font-size:19px}.demoTitle button{display:grid;place-items:center;min-width:40px;height:40px;background:var(--chip);border-radius:50%}
 #demo .more{margin-top:8px;width:fit-content}
+@media(max-height:520px) and (orientation:landscape){
+ #demo[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,30%);grid-template-rows:1fr auto 1fr;gap:8px 16px;align-items:center;width:min(96%,182dvh);padding:10px}
+ #demo .movie{display:contents}#demo video{grid-area:1/1/4/2;max-height:85dvh}
+ #demo .demoTitle{grid-area:1/2;align-self:end;margin:0}#demo .demoTitle h2{font-size:16px}
+ #demo figcaption{grid-area:2/2;margin:0;font-size:12px}#demo .more{grid-area:3/2;margin:0;align-self:start}
+}
 .skill{display:grid;grid-template-columns:185px 1fr 24px;align-items:center}
 .skill span{font-size:14.5px;color:var(--text);font-weight:440}
 .tutorial h1{margin:24px 0 36px;font-size:36px}.tutorial h2{margin-top:32px;font-size:22px}.tutorial>a{color:var(--brand)}.tutorial pre{padding:19px 22px;background:#0c1b2f;color:#ade3ff;border:1px solid #223857;border-radius:10px;overflow:auto;line-height:1.9;font-size:14px}

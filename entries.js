@@ -512,8 +512,8 @@ const portfolio = {
     "Unitree G1 motion transfer across simulators"
    ],
    "sub": [
-    "人形机器人 · Whip 舞段",
-    "Humanoid robotics · Whip sequence"
+    "人形机器人 · 全身运动控制",
+    "Humanoid robotics · Whole-body control"
    ],
    "desc": [
     "将单目视频中的舞步映射到 G1 的 29 个关节，在 Isaac Lab 和 MuJoCo 中验证起步、跟踪与收尾。",
@@ -533,8 +533,8 @@ const portfolio = {
      "Under small initial perturbations, all 64 trials in each simulator finished stably. With threefold perturbations during the motion, stable finishes fell to 62/64 in Isaac Lab and 56/64 in MuJoCo. Tracking error was assessed separately."
     ],
     [
-     "全身测试仅覆盖仿真中的 Whip 舞段。真机适配限于双臂，站立平衡仍由原运控系统负责。",
-     "The full-body trials covered the simulated Whip sequence only. On the physical robot, adaptation is limited to the arms. The original controller maintains standing balance."
+     "这些统计结果仅针对 Whip 舞段，六段连跳是独立的仿真演示。真机适配限于双臂，站立平衡仍由原运控系统负责。",
+     "These results cover the Whip sequence only. The six-part dance is a separate simulation. On the physical robot, adaptation is limited to the arms. The original controller maintains standing balance."
     ]
    ],
    "tags": [

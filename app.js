@@ -21,7 +21,7 @@ const go=key=>(direct?'index.html':'')+'#'+key
 const href=e=>e.group+'/'+e.id+'/index.html'
 const onSite=x=>x.startsWith('#')?go(x.slice(1)):x
 const linkOut=(url,name)=>`<a ${ln} href="${esc(onSite(url))}">${esc(name)}${icon('arrow',15)}</a>`
-const social=[['GitHub',github],['LinkedIn','https://www.linkedin.com/in/shu-cheng-06986b335/'],['ResearchGate','https://www.researchgate.net/profile/Shu-Cheng-18']]
+const social=[['GitHub',github],['LinkedIn','https://www.linkedin.com/in/shu-cheng-06986b335/']]
 function date(d){
  if(!d)return ''
  if(d==='present')return t('至今','Present')
@@ -31,6 +31,7 @@ function date(d){
 function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
 function tagList(tags,max=20){return `<div class="tags">${tags.slice(0,max).map(a=>`<span>${esc(en?tr[a]||a:a)}</span>`).join('')}</div>`}
 function cover(x,high=false){
+ if(x.id==='g1')return `<img width="1400" height="700" src="assets/g1-six-cover.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
  const ratio=`<img width="506" height="335" src="assets/scene-${x.image}.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
  if(high&&x.id==='arm')return armPreview()
  if(x.id==='wsi'||x.id==='arm'||x.id==='leak')return diagram(x.id)
@@ -99,7 +100,7 @@ function hero(){return `<section class="hero">
  <p>${t('此前在香港科技大学，我主导了香港创新及科技基金（ITF）资助的智能管网项目的算法研究，并对接政府部门和合作企业。核心思路是用水力仿真数据预训练、少量现场数据微调，在高层住宅现场测试中泄漏检测 <span class="introMetric">F1 达到 0.94</span>。这套仿真到真实的迁移思路，与机器人领域的 <span class="introMetric">Sim-to-Real</span> 是相通的。','At HKUST, I led algorithm research for a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF) and worked with government agencies and industry partners. I pretrained a leak detection model on hydraulic simulation data and fine-tuned it with a small amount of field data. It achieved an <span class="introMetric">F1 score of 0.94</span> in field tests at a high-rise residential building. The same principle underlies sim-to-real transfer in robotics.')}</p>
  <p>${t('我还做过时间序列分析、病理图像块分类、非结构化文本处理和大语言模型微调等项目。','My other projects include analyzing time series, classifying pathology image patches, processing unstructured text and fine-tuning large language models.')}</p>
  ${motto}
- <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 仿真演示','G1 simulation')}<span>${t('23 秒','23s')}</span></button></div>
+ <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 仿真演示','G1 simulation')}<span>${t('41 秒','41s')}</span></button></div>
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
 const featureCopy={
@@ -113,7 +114,7 @@ const featureCopy={
 function tile(x,featured=false){
  const [title,desc,kind]=featureCopy[x.id]&&featured?featureCopy[x.id]:[x.title,x.desc,x.kind]
  return `<article class="tile">
- <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:23</span>`:''}</div>
+ <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:41</span>`:''}</div>
  <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span><time>${span(x)}</time></div>
  <h3>${esc(txt(title))}${icon('arrow',20)}</h3><p>${esc(txt(desc))}</p></div></a>
  ${featured?'':`<div class="tileBottom">${tagList(x.tags,3)}${x.links.length?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):''}</div>`}
@@ -394,12 +395,12 @@ function revealTimelineStart(){
  }
 }
 function movie(auto=false){
- return `<figure class="movie"><video ${auto?'autoplay muted':''} controls playsinline preload="none" poster="assets/whip.jpg" src="assets/whip.mp4" aria-label="${t('Whip 舞段，双仿真器对比','Whip motion in two simulators')}"></video>
- <figcaption>${t('Whip 舞段仿真回放，左侧为 Isaac Lab，右侧为 MuJoCo。','Whip simulation. Isaac Lab on the left and MuJoCo on the right.')}</figcaption></figure>`
+ return `<figure class="movie"><video ${auto?'autoplay muted':''} controls playsinline preload="none" width="1440" height="1080" poster="assets/g1-six-poster.webp" src="assets/g1-six.mp4" aria-label="${t('宇树 G1 在 MuJoCo 中连续完成六段舞步','Unitree G1 performing six consecutive dance sequences in MuJoCo')}"></video>
+ <figcaption>${t('G1 从站立起步，连续完成六段舞步后回到站姿。MuJoCo 仿真原速回放。','G1 starts from standing, performs six dance sequences and returns to standing. MuJoCo simulation at normal speed.')}</figcaption></figure>`
 }
 function openDemo(){
  const d=$('#demo')
- d.innerHTML=`<div class="demoTitle"><h2 id="demoHeading">${t('宇树 G1 · 双仿真对比','Unitree G1 · Simulation comparison')}</h2><button data-close aria-label="${t('关闭','Close')}">${icon('close')}</button></div>${movie(true)}<a class="more" href="${href(byId.g1)}">${t('查看实验条件与结果','See the experiment and results')}${icon('next',17)}</a>`
+ d.innerHTML=`<div class="demoTitle"><h2 id="demoHeading">${t('宇树 G1 · 六段连跳','Unitree G1 · Six dance sequences')}</h2><button data-close aria-label="${t('关闭','Close')}">${icon('close')}</button></div>${movie(true)}<a class="more" href="${href(byId.g1)}">${t('查看 G1 项目','View G1 project')}${icon('next',17)}</a>`
  d.showModal()
 }
 function chart(){
@@ -426,7 +427,7 @@ function detail(e){
  <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time></div>
  <h1>${esc(txt(e.title))}</h1><div class="affil">${esc(txt(e.sub))}</div><p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
- ${isG?movie():''}
+ ${isG?`${movie()}<h2 class="trialTitle">${t('Whip 舞段的跨仿真验证','Whip sequence across two simulators')}</h2>`:''}
  ${e.metrics.length?`<dl class="metrics">${e.metrics.map(([v,zh,eng])=>`<div><dt>${esc(t(zh,eng))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
  ${methodGraphic(e.id)}
  <div class="prose">${e.body.map(v=>`<p>${esc(txt(v))}</p>`).join('')}</div>
