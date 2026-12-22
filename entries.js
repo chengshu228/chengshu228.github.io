@@ -1356,8 +1356,8 @@ const portfolio = {
     "Motion control"
    ],
    "title": [
-    "宇树 G1｜机器人舞蹈与全身运动控制",
-    "Unitree G1 · Robot dance and whole-body control"
+    "迎宾机器人｜舞蹈与平衡控制",
+    "Reception robot · Dance and balance"
    ],
    "sub": [
     "人形机器人 · 动作重定向与全身控制 · 优化中",
@@ -1521,8 +1521,8 @@ const portfolio = {
     "Robot vision"
    ],
    "title": [
-    "迎宾机器人｜视觉感知与多场景智能交互",
-    "Reception robot · Vision and interaction"
+    "迎宾机器人｜视觉感知与意图判断",
+    "Reception robot · Vision and visitor intent"
    ],
    "sub": [
     "酒店迎宾 · 算法工程师",
