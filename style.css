@@ -539,7 +539,10 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .experienceTop time{color:var(--quiet);font-size:13px;font-variant-numeric:tabular-nums}
 #experiencePanel{border:1px solid var(--line);border-radius:15px;padding:clamp(20px,2.4vw,34px);background:var(--card)}
 .experienceTop,.experienceLinks,.schoolBadges,.experienceLinks a{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
-.experienceTop{justify-content:space-between}
+.experienceTop .jobKind{margin-inline-start:auto}
+.experienceLocation,.meta .experienceLocation{display:inline-flex;align-items:center;gap:4px;color:var(--quiet);font-size:13px;font-weight:500;line-height:1.5;text-wrap:pretty}
+.experienceLocation svg{flex:none}
+.railContent .experienceLocation,.infoTop .experienceLocation{font-size:12.5px}
 .schoolBadges{gap:6px}
 .schoolBadges span{font-size:12px;line-height:1.6;border-radius:5px;padding:3px 9px;color:var(--brand);background:var(--soft);font-weight:540}
 #experienceTitle{font-size:clamp(23px,2vw,30px);margin:13px 0 4px}
@@ -639,7 +642,7 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .experienceButton .schoolBadges span{font-weight:550;font-size:12px;color:var(--brand);padding:2px 7px}
 .experienceButton[aria-expanded=true] .schoolBadges span{background:var(--card)}
 @media(max-width:760px){
- #experiencePanel .schoolBadges{display:none}
+ #experiencePanel .schoolBadges,#experiencePanel .experienceLocation{display:none}
  #experiencePanel .schoolBody section:first-child{margin-top:0}
 }
 
