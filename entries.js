@@ -641,7 +641,13 @@ const portfolio = {
      "Mean absolute joint error"
     ]
    ],
-   "links": [],
+   "links": [
+    [
+     "GitHub · 用合成轨迹分析跟踪误差与收尾波动",
+     "GitHub · Analyze tracking and settling with synthetic traces",
+     "https://github.com/chengshu228/g1-motion-lab"
+    ]
+   ],
    "group": "projects",
    "image": 0,
    "area": "robot"
@@ -763,7 +769,13 @@ const portfolio = {
      "Episodes per full run"
     ]
    ],
-   "links": [],
+   "links": [
+    [
+     "GitHub · 用合成数据比较评测成功率",
+     "GitHub · Compare success rates with synthetic episodes",
+     "https://github.com/chengshu228/robotwin-eval-kit"
+    ]
+   ],
    "group": "projects",
    "image": 3,
    "area": "robot"
