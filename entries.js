@@ -980,6 +980,10 @@ const portfolio = {
      "I contributed to two joint projects funded by the National Natural Science Foundation of China. One combined deterministic and probabilistic seismic hazard analysis through numerical simulation (U2039207). The other explored seismic big data and numerical prediction (U1839207). I built datasets and studied earthquake magnitude classification and machine learning for risk identification."
     ],
     [
+     "我用自然语言处理方法研究中文公众评论，用 LDA 提取讨论主题，用 SnowNLP 比较不同类别评论的情感分布。2022 年 7 月，我公开了研究代码。",
+     "I used LDA to identify topics in Chinese public comments and SnowNLP to compare sentiment across categories. I released the analysis code in July 2022."
+    ],
+    [
      "我以第一作者在 Acta Geophysica、《中国科学院大学学报》等期刊发表论文，并参与多项人工智能与地球科学交叉研究。2023 年，我公开了博士论文的 LaTeX 源码。",
      "I published first-author papers in Acta Geophysica and the Journal of University of Chinese Academy of Sciences, among other journals. I also contributed to interdisciplinary research in AI and Earth science. I made my dissertation’s LaTeX source public in 2023."
     ]
@@ -996,6 +1000,11 @@ const portfolio = {
      "博士论文源码",
      "Dissertation source",
      "https://github.com/chengshu228/phd-thesis"
+    ],
+    [
+     "公众评论分析研究",
+     "Public comment analysis",
+     "#papers/study/nlp"
     ]
    ],
    "group": "experience",
@@ -1019,6 +1028,10 @@ const portfolio = {
     [
      "科研项目",
      "Research projects"
+    ],
+    [
+     "公众评论分析",
+     "Public comment analysis"
     ],
     [
      "学术成果",
@@ -1936,125 +1949,6 @@ const portfolio = {
      "16/16 validation and 15/15 test cases",
      " in offline replay using ",
      "manual annotations",
-     "."
-    ]
-   ]
-  },
-  {
-   "id": "nlp",
-   "title": [
-    "公众评论分析｜主题建模与情感分析",
-    "Public comments · Topic modelling and sentiment analysis"
-   ],
-   "desc": [
-    "面对大量中文评论，我希望提取人们集中讨论的话题，再比较不同话题下的情绪分布。单纯统计高频词很难同时回答这两个问题。",
-    "Word counts alone tell us little about what people discuss or how sentiment differs across topics. I explored both questions in a collection of Chinese-language comments."
-   ],
-   "sub": [
-    "个人项目",
-    "Independent project"
-   ],
-   "kind": [
-    "项目",
-    "Project"
-   ],
-   "tags": [
-    "Jieba",
-    "LDA",
-    "Gensim",
-    "SnowNLP"
-   ],
-   "body": [
-    [
-     "我整理评论合并、中文分词、主题建模、情感打分和可视化脚本，将整体语料分析和分类别统计放在同一套流程中。",
-     "I assembled scripts for merging comments, Chinese word segmentation, topic modelling, sentiment scoring and visualization. The workflow supports both corpus-wide and category-level analysis."
-    ],
-    [
-     "使用 Jieba 分词和词频表示构建语料，用潜在狄利克雷分配（LDA）提取讨论主题。困惑度实验用前 80% 语料训练，在剩余 20% 上比较 1 至 9 个主题的配置。另用 SnowNLP 对评论进行情感打分。",
-     "I tokenized the text with Jieba, built word-count representations and fitted latent Dirichlet allocation (LDA) models. The perplexity experiment trains on the first 80% of the corpus and evaluates one to nine topics on the remaining 20%. I used SnowNLP to score sentiment separately."
-    ],
-    [
-     "公开主题数对比、关键词和词云展示、整体及分组情感分布的分析代码。困惑度用于比较主题模型，情感分布用于描述语料，两种结果分别解读。",
-     "I published code for comparing topic counts, visualizing keywords and word clouds, and examining sentiment distributions overall and by group. Perplexity measures topic-model fit, while sentiment distributions describe the comments."
-    ]
-   ],
-   "links": [
-    [
-     "GitHub · 评论分析",
-     "GitHub · Comment analysis",
-     "https://github.com/chengshu228/Computational_Communication_NLP",
-     "code"
-    ]
-   ],
-   "metrics": [
-    [
-     "1–9",
-     "候选主题数",
-     "Topic counts tested"
-    ],
-    [
-     "80/20",
-     "困惑度实验的数据划分",
-     "Train/test split for perplexity"
-    ]
-   ],
-   "from": "2022-07",
-   "periodLabel": [
-    "代码公开",
-    "Code released"
-   ],
-   "group": "projects",
-   "image": 13,
-   "area": "ml",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法 · 主题数选择与情感统计",
-     "Method · Topic selection and sentiment scoring"
-    ],
-    [
-     "分析成果",
-     "Analysis outputs"
-    ]
-   ],
-   "role": [
-    "算法开发者 · 主题建模与情感分析",
-    "Algorithm developer · Topic modeling and sentiment analysis"
-   ],
-   "skills": [
-    [
-     "Jieba",
-     "Jieba"
-    ],
-    [
-     "LDA",
-     "LDA"
-    ],
-    [
-     "Gensim",
-     "Gensim"
-    ],
-    [
-     "SnowNLP",
-     "SnowNLP"
-    ]
-   ],
-   "outcome": [
-    [
-     "用留出的 20% 语料比较 ",
-     "1 至 9 个主题",
-     "的 LDA 模型困惑度，并公开关键词、词云和",
-     "分组情感分布",
-     "的分析与展示代码。"
-    ],
-    [
-     "I compared LDA models with ",
-     "one to nine topics",
-     " using perplexity on a 20% holdout and published code for keywords, word clouds and ",
-     "sentiment distributions by group",
      "."
     ]
    ]
@@ -3257,6 +3151,138 @@ const portfolio = {
        [
         "我整理了**南加州、日本和川滇**的历史地震目录，用 LSTM 分析地震活动的时间依赖性。在川滇合作研究中，我们用 80% 的数据训练、20% 的数据测试，对 2010 至 2019 年 6 级及以上地震进行回溯检验，R 评分为 **0.407**。",
         "I compiled earthquake catalogs for **Southern California, Japan and the Sichuan–Yunnan region** and used LSTMs to study how seismic activity depends on past events. In a collaborative study of Sichuan–Yunnan, we used an 80/20 training and test split. The retrospective test for earthquakes of magnitude 6 or greater in 2010–2019 yielded an R score of **0.407**."
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "nlp",
+     "title": [
+      "用自然语言处理分析公众评论",
+      "Analyzing public comments with natural language processing"
+     ],
+     "desc": [
+      "公众在中文评论中集中讨论哪些话题？不同类别的评论呈现出怎样的情感分布？我结合主题建模和情感分析，分别研究这两个问题。",
+      "Which topics recur in Chinese public comments, and how does sentiment vary across categories? I used topic modeling and sentiment analysis to examine these questions."
+     ],
+     "sub": [
+      "博士研究生 · 主题建模与情感分析",
+      "PhD student · Topic modeling and sentiment analysis"
+     ],
+     "kind": [
+      "博士研究",
+      "Doctoral research"
+     ],
+     "tags": [
+      "Jieba",
+      "LDA",
+      "Gensim",
+      "SnowNLP"
+     ],
+     "body": [
+      [
+       "在中国科学院大学读博期间，我整理了中文公众评论，编写了合并数据、中文分词、主题建模、情感打分和结果可视化的脚本，既可分析全部语料，也可按类别比较。",
+       "During my PhD at the University of Chinese Academy of Sciences, I compiled Chinese public comments and wrote scripts for merging data, segmenting text, modeling topics, scoring sentiment and visualizing results. I analyzed the full collection and compared categories."
+      ],
+      [
+       "我用 Jieba 分词，将每条评论转换为词频向量，再用潜在狄利克雷分配（LDA）提取主题。我用前 80% 的语料训练模型，在余下 20% 上比较 1 至 9 个主题的模型困惑度。另用 SnowNLP 对每条评论进行情感打分。",
+       "I segmented comments with Jieba, converted them into word-count vectors and fitted latent Dirichlet allocation (LDA) models with one to nine topics. I trained on the first 80% of the corpus and compared perplexity on the remaining 20%. I used SnowNLP separately to score each comment’s sentiment."
+      ],
+      [
+       "我公开了比较主题数、提取关键词、绘制词云和展示整体及分组情感分布的代码。困惑度用于比较不同主题模型在留出语料上的表现，情感得分分布则描述不同类别评论的情感倾向。",
+       "I released code for comparing topic counts, extracting keywords, generating word clouds and plotting overall and group-level sentiment distributions. Perplexity evaluates topic models on held-out text. The sentiment scores describe how the comments vary across categories."
+      ]
+     ],
+     "links": [
+      [
+       "评论分析代码",
+       "Comment analysis code",
+       "https://github.com/chengshu228/Computational_Communication_NLP",
+       "code"
+      ]
+     ],
+     "metrics": [
+      [
+       "1–9",
+       "候选主题数",
+       "Topic counts tested"
+      ],
+      [
+       "80/20",
+       "困惑度实验的数据划分",
+       "Train/test split for perplexity"
+      ]
+     ],
+     "from": "2022-07",
+     "periodLabel": [
+      "代码公开",
+      "Code released"
+     ],
+     "group": "studies",
+     "image": 13,
+     "projectSections": [
+      [
+       "博士期间的研究工作",
+       "My doctoral research"
+      ],
+      [
+       "技术方法 · 主题数选择与情感统计",
+       "Method · Topic selection and sentiment scoring"
+      ],
+      [
+       "分析成果",
+       "Analysis outputs"
+      ]
+     ],
+     "keywords": [
+      [
+       "自然语言处理",
+       "Natural language processing"
+      ],
+      [
+       "主题建模",
+       "Topic modeling"
+      ],
+      [
+       "情感分析",
+       "Sentiment analysis"
+      ],
+      [
+       "Jieba",
+       "Jieba"
+      ],
+      [
+       "LDA",
+       "LDA"
+      ],
+      [
+       "Gensim",
+       "Gensim"
+      ],
+      [
+       "SnowNLP",
+       "SnowNLP"
+      ]
+     ],
+     "points": [
+      [
+       [
+        "主题建模",
+        "Topic modeling"
+       ],
+       [
+        "我用 Jieba 对中文评论分词，再用潜在狄利克雷分配（LDA）提取讨论主题。我用前 **80%** 的语料训练模型，在余下的 **20%** 上比较主题数从 **1 到 9** 时的困惑度。",
+        "I segmented Chinese comments with Jieba and used latent Dirichlet allocation (LDA) to identify discussion topics. I trained models with **one to nine topics** on the first **80%** of the comments and compared their perplexity on the remaining **20%**."
+       ]
+      ],
+      [
+       [
+        "情感分析与可视化",
+        "Sentiment analysis and visualization"
+       ],
+       [
+        "我用 SnowNLP 为每条评论计算情感得分，比较全部评论和不同类别评论的情感分布，并公开了提取关键词、绘制词云和展示情感分布的代码。",
+        "I scored each comment with SnowNLP and compared the overall sentiment distribution with those of individual categories. I released code for extracting keywords, generating word clouds and plotting sentiment distributions."
        ]
       ]
      ]
