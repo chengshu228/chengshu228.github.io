@@ -12,6 +12,18 @@
 <meta property="og:description" content="基于 1932 至 2021 年南加州地震目录提取 11 项时空特征，回溯检验 LSTM 模型。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-6.webp">
 <meta property="og:url" content="https://chengshu228.github.io/papers/california/">
+<meta name="citation_title" content="Medium-term prediction of earthquakes in Southern California using LSTM neural network">
+<meta name="citation_author" content="Yixuan Wang">
+<meta name="citation_author" content="Huai Zhang">
+<meta name="citation_author" content="Yaolin Shi">
+<meta name="citation_author" content="Shu Cheng">
+<meta name="citation_doi" content="10.7523/j.ucas.2023.068">
+<meta name="citation_journal_title" content="Journal of University of Chinese Academy of Sciences">
+<meta name="citation_publication_date" content="2025">
+<meta name="citation_volume" content="42">
+<meta name="citation_issue" content="2">
+<meta name="citation_firstpage" content="199">
+<meta name="citation_lastpage" content="208">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/papers/california/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -25,11 +37,25 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>基于 LSTM 神经网络的南加州中期地震预测</h1><div class="paperSources paperAccess" role="group" aria-label="原文与代码"><div class="resources"><a href="https://html.rhhz.net/ZGKXYDXXB/1689212769576-766955186.htm">论文原文</a><a href="https://github.com/chengshu228/Earthquake_LSTM/tree/main/California_V2">GitHub · 相关代码</a></div></div><p>合作作者 · 中国科学院大学学报 42(2), 199–208</p><p>王艺璇、张怀、石耀霖、程术</p><h2>研究背景</h2><p>地震目录中小震远多于大震，少数强震会明显影响训练与评估。改变观察时长或区域边界，模型可用的强震样本和活动特征也会随之改变。 南加州历史地震目录中的时空变化，能为中期震级预测提供哪些信息？</p><dl class="metrics"><div><dt>地震活动指标</dt><dd>11</dd></div><div><dt>模型 2 输入月数</dt><dd>24</dd></div><div><dt>模型 2 测试集 R 评分（M ≥ 6）</dt><dd>0.62</dd></div></dl>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>基于 LSTM 神经网络的南加州中期地震预测</h1><div class="resources"><a href="https://html.rhhz.net/ZGKXYDXXB/1689212769576-766955186.htm">论文原文</a> · <a href="https://github.com/chengshu228/Earthquake_LSTM/tree/main/California_V2">GitHub · 相关代码</a></div><p lang="en">Medium-term prediction of earthquakes in Southern California using LSTM neural network</p><p>已发表 · 2025-03 · 合作作者 · 中国科学院大学学报 42(2), 199–208</p><p>王艺璇、张怀、石耀霖、程术</p><p>DOI <a href="https://doi.org/10.7523/j.ucas.2023.068"><code>10.7523/j.ucas.2023.068</code></a></p><h2>研究背景</h2><p>地震目录中小震远多于大震，少数强震会明显影响训练与评估。改变观察时长或区域边界，模型可用的强震样本和活动特征也会随之改变。南加州历史地震目录中的时空变化，能为中期震级预测提供哪些信息？</p>
+<div class="resources"><a href="https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8ELSTM%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8D%97%E5%8A%A0%E5%B7%9E%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%B5%8B%22">Google 学术检索</a> · <a href="https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%20LSTM%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8D%97%E5%8A%A0%E5%B7%9E%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%B5%8B">百度学术检索</a></div>
 <h2>个人贡献</h2><p>作为合作作者，我参与南加州地震目录的时空特征建模和 LSTM 回溯分析，与合作者一起考察不同时间窗口和区域范围对震级估计的影响。</p>
 <h2>技术方法</h2><p>从历史目录构建 11 项地震活动指标，以随后一年的最大震级为目标。设置 3 种模型配置，对照 12 个月与 24 个月的输入窗口，并在扩大研究区后复测。</p>
 <h2>创新点</h2><p>分别改变时间窗口和空间边界，使“看更长的历史”与“纳入更多强震”可以分开比较。除个例外，还用混淆矩阵和 R 评分评价整段测试期。</p>
-<h2>论文摘要</h2><p>研究从 1932 至 2021 年的南加州地震目录中提取 11 项时空特征，利用 LSTM 建模。模型以截至 2002 年 3 月的数据训练，再对其后至 2021 年 9 月的历史记录进行回溯检验。</p><h2>研究成果</h2><p>在 2002 年 3 月至 2021 年 9 月的回溯测试中，模型 2 对 6 级及以上地震的 R 评分为 0.62。研究还分析了 2010 年 4 月的 7.2 级地震个例。该分数对应特定模型与历史区间，不能据此确认实时预报能力。</p></div></main>
+<h2>研究成果</h2><p>在 2002 年 3 月至 2021 年 9 月的回溯测试中，模型 2 对 6 级及以上地震的 R 评分为 0.62。研究还分析了 2010 年 4 月的 7.2 级地震个例。该分数对应特定模型与历史区间，不能据此确认实时预报能力。</p>
+<h2>论文摘要</h2><p>研究从 1932 至 2021 年的南加州地震目录中提取 11 项时空特征，利用 LSTM 建模。模型以截至 2002 年 3 月的数据训练，再对其后至 2021 年 9 月的历史记录进行回溯检验。</p>
+<h2>一次命中能说明什么？</h2><p>2010 年 4 月的 7.2 级地震提供了一个可逐月回看的个例。评价整个测试期时，研究同时统计命中、误报和漏报。模型 2 的 R 评分 0.62 对应 6 级及以上的判定阈值，不能换算成单次地震的发生概率。</p>
+<section class="paperCitation"><h2>引用格式</h2><p data-value="apa" lang="en">Wang, Y., Zhang, H., Shi, Y., &amp; Cheng, S. (2025). Medium-term prediction of earthquakes in Southern California using LSTM neural network. <em>Journal of University of Chinese Academy of Sciences, 42</em>(2), 199–208. https://doi.org/10.7523/j.ucas.2023.068</p><details><summary>查看 BibTeX</summary><pre data-value="bib">@article{Wang2025California,
+  author = {Wang, Yixuan and Zhang, Huai and Shi, Yaolin and Cheng, Shu},
+  title = {{Medium-term prediction of earthquakes in Southern California using LSTM neural network}},
+  journal = {Journal of University of Chinese Academy of Sciences},
+  year = {2025},
+  volume = {42},
+  number = {2},
+  pages = {199--208},
+  doi = {10.7523/j.ucas.2023.068},
+  language = {Chinese}
+}</pre></details></section></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
 <script src="entries.js?v=3ef4098680"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=a5c2c853f4"></script>
