@@ -6,7 +6,7 @@ const studyDetails=studies.flatMap(study=>{
  return [...(study.dissertation?[study.dissertation]:[]),...(study.doctoralStudies||[]),detail,...(study.additionalStudies||[])]
 })
 const studyIds=new Set(studyDetails.map(x=>x.id))
-const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide','spring'].includes(x.id))
+const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide','spring','page'].includes(x.id))
 const pages={experience,projects,papers:research,articles}
 const records=[...projects,...experience,...research,...articles]
 const byId=Object.fromEntries([...records,...studyDetails].map(x=>[x.id,x]))
@@ -47,7 +47,7 @@ function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
 const projectHost={
  g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
  pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
- page:'personal',thesis:'phd',
+ thesis:'phd',
  spectra:'fudan',fault:'phd',nlp:'personal'
 }
 const hostLabels={
@@ -826,7 +826,7 @@ function allFor(page){return page==='home'?records:pages[page]||[]}
 function categories(page){
  if(page==='home')return ['all','experience','projects','papers','articles']
  if(page==='experience')return ['all','job','education']
- if(page==='projects')return ['all','robot','ml','science','misc']
+ if(page==='projects')return ['all','robot','ml','science','misc'].filter(c=>c==='all'||projects.some(e=>e.area===c))
  if(page==='articles')return ['all',...Object.keys(articleAreas)]
  return ['all','已发表','已录用','在审','会议','专利申请'].filter(c=>c==='all'||research.some(x=>x.kind[0]===c))
 }
@@ -1388,7 +1388,12 @@ function about(){
  <section class="additionalSkills"><h2>${t('跨领域研究与工程能力','Cross-disciplinary research and engineering skills')}</h2>
  ${supportingSkills.map(([cn,eng,s,id])=>skillRow(t(cn,eng),s,id)).join('')}</section>
  <section><h2>${t('语言与资格','Languages & qualifications')}</h2><p>${t('普通话为母语，英语可用于商务沟通，粤语可用于基础交流。','Native Mandarin, business English and conversational Cantonese at a basic level.')}</p><p>${t('大学英语六级 · 普通话二级甲等 · C2 驾驶证','CET-6 · Mandarin Level 2-A · C2 driving licence')}</p></section>
- <section><h2>${t('联系我','Get in touch')}</h2><div class="resources">${linkOut('mailto:cheng.shu228@mail.com','cheng.shu228@mail.com')}${social.map(([name,url])=>linkOut(url,name)).join('')}</div></section></div>`
+ <section><h2>${t('联系我','Get in touch')}</h2><div class="resources">${linkOut('mailto:cheng.shu228@mail.com','cheng.shu228@mail.com')}${social.map(([name,url])=>linkOut(url,name)).join('')}</div></section>
+ <section id="siteMaintenance" aria-labelledby="siteHeading">
+ <h2 id="siteHeading" tabindex="-1">${t('关于本站','About this site')}</h2>
+ <p>${t('我从 2024 年 2 月起维护这个中英文网站。网站最初使用 Academic Pages 模板，后来我用 HTML、CSS 和 JavaScript 重新设计了时间轴、关键词搜索和手机端阅读界面，通过 GitHub Pages 发布。','I have maintained this site in Chinese and English since February 2024. I started with Academic Pages and used HTML, CSS and JavaScript to redesign the timeline, keyword search and mobile reading experience. I publish the site on GitHub Pages.')}</p>
+ <div class="resources">${linkOut(github+'/chengshu228.github.io',t('网站源码','Website source'))}${linkOut(github+'/chengshu228',t('个人主页 README','Profile README'))}</div>
+ </section></div>`
 }
 function theme(){
  const b=$('#theme')
@@ -1400,7 +1405,11 @@ function render(reset=false){
  disposeShowcase?.()
  disposeShowcase=null
  if(reset)firstProject=0
- const route=location.hash.slice(1)||direct||'home'
+ let route=location.hash.slice(1)||direct||'home'
+ if(route==='projects/page'){
+  route='about/site'
+  history.replaceState(history.state,'',go(route))
+ }
  const reviewLink=route==='projects/leak'||(direct==='projects/pipes'&&route==='review')
  const springLink=route==='projects/spring'||route==='papers/study/thesis/spring'||(direct==='projects/thesis'&&route==='spring')
  let [page,id,recordId]=(springLink?'projects/thesis':reviewLink?'projects/pipes':route).split('/')
@@ -1473,6 +1482,10 @@ function render(reset=false){
    target?.scrollIntoView({block:'start',behavior:'instant'})
   })
  }
+ if(route==='about/site')requestAnimationFrame(()=>{
+  $('#siteMaintenance')?.scrollIntoView({block:'center',behavior:'instant'})
+  if(reset)$('#siteHeading')?.focus({preventScroll:true})
+ })
  if(reset&&route==='history')requestAnimationFrame(()=>$('#history')?.scrollIntoView({block:'start',behavior:'instant'}))
  if(route==='expertise')$('#expertise').scrollIntoView({block:'start'})
 }
