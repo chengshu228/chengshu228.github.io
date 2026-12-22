@@ -204,6 +204,13 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .resources{margin-top:24px;gap:10px 24px}
 .experiment{margin:30px 0;background:var(--card);border:1px solid var(--line);padding:28px;border-radius:14px}
 .experiment p,summary{font-size:14.5px;line-height:1.78}
+.meta .projectPeriod{font-variant-numeric:tabular-nums;text-wrap:balance}
+.tileText .meta{row-gap:3px}
+.danceMilestone{margin:24px 0 16px}
+.milestoneDate{font-size:13px;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+.danceMilestone h2{font-size:clamp(19px,2vw,22px);line-height:1.4;margin:6px 0}
+.danceMilestone p{font-size:15px;line-height:1.8;color:var(--text)}
+.danceClip{width:fit-content;margin-bottom:28px;overflow-wrap:anywhere}
 .danceReplay{display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:24px;align-items:start}
 .danceSteps h2{font-size:16px;margin-bottom:12px}
 .danceSteps>div{display:grid;gap:7px}
@@ -281,7 +288,7 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .intro p,.intro h2{max-width:56%}.intro h2{font-size:17px}.intro h1{font-size:52px}
  html[lang=en] .intro h2{display:block}.intro h2 i{display:inline-block;vertical-align:middle}
  .intro{min-height:365px}.intro p{font-size:15px}.hero:after{background:linear-gradient(90deg,#030815 0%,#030815ba 34%,#03081562 54%,transparent 76%)}
- .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .meta time{display:none}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tileText{padding:15px}.featured .tileText p{font-size:14px}.art{aspect-ratio:1.75}
  .controls{align-items:flex-start;flex-wrap:wrap}.choices{gap:4px}.choices button{padding-inline:10px}.page{padding-block:35px 60px}
  .timelineRow{grid-template-columns:149px 14px minmax(0,1fr);gap:16px}.timelineRow time{font-size:13px}
@@ -307,7 +314,7 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .social{gap:18px;font-size:13px;margin-top:6px}
  .featured{padding:26px 0 30px}.sectionHead{margin-bottom:17px}.sectionHead h2{font-size:22px;gap:10px}.sectionHead small{font-size:10px;letter-spacing:.12em}.more{font-size:13px}
  .tiles{grid-template-columns:1fr;gap:18px}.art{aspect-ratio:2.18}.tileText{padding:17px 18px 19px}.tile h3{font-size:19px}
- .featured .meta time{display:block}.tileBottom{padding:0 18px 16px}.history{--inset:12px;padding-bottom:48px}
+ .tileBottom{padding:0 18px 16px}.history{--inset:12px;padding-bottom:48px}
  .pageHead h1,.detail h1,.tutorial h1{font-size:28px;margin:12px 0}.pageHead p,.lead{font-size:15.5px}.pageHead{margin-bottom:23px}
  .choices{gap:5px}.choices button{padding-inline:10px;min-height:37px;font-size:13px}
  .controls{display:block;position:relative}.options{margin-top:12px;gap:7px}.options .sort,.options .year{min-height:37px}
