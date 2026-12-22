@@ -496,32 +496,14 @@ function render(reset=false){
  $('#nav').innerHTML=navKeys.map(v=>`<a ${v===k?'aria-current="page"':''} href="${go(v)}">${label(v)}</a>`).join('')
  $('#nav').ariaLabel=t('主导航','Main navigation')
  $('#language').innerHTML=icon('globe',17)+t('EN','中');$('#language').ariaLabel=t('English','简体中文')
- $('#menu').ariaLabel=t('导航菜单','Navigation menu')
  $('#octo').href=github;$('#octo').innerHTML=icon('github',21)
  $('#toplink').innerHTML=t('回到顶部','Back to top')+icon('up',15)
- theme();menu(false)
+ theme()
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
  if(item?.id==='g1')plot(0)
 }
-const menuButton=$('#menu'),nav=$('#nav')
-function menu(open,focus=false){
- nav.classList.toggle('open',open)
- menuButton.setAttribute('aria-expanded',open)
- menuButton.innerHTML=icon(open?'close':'menu',21)
- if(focus)(open?nav.querySelector('a'):menuButton).focus()
-}
-menuButton.onclick=event=>{event.stopPropagation();menu(!nav.classList.contains('open'),true)}
-document.addEventListener('keydown',ev=>{
- if(!nav.classList.contains('open'))return
- if(ev.key==='Escape'){ev.preventDefault();menu(false,true)}
- if(ev.key==='Tab'){
-  const nodes=[...nav.querySelectorAll('a'),menuButton],i=nodes.indexOf(document.activeElement)
-  ev.preventDefault();nodes[(i+(ev.shiftKey?-1:1)+nodes.length)%nodes.length].focus()
- }
-})
-matchMedia('(max-width: 970px)').addEventListener('change',()=>menu(false))
 $('#language').onclick=()=>{en=!en;try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}render()}
 $('#theme').onclick=()=>{dark=!dark;try{localStorage.setItem('shu-technical-theme',dark?'dark':'light')}catch{}theme()}
 $('#toplink').onclick=()=>{scrollTo(0,0);$('.brand').focus()}
@@ -530,7 +512,6 @@ demo.addEventListener('close',()=>{demo.innerHTML=''})
 demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.close()}
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button,a')
- if(nav.classList.contains('open')&&!ev.target.closest('#menu'))menu(false)
  if(!el)return
  if(el.hasAttribute('data-play'))openDemo()
  if(el.dataset.filter){

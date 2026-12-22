@@ -15,17 +15,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/g1/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6323bab526">
+<link rel="stylesheet" href="style.css?v=18c890cc03">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
 <body data-route="projects/g1">
 <header><div class="wrap bar">
 <a class="brand" href="index.html#home"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
 <nav id="nav" aria-label="主导航"></nav>
-<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button><button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"></button></div>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>宇树 G1 全身动作迁移与跨仿真验证</h1><p>将单目视频中的舞步映射到 G1 的 29 个关节，在 Isaac Lab 和 MuJoCo 中验证起步、跟踪与收尾。</p><p>原策略能跟随部分舞步，却容易在起步和收尾时失衡。我根据支撑脚生成站姿过渡，保留原舞段的 190 个控制采样点，训练时随机改变质量、摩擦和关节参数。</p><p>我在 Isaac Lab 中运行 PyTorch 策略，再导出 ONNX，在 MuJoCo 中独立回放。两端的物理仿真频率均为 200 Hz，控制动作每 20 毫秒更新一次。</p><p>在轻微起步扰动下，两套仿真器各自的 64 次试验均稳定收尾。施加三倍中途扰动后，Isaac Lab 为 62/64，MuJoCo 为 56/64。稳定收尾和动作跟踪误差分开评估。</p><p>全身测试仅覆盖仿真中的 Whip 舞段。真机适配限于双臂，站立平衡仍由原运控系统负责。</p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=f29b96fda5"></script><script src="icons.js?v=c7be6e22ff"></script><script src="g1-wave.js?v=6cfa726d5a"></script><script src="app.js?v=4f19d7521f"></script>
+<script src="entries.js?v=f29b96fda5"></script><script src="icons.js?v=5b31fc0d82"></script><script src="g1-wave.js?v=6cfa726d5a"></script><script src="app.js?v=00fa43f366"></script>
 </body></html>

@@ -8,14 +8,15 @@ a,button,select,input{color:inherit;font:inherit;border:0;background:none;text-d
 :focus-visible{outline:2px solid var(--brand);outline-offset:4px}main:focus{outline:none}main{min-height:calc(100vh - 179px)}
 .wrap{width:min(86%,1192px);margin-inline:auto}
 .bar,nav,.brand,.tools,.tools button,.tools a,.actions,.btn,.kicker,.social,.social a,.intro h1,.intro h2,.sectionHead,.sectionHead h2,.more,.meta,.timecode,.tags,.foot,.foot button,.controls,.options,.choices,.year,.sort,.search,.lookup,.infoTop,.badge,.load,.resources,.resources a,.related a,.detailNav,.demoTitle,.tileBottom,.tileBottom a{display:flex;align-items:center}
-header{position:relative;z-index:4;background:var(--nav);border-bottom:1px solid var(--line)}
-.bar{height:74px;justify-content:space-between;position:relative}
+html{--bar-height:74px;scroll-padding-top:calc(var(--bar-height) + env(safe-area-inset-top,0px) + 12px)}
+body>header{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:var(--nav);border-bottom:1px solid var(--line)}
+.bar{height:var(--bar-height);justify-content:space-between}
 .brand{gap:10px;font-size:21px;font-weight:685;letter-spacing:-.045em;white-space:nowrap}
 nav{gap:clamp(24px,2.6vw,43px);height:100%}
 nav a{height:100%;display:grid;place-items:center;color:var(--text);font-weight:525;font-size:15px;white-space:nowrap;position:relative}
 nav a[aria-current]{color:var(--brand);font-weight:650}
 nav a[aria-current]:after{content:'';height:3px;background:#458dff;position:absolute;inset:auto 0 -1px;border-radius:4px}
-.tools{gap:6px;color:var(--text)}.tools button,.tools a{justify-content:center;height:42px;min-width:39px;gap:6px;font-weight:580;font-size:14px;border-radius:8px}.tools button:hover,.tools a:hover{background:var(--chip)}.tools i,.intro h2 i{width:1px;height:17px;background:var(--line);margin:0 6px}#language{padding:0 5px}#menu{display:none}
+.tools{gap:6px;color:var(--text)}.tools button,.tools a{justify-content:center;height:42px;min-width:39px;gap:6px;font-weight:580;font-size:14px;border-radius:8px}.tools button:hover,.tools a:hover{background:var(--chip)}.tools i,.intro h2 i{width:1px;height:17px;background:var(--line);margin:0 6px}#language{padding:0 5px}
 .hero{background:#030815;position:relative;isolation:isolate;color:white;overflow:hidden;border-bottom:1px solid #20324c}
 .hero picture,.hero:after{position:absolute;inset:0;z-index:-1}
 .hero picture img{height:100%;width:100%;object-fit:cover;object-position:60% 46%}
@@ -218,7 +219,7 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 @media(min-width:1640px){.hero picture img{object-position:64% 46%}.hero picture{max-width:1920px;margin-inline:auto;mask-image:linear-gradient(to right,transparent 0%,#000 32%,#000 calc(50% + 495px),transparent calc(50% + 812px))}}
 @media(max-width:1170px){
  .wrap{width:90%}.tiles{gap:17px}.tileText{padding:17px}.tileBottom{padding:0 17px 17px}.intro p{max-width:53%}.choices button{padding-inline:11px}
- .brand{font-size:19px;gap:7px}.bar{height:68px}nav{gap:21px}nav a{font-size:14px}.tools{gap:3px}
+ .brand{font-size:19px;gap:7px}html{--bar-height:68px}nav{gap:21px}nav a{font-size:14px}.tools{gap:3px}
  .intro h2{font-size:19px}.intro h1{font-size:59px}
  .timelineRow{grid-template-columns:170px 16px minmax(0,1fr);gap:20px}
 }
@@ -227,10 +228,13 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .hero picture img{object-position:57% center}
 }
 @media(max-width:970px){
- .wrap{width:90%}.tools{gap:7px}#menu{display:flex}.bar{height:64px}#nav{display:none}
- #nav.open{display:flex;align-items:stretch;gap:0;position:absolute;top:100%;margin:0;left:0;right:0;flex-direction:column;height:auto;padding:9px;background:var(--nav);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 36px #0004}
- #nav.open a{height:48px;display:flex;justify-content:flex-start;font-size:16px;padding:0 14px;border-radius:8px}
- nav a[aria-current]{background:var(--soft)}nav a[aria-current]:after{display:none}
+ html{--bar-height:96px;--brand-row:53px}
+ .wrap{width:90%}.tools{gap:7px}
+ .bar{display:grid;grid-template-columns:1fr auto;grid-template-rows:var(--brand-row) 1fr}
+ .bar .tools{grid-area:1/2}
+ #nav{grid-area:2/1/3/-1;gap:0;justify-content:space-between}
+ #nav a{flex:1 0 auto;line-height:1.3}
+ #nav a[aria-current]:after{inset:auto 0 -1px;margin-inline:auto;width:28px}
  .intro p,.intro h2{max-width:56%}.intro h2{font-size:17px}.intro h1{font-size:52px}
  html[lang=en] .intro h2{display:block}.intro h2 i{display:inline-block;vertical-align:middle}
  .intro{min-height:365px}.intro p{font-size:15px}.hero:after{background:linear-gradient(90deg,#030815 0%,#030815ba 34%,#03081562 54%,transparent 76%)}
@@ -241,7 +245,10 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 }
 @media(max-width:730px){
  .wrap{width:calc(100% - 40px)}
- .bar{height:61px}.brand{font-size:18px}.brand img{width:32px;height:32px}
+ html{--bar-height:94px;--brand-row:52px}
+ #nav{margin-inline:-6px}
+ #nav a{font-size:clamp(13px,3.45vw,15px)}
+ .brand{font-size:18px}.brand img{width:32px;height:32px}
  .tools,.intro h2{gap:3px}.tools button,.tools a{min-width:36px}.tools i{margin:0 3px}.tools a{display:none}#octo,.tools i{display:none}
  .hero picture{height:min(78%,340px);inset:0 0 auto 0;mask-image:linear-gradient(180deg,#000 36%,transparent 87%)}.hero picture img{object-position:67% center}
  .hero:after{background:linear-gradient(90deg,#030815ed 0%,#030815ae 32%,#0308151a 77%),linear-gradient(0deg,#030815 22%,#030815cf 31%,transparent 67%)}
@@ -288,6 +295,14 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .wrap{width:calc(100% - 32px)}.actions{gap:7px}.btn{font-size:13px;padding:0 11px}.intro h2{font-size:14px}
  .social{font-size:12px;gap:12px}.brand{font-size:16px}.sectionHead small{display:none}.intro h1{font-size:40px}
  .hero picture{right:-18%}.play span{display:none}.meta{font-size:12px}.sectionHead h2{font-size:20px}
+}
+@media(max-width:400px){
+ html[lang=en]{--bar-height:124px}
+ html[lang=en] #nav{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+ html[lang=en] #nav a[aria-current]:after{height:2px;bottom:1px}
+}
+@media(max-width:355px){
+ #nav a{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .pathway{margin:29px 0;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:13px}
