@@ -32,8 +32,46 @@ function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
 function tagList(tags,max=20){return `<div class="tags">${tags.slice(0,max).map(a=>`<span>${esc(en?tr[a]||a:a)}</span>`).join('')}</div>`}
 function cover(x,high=false){
  const ratio=`<img width="506" height="335" src="assets/scene-${x.image}.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
+ if(high&&x.id==='arm')return armPreview()
  if(x.id==='wsi'||x.id==='arm'||x.id==='leak')return diagram(x.id)
  return ratio
+}
+function armPreview(){
+ const joint=(x,y,r)=>`<g transform="translate(${x} ${y})">
+  <circle r="${r}" fill="url(#axis)" stroke="#a6d7ff" stroke-width="1.6"/>
+  <circle r="${r*.77}" fill="#102237" stroke="#426891" stroke-width="3"/>
+  <circle r="${r*.58}" fill="none" stroke="#51bdff" stroke-width="2.6" stroke-dasharray="5 2"/>
+  <circle r="${r*.37}" fill="url(#axis)"/></g>`
+ return `<svg class="diagram" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#6c8fb1"/><stop offset=".18" stop-color="#ebf7ff"/><stop offset=".48" stop-color="#aec7e0"/><stop offset=".86" stop-color="#476789"/><stop offset="1" stop-color="#1b3859"/></linearGradient>
+  <linearGradient id="axis" x2=".7" y2="1"><stop stop-color="#e8f5ff"/><stop offset=".4" stop-color="#6688ac"/><stop offset="1" stop-color="#192c44"/></linearGradient>
+  <radialGradient id="lab"><stop stop-color="#15446e"/><stop offset="1" stop-color="#041120"/></radialGradient>
+  <pattern id="bench" width="48" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path d="M0 22V0H48" fill="none" stroke="#518ec0" stroke-width="1.3"/></pattern>
+ </defs>
+ <rect width="600" height="300" fill="url(#lab)"/>
+ <path fill="#15345b" d="M0 206H600V300H0z"/><path fill="url(#bench)" opacity=".54" d="M0 206H600V300H0z"/>
+ <path stroke="#6cb5e5" opacity=".55" d="M0 206H600"/>
+ <g fill="none" stroke="#5799d9" opacity=".5"><circle cx="163" cy="229" r="171" stroke-dasharray="3 6"/><path d="M163 19V249M28 109H545" stroke-dasharray="8 7"/></g>
+ <ellipse cx="151" cy="251" rx="98" ry="12" fill="#030b1b" opacity=".7"/>
+ <path d="M88 242v-11l20-11 5-32h76l5 32 20 11v11q-63 14-126 0" fill="url(#axis)" stroke="#6e9bb8"/>
+ <rect x="105" y="207" width="91" height="14" rx="4" fill="#0c2237" stroke="#507891"/>
+ <path d="M109 214h83" stroke="#52cafe" stroke-width="3"/>
+ <g stroke="#8ab9e0" stroke-width="1.5">
+  <rect x="-12" y="-28" width="128" height="56" rx="19" fill="url(#alloy)" transform="translate(151 183) rotate(-113)"/>
+  <rect x="-8" y="-25" width="206" height="50" rx="20" fill="url(#alloy)" transform="translate(111 91) rotate(-10)"/>
+  <rect x="-10" y="-19" width="140" height="38" rx="18" fill="url(#alloy)" transform="translate(295 59) rotate(31)"/>
+  <rect x="389" y="118" width="36" height="32" rx="5" fill="url(#axis)"/>
+ </g>
+ <path d="M150 93l111-20M324 84l54 32" stroke="#233c56" stroke-width="8" stroke-linecap="round"/>
+ <path d="M150 91l111-20M324 82l54 32" stroke="#48bbf9" stroke-width="2.5" stroke-linecap="round"/>
+ ${joint(151,181,37)}${joint(111,91,35)}${joint(295,59,31)}${joint(407,125,24)}
+ <rect x="378" y="150" width="58" height="13" rx="4" fill="#132739" stroke="#90bce3"/>
+ <path d="M384 162v23l6 6m40-29v23l-6 6" fill="none" stroke="#bdd6ed" stroke-width="8"/>
+ <path d="M390 180l18-8 19 8-19 8z" fill="#ffca82"/><path d="M390 180l18 8v25l-18-8z" fill="#ff8b28"/><path d="M408 188l19-8v25l-19 8z" fill="#d36419"/>
+ <path d="M432 194Q491 123 522 239" stroke="#64e8fc" stroke-width="2.6" stroke-dasharray="7 6" fill="none"/>
+ <ellipse cx="522" cy="241" rx="33" ry="10" stroke="#64e8fc" stroke-width="2" fill="#45cff745"/>
+ <circle cx="522" cy="240" r="4" fill="#7defff"/></svg>`
 }
 function diagram(id){
  let grid='',items=''
@@ -66,7 +104,10 @@ function hero(){return `<section class="hero">
 const featureCopy={
  g1:[['宇树 G1 全身动作迁移','Unitree G1 motion transfer'],['把单目视频中的舞步映射到 29 个关节，在 Isaac Lab 和 MuJoCo 中交叉验证。','I retargeted dance video to 29 joints and evaluated the motion in Isaac Lab and MuJoCo.'],['运动控制','Motion control']],
  robotwin:[['RoboTwin 双臂操作评测','RoboTwin policy evaluation'],['在包含 50 项操作任务的 RoboTwin 2.0 环境中，比较 19 个 VLA/WAM 模型的任务表现与 GPU 需求。','I compared the performance and GPU needs of 19 VLA/WAM models using RoboTwin 2.0’s 50-task suite.'],['具身智能','Embodied AI']],
- pipes:[['高层建筑供水管网泄漏检测','Leak detection in high-rises'],['用水力仿真数据预训练模型，再用少量现场样本微调，现场泄漏检测 F1 达到 0.94。','A model pretrained on hydraulic simulations and tuned on field samples reached an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']]
+ pipes:[['高层建筑供水管网泄漏检测','Leak detection in high-rises'],['用水力仿真数据预训练模型，再用少量现场样本微调，现场泄漏检测 F1 达到 0.94。','A model pretrained on hydraulic simulations and tuned on field samples reached an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']],
+ vision:[['迎宾机器人端侧视觉','On-device robot vision'],['结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。','I used camera calibration, body orientation and dwell time to distinguish passersby from waiting visitors.'],['机器人视觉','Robot vision']],
+ arm:[['MuJoCo 机械臂操作仿真','Robot arms in MuJoCo'],['在开盖和拾取投放场景中接入 π0.5 策略，验证物理交互和双相机渲染。','I integrated π0.5 into lid-opening and pick-and-place simulations and tested both camera views.'],['操作仿真','Manipulation']],
+ fault:[['断层反演与地震序列建模','Faults and seismicity'],['用卷积网络研究测站位移与断层参数的关系，用 LSTM 分析三个地区的地震序列。','I used CNNs to study fault parameters and LSTMs to model earthquake sequences in three regions.'],['科学计算','Scientific computing']]
 }
 function tile(x,featured=false){
  const [title,desc,kind]=featureCopy[x.id]&&featured?featureCopy[x.id]:[x.title,x.desc,x.kind]
@@ -80,8 +121,115 @@ function tile(x,featured=false){
 function sectionHead(key,enTitle,target=''){
  return `<div class="sectionHead"><h2>${label(key)}${en?'':`<small>${enTitle}</small>`}</h2>${target?`<a class="more" href="${go(target)}">${t('全部项目','All projects')}${icon('next',17)}</a>`:''}</div>`
 }
-function home(){return hero()+`<section class="wrap featured">${sectionHead('featured','SELECTED WORK','projects')}
- <div class="tiles">${['g1','robotwin','pipes'].map(k=>tile(byId[k],true)).join('')}</div></section>
+const featuredIds=['g1','robotwin','pipes','vision','arm','fault']
+function selectedProjects(){
+ const arrow=(n,name,svg)=>`<button type="button" class="slideArrow" data-step="${n}" aria-label="${name}" aria-controls="projectRail">${icon(svg,21)}</button>`
+ return `<section class="wrap featured" aria-label="${label('featured')}" aria-roledescription="${t('轮播','carousel')}">
+ ${sectionHead('featured','SELECTED WORK','projects')}
+ <div class="showcase">
+  <div id="projectRail" class="projectRail">${featuredIds.map(id=>tile(byId[id],true)).join('')}</div>
+  <div class="slideNav">
+   ${arrow(-1,t('上一组项目','Previous projects'),'back')}
+   <div class="slidePages"></div>
+   ${arrow(1,t('下一组项目','Next projects'),'next')}
+   <span class="slideStatus" aria-live="polite" aria-atomic="true"></span>
+  </div>
+ </div></section>`
+}
+let firstProject=0,showcaseSize
+function setupShowcase(){
+ const rail=$('#projectRail'),box=rail.parentElement,pages=box.querySelector('.slidePages')
+ const cards=[...rail.children],status=box.querySelector('.slideStatus')
+ let perPage=0,current=-1,drag=null,settle
+ const stride=()=>cards[perPage].getBoundingClientRect().left-cards[0].getBoundingClientRect().left||rail.clientWidth||1
+ const range=i=>{
+  const first=i*perPage+1,last=Math.min(first+perPage-1,cards.length)
+  const span=first===last?first:first+'–'+last
+  return t(`第 ${span} 个项目，共 ${cards.length} 个`,`Projects ${span} of ${cards.length}`)
+ }
+ function select(i){
+  if(i===current)return
+  current=i
+  firstProject=i*perPage
+  Array.from(pages.children).forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))
+  status.textContent=range(i)
+ }
+ function move(i,animate=true){
+  clearTimeout(settle)
+  const count=pages.children.length
+  i=(i+count)%count
+  const smooth=animate&&Math.abs(current-i)===1&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+  rail.scrollTo({left:i*stride(),behavior:smooth?'smooth':'instant'})
+  select(i)
+ }
+ function resize(){
+  const size=Number(getComputedStyle(rail).getPropertyValue('--columns'))||1
+  const restoreDot=pages.contains(document.activeElement)
+  const focused=cards.findIndex(c=>c.contains(document.activeElement))
+  if(size!==perPage){
+   perPage=size
+   current=-1
+   cards.forEach((card,j)=>card.toggleAttribute('data-start',j%size===0))
+   pages.innerHTML=Array.from({length:Math.ceil(cards.length/size)},(_,j)=>
+    `<button type="button" data-page="${j}" aria-controls="projectRail" aria-label="${range(j)}"></button>`).join('')
+  }
+  move(Math.floor((focused<0?firstProject:focused)/size),false)
+  if(restoreDot)pages.children[current].focus({preventScroll:true})
+ }
+ resize()
+ showcaseSize=new ResizeObserver(resize)
+ showcaseSize.observe(rail)
+ box.querySelector('.slideNav').onclick=e=>{
+  const b=e.target.closest('button')
+  if(b)move(b.hasAttribute('data-step')?current+Number(b.dataset.step):Number(b.dataset.page))
+ }
+ // Announce only settled swipes, never the intermediate frames of a smooth scroll.
+ function syncPosition(){
+  if(!drag&&rail.isConnected)select(Math.max(0,Math.min(pages.children.length-1,Math.round(rail.scrollLeft/stride()))))
+ }
+ rail.addEventListener('scroll',()=>{
+  clearTimeout(settle)
+  settle=setTimeout(syncPosition,100)
+ },{passive:true})
+ box.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+  const step={ArrowLeft:-1,ArrowRight:1}[e.key]
+  if(!step)return
+  e.preventDefault()
+  move(current+step)
+  if(rail.contains(e.target))cards[firstProject].querySelector('a').focus({preventScroll:true})
+  else if(pages.contains(e.target))pages.children[current].focus({preventScroll:true})
+ }
+ // Touch and trackpads use native scrolling. Only capture the mouse after a horizontal drag.
+ rail.ondragstart=e=>e.preventDefault()
+ rail.onpointerdown=e=>{
+  if(e.pointerType==='mouse'&&e.button===0&&!e.ctrlKey&&!e.metaKey)drag={x:e.clientX,y:e.clientY,start:rail.scrollLeft,page:current}
+ }
+ rail.onpointermove=e=>{
+  if(!drag||e.pointerType!=='mouse')return
+  if(!(e.buttons&1)){release(e);return}
+  const dx=e.clientX-drag.x
+  if(!rail.hasPointerCapture(e.pointerId)){
+   if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(e.clientY-drag.y))return
+   rail.setPointerCapture(e.pointerId)
+   rail.classList.add('sliding')
+  }
+  rail.scrollLeft=drag.start-dx
+ }
+ function release(e){
+  if(!drag)return
+  const {x,page}=drag
+  drag=null
+  if(!rail.classList.contains('sliding'))return
+  rail.classList.remove('sliding')
+  const dx=x-e.clientX
+  const delta=e.type==='pointerup'&&Math.abs(dx)>Math.min(65,rail.clientWidth*.15)?Math.sign(dx):0
+  move(Math.max(0,Math.min(page+delta,pages.children.length-1)))
+ }
+ rail.onpointerup=rail.onpointercancel=rail.onlostpointercapture=release
+ rail.onpointerleave=e=>{if(!rail.hasPointerCapture(e.pointerId))release(e)}
+}
+function home(){return hero()+selectedProjects()+`
  <section class="wrap history" id="history">${sectionHead('history','TIMELINE')}${tools('home')}<div id="results"></div></section>`}
 function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1><p>${txt(copy)}</p></div>`}
 function listPage(k){
@@ -250,6 +398,8 @@ function theme(){
  $('meta[name="theme-color"]').content=dark?'#070e1a':'#ffffff'
 }
 function render(reset=false){
+ showcaseSize?.disconnect()
+ if(reset)firstProject=0
  const route=location.hash.slice(1)||direct||'home'
  let [page,id]=route.split('/')
  if(articles.some(e=>e.id===page)){id=page;page='articles'}
@@ -271,6 +421,7 @@ function render(reset=false){
  $('#toplink').innerHTML=t('回到顶部','Back to top')+icon('up',15)
  theme();menu(false)
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
+ if(!item&&k==='home')setupShowcase()
  if(!item)result()
  if(item?.id==='g1')plot(0)
 }
