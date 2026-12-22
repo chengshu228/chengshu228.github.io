@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/articles/agent-loop/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9a4829bdaf">
+<link rel="stylesheet" href="style.css?v=b07d93508a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -27,6 +27,7 @@
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
 <main id="main" tabindex="-1"><article class="wrap page waveGuide agentGuide"><span class="kicker">Agent</span><h1>Agent 如何做决策？从视觉模型评测到机器人抓取</h1>
+<span class="entryKeywords"><small>关键词</small><span>智能体决策</span><span>工具调用</span><span>视觉模型评测</span><span>机器人抓取</span></span>
 <div class="articleBody"><div class="guideHead"><p>同一批图片，旧模型的召回率是 90%，新模型只有 82%。如果让你决定能否上线，第一步会去翻看那 18 个漏检目标，还是先核对两次评测的配置？</p><p>这里的 Agent（智能体）是一个围绕目标选择行动、读取结果并调整下一步的系统。大语言模型提出下一步要做的事，程序负责校验并执行。一次工具调用返回的新证据，可能改变整个排查顺序。</p>
  <p class="waveNote">下文使用构造的检测数据和假想的抓取场景，演示如何验证一个判断。</p></div>
  <h3><span>01</span>从架构图读懂一次决策</h3>
@@ -125,5 +126,5 @@ if __name__ == &quot;__main__&quot;:
  <div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/microsoft/agent-framework">MAF · GitHub 源码</a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/overview/">微软 · 框架概览</a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/get-started/your-first-agent">微软 · 第一个 Agent</a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/get-started/add-tools">微软 · 添加工具</a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/agents/tools/">微软 · 工具与审批</a><a target="_blank" rel="noopener noreferrer" href="https://lilianweng.github.io/posts/2023-06-23-agent/">Lilian Weng · LLM Powered Autonomous Agents</a></div></div></article></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=3caec60b7f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9f73f64c2b"></script>
+<script src="entries.js?v=1844f83c1e"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=b6a0a8f3e7"></script>
 </body></html>
