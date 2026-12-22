@@ -983,3 +983,15 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .studyEvidence .pathway strong{flex:auto;text-align:center}
  .studyEvidence summary{min-height:42px}
 }
+
+/* Share the experience layout while keeping project ownership and role together. */
+.projectRole{color:var(--brand);font-size:15px;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
+.timelineInfo .projectByline,.detailIntro .projectByline{margin-top:8px}
+.projectByline .projectRole{font-size:16px}
+.dateRail .projectRole,.tile .projectRole{font-size:13.5px}
+.tile .careerSkills{gap:5px;margin:7px 0 10px}
+.tile .careerSkills>span{font-size:12px;padding:2px 7px}
+@media(max-width:760px){
+ .projectByline .projectRole{font-size:14.5px}
+ .timelineInfo .projectByline{gap:4px 8px}
+}
