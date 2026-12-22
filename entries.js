@@ -22,8 +22,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "我在上海负责两类任务。面向客房巡检，我独立搭建 RoboTwin 评测环境，对比 13 个 VLA 和 WAM 模型的任务表现及 GPU 需求，在 MuJoCo 中接入控制器与 π0.5 策略。",
-     "For room inspection, I set up the RoboTwin benchmark, compared task performance and GPU requirements across 13 VLA and WAM models, and integrated a controller and the π0.5 policy in MuJoCo."
+     "我在上海负责两类任务。面向客房巡检，我独立搭建 RoboTwin 评测环境，对比 19 个 VLA 和 WAM 模型的任务表现及 GPU 需求，在 MuJoCo 中接入控制器与 π0.5 策略。",
+     "For room inspection, I set up the RoboTwin benchmark, compared task performance and GPU requirements across 19 VLA and WAM models, and integrated a controller and the π0.5 policy in MuJoCo."
     ],
     [
      "面向大厅迎宾，我负责相机标定、人物属性和表情识别，逐项核对视觉测试台、ROS 2 消息与下游接收端的数据。",
@@ -42,7 +42,7 @@ const portfolio = {
    ],
    "metrics": [
     [
-     "13",
+     "19",
      "实测模型",
      "Models tested"
     ],
@@ -647,8 +647,8 @@ const portfolio = {
     "Room inspection · Policy selection & GPU sizing"
    ],
    "desc": [
-    "搭建覆盖 50 项操作任务的评测环境，实测 13 个 VLA 和 WAM 模型，比较任务表现与 GPU 需求。",
-    "I built a 50-task benchmark and tested 13 VLA and WAM models to compare task performance and GPU requirements."
+    "搭建覆盖 50 项操作任务的评测环境，实测 19 个 VLA 和 WAM 模型，比较任务表现与 GPU 需求。",
+    "I built a 50-task benchmark and tested 19 VLA and WAM models to compare task performance and GPU requirements."
    ],
    "body": [
     [
@@ -667,7 +667,7 @@ const portfolio = {
    ],
    "metrics": [
     [
-     "13",
+     "19",
      "实测候选模型",
      "Models tested"
     ],

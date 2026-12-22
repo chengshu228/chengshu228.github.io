@@ -28,7 +28,8 @@ nav a[aria-current]:after{content:'';height:3px;background:#458dff;position:abso
 .intro small{font-size:.68em;font-weight:550;letter-spacing:-.045em;color:#c2d2ea}
 .intro h2{font-size:clamp(19px,1.56vw,24px);font-weight:570;letter-spacing:.025em;gap:.52em;margin-top:16px}
 .intro h2 i{height:1em;background:#557094}
-.intro p{font-size:clamp(16px,1.16vw,18px);color:#b1c3db;max-width:55%;line-height:1.75;margin-top:12px;letter-spacing:.005em}
+.intro p{font-size:clamp(16px,1.16vw,18px);color:#c0d0e5;text-shadow:0 1px 5px #030815;max-width:55%;line-height:1.75;margin-top:12px;letter-spacing:.005em}
+.intro p strong{color:#e3efff;font-weight:650}
 html[lang=en] .intro h1{font-size:clamp(54px,4.9vw,73px);letter-spacing:-.046em}
 html[lang=en] .intro h1 small{font-size:.58em;letter-spacing:.02em}
 html[lang=en] .intro h2{letter-spacing:-.025em}
