@@ -5225,4 +5225,71 @@ const portfolio = {
    "sub": [
     "Linux 实践",
     "Linux notes"
-[Truncated]
+   ],
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "tags": [
+    "SSH",
+    "Ubuntu",
+    "Linux",
+    "OpenSSH",
+    "主机指纹",
+    "公钥",
+    "密钥",
+    "端口",
+    "超时",
+    "权限",
+    "fingerprint",
+    "host key",
+    "public key",
+    "Permission denied",
+    "Connection timed out",
+    "Connection refused"
+   ],
+   "body": [
+    [
+     "电脑能 ping 通 Ubuntu，SSH 却连不上。连接超时、主机指纹变化和账号被拒绝，分别该到哪里排查？",
+     "Your Ubuntu machine answers ping but SSH fails. Where do you look when the connection times out, the host key changes or the account is rejected?"
+    ],
+    [
+     "客户端先连接 SSH 监听端口，再核对服务器主机密钥，最后由服务器验证远端账号的登录凭据。",
+     "The client connects to a listening TCP port and verifies the server host key. The server then checks the credentials for the remote account."
+    ],
+    [
+     "在 Ubuntu 上确认账号、地址、监听端口及主机指纹。在客户端连接，核对指纹后认证，用 hostname 和 whoami 验证会话，最后输入 exit。",
+     "Check the Ubuntu account, address, port and fingerprint. Connect from the client, verify the fingerprint, authenticate and run hostname and whoami. End the session with exit."
+    ],
+    [
+     "本机隔离测试覆盖 3 种情形。主机指纹匹配且密钥已授权时登录成功，指纹不符和密钥未授权时均被拒绝。",
+     "Three isolated loopback checks covered a successful login, a rejected host key mismatch and a rejected unauthorized user key."
+    ],
+    [
+     "超时先查路由与访问规则，拒绝连接先查监听端口，认证失败先查远端用户名和授权方式。遇到指纹变化时暂停登录并独立核实。",
+     "Check routes and network policy for timeouts, listeners for refused connections, and the remote account for authentication failures. Independently verify any host key change."
+    ]
+   ],
+   "links": [],
+   "metrics": [],
+   "from": "2026-12",
+   "group": "articles",
+   "image": 9,
+   "area": "practice"
+  }
+ ]
+};
+const g1Chapters = [[2.0, "连续转", "Spins"], [6.7, "街舞滑步", "Hip-hop glide"], [13.06, "侧滑步", "Side glide"], [22.42, "复古摇摆步", "Retro swing"], [27.46, "上下律动步", "Bounce step"], [33.26, "雨幕转身", "Rainfall turn"]];
+// Paired 41.2 s simulations. Errors use completed runs, event counts use all runs.
+const g1Trials = [
+ {"name":["全部工况","All conditions"],"total":1152,"before":{"n":1147,"xy":8.84,"mae":7.3,"tail_speed":1.3,"actual":429,"ankle":412,"wrist":92,"contact":25,"speed":152,"torque":1042},"after":{"n":1152,"xy":8.53,"mae":7.2,"tail_speed":0.93,"actual":163,"ankle":143,"wrist":25,"contact":30,"speed":17,"torque":835}},
+ {"name":["基础工况","Baseline conditions"],"total":128,"before":{"n":128,"xy":9.13,"mae":7.35,"tail_speed":1.1,"actual":28,"ankle":28,"wrist":5,"contact":3,"speed":0,"torque":78},"after":{"n":128,"xy":9.28,"mae":7.26,"tail_speed":0.98,"actual":0,"ankle":0,"wrist":4,"contact":4,"speed":0,"torque":71}},
+ {"name":["电机响应","Motor response"],"total":128,"before":{"n":128,"xy":8.66,"mae":7.29,"tail_speed":1.1,"actual":20,"ankle":20,"wrist":2,"contact":0,"speed":1,"torque":110},"after":{"n":128,"xy":8.28,"mae":7.18,"tail_speed":0.94,"actual":3,"ankle":3,"wrist":3,"contact":5,"speed":0,"torque":69}},
+ {"name":["双向通信延迟","Two-way communication delay"],"total":128,"before":{"n":128,"xy":8.51,"mae":7.27,"tail_speed":1.09,"actual":17,"ankle":17,"wrist":2,"contact":0,"speed":6,"torque":124},"after":{"n":128,"xy":8.11,"mae":7.16,"tail_speed":0.92,"actual":7,"ankle":7,"wrist":4,"contact":5,"speed":0,"torque":70}},
+ {"name":["动力学变化","Dynamics variation"],"total":128,"before":{"n":128,"xy":9.15,"mae":7.37,"tail_speed":1.18,"actual":44,"ankle":38,"wrist":34,"contact":7,"speed":3,"torque":108},"after":{"n":128,"xy":9.45,"mae":7.29,"tail_speed":0.97,"actual":10,"ankle":3,"wrist":6,"contact":4,"speed":0,"torque":103}},
+ {"name":["轻度组合扰动","Mild combined disturbances"],"total":128,"before":{"n":128,"xy":8.63,"mae":7.31,"tail_speed":1.1,"actual":43,"ankle":37,"wrist":19,"contact":4,"speed":8,"torque":115},"after":{"n":128,"xy":8.41,"mae":7.2,"tail_speed":0.94,"actual":17,"ankle":13,"wrist":6,"contact":3,"speed":0,"torque":101}},
+ {"name":["电机与通信延迟","Motor and communication delays"],"total":128,"before":{"n":128,"xy":8.46,"mae":7.24,"tail_speed":1.12,"actual":37,"ankle":37,"wrist":1,"contact":1,"speed":25,"torque":128},"after":{"n":128,"xy":7.84,"mae":7.13,"tail_speed":0.85,"actual":22,"ankle":22,"wrist":0,"contact":2,"speed":0,"torque":75}},
+ {"name":["固定延迟与动力学变化","Fixed delays and dynamics variation"],"total":128,"before":{"n":128,"xy":8.58,"mae":7.27,"tail_speed":1.18,"actual":55,"ankle":52,"wrist":4,"contact":1,"speed":18,"torque":126},"after":{"n":128,"xy":8.03,"mae":7.15,"tail_speed":0.87,"actual":20,"ankle":17,"wrist":2,"contact":0,"speed":2,"torque":107}},
+ {"name":["通信抖动与动力学变化","Jitter and dynamics variation"],"total":128,"before":{"n":128,"xy":8.65,"mae":7.27,"tail_speed":1.15,"actual":58,"ankle":56,"wrist":7,"contact":3,"speed":24,"torque":126},"after":{"n":128,"xy":8.03,"mae":7.16,"tail_speed":0.88,"actual":22,"ankle":18,"wrist":0,"contact":5,"speed":1,"torque":112}},
+ {"name":["高延迟、抖动与动力学变化","High latency, jitter and dynamics variation"],"total":128,"before":{"n":123,"xy":9.81,"mae":7.32,"tail_speed":2.69,"actual":127,"ankle":127,"wrist":18,"contact":6,"speed":67,"torque":127},"after":{"n":128,"xy":9.38,"mae":7.22,"tail_speed":1.02,"actual":62,"ankle":60,"wrist":0,"contact":2,"speed":14,"torque":127}}
+];
