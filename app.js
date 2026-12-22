@@ -48,7 +48,7 @@ const projectHost={
  g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
  pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
  thesis:'phd',
- spectra:'fudan',fault:'phd',nlp:'personal'
+ spectra:'fudan',fault:'phd',nlp:'phd'
 }
 const hostLabels={
  zhonglu:['中露科技','Zhonglu'],hkust:['香港科技大学','HKUST'],
@@ -169,7 +169,7 @@ function hero(){return `<section class="hero">
  <summary>${t('更多研究经历','More research experience')}</summary>
  <p>${t('在香港科技大学，我主导香港创新及科技基金（ITF）资助的智能管网项目的算法研究，对接政府部门和合作企业。我用水力仿真数据预训练模型，再用少量现场数据微调。高层住宅现场测试中，泄漏检测 <span class="introMetric">F1 达到 0.94</span>。','At HKUST, I led algorithm research on a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF) and worked with government and industry partners. I pretrained a leak detector on hydraulic simulations and fine-tuned it on a small set of field observations. It achieved an <span class="introMetric">F1 score of 0.94</span> in a high-rise residential building.')}</p>
  <p>${t('在南方科技大学，我微调 FinBERT，识别招聘文本中的环境与社会信息。在香港理工大学，我研究房地产新闻主题与股价波动的关系。在复旦大学做博士后期间，我按中性粒细胞密度对病理图像块进行分级，也研究了如何从质谱推断分子结构。','At Southern University of Science and Technology, I fine-tuned FinBERT to identify environmental and social information in job postings. At The Hong Kong Polytechnic University, I studied how real estate news topics related to stock price movements. As a postdoctoral researcher at Fudan University, I graded pathology image patches by neutrophil density and studied how to infer molecular structures from mass spectra.')}</p>
- <p>${t('在中国科学院大学读博期间，我研究太阳黑子、泉流量和地震序列，也用卷积网络识别二维渗流的临界状态。从博士阶段至今，我积累了 8 年以上机器学习研究与工程实践经验。','During my PhD at the University of Chinese Academy of Sciences, I studied sunspot, spring discharge and earthquake records and used convolutional networks to identify phase transitions in two-dimensional percolation. Including my doctoral work, I have over eight years of experience in machine learning research and engineering.')}</p>
+ <p>${t('在中国科学院大学读博期间，我研究太阳黑子、泉流量和地震序列，也用卷积网络识别二维渗流的临界状态。我还用自然语言处理方法分析了中文公众评论中的话题和情感。从博士阶段至今，我积累了 8 年以上机器学习研究与工程实践经验。','During my PhD at the University of Chinese Academy of Sciences, I studied sunspot, spring discharge and earthquake records and used convolutional networks to identify phase transitions in two-dimensional percolation. I also used natural language processing to study topics and sentiment in Chinese public comments. Including my doctoral work, I have over eight years of experience in machine learning research and engineering.')}</p>
  </details>
  ${motto}
  <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 舞蹈试验','G1 dance trial')}<span>${t('41 秒','41s')}</span></button></div>
@@ -486,7 +486,7 @@ function studyStart(target){
  return row?.getAttribute('aria-labelledby')===target?.id?row:target?.previousElementSibling
 }
 function researchPosition(){
- const anchor=location.hash.match(/^#papers\/at\/(thesis|fault|lattice|spectra)$/)?.[1]
+ const anchor=location.hash.match(/^#papers\/at\/(thesis|fault|nlp|lattice|spectra)$/)?.[1]
  const heading=anchor&&'#study-'+anchor
  const row=heading&&$(heading)?.closest('.studyRow')?.getBoundingClientRect()
  if(row&&row.top<innerHeight&&row.bottom>0){
@@ -1266,7 +1266,7 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi','spectra'],phd:['thesis','fault','lattice','sun','karst','sichuan']
+ g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi','spectra'],phd:['thesis','fault','nlp','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
@@ -1377,7 +1377,8 @@ function about(){
  <p>${t('在复旦大学做博士后期间，我也研究了如何','At Fudan, I also studied how to ')}<a href="${href(byId.spectra)}"><u>${t('从质谱推断分子结构','infer molecular structures from mass spectra')}</u></a>${t('。我用 Seq2Seq 和 Transformer 读取谱峰序列，生成表示候选分子结构的 SMILES 字符串。','. I used Seq2Seq and Transformer models to generate candidate SMILES strings from sequences of spectral peaks.')}</p>
  <h3><span class="meta">${span(byId.phd)} · ${t('博士研究','Doctoral research')}</span><a class="more" href="${href(byId.thesis)}">${t('中国科学院大学 · 自然时间序列建模','University of Chinese Academy of Sciences · Modeling natural time series')}${icon('next',17)}</a></h3>
  <p>${t('读博期间，我研究不同预测任务需要多长的观测记录。我用卷积网络和 LSTM 重建太阳黑子的时空分布，分析降水与泉流量之间的滞后关系，并用历史地震目录做回溯检验。','During my PhD, I studied how much observation history different forecasting tasks require. I used convolutional networks and LSTMs to reconstruct sunspot patterns over time, analyzed the lag between rainfall and spring discharge, and ran retrospective tests on historical earthquake catalogs.')}</p>
- <p>${t('在','In a study of ')}<a href="${href(byId.lattice)}"><u>${t('二维渗流研究','two-dimensional percolation')}</u></a>${t('中，我参与构建蒙特卡洛模拟数据集，设计并比较了 4 种卷积网络，用格点图识别从局部连通到整体贯通的临界区间。',', I helped build a dataset using Monte Carlo simulations. I designed and compared four convolutional networks to identify when a connected cluster first spans the lattice.')}</p></section>
+ <p>${t('在','In a study of ')}<a href="${href(byId.lattice)}"><u>${t('二维渗流研究','two-dimensional percolation')}</u></a>${t('中，我参与构建蒙特卡洛模拟数据集，设计并比较了 4 种卷积网络，用格点图识别从局部连通到整体贯通的临界区间。',', I helped build a dataset using Monte Carlo simulations. I designed and compared four convolutional networks to identify when a connected cluster first spans the lattice.')}</p>
+ <p>${t('读博期间，我还用','During my PhD, I also used ')}<a href="${href(byId.nlp)}"><u>${t('自然语言处理方法分析公众评论','natural language processing to analyze public comments')}</u></a>${t('。我用 LDA 提取讨论主题，再用 SnowNLP 比较不同类别评论的情感分布。','. I used LDA to identify topics and SnowNLP to compare sentiment distributions across categories.')}</p></section>
  <section class="bioTopic"><h2><span class="bioNumber">05</span> ${t('我的研究方向','Research interests')}</h2>
  <p>${t('我希望探索如何让机器人从视觉、语言和物理交互中学习，理解环境的动态变化，预测不同动作可能产生的结果，并将这些能力转化为可靠的决策与运动行为。','I study how robots can learn from vision, language and physical interaction to understand changing environments, predict the consequences of different actions and use those predictions to make reliable decisions and move effectively.')}</p>
  <p>${t('长期关注具身智能模型的泛化能力、世界模型驱动的机器人学习、视觉与运动控制的协同，以及从仿真环境向真实世界的迁移。','My long-term interests include generalization in embodied AI, robot learning with world models, coordination between vision and motion control, and transfer from simulation to the real world.')}</p>
