@@ -52,12 +52,13 @@ while True:
 function renderWaveGuide(){
  const code=sample=>`<pre><code>${sample.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</code></pre>`;
  const fold=(name,content)=>`<details><summary>${name}</summary>${content}</details>`;
- const section=(n,zh,eng)=>`<h3><span>${String(n).padStart(2,'0')}</span>${t(zh,eng)}</h3>`;
+ const section=guideHeading;
  const path=(heading,detail)=>`<div><strong>${heading}</strong><span>${detail}</span></div>`;
  const docs=(url,name)=>`<a ${ln} href="${url}">${name}${icon('arrow',14)}</a>`;
  return `<div class="guideHead">
   <p>${t('服务器发出一次任务，宇树 G1 抬起右臂，连续挥手 50 次，最后放下。现场电脑退出后，谁来维持动作？如果网络中断，谁来决定停止？','A server sends one request. A Unitree G1 raises its arm, waves 50 times and lowers it once. What keeps the motion running when the setup laptop disconnects? Who stops it if the link fails?')}</p>
  </div>
+ <h3>${t('实现原理 · 服务器发任务，板端控关节','How it works · remote tasks, local control')}</h3>
  <figure class="waveMap">
   ${path(t('GPU 服务器','GPU server'),t('下发任务 · 维持心跳','Tasks and heartbeats'))}
   <div class="wavePath"><span>${t('任务','Task')} <i aria-hidden="true">→</i></span><b>DDS Router × 2</b><span><i aria-hidden="true">←</i> ${t('状态与回执','State and replies')}</span></div>
@@ -66,14 +67,19 @@ function renderWaveGuide(){
  <p>${t('我把任务调度放在服务器，把每一步关节控制留在机器人上。两端通过受限的 SSH 通道连接 DDS Router。服务器可以跨网段，现场电脑只负责首次配置和排障。本例用预设轨迹生成挥手动作，不需要 GPU 推理。','The server schedules the task. The onboard computer controls each step. Two DDS Routers communicate through a restricted SSH channel across subnets. The laptop is only needed for setup and diagnostics. A predefined trajectory drives this wave, so it needs no GPU inference.')}</p>
  <aside><strong>${t('开始之前','Before you begin')}</strong>${t('确认你的 G1 版本、固件和 SDK 支持上肢二次开发。本文提供状态读取与转发示例，并说明自研动作服务的设计。真机部分需要经过验证的本地执行器。现场须有人手持遥控器、熟悉急停并全程监护。','Check that your G1 variant, firmware and SDK support developing arm motions. The examples read and relay state. The motion sections describe a custom service and require a validated local controller. A trained operator must stay with the robot, ready to use the remote emergency stop.')}</aside>
 
- ${section(1,'先弄清楚哪台设备能主动连接','Check which device can initiate a connection')}
+ ${section(1,'操作步骤 · 确认连接方向','Steps · check which host can initiate a connection')}
  <p>${t('把 G1 的开发网口接到路由器的 LAN 口或授权交换机。保留服务器现有的机房网络。先在机器人所在网段用现场电脑登录板载机，和设备资料、主机指纹交叉核对。电脑的地址、路由器的网关、机器人控制器和板载开发机可能是四个不同的地址。','Connect the development Ethernet port to a LAN port or an authorized switch. Keep the server on its existing network. Use a local laptop to identify the onboard computer and verify its SSH host fingerprint. The laptop, gateway, robot controller and onboard computer can have four different addresses.')}</p>
  <p>${t('先把示例中的大写变量设为自己的值。在板载机执行以下检查，确认实际出站网卡、源地址和到服务器的路由。首次登录可参考','Set the uppercase variables to your own values. Run these checks on the onboard computer to identify the outgoing interface, source address and route. For first-time access, see')} <a href="${href(byId.ssh)}">${label('ssh')}</a>${t('。','.')}</p>
+ ${guideChecks([
+  [t('连接端点','Endpoints'),t('<code>SERVER_IP</code> 是服务器的可达地址。<code>SERVER_USER</code> 用于获准的登录检查，<code>TUNNEL_USER</code> 仅用于受限转发。','Use a reachable server address for <code>SERVER_IP</code>. Use <code>SERVER_USER</code> for an authorized login check and <code>TUNNEL_USER</code> only for restricted forwarding.')],
+  [t('接口与域号','Interfaces and domains'),t('在各自机器上填写 <code>ROBOT_IFACE</code> 和 <code>SERVER_IFACE</code>。<code>ROBOT_DOMAIN</code> 对应原生状态源，<code>RELAY_DOMAIN</code> 对应板端中转，<code>APP_DOMAIN</code> 对应服务器订阅者。','Set <code>ROBOT_IFACE</code> and <code>SERVER_IFACE</code> on their respective hosts. Match <code>ROBOT_DOMAIN</code> to the native state source, <code>RELAY_DOMAIN</code> to the onboard relay and <code>APP_DOMAIN</code> to the server subscriber.')],
+  [t('验收标准','Pass condition'),t('预先通过可信渠道核验并保存服务器主机指纹。下面最后一条命令应无输出且退出码为 0。它只检查普通账号的 SSH 会话，不能验证 DDS。','Verify and save the host key through a trusted channel first. The final command below should produce no output and exit with code 0. It verifies only a regular SSH session. Check DDS separately.')]
+ ])}
  ${code(`ip -br addr
 ip route
 ip route get "$SERVER_IP"
 ping -c 4 "$SERVER_IP"
-ssh "$SERVER_USER@$SERVER_IP" hostname`)}
+ssh -o StrictHostKeyChecking=yes "$SERVER_USER@$SERVER_IP" true`)}
  <p>${t('这次调试中，靠近机器人的电脑能访问服务器，服务器却无法主动访问现场网段。我又在板载机上独立验证了到服务器的 SSH 连接，才决定由板载机发起连接。单向 ping 失败可能来自路由、地址转换或防火墙策略。不要据此直接关闭防火墙，或改动用于远程登录的默认路由。','The laptop could reach the server, but the server could not initiate connections to the local subnet. I separately verified SSH from the onboard computer and made that side initiate the link. A failed ping can reflect routing, NAT or filtering. Preserve the firewall and the default route used for remote access.')}</p>
 
  ${section(2,'只读验证机器人状态','Read state before enabling motion')}
@@ -155,10 +161,16 @@ on each local tick:
     report_progress()`)}
  <p>${t('公式只给出插值比例。每个关节的目标范围、方向、速度和限幅都要结合具体硬件验证。预演检查计划轨迹，真机用传感器反馈独立计数。','These formulas give interpolation factors only. Validate joint ranges, direction, velocity and limits for the hardware. Preview checks the plan. Hardware counts sweeps independently from sensor feedback.')}</p>`)}
  <p>${t('在仿真中先检查关节限位、速度、身体与手臂的间距及过渡是否平滑。现场确认常规运控稳定站立、手臂自然下垂、活动范围无人、线缆有余量、无其他控制器，再由监护人许可两次短测。核对真实关节反馈和收手姿态后，重新评估温升与现场条件，才考虑长测。','Check joint limits, speed, clearance and transitions in simulation. For hardware, confirm stable standing in the supported normal mode, relaxed arms, clear space, slack cables and no competing controller. With an operator present, authorize a two-wave test. Check measured motion and the resting pose, then reassess temperature and surroundings before any longer run.')}</p>
- <p>${t('第一次长测中，右肩到达本项目设置的 60 °C 保护线，程序中止。我保留了保护线，让上臂靠近身体、减少肩部负担，再做短测。调整后的一轮记录到 50 次完整往返，最高温度 53 °C，最终收手。温度与时长仅描述这套设备和轨迹，不是其他机器的安全设定。','The first long run stopped at the project’s conservative 60 °C shoulder limit. I kept the limit, brought the upper arm closer to the body and repeated the short test. A subsequent run recorded 50 complete sweeps, a 53 °C peak and a confirmed return. The temperatures and durations describe this setup only.')}</p>
+ <p>${t('若出现温度保护，先停止并查明负载原因。这个案例保留原有保护线，让上臂更靠近身体，减轻肩部负担后重新短测。下一节中的温度只适用于当时的设备和轨迹。','After a thermal stop, investigate the load before proceeding. Here I kept the limit unchanged, brought the upper arm closer to the body and repeated the short test. The temperatures below describe this setup and trajectory only.')}</p>
  <aside class="caution"><strong>${t('远程停止不能替代现场急停','Keep a local emergency stop available')}</strong>${t('本例由服务器后台服务维持心跳。关电脑、退出 SSH 或关闭日志窗口都不会自动停止任务。危险时由现场人员立即按厂商规程接管。受保护中止时不能保证手臂平滑回落。','A server-side background service maintains the heartbeat. Closing a laptop, SSH session or log viewer will not stop it. In an emergency the on-site operator must take over immediately using the manufacturer’s procedure. An abort cannot guarantee a smooth return.')}</aside>
 
- ${section(6,'测量从发令到右肘开始运动的时间','Measure the onset of elbow motion')}
+ ${section(6,'实验结果 · 连续挥手与起动延迟','Results · sustained motion and onset time')}
+ ${guideChecks([
+  [t('连续性长测','Endurance run'),t('只抬臂一次，完成 50 次往返后收手。按轨迹参数计算，计划时长为 3.5 + 50 × 1.6 + 3.5 = 87 秒。这是计划值，未计入待机和准备时间。','One lift, 50 completed sweeps and one return. The planned trajectory lasts 3.5 + 50 × 1.6 + 3.5 = 87 seconds. This calculated duration excludes standby and setup.')],
+  [t('温度保护','Thermal protection'),t('首次长测触发 60 °C 保护。调整上臂姿态后，完成长测的那一轮峰值为 53 °C。两轮动作和持续时间不同，不能将差值当作固定降温幅度。','The first attempt stopped at 60 °C. The completed run with the revised arm pose peaked at 53 °C. The runs differed in motion and duration, so the difference is not a controlled cooling estimate.')],
+  [t('响应短测','Latency trials'),t('另做三轮短测，每轮挥手两次。每轮只记录一个起动时刻，样本量为 3。','Three separate trials used two waves each. Each trial contributed one onset time, giving three measurements.')]
+ ])}
+ <h4>${t('如何从关节反馈判定起动','Detecting onset from joint feedback')}</h4>
  <p>${t('服务器收到“已接收”时，手臂可能还没动。我在同一台服务器上用单调时钟记录两个时刻，避免比较两台机器的系统时间。','An acknowledgement may arrive before the arm moves. I measured both events with the same monotonic clock on the server to avoid comparing clocks across hosts.')}</p>
  <ol>
   <li>${t('取发令前约半秒的右肘角度中位数作为基线。首次向 DDS 写入任务前，记录 t₀。','Use the median right elbow angle over roughly half a second before sending. Record t₀ immediately before the first DDS request write.')}</li>
@@ -173,11 +185,15 @@ on each local tick:
  </figure>
  <p>${t('三轮平均约 <strong>0.557 秒</strong>，最慢一轮约 0.576 秒。完整抬手轨迹仍为 3.5 秒。单帧采样间隔约 50 毫秒，这三次观测不足以保证所有网络条件下都能在一秒内起动。','Mean onset was <strong>0.557 s</strong> and the slowest observed trial was about 0.576 s. The full lift still took 3.5 s. Samples were roughly 50 ms apart. Three observations cannot guarantee subsecond onset under all network conditions.')}</p>
 
- ${section(7,'按症状定位问题','Troubleshoot by symptom')}
+ ${section(7,'常见问题 · 按症状定位','FAQ · troubleshoot by symptom')}
+ ${guideQuestions([
+  [t('0.557 秒是抬手完成时间吗？','Does the arm finish lifting in 0.557 seconds?'),t('这是从服务器发令到检测到右肘开始运动的平均时间。三轮为 546.8 至 575.8 毫秒，差值 29 毫秒，小于约 50 毫秒的采样间隔。完整抬臂仍按 3.5 秒规划。','It is the mean time from dispatch to detected elbow onset. The three observations ranged from 546.8 to 575.8 ms. Their 29 ms spread is smaller than one roughly 50 ms sampling period. The planned lift still takes 3.5 s.')],
+  [t('退出 SSH 能让机器人停下来吗？','Will disconnecting SSH stop the robot?'),t('操作终端退出后，后台服务可能仍在维持心跳。常规停止要核对停止回执和关节状态。紧急情况由现场人员按设备规程立即接管，不能等待网络响应。','A background service may continue its heartbeat after the operator disconnects. For normal stops, check the reply and joint state. In an emergency the on-site operator must follow the hardware procedure immediately without waiting for a network response.')]
+ ])}
  ${fold(t('SSH 正常，但服务器收不到状态','SSH works but no state arrives'),`<p>${t('先用只读脚本在源域和中转域各测一次。若两端 Router 都在运行，检查它们是否真正发现了本地发布者和订阅者。核对接口、类型全名、域号、QoS 和话题方向。禁用组播时，需要按部署配置单播发现对端。','Probe the source and relay domains separately. Even if both routers are running, check discovery of local publishers and subscribers. Verify interfaces, type names, domain IDs, QoS and routing direction. If multicast is disabled, configure explicit unicast discovery peers for the deployment.')}</p>`)}
  ${fold(t('能看见状态，却收不到预演回执','State arrives but preview has no reply'),`<p>${t('确认请求和回执各自的方向、消息类型与认证设置，核对板端是否就绪、回执编号是否属于当前任务。不要用反复发送真机任务来测试连通性。','Verify request and reply direction, message definitions and authentication. Check board readiness and match the reply ID to the request. Use previews for connectivity testing.')}</p>`)}
  ${fold(t('中途停止或动作不完整','Motion stops or a sweep is incomplete'),`<p>${t('先由现场人员确认安全。查看最早出现的故障，区分温升、控制器冲突、反馈过期、倾斜和心跳中断。保留保护阈值，修复原因后从只读检查和预演重新开始。','Have the on-site operator secure the robot first. Find the first fault and distinguish heat, conflicting controllers, stale state, tilt and heartbeat loss. Preserve the limits and restart with read-only checks and preview after fixing the cause.')}</p>`)}
- <p class="waveNote">${t('真机数字来自此前的测试记录。本文的 Python 读取和转发示例用隔离环境中的模拟帧验证。本次双路由模拟未收到端到端状态帧。上述 YAML 为局部示例，跨机部署需在目标网络逐段验收。','Hardware measurements come from earlier trials. The Python reader and relay were tested with simulated frames in isolation. The two-router simulation did not deliver end-to-end samples. The YAML is a fragment. Verify each hop on your own network.')}</p>
+ <p class="waveNote">${t('真机数字来自此前的测试记录。这次离线复核为读取和转发逻辑分别输入 7 帧模拟数据，剔除相邻重复帧后各得到 5 个不同的 tick。同域转发被拒绝。该检查没有连接真机。此前双路由模拟未收到端到端状态帧。上述 YAML 为局部示例，跨机部署需在目标网络逐段验收。','Hardware measurements come from earlier trials. In an offline check, the reader and relay logic each received seven simulated frames and produced five distinct ticks after consecutive duplicates were removed. The relay rejected identical domains. No robot was connected. A previous two-router simulation did not deliver end-to-end samples. The YAML is a fragment. Verify each hop on your own network.')}</p>
  <h3>${t('官方文档','Official references')}</h3>
  <div class="waveRefs">
  ${docs('https://github.com/unitreerobotics/unitree_sdk2_python','Unitree SDK2 Python')}

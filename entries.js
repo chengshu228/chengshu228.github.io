@@ -4021,8 +4021,8 @@ const portfolio = {
     "Two ways to update robot software"
    ],
    "desc": [
-    "以迎宾机器人为例，从开发目录中的源码联调，到设备上的整套版本切换、单模块更新与回退。",
-    "Follow a reception robot from source changes and integration tests to a full release, a single-module update and rollback."
+    "用一次重复问候定位问题，在 ROS 2 工作空间验证改动，再用临时目录演练整套发布、单模块更新和回退。",
+    "Trace a duplicate greeting, test a ROS 2 package and rehearse full releases, single-module updates and rollback in a temporary directory."
    ],
    "sub": [
     "机器人部署 · 版本管理",
@@ -4037,15 +4037,40 @@ const portfolio = {
     "Linux",
     "colcon",
     "systemd",
-    "face_tracker",
     "代码库",
     "工作空间",
     "软链接",
     "版本回滚",
     "deployment",
-    "rollback"
+    "rollback",
+    "demo_tracker",
+    "回退",
+    "依赖兼容",
+    "symlink",
+    "回放"
    ],
-   "body": [],
+   "body": [
+    [
+     "访客只停留一次，机器人却问候两遍。如何判断应该更新跟踪模块，还是连同下游程序一起发布？",
+     "A visitor stops once and hears two greetings. Does the fix belong in the tracker alone, or must its consumers change too?"
+    ],
+    [
+     "将设备的启动入口与版本目录分开。消息语义或共享依赖发生变化时，整套切换。接口兼容且模块独立时，可单独替换。",
+     "Separate the startup path from release directories. Switch the full release when message semantics or shared dependencies change. An independent, compatible module can be updated alone."
+    ],
+    [
+     "在开发工作空间构建并测试目标包，核对安装路径。保存旧版配置，在维护状态下切换版本并重启受影响的进程，最后回放相同输入。",
+     "Build and test the package, verify its installed path and preserve the old configuration. Switch versions during maintenance, restart affected services and replay identical input."
+    ],
+    [
+     "ROS 2 Jazzy 示例包通过 1 项基础测试。临时目录中的 5 次路径检查均通过，未在真机上发布。",
+     "One smoke test passed on a sample ROS 2 Jazzy package. All five temporary path checks passed. No robot was updated."
+    ],
+    [
+     "切换后仍在运行旧程序时，检查启动入口、实际进程和配置来源。重复问候则先对照目标 ID 与触发次数。",
+     "If the old program persists, check the startup path, running process and configuration. For repeated greetings, compare tracking IDs with trigger counts."
+    ]
+   ],
    "links": [],
    "metrics": [],
    "from": "2026-12",
@@ -4060,8 +4085,8 @@ const portfolio = {
     "How to make a Unitree G1 wave from a remote GPU server"
    ],
    "desc": [
-    "跨网段读取机器人状态，在板端完成 50 次连续挥手，测量从服务器发令到右肘起动的延迟。",
-    "Bridge robot telemetry across subnets, run 50 continuous waves onboard and measure the delay from request to elbow motion."
+    "让 G1 在板端连续挥手 50 次，分段验证跨网段通信，并用三轮真机记录测量右肘起动延迟。",
+    "Run 50 waves onboard a G1, verify cross-subnet communication one hop at a time and measure elbow onset in three hardware trials."
    ],
    "sub": [
     "机器人通信 · DDS Router",
@@ -4074,9 +4099,41 @@ const portfolio = {
    "tags": [
     "Unitree G1",
     "DDS Router",
-    "SSH"
+    "SSH",
+    "状态回传",
+    "低延迟",
+    "关节反馈",
+    "急停",
+    "心跳",
+    "保护",
+    "延迟",
+    "latency",
+    "telemetry",
+    "heartbeat",
+    "Cyclone DDS"
    ],
-   "body": [],
+   "body": [
+    [
+     "服务器和机器人分处两个网段。如何在现场电脑退出后，让 G1 仍能接收任务、回传状态并在本地执行动作？",
+     "The server and robot are on different subnets. How can a G1 receive tasks, report state and run motion without the setup laptop?"
+    ],
+    [
+     "服务器负责任务调度，板载机负责姿态检查、轨迹和保护。两端借助受限 SSH 通道连接 DDS Router。",
+     "The server schedules tasks. The onboard computer checks posture, follows trajectories and handles faults. A restricted SSH channel links the two DDS Routers."
+    ],
+    [
+     "依次检查路由、只读状态帧、跨网段回传和无动作预演。在现场监护下先做两次短测，确认关节反馈和温升后才评估长测。",
+     "Verify routes, read-only state, telemetry and a motion-free preview. A supervised two-wave trial must precede any decision to extend the run."
+    ],
+    [
+     "历史真机记录中，调整轨迹后完成 50 次连续往返。另做的三轮短测平均起动延迟为 0.557 秒。公开示例的双路由仿真尚未收到端到端状态帧。",
+     "A previous hardware run completed 50 sweeps after trajectory adjustment. Three separate short trials averaged 0.557 s to onset. The public two-router simulation did not deliver end-to-end samples."
+    ],
+    [
+     "收到任务回执不代表关节已起动。检查回传帧是否持续更新，并区分起动延迟、完整抬手时长和网络往返时间。",
+     "An acknowledgement does not confirm motion. Check fresh feedback and distinguish motion onset from full lift duration and network round-trip time."
+    ]
+   ],
    "links": [],
    "metrics": [],
    "from": "2026-12",
@@ -4091,8 +4148,8 @@ const portfolio = {
     "Connecting to Ubuntu over SSH"
    ],
    "desc": [
-    "从 Windows、macOS 或 Linux 连接 Ubuntu，核对主机指纹，排查超时和权限问题。",
-    "Connect from Windows, macOS or Linux, verify the host fingerprint and troubleshoot timeouts and authentication errors."
+    "从另一台电脑登录 Ubuntu，核对主机指纹，并用三组隔离测试区分网络、主机身份和账号认证问题。",
+    "Connect to Ubuntu from another computer, verify the host fingerprint and use three isolated tests to distinguish host and user authentication failures."
    ],
    "sub": [
     "Linux 实践",
@@ -4105,12 +4162,41 @@ const portfolio = {
    "tags": [
     "SSH",
     "Ubuntu",
-    "Linux"
+    "Linux",
+    "OpenSSH",
+    "主机指纹",
+    "公钥",
+    "密钥",
+    "端口",
+    "超时",
+    "权限",
+    "fingerprint",
+    "host key",
+    "public key",
+    "Permission denied",
+    "Connection timed out",
+    "Connection refused"
    ],
    "body": [
     [
-     "",
-     ""
+     "电脑能 ping 通 Ubuntu，SSH 却连不上。连接超时、主机指纹变化和账号被拒绝，分别该到哪里排查？",
+     "Your Ubuntu machine answers ping but SSH fails. Where do you look when the connection times out, the host key changes or the account is rejected?"
+    ],
+    [
+     "客户端先连接 SSH 监听端口，再核对服务器主机密钥，最后由服务器验证远端账号的登录凭据。",
+     "The client connects to a listening TCP port and verifies the server host key. The server then checks the credentials for the remote account."
+    ],
+    [
+     "在 Ubuntu 上确认账号、地址、监听端口及主机指纹。在客户端连接，核对指纹后认证，用 hostname 和 whoami 验证会话，最后输入 exit。",
+     "Check the Ubuntu account, address, port and fingerprint. Connect from the client, verify the fingerprint, authenticate and run hostname and whoami. End the session with exit."
+    ],
+    [
+     "本机隔离测试覆盖 3 种情形。主机指纹匹配且密钥已授权时登录成功，指纹不符和密钥未授权时均被拒绝。",
+     "Three isolated loopback checks covered a successful login, a rejected host key mismatch and a rejected unauthorized user key."
+    ],
+    [
+     "超时先查路由与访问规则，拒绝连接先查监听端口，认证失败先查远端用户名和授权方式。遇到指纹变化时暂停登录并独立核实。",
+     "Check routes and network policy for timeouts, listeners for refused connections, and the remote account for authentication failures. Independently verify any host key change."
     ]
    ],
    "links": [],

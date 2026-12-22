@@ -495,8 +495,6 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .about .skill:hover strong,.about .skill:focus-visible strong{color:var(--brand)}
 .about .skill strong{font-weight:600;line-height:1.45}
 .about .skill span{line-height:1.6}
-.about .additionalSkills{margin-top:22px}
-.about .additionalSkills summary{font-size:16px}
 .about .additionalSkills .skill:last-child{border-bottom:0}
 @media(min-width:731px){.about .skill{grid-template-columns:minmax(185px,30%) minmax(0,1fr) 22px}}
 @media(max-width:730px){
@@ -766,6 +764,19 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .articleBody h3{font-size:clamp(18px,3.25cqw,22px);line-height:1.45}
 .articleBody pre{max-width:100%;tab-size:4}
 .articleBody .waveRefs a{max-width:100%}
+.about .skillDirectory .skill:last-child{border-bottom:0}
+.articleBody h3.guideBackground{font-size:15px;letter-spacing:.035em;color:var(--brand);margin:24px 0 0}
+.articleBody .guideChecks{margin:16px 0 24px;border-block:1px solid var(--line)}
+.articleBody .guideChecks>div{display:grid;grid-template-columns:minmax(100px,23%) minmax(0,1fr);gap:20px;padding:14px 0;font-size:16px;line-height:1.75}
+.articleBody .guideChecks>div+div{border-top:1px solid var(--line)}
+.articleBody .guideChecks dt{font-weight:600;color:var(--ink)}
+.articleBody .guideChecks dd{margin:0;color:var(--text)}
+.articleBody :is(.guideChecks,.guideQuestion,.waveRefs,summary){overflow-wrap:anywhere}
+.articleBody .waveNote{font-size:.92rem;line-height:1.8;color:var(--quiet)}
+.articleBody .guideQuestion{margin:10px 0}
+@container (max-width:540px){
+ .articleBody .guideChecks>div{grid-template-columns:minmax(0,1fr);gap:3px;font-size:15px}
+}
 .articleBody h3:focus,#projectTitle:focus{outline:none}
 .articleEnd{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .articleEnd .more,.jobReturn{font-size:14px;min-height:44px}
