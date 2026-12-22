@@ -49,13 +49,13 @@ python3 -B -m unittest -v</code></pre>
 <dl class="guideChecks"><div><dt>Four losses</dt><dd>The randomized score falls to 50%, giving a gap of +20 percentage points.</dd></div><div><dt>Four wins</dt><dd>The randomized score rises to 90%, giving a gap of −20 percentage points.</dd></div></dl>
 <h2>Choose which policies to test next</h2>
 <p>With a budget for four more episodes, I would run Jade on the four missing randomized sort_rings trials and then inspect both tasks separately. If a checkpoint is unavailable, compare the policies on the subset of tasks that both completed and name that subset in the report.</p>
-<p>For the room inspection project, I reported complete runs, partial runs and published figures separately. Target tasks and GPU requirements guided the shortlist for arm simulation. Even with all episodes present, a ranking from this small example cannot predict performance on hardware.</p>
+<p>For the room inspection robot project, I reported complete runs, partial runs and published figures separately. Target tasks and GPU requirements guided the shortlist for arm simulation. Even with all episodes present, a ranking from this small example cannot predict performance on hardware.</p>
 <h2>Related project</h2>
-<a href="projects/robotwin/index.html">Room inspection · Bimanual policy evaluation in RoboTwin</a>
+<a href="projects/robotwin/index.html">Room inspection robot · Bimanual policy evaluation in RoboTwin</a>
 <p><a href="https://github.com/chengshu228/robotwin-eval-kit">GitHub · Compare success rates with synthetic episodes</a></p>
 </details>
 <h2>技术背景</h2>
-<p>为客房巡检机器人选双臂操作策略时，有些模型能跑完整套任务，有些只公开了少数任务的权重。看平均成功率，很容易忽略各自测过哪些任务。</p>
+<p>为查房机器人选双臂操作策略时，有些模型能跑完整套任务，有些只公开了少数任务的权重。看平均成功率，很容易忽略各自测过哪些任务。</p>
 <p>在下面的合成示例里，随机化场景下 Jade 成功 5 次，Amber 成功 7 次。为什么表上反而是 Jade 领先？</p>
 <h2>先列出每个模型该跑的回合</h2>
 <p>我在 RoboTwin 2.0 中部署并实测了 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。一次完整评测包含 50 项任务，每项在标准场景和随机化场景各跑 10 回合，共 1,000 回合。对权重不全的模型，我单列实际任务和回合数。</p>
@@ -74,12 +74,12 @@ python3 -B -m unittest -v</code></pre>
 <dl class="guideChecks"><div><dt>补跑全部失败</dt><dd>随机化成功率为 50%，场景差距为 +20 个百分点。</dd></div><div><dt>补跑全部成功</dt><dd>随机化成功率为 90%，场景差距为 −20 个百分点。</dd></div></dl>
 <h2>把评测结果用于模型选型</h2>
 <p>如果只能补跑 4 个回合，我会补齐 Jade 在随机化场景下的 sort_rings，再分任务比较。若缺少权重，就只比较双方都跑完的任务，并列出任务清单。</p>
-<p>在客房巡检项目中，我把完整实测、部分任务实测和论文报告值分开列示，结合目标任务与 GPU 需求选择进入机械臂仿真的候选策略。即使补齐回合，这个小样本的排名也不能直接预测真机表现。</p>
+<p>在查房机器人项目中，我把完整实测、部分任务实测和论文报告值分开列示，结合目标任务与 GPU 需求选择进入机械臂仿真的候选策略。即使补齐回合，这个小样本的排名也不能直接预测真机表现。</p>
 <h2>相关项目</h2>
-<a href="projects/robotwin/index.html">客房巡检机器人｜RoboTwin 双臂操作模型评测</a>
+<a href="projects/robotwin/index.html">查房机器人｜RoboTwin 双臂操作模型评测</a>
 <p><a href="https://github.com/chengshu228/robotwin-eval-kit">GitHub · 用合成数据比较评测成功率</a></p>
 </article></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=fc222bdf93"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
+<script src="entries.js?v=f06321963c"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
 </body></html>
