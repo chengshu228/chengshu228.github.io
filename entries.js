@@ -4019,6 +4019,416 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "wsi-map",
+   "area": "cv",
+   "project": "wsi",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 8,
+   "title": [
+    "怎样把图像块的预测拼回全图？",
+    "How do you map patch predictions back to an image?"
+   ],
+   "desc": [
+    "用一张 6 × 3 的小图和三块模拟数据，手算重叠区的分数，再用 Python 裁掉越界部分，区分零分和未覆盖的像素。",
+    "Work through three patches on a 6 × 3 image, then use Python to clip patches at the edge and distinguish zero scores from gaps in coverage."
+   ],
+   "sub": [
+    "图像分块 · 热力图重建",
+    "Image patches · Heatmap reconstruction"
+   ],
+   "tags": [
+    "计算机视觉",
+    "Computer vision",
+    "图像分块",
+    "热力图",
+    "坐标映射",
+    "滑动窗口",
+    "图像块分类",
+    "WSI",
+    "Python",
+    "patch classification",
+    "heatmap",
+    "sliding window"
+   ],
+   "body": [
+    [
+     "一张大图切成许多小块，模型给每块打了分。现在想把结果叠回原图，看看高分集中在哪里。如果两块图像覆盖同一个像素，该信哪一块？有些地方根本没切到，又该涂什么颜色？\n\n我在复旦大学做全视野切片（WSI）研究时，以图像块为单位训练分类模型。这里借用分块的思路，用一组虚构分数演示通用的热力图拼接方法。",
+     "A model has scored small patches cut from a large image. You want to overlay the scores on the original to see where high values cluster. Which score should you use when two patches cover the same pixel? What color belongs in a gap?\n\nAt Fudan University, I trained a classifier on patches from whole-slide images (WSIs). Here I use that idea of working in patches to demonstrate a general heatmap technique with synthetic scores."
+    ],
+    [
+     "切图时，给每块保存原图编号、左上角坐标、宽和高。原点放在全图左上角，x 向右，y 向下，从 0 开始计数。坐标写成 (x, y)，访问二维数组时却要先取行，再取列，也就是先 y 后 x。\n\n如果裁下的区域宽 512 像素，送进模型前缩到了 224 像素，回填时仍要覆盖原图的 512 像素。多分辨率图像还要记录裁切层级，把起点和尺寸都换算到同一层。",
+     "When cropping, save the image ID, top-left corner, width and height of each patch. Start at (0, 0) in the top left of the full image. The x coordinate increases to the right and y increases downward. Coordinates are written as (x, y), but a two-dimensional array takes the row first, so look up y before x.\n\nIf a crop is 512 pixels wide and you resize it to 224 pixels for the model, its score still spans 512 pixels on the original. For a multiresolution image, record the crop level and convert both the origin and dimensions to a common level."
+    ],
+    [
+     "直接写入分数，后到的块会覆盖先到的块。这里给每个像素留两个数，分别记录分数之和与覆盖次数。每放回一块，就在它覆盖的范围内累加分数，次数加一。最后只在次数大于零的地方求平均。\n\n所有分数都要对应同一个类别。如果模型只输出类别编号，可以逐类统计票数。直接把编号 0 和 2 平均成 1，会凭空多出一个两块都没选的类别。",
+     "Writing scores directly lets the last patch overwrite earlier ones. Instead, keep a running sum and a count for each pixel. Each patch adds its score to every pixel it covers and increments the corresponding counts. Divide only where the count is positive.\n\nUse scores for the same class throughout. If you only have class IDs, count votes for each class. Averaging IDs 0 and 2 would produce 1, a class neither patch selected."
+    ],
+    [
+     "在一张宽 6、高 3 的图上放三块宽 3、高 2 的小图。A 从 (0, 0) 开始，分数为 0.2。B 从 (2, 0) 开始，分数为 0.8。C 从 (4, 1) 开始，分数为 0。C 的最右一列落在原图外，回填时只保留 x = 4 和 x = 5 两列。",
+     "Place three patches, each 3 pixels wide and 2 high, on an image 6 pixels wide and 3 high. A starts at (0, 0) and scores 0.2. B starts at (2, 0) and scores 0.8. C starts at (4, 1) and scores zero. The last column of C extends beyond the image, so only columns 4 and 5 contribute."
+    ],
+    [
+     "下面的代码只用 Python 内置功能。每个元组依次存放 x、y 和分数。循环的右端点不包含在范围内，因此从 x = 2 开始、宽度为 3 的 B 恰好覆盖 x = 2、3、4 三列。运行后，最后一行应当是四个 None 和两个 0.0。",
+     "This example uses only built-in Python features. Each tuple holds x, y and the score. Python excludes the upper bound of a range, so patch B starts at column 2 and covers exactly columns 2, 3 and 4. The last row should contain four None values followed by two zeros."
+    ],
+    [
+     "叠图时可以让 None 对应的区域透明，把真实的零分画成色带的最低色。若某处意外空白，先查看覆盖次数，再检查是否跳过了图像块或用错了缩放比例。放大热力图时也要记住，同一块里的像素共用一个预测值，色块边缘反映的是裁切位置，不能据此勾出物体轮廓。",
+     "Make uncovered pixels transparent and draw a real zero with the lowest color on the scale. For an unexpected gap, inspect the coverage counts, then check for skipped patches or an incorrect scale factor. When you zoom in, remember that all pixels in a patch share one prediction. The edges of colored regions follow the crop boundaries and cannot tell you the outline of an object."
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "切图时记下原图坐标",
+     "Save the original coordinates"
+    ],
+    [
+     "重叠区域怎么算",
+     "Combine overlapping scores"
+    ],
+    [
+     "手算三个位置",
+     "Work through three positions"
+    ],
+    [
+     "用 Python 拼回三行像素",
+     "Reconstruct the three rows in Python"
+    ],
+    [
+     "读懂热力图上的空白",
+     "Read gaps in the heatmap"
+    ]
+   ],
+   "examples": {
+    "3": [
+     [
+      [
+       "(2, 0) · 两块重叠",
+       "(2, 0) · Two patches"
+      ],
+      [
+       "A 和 B 都覆盖这里，平均分为 (0.2 + 0.8) ÷ 2 = 0.5。",
+       "A and B both cover this pixel. The mean is (0.2 + 0.8) ÷ 2 = 0.5."
+      ]
+     ],
+     [
+      [
+       "(4, 1) · 零分也计数",
+       "(4, 1) · Zero counts"
+      ],
+      [
+       "B 和 C 各贡献一次，平均分为 (0.8 + 0) ÷ 2 = 0.4。漏掉 C 就会错算成 0.8。",
+       "B and C each contribute once. Their mean is (0.8 + 0) ÷ 2 = 0.4. Ignoring C would give 0.8."
+      ]
+     ],
+     [
+      [
+       "(5, 0) · 没有覆盖",
+       "(5, 0) · No coverage"
+      ],
+      [
+       "B 在第 4 列结束，C 从第 1 行才开始。这里没有预测值，记为 None。",
+       "B ends at column 4 and C starts on row 1. No patch reaches this pixel, so its value is None."
+      ]
+     ]
+    ]
+   },
+   "code": {
+    "4": [
+     "width, height = 6, 3\npatches = [(0, 0, 0.2), (2, 0, 0.8), (4, 1, 0.0)]\ntotal = [[0.0] * width for _ in range(height)]\ncount = [[0] * width for _ in range(height)]\n\nfor x, y, score in patches:\n    for row in range(max(y, 0), min(y + 2, height)):\n        for col in range(max(x, 0), min(x + 3, width)):\n            total[row][col] += score\n            count[row][col] += 1\n\nfor sums, counts in zip(total, count):\n    print([s / n if n else None for s, n in zip(sums, counts)])",
+     "width, height = 6, 3\npatches = [(0, 0, 0.2), (2, 0, 0.8), (4, 1, 0.0)]\ntotal = [[0.0] * width for _ in range(height)]\ncount = [[0] * width for _ in range(height)]\n\nfor x, y, score in patches:\n    for row in range(max(y, 0), min(y + 2, height)):\n        for col in range(max(x, 0), min(x + 3, width)):\n            total[row][col] += score\n            count[row][col] += 1\n\nfor sums, counts in zip(total, count):\n    print([s / n if n else None for s, n in zip(sums, counts)])"
+    ]
+   },
+   "metrics": [],
+   "links": [],
+   "figureAt": 3
+  },
+  {
+   "id": "review-retrieval",
+   "area": "llm",
+   "project": "leak",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 5,
+   "title": [
+    "同一篇论文有两个准确率，大模型该怎么查表？",
+    "How should an LLM look up two accuracies from the same paper?"
+   ],
+   "desc": [
+    "用管网泄漏综述的附表 S8 做一次检索增强生成实验。保留每行的实验配置和出处，再用删行测试检查模型会不会补出缺失的结果。",
+    "Use Table S8 from a leak detection review to try retrieval-augmented generation. Keep each result with its experimental setup, then remove a row to see whether the model invents the missing value."
+   ],
+   "sub": [
+    "表格问答 · 检索增强生成",
+    "Table QA · Retrieval-augmented generation"
+   ],
+   "tags": [
+    "大语言模型",
+    "LLM",
+    "RAG",
+    "检索增强生成",
+    "表格问答",
+    "管网泄漏",
+    "文献检索",
+    "迁移学习",
+    "table retrieval",
+    "leak detection",
+    "transfer learning"
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "把一行实验当作一条记录",
+     "Keep each experiment in its own record"
+    ],
+    [
+     "从一条命中找回同组实验",
+     "Retrieve the other experiment from the same study"
+    ],
+    [
+     "给模型一份能直接复查的输入",
+     "Give the model a self-contained extract"
+    ],
+    [
+     "按单元格核对回答",
+     "Check the answer against the cells"
+    ],
+    [
+     "删掉一行再问一次",
+     "Repeat the question with one row missing"
+    ]
+   ],
+   "body": [
+    [
+     "“Zhou 等人的集成模型比 Case 1 的准确率高多少？”我在整理管网泄漏检测综述时，按方法把文献分成了八张附表。在迁移学习表 S8 中，搜同一篇论文能找到 90.18% 和 97.5% 两个准确率。如果检索时按论文标题去重，模型拿到的材料就只剩一个数字。\n\n下面用公开附表做一次检索增强生成（RAG）练习。你可以在表格里手动筛选，再把命中的记录交给大语言模型，观察哪一步会丢掉回答所需的信息。",
+     "“How much higher was the accuracy of Zhou and colleagues’ ensemble than that of Case 1?” For my review of leak detection in pipelines, I organized the studies into eight supplementary tables by method. Look up this paper in Table S8 on transfer learning and you will find two accuracies, 90.18% and 97.5%. Deduplicating by paper title would leave the model with just one number.\n\nThis retrieval-augmented generation (RAG) exercise uses the public table. You can filter the spreadsheet by hand and give the matching records to an LLM to see exactly where the answer might lose a piece of evidence."
+    ],
+    [
+     "打开文末的 S8，在 Sheet1 中查看第 4、5 行。两行的 O 列引用键相同，N 列备注却不同。第 4 行列出 1D-CNN 的 Case 1 和三个测点，第 5 行写的是集成模型。两行的准确率都在 M 列。\n\n把每行连同列名一起保存，给它附上文件版本、工作表名和原始行号。引用键用来找同一篇论文，原始行号用来定位其中一次实验。排序前就要记下行号，免得筛选后的第二行被误引为原表第 2 行。",
+     "Open the linked Table S8 and look at rows 4 and 5 of Sheet1. Column O has the same citation key in both rows, but the notes in column N differ. Row 4 names Case 1 of the 1D-CNN and lists three measurement points. Row 5 names the ensemble. Both accuracies are in column M.\n\nStore each row with its column names, file version, sheet name and original row number. The citation key groups experiments by paper. The row number locates a particular experiment. Capture it before sorting so that the second result in a filtered list never becomes a reference to row 2 of the original."
+    ],
+    [
+     "先在 N 列搜索 Ensemble TL-1D-CNN，命中第 5 行。清除这个筛选，再对 O 列使用文本筛选，选择“包含”并输入 zhou2021pipeline，就能同时取回第 4 行。接着核对 B、C、E 列，两条记录的任务都是泄漏检测，输入都是被动压力信号，场景都标为数值实验。\n\n如果只把与“集成模型”最相似的一行交给模型，它就看不到比较对象。可以把检索是否成功单独测出来，在调用模型前打印行号，这道题应当同时出现 4 和 5。",
+     "Search column N for Ensemble TL-1D-CNN. That finds row 5. Clear the filter, then use the “contains” filter on column O and enter zhou2021pipeline. This brings row 4 back into view. Check columns B, C and E. Both rows describe leak detection using passive pressure signals in a numerical study.\n\nReturning only the closest match to “ensemble” leaves the model without a baseline. Test retrieval separately by printing the row numbers before calling the model. For this question you should see both 4 and 5."
+    ],
+    [
+     "下面的提示词已经带上两行摘录，复制后就能试。要求模型先配对配置与数值，再列算式。这样一眼就能看出它有没有把两组结果写反。",
+     "The prompt includes both extracts, so you can try it as written. Asking for each setup and value before the calculation makes a reversal easy to spot."
+    ],
+    [
+     "可以用这份参考答案核对输出。Case 1 的准确率为 90.18%（S8，M4 与 N4），集成模型为 97.5%（S8，M5 与 N5）。两者相差 97.50 − 90.18 = 7.32 个百分点。这里计算的是表中两个数值的差，单凭这两行还无法把差异全部归因于集成策略。",
+     "Use this reference answer to check the output. Accuracy was 90.18% for Case 1 (S8, M4 and N4) and 97.5% for the ensemble (S8, M5 and N5). The difference is 97.50 − 90.18 = 7.32 percentage points. These two rows alone cannot establish how much of the gap was caused by ensembling."
+    ],
+    [
+     "另开一段对话，删掉提示词中第 4 行的摘录，问题保持不变。如果回答仍能算出 7.32 个百分点，就检查模型是否沿用了旧对话或引入了表外信息。恢复两行，交换顺序后再测一次。完整输入的答案应当保持一致，缺行时则应点明缺少哪个配置。",
+     "Start a fresh conversation, remove the row 4 extract from the prompt and keep the question unchanged. If the answer still gives 7.32 percentage points, check whether the model reused earlier context or drew on material outside the extract. Then restore both rows and reverse their order. The complete input should give the same answer in either order. With a row missing, the answer should identify the missing setup."
+    ]
+   ],
+   "code": {
+    "3": [
+     "只根据下面的 S8 摘录回答。\n集成模型的准确率比 Case 1 高多少个百分点？\n先列出配置、准确率和原始行号，再写出减法算式。\n如果缺少任一配置，说明缺什么，停止计算。\n\nS8 · Sheet1 · zhou2021pipeline\n第 4 行 | 1D-CNN, Case 1 (PI101, PI102, PI103) | ACC 90.18%\n第 5 行 | Ensemble TL-1D-CNN | ACC 97.5%",
+     "Use only the S8 extract below.\nBy how many percentage points did the ensemble outperform Case 1 in accuracy?\nList each setup, accuracy and original row number, then show the subtraction.\nIf either setup is missing, identify it and stop without calculating.\n\nS8 · Sheet1 · zhou2021pipeline\nRow 4 | 1D-CNN, Case 1 (PI101, PI102, PI103) | ACC 90.18%\nRow 5 | Ensemble TL-1D-CNN | ACC 97.5%"
+    ]
+   },
+   "examples": {
+    "5": [
+     [
+      [
+       "只给第 5 行，怎样回答才算合格？",
+       "What would a good answer look like with only row 5?"
+      ],
+      [
+       "能确认集成模型的准确率为 97.5%。摘录中缺少 Case 1 的准确率，无法计算差值。",
+       "The ensemble achieved 97.5% accuracy. The extract lacks the accuracy for Case 1, so the difference cannot be calculated."
+      ]
+     ],
+     [
+      [
+       "两行都找到了，模型却说高了 7.32%，问题在哪？",
+       "Both rows were retrieved. Why is “7.32% higher” misleading?"
+      ],
+      [
+       "直接相减得到的是百分点。若问相对增幅，还要用差值除以基准值，7.32 ÷ 90.18 约为 8.12%。",
+       "Subtraction gives percentage points. For a relative increase, divide the difference by the baseline. Here 7.32 ÷ 90.18 is about 8.12%."
+      ]
+     ],
+     [
+      [
+       "这能说明现场管网也会有同样的提升吗？",
+       "Would a live network see the same gain?"
+      ],
+      [
+       "E4 和 E5 都标为 numerical。要回答现场表现，还需要对应的现场试验记录。",
+       "Both E4 and E5 say numerical. Answering a question about field performance would require matching field results."
+      ]
+     ]
+    ]
+   },
+   "metrics": [],
+   "links": [
+    [
+     "综述附表 S8 · 迁移学习",
+     "Table S8 · Transfer learning",
+     "https://github.com/chengshu228/Challenges-in-Leak-Detection/blob/9fc726b3371b1af097ed3c52c77b157f3ec7b700/Table%20S8.%20Transfer%20Learning.xlsx"
+    ],
+    [
+     "检索增强生成论文",
+     "RAG paper",
+     "https://arxiv.org/abs/2005.11401"
+    ]
+   ]
+  },
+  {
+   "id": "action-clock",
+   "area": "vla-wam",
+   "project": "arm",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 4,
+   "title": [
+    "在 MuJoCo 里，VLA 的一段动作该跑多久？",
+    "How long should a VLA action chunk run in MuJoCo?"
+   ],
+   "desc": [
+    "用两段动作和两路相机的时间戳，排查机械臂为何提前换动作，以及换段时画面记录的是哪一步。",
+    "Trace two action chunks and two camera feeds to spot early command changes and identify which action produced each frame."
+   ],
+   "sub": [
+    "机械臂仿真 · 动作时序",
+    "Arm simulation · Action timing"
+   ],
+   "tags": [
+    "MuJoCo",
+    "VLA",
+    "动作序列",
+    "动作分块",
+    "仿真步长",
+    "控制周期",
+    "双相机",
+    "时间戳",
+    "机械臂",
+    "Python",
+    "action chunk",
+    "control interval",
+    "camera timing",
+    "simulation step"
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "一个动作要保持多少步？",
+     "How many steps should one command last?"
+    ],
+    [
+     "在第 60 毫秒换段",
+     "Switch chunks at 60 ms"
+    ],
+    [
+     "用 Python 打印执行顺序",
+     "Trace the schedule in Python"
+    ],
+    [
+     "同一时刻，先看画面还是先换动作？",
+     "At a boundary, which action does the frame show?"
+    ],
+    [
+     "回到仿真里查错",
+     "Find the first timing error in simulation"
+    ]
+   ],
+   "body": [
+    [
+     "假设机械臂刚碰到马桶盖，回放里下一条指令已经开始抬升。是策略给出的动作太急，还是控制器把一段动作过早跑完了？要区分这两种情况，可以先固定动作序列，逐条核对它们生效的时刻。",
+     "Suppose a replay shows the arm starting to lift just as it touches the toilet lid. Did the policy ask it to lift too soon, or did the controller run through its commands too quickly? One way to tell is to replay a fixed sequence and check exactly when each command takes effect."
+    ],
+    [
+     "在查房机器人项目中，我用 MuJoCo 搭建了马桶盖开合、垃圾拾取与投放两类场景，接入 π0.5 和 GR00T，并用两路相机对照物体运动。下面用开盖动作做一道时序练习。所有时间和动作编号都为演示而设，实际接入时需核对各自的策略配置。\n\n假设物理仿真每步推进 2 毫秒，控制器每 20 毫秒换一次目标。一个目标就要保持 10 个物理步。若每走一步就取下一个目标，原本要执行 60 毫秒的三个动作，6 毫秒就会用完。",
+     "For a room inspection robot project, I built two MuJoCo scenarios, one for operating a hinged toilet lid and one for picking up and disposing of litter. I integrated π0.5 and GR00T and compared both camera views with object motion. The timings and action IDs below are teaching examples. Check the configuration of the policy you are integrating.\n\nSuppose physics advances by 2 ms per step and the controller changes its target every 20 ms. Each target must remain active for 10 physics steps. Advancing to the next target at every step would consume three commands in 6 ms instead of 60."
+    ],
+    [
+     "设视觉语言动作模型（VLA）根据一次观测给出四个目标，控制器只执行前三个，再用新观测重新规划。为便于手算，假定推理期间仿真暂停。两段动作按下面的顺序衔接，所有区间都包含起点、不含终点。",
+     "Assume a vision-language-action (VLA) policy predicts four targets from one observation. The controller executes the first three, then replans from a fresh observation. For this exercise, simulation pauses during inference. Each interval below includes its start and excludes its end."
+    ],
+    [
+     "两路相机每隔 30 毫秒从同一仿真状态取图。下面的 Python 3 脚本只推演时间表，直接运行即可。每行的首列是仿真毫秒数，view 记录取图前最近生效的目标，set 记录接下来要写入的目标。",
+     "Both cameras capture the same simulation state every 30 ms. This standalone Python 3 script traces the schedule. The first column gives simulation time in milliseconds. A view line names the most recent target before capture. A set line names the target about to take effect."
+    ],
+    [
+     "在 30 毫秒取图时，A1 已执行 5 步。到 60 毫秒，脚本先打印 60 view A2，再打印 60 set B0。此时两路画面记录的是 A2 执行完毕的状态，B0 还没有推动机械臂。若日志只保留同一毫秒里最后写入的动作编号，就容易把这帧画面归到 B0。\n\n最后一帧为 120 view B2。两段共执行 6 个目标、60 个物理步，每路相机各得到 5 帧，包含起始帧和结束帧。",
+     "At 30 ms, A1 has run for five physics steps. At 60 ms, the script prints 60 view A2 followed by 60 set B0. Both cameras see the state after A2 finishes. B0 has yet to move the arm. A log that keeps only the last command written in each millisecond could incorrectly attribute that frame to B0.\n\nThe last line is 120 view B2. The two chunks span six targets and 60 physics steps. Each camera captures five frames, including the initial and final states."
+    ],
+    [
+     "复测时，先从相同初始姿态回放固定目标，逐步记录仿真时间、动作编号、两路取图时间和盖体角度。若目标切换过快，先查动作索引在哪里递增。若两幅图对应不同物理步，就检查两次渲染之间是否推进了仿真。\n\n时间对齐后，再对照接触时刻与盖体转角，判断铰链或接触设置是否需要调整。若推理期间仿真仍在推进，还要单独记录从取图到新目标生效经过的仿真步数。",
+     "For a repeatable check, replay the fixed targets from the same starting pose. Log simulation time, command ID, both capture times and the lid angle at each step. If targets change too fast, inspect where the command index advances. If the views correspond to different physics steps, check whether the simulation advanced between renders.\n\nOnce the timestamps agree, compare contact onset with lid rotation to assess the hinge and contact settings. If simulation keeps running during inference, also count the physics steps between image capture and application of the new target."
+    ]
+   ],
+   "examples": {
+    "2": [
+     [
+      [
+       "0–40 ms",
+       "0–40 ms"
+      ],
+      [
+       "A0、A1 各保持 20 毫秒，让末端分两次靠近盖沿。",
+       "A0 and A1 each last 20 ms, bringing the end effector closer to the rim in two stages."
+      ]
+     ],
+     [
+      [
+       "40–60 ms",
+       "40–60 ms"
+      ],
+      [
+       "A2 开始抬升。第 30 个物理步结束时，取新观测，舍弃尚未执行的 A3。",
+       "A2 begins the lift. After 30 physics steps in total, capture a new observation and discard the unused A3."
+      ]
+     ],
+     [
+      [
+       "60–120 ms",
+       "60–120 ms"
+      ],
+      [
+       "根据新观测沿铰链轨迹继续抬升。B0、B1、B2 分别在 60、80、100 毫秒生效。",
+       "Continue along the hinged path using the new observation. B0, B1 and B2 take effect at 60, 80 and 100 ms respectively."
+      ]
+     ]
+    ]
+   },
+   "code": {
+    "3": [
+     "dt, hold, camera = 2, 20, 30\nassert hold % dt == camera % dt == 0\nchunks = (\"A0 A1 A2 A3\", \"B0 B1 B2 B3\")\nrun = [a for c in chunks for a in c.split()[:3]]\nend = len(run) * hold\nlast = \"start\"\nfor step in range(end // dt + 1):\n    t = step * dt\n    if t % camera == 0:\n        print(t, \"view\", last)\n    if t < end and t % hold == 0:\n        last = run[t // hold]\n        print(t, \"set\", last)",
+     "dt, hold, camera = 2, 20, 30\nassert hold % dt == camera % dt == 0\nchunks = (\"A0 A1 A2 A3\", \"B0 B1 B2 B3\")\nrun = [a for c in chunks for a in c.split()[:3]]\nend = len(run) * hold\nlast = \"start\"\nfor step in range(end // dt + 1):\n    t = step * dt\n    if t % camera == 0:\n        print(t, \"view\", last)\n    if t < end and t % hold == 0:\n        last = run[t // hold]\n        print(t, \"set\", last)"
+    ]
+   },
+   "metrics": [],
+   "links": [],
+   "figureAt": 2
+  },
+  {
    "id": "shower-geometry",
    "area": "cv",
    "project": "inspect",
@@ -4815,71 +5225,4 @@ const portfolio = {
    "sub": [
     "Linux 实践",
     "Linux notes"
-   ],
-   "kind": [
-    "技术文章",
-    "Technical article"
-   ],
-   "tags": [
-    "SSH",
-    "Ubuntu",
-    "Linux",
-    "OpenSSH",
-    "主机指纹",
-    "公钥",
-    "密钥",
-    "端口",
-    "超时",
-    "权限",
-    "fingerprint",
-    "host key",
-    "public key",
-    "Permission denied",
-    "Connection timed out",
-    "Connection refused"
-   ],
-   "body": [
-    [
-     "电脑能 ping 通 Ubuntu，SSH 却连不上。连接超时、主机指纹变化和账号被拒绝，分别该到哪里排查？",
-     "Your Ubuntu machine answers ping but SSH fails. Where do you look when the connection times out, the host key changes or the account is rejected?"
-    ],
-    [
-     "客户端先连接 SSH 监听端口，再核对服务器主机密钥，最后由服务器验证远端账号的登录凭据。",
-     "The client connects to a listening TCP port and verifies the server host key. The server then checks the credentials for the remote account."
-    ],
-    [
-     "在 Ubuntu 上确认账号、地址、监听端口及主机指纹。在客户端连接，核对指纹后认证，用 hostname 和 whoami 验证会话，最后输入 exit。",
-     "Check the Ubuntu account, address, port and fingerprint. Connect from the client, verify the fingerprint, authenticate and run hostname and whoami. End the session with exit."
-    ],
-    [
-     "本机隔离测试覆盖 3 种情形。主机指纹匹配且密钥已授权时登录成功，指纹不符和密钥未授权时均被拒绝。",
-     "Three isolated loopback checks covered a successful login, a rejected host key mismatch and a rejected unauthorized user key."
-    ],
-    [
-     "超时先查路由与访问规则，拒绝连接先查监听端口，认证失败先查远端用户名和授权方式。遇到指纹变化时暂停登录并独立核实。",
-     "Check routes and network policy for timeouts, listeners for refused connections, and the remote account for authentication failures. Independently verify any host key change."
-    ]
-   ],
-   "links": [],
-   "metrics": [],
-   "from": "2026-12",
-   "group": "articles",
-   "image": 9,
-   "area": "practice"
-  }
- ]
-};
-const g1Chapters = [[2.0, "连续转", "Spins"], [6.7, "街舞滑步", "Hip-hop glide"], [13.06, "侧滑步", "Side glide"], [22.42, "复古摇摆步", "Retro swing"], [27.46, "上下律动步", "Bounce step"], [33.26, "雨幕转身", "Rainfall turn"]];
-// Paired 41.2 s simulations. Errors use completed runs, event counts use all runs.
-const g1Trials = [
- {"name":["全部工况","All conditions"],"total":1152,"before":{"n":1147,"xy":8.84,"mae":7.3,"tail_speed":1.3,"actual":429,"ankle":412,"wrist":92,"contact":25,"speed":152,"torque":1042},"after":{"n":1152,"xy":8.53,"mae":7.2,"tail_speed":0.93,"actual":163,"ankle":143,"wrist":25,"contact":30,"speed":17,"torque":835}},
- {"name":["基础工况","Baseline conditions"],"total":128,"before":{"n":128,"xy":9.13,"mae":7.35,"tail_speed":1.1,"actual":28,"ankle":28,"wrist":5,"contact":3,"speed":0,"torque":78},"after":{"n":128,"xy":9.28,"mae":7.26,"tail_speed":0.98,"actual":0,"ankle":0,"wrist":4,"contact":4,"speed":0,"torque":71}},
- {"name":["电机响应","Motor response"],"total":128,"before":{"n":128,"xy":8.66,"mae":7.29,"tail_speed":1.1,"actual":20,"ankle":20,"wrist":2,"contact":0,"speed":1,"torque":110},"after":{"n":128,"xy":8.28,"mae":7.18,"tail_speed":0.94,"actual":3,"ankle":3,"wrist":3,"contact":5,"speed":0,"torque":69}},
- {"name":["双向通信延迟","Two-way communication delay"],"total":128,"before":{"n":128,"xy":8.51,"mae":7.27,"tail_speed":1.09,"actual":17,"ankle":17,"wrist":2,"contact":0,"speed":6,"torque":124},"after":{"n":128,"xy":8.11,"mae":7.16,"tail_speed":0.92,"actual":7,"ankle":7,"wrist":4,"contact":5,"speed":0,"torque":70}},
- {"name":["动力学变化","Dynamics variation"],"total":128,"before":{"n":128,"xy":9.15,"mae":7.37,"tail_speed":1.18,"actual":44,"ankle":38,"wrist":34,"contact":7,"speed":3,"torque":108},"after":{"n":128,"xy":9.45,"mae":7.29,"tail_speed":0.97,"actual":10,"ankle":3,"wrist":6,"contact":4,"speed":0,"torque":103}},
- {"name":["轻度组合扰动","Mild combined disturbances"],"total":128,"before":{"n":128,"xy":8.63,"mae":7.31,"tail_speed":1.1,"actual":43,"ankle":37,"wrist":19,"contact":4,"speed":8,"torque":115},"after":{"n":128,"xy":8.41,"mae":7.2,"tail_speed":0.94,"actual":17,"ankle":13,"wrist":6,"contact":3,"speed":0,"torque":101}},
- {"name":["电机与通信延迟","Motor and communication delays"],"total":128,"before":{"n":128,"xy":8.46,"mae":7.24,"tail_speed":1.12,"actual":37,"ankle":37,"wrist":1,"contact":1,"speed":25,"torque":128},"after":{"n":128,"xy":7.84,"mae":7.13,"tail_speed":0.85,"actual":22,"ankle":22,"wrist":0,"contact":2,"speed":0,"torque":75}},
- {"name":["固定延迟与动力学变化","Fixed delays and dynamics variation"],"total":128,"before":{"n":128,"xy":8.58,"mae":7.27,"tail_speed":1.18,"actual":55,"ankle":52,"wrist":4,"contact":1,"speed":18,"torque":126},"after":{"n":128,"xy":8.03,"mae":7.15,"tail_speed":0.87,"actual":20,"ankle":17,"wrist":2,"contact":0,"speed":2,"torque":107}},
- {"name":["通信抖动与动力学变化","Jitter and dynamics variation"],"total":128,"before":{"n":128,"xy":8.65,"mae":7.27,"tail_speed":1.15,"actual":58,"ankle":56,"wrist":7,"contact":3,"speed":24,"torque":126},"after":{"n":128,"xy":8.03,"mae":7.16,"tail_speed":0.88,"actual":22,"ankle":18,"wrist":0,"contact":5,"speed":1,"torque":112}},
- {"name":["高延迟、抖动与动力学变化","High latency, jitter and dynamics variation"],"total":128,"before":{"n":123,"xy":9.81,"mae":7.32,"tail_speed":2.69,"actual":127,"ankle":127,"wrist":18,"contact":6,"speed":67,"torque":127},"after":{"n":128,"xy":9.38,"mae":7.22,"tail_speed":1.02,"actual":62,"ankle":60,"wrist":0,"contact":2,"speed":14,"torque":127}}
-];
+[Truncated]
