@@ -31,7 +31,7 @@
 <details lang="en"><summary>Read in English</summary><h2>How can a reception agent avoid greeting the same visitor twice?</h2>
 <h2>Background</h2>
 <p>Imagine a visitor pausing in a hotel lobby for four seconds. Just after the third second, the robot says hello. In the next frame, the visitor is still there and still qualifies for a greeting. What stops the robot from saying hello again?</p>
-<p>On a wheeled service robot, I used ROS 2 to pass observations of position, orientation and dwell time to the interaction module. The offline example uses a state machine to build a reception agent around the project’s far-field dwell rule. Its job is to decide when to call the greeting tool and when to update its memory.</p>
+<p>On a reception robot, I used ROS 2 to pass observations of position, orientation and dwell time to the interaction module. The offline example uses a state machine to build a reception agent around the project’s far-field dwell rule. Its job is to decide when to call the greeting tool and when to update its memory.</p>
 <h2>Whose time are we measuring?</h2>
 <p>The far-field rule requires the same person to stay between 1.5 and 2.5 metres from the robot for more than three continuous seconds. If one visitor leaves after two seconds and another stays for two, neither qualifies. Each track needs its own clock. A missed detection, ambiguous match or invalid timestamp restarts the timer.</p>
 <p>The wide-angle and near-field cameras keep separate clocks. In this example, only the wide-angle stream can trigger a greeting. The visit key combines the camera, a temporary track number and an entry counter. The same track number on two cameras cannot accidentally join two observations.</p>
@@ -69,11 +69,11 @@ print(3300, observe(a, 3300))</code></pre>
 <p>Replay the observations and line up track numbers, visits, tool requests and playback acknowledgments. If the track number changes while the visitor stays put, check occlusion and tracking. Two requests for one visit point to the timing of the state update. One request followed by two playbacks points to the audio service.</p>
 <p>The example covers deduplication within one process for one visit key. A deployment also needs to retire state after confirmed departures, handle restarts and camera handoffs, and measure duplicate greetings on site.</p>
 <h2>Related project</h2>
-<a href="projects/vision/index.html">Vision and interaction for a wheeled service robot</a>
+<a href="projects/vision/index.html">Reception robot · Vision and interaction</a>
 </details>
 <h2>技术背景</h2>
 <p>假设一位访客在酒店大堂停了四秒。第三秒刚过，机器人说了一次“您好”。下一帧里，访客仍然站在原地，停留条件依然成立。机器人为什么不该再说一次？</p>
-<p>在商用轮式机器人项目中，我通过 ROS 2 把访客的位置、朝向和停留时间传给交互模块。这里用项目中的远场停留规则，通过状态机实现一个迎宾 Agent 的离线示例。它要解决的问题是，什么时候调用问候工具，什么时候只更新记忆。</p>
+<p>在迎宾机器人项目中，我通过 ROS 2 把访客的位置、朝向和停留时间传给交互模块。这里用项目中的远场停留规则，通过状态机实现一个迎宾 Agent 的离线示例。它要解决的问题是，什么时候调用问候工具，什么时候只更新记忆。</p>
 <h2>先弄清楚是谁在停留</h2>
 <p>远场停留条件要求同一人在距机器人 1.5 至 2.5 米的区域内连续停留超过 3 秒。甲停留两秒后离开，乙接着停留两秒，两个人都没有达到条件。计时应跟着各自的轨迹走。漏检、身份关联不清或时间戳异常时，重新计时。</p>
 <p>广角和近场相机分别计时。本例只让广角相机触发问候，用相机、临时轨迹编号和本次入区序号标记一次到访。这样，编号相同的两路观测也不会被误当作同一段轨迹。</p>
@@ -111,9 +111,9 @@ print(3300, observe(a, 3300))</code></pre>
 <p>回放同一段观测，按顺序核对轨迹编号、到访编号、工具请求和播放回执。若人没走却换了轨迹编号，先查遮挡和关联。若同一到访发了两次请求，检查状态写入时机。若只发了一次请求却播了两遍，再查播放端。</p>
 <p>这个示例只验证单进程内同一次到访的去重。实际运行还需要在确认离场后清理状态，处理进程重启和跨相机交接，并在现场测量重复问候率。</p>
 <h2>相关项目</h2>
-<a href="projects/vision/index.html">商用轮式机器人｜视觉感知与多场景智能交互</a>
+<a href="projects/vision/index.html">迎宾机器人｜视觉感知与多场景智能交互</a>
 </article></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=fc222bdf93"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
+<script src="entries.js?v=f06321963c"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
 </body></html>
