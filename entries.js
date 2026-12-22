@@ -2046,164 +2046,6 @@ const portfolio = {
    ]
   },
   {
-   "id": "thesis",
-   "title": [
-    "博士论文开源｜三类自然时间序列的机器学习建模",
-    "Open dissertation · Machine learning for three natural time series"
-   ],
-   "desc": [
-    "太阳黑子、泉流量和地震目录都记录了随时间变化的自然现象，观测尺度和预测目标却各不相同。博士研究关注历史窗口和预测跨度如何影响模型表现。",
-    "Sunspots, spring discharge and seismic catalogues describe processes at different scales. My doctoral research examined how much history to use and how far ahead to forecast in each setting."
-   ],
-   "sub": [
-    "个人项目",
-    "Independent project"
-   ],
-   "kind": [
-    "项目",
-    "Project"
-   ],
-   "tags": [
-    "时间序列",
-    "LaTeX"
-   ],
-   "body": [
-    [
-     "我完成博士论文《基于机器学习的时间序列分析：以太阳黑子、泉流量和地震预报为例》，整理研究方法、实验分析和图表，并公开 LaTeX 源码。",
-     "I wrote my dissertation on machine learning for time series using sunspots, spring discharge and earthquake forecasting as case studies. I organized the methods, experiments and figures and released the LaTeX source."
-    ],
-    [
-     "我用卷积网络和 LSTM 研究太阳活动的时空变化，用多层感知机、LSTM 与支持向量回归比较泉流量预测，并从历史地震目录构建时空特征，开展回溯检验。",
-     "I used convolutional networks and LSTMs to study solar activity, compared multilayer perceptrons, LSTMs and support vector regression for spring discharge, and derived spatiotemporal features from historical seismic catalogues for retrospective testing."
-    ],
-    [
-     "太阳黑子实验中，LSTM 与一维卷积组合的预测表现略优于单一模型。龙子祠泉实验中，仅使用前一个月的流量就能较好地预测下一个月。南加州地震实验则暴露出过拟合，部分模型在训练集上误差很小，在测试集上误差却明显增大。",
-     "The combined LSTM and one-dimensional CNN performed slightly better than either model alone for sunspots. At Longzici Spring, one month of discharge history supported a one-month forecast. In Southern California, several models fit the training data closely but made much larger errors on held-out earthquake records."
-    ]
-   ],
-   "links": [
-    [
-     "GitHub · 论文 LaTeX 源码",
-     "GitHub · Thesis LaTeX source",
-     "https://github.com/chengshu228/phd-thesis",
-     "code"
-    ],
-    [
-     "太阳黑子预测",
-     "Sunspots",
-     "https://github.com/chengshu228/Sunspot_ANN",
-     "code"
-    ],
-    [
-     "泉流量预测",
-     "Spring discharge",
-     "https://github.com/chengshu228/Spring_LSTM",
-     "code"
-    ],
-    [
-     "地震预测",
-     "Earthquakes",
-     "https://github.com/chengshu228/Earthquake_LSTM",
-     "code"
-    ],
-    [
-     "Google 学术检索",
-     "Google Scholar",
-     "https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B%22"
-    ],
-    [
-     "百度学术检索",
-     "Baidu Scholar",
-     "https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B"
-    ]
-   ],
-   "metrics": [
-    [
-     "3",
-     "时间序列研究案例",
-     "Time-series case studies"
-    ],
-    [
-     "6",
-     "论文正文章节",
-     "Dissertation chapters"
-    ]
-   ],
-   "from": "2023-06",
-   "periodLabel": [
-    "源码公开",
-    "Source released"
-   ],
-   "group": "projects",
-   "image": 11,
-   "area": "misc",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法 · 针对不同时间尺度设计实验",
-     "Method · Matching the time scale to the task"
-    ],
-    [
-     "研究成果与源码公开",
-     "Research outputs and source release"
-    ]
-   ],
-   "availability": [
-    "引用按论文题名页署期（2021 年 12 月）。2022 年获博士学位，2023 年 6 月公开 LaTeX 源码。暂无可核实的 DOI。",
-    "The citation follows the December 2021 title page. The degree was awarded in 2022 and the LaTeX source was released in June 2023. No DOI has been verified."
-   ],
-   "citation": {
-    "apa": "Cheng, S. (2021). Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction [Doctoral dissertation, University of Chinese Academy of Sciences]. GitHub. https://github.com/chengshu228/phd-thesis",
-    "bib": "@phdthesis{Cheng2021TimeSeries,\n  author = {Cheng, Shu},\n  title = {{Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction}},\n  school = {University of Chinese Academy of Sciences},\n  year = {2021},\n  month = {December},\n  language = {Chinese},\n  url = {https://github.com/chengshu228/phd-thesis}\n}",
-    "journal": "Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction"
-   },
-   "role": [
-    "博士论文作者 · 时序建模与源码整理",
-    "Dissertation author · Time series modeling and source release"
-   ],
-   "skills": [
-    [
-     "CNN",
-     "CNN"
-    ],
-    [
-     "LSTM",
-     "LSTM"
-    ],
-    [
-     "支持向量回归",
-     "SVR"
-    ],
-    [
-     "时空特征提取",
-     "Spatiotemporal features"
-    ],
-    [
-     "LaTeX",
-     "LaTeX"
-    ]
-   ],
-   "outcome": [
-    [
-     "以",
-     "太阳黑子、泉流量和地震预报",
-     "为例，研究历史窗口与预测跨度对模型表现的影响，公开含实验分析与图表的",
-     "博士论文 LaTeX 源码",
-     "。"
-    ],
-    [
-     "I studied how history length and forecast horizon affected models for ",
-     "sunspots, spring discharge and earthquakes",
-     " and published ",
-     "the LaTeX source of my dissertation",
-     "."
-    ]
-   ]
-  },
-  {
    "id": "spectra",
    "title": [
     "从质谱推断分子结构",
@@ -3349,6 +3191,148 @@ const portfolio = {
       "Findings and public outputs"
      ]
     ]
+   },
+   "dissertation": {
+    "id": "thesis",
+    "title": [
+     "博士论文 · 自然时间序列的机器学习建模",
+     "Doctoral dissertation · Machine learning for natural time series"
+    ],
+    "desc": [
+     "太阳黑子、泉流量和地震目录都记录了随时间变化的自然现象，观测尺度和预测目标却各不相同。博士研究关注历史窗口和预测跨度如何影响模型表现。",
+     "Sunspots, spring discharge and seismic catalogues describe processes at different scales. My doctoral research examined how much history to use and how far ahead to forecast in each setting."
+    ],
+    "sub": [
+     "中国科学院大学 · 博士研究生",
+     "University of Chinese Academy of Sciences · PhD student"
+    ],
+    "kind": [
+     "博士论文",
+     "Doctoral dissertation"
+    ],
+    "tags": [
+     "CNN",
+     "LSTM",
+     "SVR",
+     "LaTeX"
+    ],
+    "body": [
+     [
+      "我的博士论文《基于机器学习的时间序列分析：以太阳黑子、泉流量和地震预报为例》比较了三类预测任务，考察每类任务需要多长的历史观测记录。",
+      "My doctoral dissertation, “Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction”, examined how much observational history each forecasting task required."
+     ],
+     [
+      "我用卷积网络和 LSTM 研究太阳活动的时空变化，用多层感知机、LSTM 与支持向量回归比较泉流量预测，并从历史地震目录构建时空特征，开展回溯检验。",
+      "I used convolutional networks and LSTMs to study solar activity, compared multilayer perceptrons, LSTMs and support vector regression for spring discharge, and derived spatiotemporal features from historical seismic catalogues for retrospective testing."
+     ],
+     [
+      "太阳黑子实验中，LSTM 与一维卷积组合的预测表现略优于单一模型。龙子祠泉实验中，仅使用前一个月的流量就能较好地预测下一个月。南加州地震实验则暴露出过拟合，部分模型在训练集上误差很小，在测试集上误差却明显增大。",
+      "The combined LSTM and one-dimensional CNN performed slightly better than either model alone for sunspots. At Longzici Spring, one month of discharge history supported a one-month forecast. In Southern California, several models fit the training data closely but made much larger errors on held-out earthquake records."
+     ]
+    ],
+    "links": [
+     [
+      "博士论文 LaTeX 源码",
+      "Dissertation LaTeX source",
+      "https://github.com/chengshu228/phd-thesis",
+      "code"
+     ],
+     [
+      "太阳黑子预测",
+      "Sunspots",
+      "https://github.com/chengshu228/Sunspot_ANN",
+      "code"
+     ],
+     [
+      "泉流量预测",
+      "Spring discharge",
+      "https://github.com/chengshu228/Spring_LSTM",
+      "code"
+     ],
+     [
+      "地震预测",
+      "Earthquakes",
+      "https://github.com/chengshu228/Earthquake_LSTM",
+      "code"
+     ],
+     [
+      "Google 学术检索",
+      "Google Scholar",
+      "https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B%22"
+     ],
+     [
+      "百度学术检索",
+      "Baidu Scholar",
+      "https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B"
+     ]
+    ],
+    "metrics": [
+     [
+      "3",
+      "时间序列研究案例",
+      "Time-series case studies"
+     ],
+     [
+      "6",
+      "论文正文章节",
+      "Dissertation chapters"
+     ]
+    ],
+    "from": "2018-09",
+    "group": "studies",
+    "image": 11,
+    "area": "science",
+    "projectSections": [
+     [
+      "博士论文与研究问题",
+      "Dissertation and research question"
+     ],
+     [
+      "技术方法 · 针对不同时间尺度设计实验",
+      "Method · Matching the time scale to the task"
+     ],
+     [
+      "主要研究结果",
+      "Key findings"
+     ]
+    ],
+    "availability": [
+     "论文题名页署期为 2021 年 12 月。我于 2022 年获博士学位，2023 年 6 月公开 LaTeX 源码。暂无可核实的 DOI。",
+     "The dissertation is dated December 2021. I received my PhD in 2022 and released the LaTeX source in June 2023. No DOI has been verified."
+    ],
+    "citation": {
+     "apa": "Cheng, S. (2021). Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction [Doctoral dissertation, University of Chinese Academy of Sciences]. GitHub. https://github.com/chengshu228/phd-thesis",
+     "bib": "@phdthesis{Cheng2021TimeSeries,\n  author = {Cheng, Shu},\n  title = {{Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction}},\n  school = {University of Chinese Academy of Sciences},\n  year = {2021},\n  month = {December},\n  language = {Chinese},\n  url = {https://github.com/chengshu228/phd-thesis}\n}",
+     "journal": "Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction"
+    },
+    "role": [
+     "博士研究生",
+     "PhD student"
+    ],
+    "points": [
+     [
+      [
+       "时间序列预测",
+       "Time-series forecasting"
+      ],
+      [
+       "博士期间，我以**太阳黑子、泉流量和地震目录**为例，比较不同长度的观测记录对预测结果的影响。在龙子祠泉，仅用上一个月的流量就能较好地预测下一个月的流量。南加州地震目录的回溯检验则显示，部分模型在训练集上误差很小，在测试集上却出现明显偏差。",
+       "During my PhD, I studied how much historical data models needed to forecast **sunspot activity, spring discharge and earthquakes**. At Longzici Spring, one month of discharge data was enough for a useful forecast of the following month. In retrospective tests on Southern California earthquake records, some models showed much larger errors on held-out data than on the training set."
+      ]
+     ],
+     [
+      [
+       "论文与源码",
+       "Dissertation and source"
+      ],
+      [
+       "博士论文题名页署期为 **2021 年 12 月**，我于 2022 年获博士学位。**2023 年 6 月**，我公开了论文的 LaTeX 源码，包含研究方法、实验分析与图表。",
+       "My dissertation is dated **December 2021**. I received my PhD in 2022 and released the **LaTeX source in June 2023**, including the methods, experimental analyses and figures."
+      ]
+     ]
+    ],
+    "sourceReleased": "2023-06",
+    "to": "2022-01"
    }
   }
  ],
