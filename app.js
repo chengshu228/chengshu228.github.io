@@ -211,6 +211,8 @@ function sectionHead(key,enTitle,target=''){
  return `<div class="sectionHead"><h2>${label(key)}${en?'':`<small>${enTitle}</small>`}</h2>${target?`<a class="more" href="${go(target)}">${t('全部项目','All projects')}${icon('next',17)}</a>`:''}</div>`
 }
 const featuredIds=Object.keys(featureCopy)
+// Keep the project directory in carousel order. Append any future unfeatured work.
+const projectOrder=[...new Set([...featuredIds,...projects.map(e=>e.id)])]
 function selectedProjects(){
  const arrow=(n,name,svg)=>`<button type="button" class="slideArrow" data-step="${n}" aria-label="${name}" aria-controls="projectRail">${icon(svg,21)}</button>`
  return `<section class="wrap featured" aria-label="${label('featured')}" aria-roledescription="${t('轮播','carousel')}">
@@ -826,7 +828,7 @@ function allFor(page){return page==='home'?records:pages[page]||[]}
 function categories(page){
  if(page==='home')return ['all','experience','projects','papers','articles']
  if(page==='experience')return ['all','job','education']
- if(page==='projects')return ['all','robot','ml','science','misc'].filter(c=>c==='all'||projects.some(e=>e.area===c))
+ if(page==='projects')return []
  if(page==='articles')return ['all',...Object.keys(articleAreas)]
  return ['all','已发表','已录用','在审','会议','专利申请'].filter(c=>c==='all'||research.some(x=>x.kind[0]===c))
 }
@@ -850,7 +852,11 @@ function years(e){
 }
 function tools(page){
  const list=allFor(page)
- const writing=page==='articles',projectPage=page==='projects'
+ const writing=page==='articles'
+ const searchLabel=writing?t('搜索技术文章','Search articles'):page==='projects'?t('搜索项目','Search projects'):t('搜索记录','Search records')
+ const placeholder=writing?t('文章、领域或关键词','Article, field or keyword'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('学术成果或关键词','Publication or keyword'):page==='experience'?t('单位、岗位或算法','Employer, role or skill'):t('搜索项目或机构','Project or org')
+ const lookup=`<div class="lookup${writing&&filter!=='all'?' articleLookup':''}"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${searchLabel}" type="search" value="${esc(q)}" placeholder="${placeholder}"></label></div>`
+ if(page==='projects')return lookup
  // Category totals stay stable while the result count reflects search and year.
  const categoriesHtml=categories(page).map(c=>{
   const total=list.filter(e=>match(e,c)).length
@@ -858,15 +864,13 @@ function tools(page){
   return `<button data-filter="${c}" aria-pressed="${c===filter}">${groupName(c)}${count}</button>`
  }).join('')
  const categoryLabel=writing?t('文章领域','Article fields'):t('分类','Category')
- const searchLabel=writing?t('搜索技术文章','Search articles'):t('搜索记录','Search records')
- const placeholder=writing?t('文章、领域或关键词','Article, field or keyword'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('学术成果或关键词','Publication or keyword'):page==='experience'?t('单位、岗位或算法','Employer, role or skill'):t('搜索项目或机构','Project or org')
  const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
  if(!ys.includes(year))year='all'
- return `<div class="controls${writing?' articleFilters':projectPage?' projectFilters':''}">${page==='home'?sectionHead('history','TIMELINE'):''}
+ return `<div class="controls${writing?' articleFilters':''}">${page==='home'?sectionHead('history','TIMELINE'):''}
  <div class="choices" role="group" aria-label="${categoryLabel}">${categoriesHtml}</div>
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
- <div class="lookup${writing&&filter!=='all'?' articleLookup':''}"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${searchLabel}" type="search" value="${esc(q)}" placeholder="${placeholder}"></label></div>`
+ ${lookup}`
 }
 const compactExperience=matchMedia('(max-width:760px)')
 const selectedExperience={education:null,job:null}
@@ -971,9 +975,9 @@ compactExperience.addEventListener('change',()=>{
 })
 let selectedRecord=null
 const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
-const allTimeline=()=>filter==='all'&&(k==='experience'||hasReader())
+const allTimeline=()=>k==='projects'?!selectedRecord:filter==='all'&&(k==='experience'||hasReader())
 function readerSummary(){
- if(k==='projects')return t('宇树 G1 舞蹈与全身控制、机器人视觉、单臂垃圾拾取和跨领域研究。','Unitree G1 dance and whole-body control, robot vision, single-arm litter pickup and applied research.')
+ if(k==='projects')return t('迎宾机器人舞蹈与平衡控制、查房机器人单臂垃圾拾取与投放、迎宾机器人视觉感知与意图判断、查房机器人物品检测。','Reception robot dance and balance, single-arm litter pickup and disposal, visitor intent recognition, and object detection for room inspections.')
  if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.')
  return t('程术在五所高校的科研经历，以及论文、会议报告和专利申请。','Shu Cheng’s research projects at five universities, publications, conference presentations and patent applications.')
 }
@@ -1078,16 +1082,26 @@ function showReader(out,list,experience=false){
  if(out.querySelector('.articleDetail'))articleChapters()
  if(out.querySelector('.danceReplay'))setupDance()
 }
+function returnToProjects(){
+ const previous=selectedRecord
+ selectedRecord=null
+ result()
+ syncRecordLink()
+ const link=$(`.timelineInfo[data-record="${previous}"]`)
+ link?.focus({preventScroll:true})
+ link?.scrollIntoView({block:'nearest',behavior:'instant'})
+}
 function chooseRecord(id){
  const mobile=compactExperience.matches
  const home=k==='home'
  const same=selectedRecord===id
+ if(k==='projects'&&mobile&&same)return returnToProjects()
  if(!mobile&&same){
   $('#results article').scrollIntoView({block:'start',behavior:'instant'})
   return
  }
  selectedRecord=mobile&&same?'':id
- if(allTimeline()){
+ if(k!=='projects'&&allTimeline()){
   filter=readerCategory(byId[id])
   setFilters()
  }else result()
@@ -1139,6 +1153,7 @@ function filtered(){
  const host=Object.keys(hostLabels).find(id=>[...hostLabels[id],...(byId[id]?.title||[])].some(name=>name.toLowerCase()===query))
  const terms=place||host?[query]:query.split(' ')
  const chosen=allFor(k).filter(e=>(!host||e.group!=='projects'||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.skills,e.outcome?.map(parts=>parts.join('')),projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.keywords,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ if(k==='projects')return chosen.sort((a,b)=>projectOrder.indexOf(a.id)-projectOrder.indexOf(b.id))
  // Reverse the editorial order as well when articles share a publication month.
  if(k==='articles'&&reverse)chosen.reverse()
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
@@ -1148,14 +1163,19 @@ function result(){
  const out=$('#results')
  if(!out)return
  const list=filtered()
+ if(k==='projects'&&selectedRecord&&!list.some(e=>e.id===selectedRecord)){
+  selectedRecord=null
+  syncRecordLink()
+ }
  $('#count').textContent=k==='articles'?t(`共 ${list.length} 篇文章`,`${list.length} ${list.length===1?'article':'articles'}`):t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
+ if(k==='projects'&&selectedRecord)$('#count').innerHTML=`<button class="more" type="button" data-project-list>${icon('back',16)}${t('返回列表','Back to list')}</button>`
  if(!list.length){
   if(k==='home')selectedRecord=null
   if(hasReader()){selectedRecord=null;syncRecordLink()}
   if(k==='experience'&&filter==='job')syncWorkLink(null)
   const emptyArea=k==='articles'&&filter!=='all'&&!articles.some(e=>match(e,filter))
   const message=emptyArea?t(`「${label(filter)}」领域暂无文章。`,`No articles in ${label(filter)} yet.`):k==='articles'?t('没有匹配的文章。','No matching articles.'):t('没有匹配的记录。','No matching records.')
-  out.innerHTML=`<div class="empty"><p>${message}</p><button class="more" data-reset>${emptyArea?t('查看全部文章','View all articles'):t('清除筛选条件','Clear filters')}</button></div>`;return}
+  out.innerHTML=`<div class="empty"><p>${message}</p><button class="more" data-reset>${emptyArea?t('查看全部文章','View all articles'):k==='projects'?t('清空搜索','Clear search'):t('清除筛选条件','Clear filters')}</button></div>`;return}
  if(allTimeline()){
   if(hasReader()&&selectedRecord!==null){selectedRecord=null;syncRecordLink()}
   out.innerHTML=`<div class="timeline">${list.map(timelineRow).join('')}</div>`
@@ -1173,6 +1193,7 @@ function setFilters(reset=false){
  if(!$('#results'))return
  const old=$('.controls')
  if(old){$('.lookup').remove();old.outerHTML=tools(k)}
+ else if(k==='projects')$('#search').value=q
  result()
  revealTimelineStart()
 }
@@ -1427,7 +1448,7 @@ function render(reset=false){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
   if(k==='home')selectedRecord=null
   else if(hasReader())selectedRecord=byId[id]?.group===k?id:null
-  if(hasReader()&&selectedRecord)filter=readerCategory(byId[selectedRecord])
+  if(k!=='projects'&&hasReader()&&selectedRecord)filter=readerCategory(byId[selectedRecord])
   if(k==='experience'&&filter!=='all'){
    const entry=byId[recordId]
    selectedExperience[filter]=entry?.group==='experience'&&experienceCategory(entry)===filter?recordId:null
@@ -1557,6 +1578,7 @@ document.addEventListener('click',async ev=>{
   else chooseExperience(el.dataset.closeJob)
   return
  }
+ if(el.hasAttribute('data-project-list')){returnToProjects();return}
  if(el.hasAttribute('data-collapse-project')){chooseRecord(selectedRecord);return}
  if(el.dataset.project){chooseRecord(el.dataset.project);return}
  if(el.dataset.record){
