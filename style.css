@@ -821,3 +821,22 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .articleBody .deployTree b{white-space:pre-wrap;overflow-wrap:anywhere}
  #projectPanel.articleDetail .meta .more{margin-left:0}
 }
+
+/* Project hosts use the same neutral palette on cards, timelines and detail pages. */
+.projectOrg,.meta .projectOrg{display:inline-block;max-width:100%;padding:2px 8px;border-radius:5px;background:var(--chip);color:var(--tag);font-size:12px;font-weight:550;line-height:1.5;letter-spacing:0;overflow-wrap:break-word}
+.dateRail .railMeta .projectOrg{font-size:11.5px;padding:1px 6px}
+.dateRail [data-type=projects] .railMeta{row-gap:4px}
+.projectByline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.projectByline .projectOrg{font-size:13px;line-height:1.55}
+.tileText .meta{gap:5px 9px}
+.tileText .meta .projectPeriod{flex-basis:100%}
+.timelineRow[data-type=projects] .infoTop{gap:6px 12px}
+.timelineRow[data-type=projects] .infoTop .experienceLocation{color:var(--brand)}
+@media(max-width:760px){
+ .timelineRow[data-type=projects] .infoTop{gap:5px 8px}
+ .timelineRow[data-type=projects] .subtitle{flex-basis:100%}
+ .projectByline .projectOrg{font-size:12px}
+}
+@media(max-width:760px){
+ .page:has(.timelineRow[data-type=projects],.projectReader[data-section=projects],.choices [data-filter=robot]) .search{width:min(65%,246px)}
+}
