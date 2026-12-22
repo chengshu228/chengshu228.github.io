@@ -172,7 +172,6 @@ const featureCopy={
  arm:[['查房机器人 · 单臂垃圾拾取与投放','Room inspection robot · Single-arm litter pickup and disposal'],['我研究如何从客房图像中识别并定位垃圾，在 MuJoCo 中用两路相机核对单臂抓取、移动和投放的过程。','I study how to identify and locate litter in guest-room images. In MuJoCo, I check each grasp, transfer and release from two camera views.'],['视觉与抓取','Vision and grasping']],
  vision:[['迎宾机器人 · 视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
  inspect:[['查房机器人 · 物品检测','Room inspection robot · Object detection'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
- fault:[['断层反演与地震序列建模','Fault inversion and earthquake sequences'],['我独立编写了两套代码，用卷积网络从测站位移反演断层参数，用 LSTM 分析南加州、日本和川滇地区的历史地震序列。','I wrote the code for both studies, using CNNs to infer fault parameters from station displacements and LSTMs to analyze earthquake sequences in three regions.'],['地球物理','Geophysics']]
 }
 // Keep example repositories separate from the full project and its demos.
 const exampleTitles={
