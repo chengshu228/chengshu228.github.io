@@ -854,3 +854,39 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  :is(#projectPanel,#experiencePanel) p{max-width:52em}
  html[lang=en] :is(.timelineInfo,.about .pageHead,.about .bioTopic,#projectPanel,#experiencePanel) p{max-width:80ch}
 }
+
+/* Experience overview, selected record and permanent work pages */
+.careerHeading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 20px}
+.careerHeading h3{margin:0;color:var(--ink);font-size:clamp(19px,1.6vw,23px);line-height:1.4}
+.timelineInfo:is(:hover,:focus-visible) .careerHeading h3{color:var(--brand)}
+.careerRole{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 0;font-size:16px;line-height:1.55;margin-top:6px;text-wrap:pretty}
+.careerRole b{color:var(--brand);font-size:1.08em;font-weight:680}
+.careerRole>span{color:var(--text);font-weight:550;border-inline-start:1px solid var(--grid);padding-inline-start:12px;margin-inline-start:12px;line-height:1.35}
+.careerSkills{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:12px}
+.careerSkills>span{color:var(--hi);background:var(--soft);font-size:12.5px;font-weight:550;line-height:1.5;padding:3px 9px;border-radius:5px}
+.careerOutcome,.timelineInfo .careerOutcome{margin:10px 0 0;font-size:15.5px;line-height:1.8;max-width:54em}
+.careerOutcome strong{color:var(--ink);font-weight:680;font-variant-numeric:tabular-nums}
+#experiencePanel .careerRole,.detail .careerRole{font-size:17px}
+#experiencePanel .careerOutcome,.detail .careerOutcome{font-size:16px;margin-top:15px}
+.dateRail .careerRole{display:grid;gap:2px;margin:0;font-size:13px;line-height:1.45}
+.dateRail .careerRole>span{padding:0;margin:0;border:0;font-weight:450}
+.dateRail .careerRole b{font-size:14px;font-weight:620}
+@media(max-width:900px){
+ .careerHeading{align-items:flex-start;flex-direction:column}
+ .careerHeading .infoTop{order:-1}
+ .careerRole,.detail .careerRole,#experiencePanel .careerRole{font-size:15px}
+ .careerSkills{gap:5px 6px;margin-top:10px}
+ .careerSkills>span{font-size:12px;padding:3px 8px}
+ .timelineInfo .careerOutcome,#experiencePanel .careerOutcome,.detail .careerOutcome{font-size:14.5px;line-height:1.78}
+}
+@media(max-width:760px){
+ #experiencePanel>.careerRole{display:none}
+ #experiencePanel>.careerSkills{margin-top:0}
+ .dateRail .careerRole b{font-size:13.5px}
+ .page:has(.choices [data-filter=job]) .search{width:min(67%,240px)}
+ .careerRole>span{padding-inline-start:9px;margin-inline-start:9px}
+}
+@media(max-width:480px){
+ .careerRole{display:grid}
+ .careerRole>span{margin:0;padding:0;border:0}
+}
