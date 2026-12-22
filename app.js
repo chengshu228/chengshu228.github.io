@@ -30,6 +30,10 @@ function date(d){
  return month?t(year+'.'+month,englishMonths[+month-1]+' '+year):year
 }
 function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
+function projectPeriod(e){
+ const label=e.periodLabel?txt(e.periodLabel):t('研发时期','Development')
+ return `<time class="projectPeriod">${esc(label)} · ${span(e)}</time>`
+}
 function tagList(tags,max=20){return `<div class="tags">${tags.slice(0,max).map(a=>`<span>${esc(en?tr[a]||a:a)}</span>`).join('')}</div>`}
 function cover(x,high=false){
  if(x.id==='g1')return `<img width="1400" height="700" src="assets/g1-six-cover.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
@@ -104,11 +108,11 @@ function hero(){return `<section class="hero">
  <p>${t('我还做过时间序列分析、病理图像块分类、非结构化文本处理和大语言模型微调等项目。','My other projects include analyzing time series, classifying pathology image patches, processing unstructured text and fine-tuning large language models.')}</p>
  </details>
  ${motto}
- <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 仿真演示','G1 simulation')}<span>${t('41 秒','41s')}</span></button></div>
+ <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 舞蹈仿真','G1 dance demo')}<span>${t('41 秒','41s')}</span></button></div>
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
 const featureCopy={
- g1:[['宇树 G1 六段连跳','Unitree G1 six-part dance'],['一套策略控制 29 个关节，在九种工况下完成六段连跳仿真。另在真机上连续完成 50 次挥手。','One policy controls 29 joints across six dance sequences in simulation. In a separate hardware test, G1 waved 50 times.'],['运动控制','Motion control']],
+ g1:[['宇树 G1 机器人舞蹈','Unitree G1 robot dance'],['从视频动作重定向到全身控制，持续优化舞步衔接与平衡。阶段成果包括六段连跳仿真和 Whip 跨仿真测试。','I work on retargeting dance moves and keeping G1 balanced. Milestones include a six-part MuJoCo routine and Whip tests in two simulators.'],['运动控制','Motion control']],
  robotwin:[['RoboTwin 2.0 双臂操作评测','RoboTwin 2.0 policy evaluation'],['搭建覆盖 50 项任务的评测环境，比较 19 个 VLA/WAM 模型的成功率、泛化能力与 GPU 需求。','I set up a 50-task benchmark and compared success rates, generalization and GPU needs across 19 VLA/WAM models.'],['具身智能','Embodied AI']],
  pipes:[['高层建筑供水管网泄漏检测','Leak detection in high-rises'],['用水力仿真数据预训练模型，再用少量现场样本微调，现场泄漏检测 F1 达到 0.94。','A model pretrained on hydraulic simulations and tuned on field samples reached an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']],
  vision:[['迎宾机器人端侧视觉','On-device robot vision'],['结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。','I used camera calibration, body orientation and dwell time to distinguish passersby from waiting visitors.'],['机器人视觉','Robot vision']],
@@ -133,7 +137,7 @@ function tile(x,featured=false){
  const resource=example||(x.links.length&&!featured?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):'')
  return `<article class="tile">
  <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:41</span>`:''}</div>
- <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span><time>${span(x)}</time></div>
+ <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span>${projectPeriod(x)}</div>
  <h3>${esc(txt(title))}${icon('arrow',20)}</h3><p>${esc(txt(desc))}</p></div></a>
  ${!featured||resource?`<div class="tileBottom">${featured?'':tagList(x.tags,3)}${resource}</div>`:''}
  </article>`
@@ -377,7 +381,7 @@ function match(e,c){
 }
 function years(e){
  if(e.group!=='experience'&&!e.to)return [e.from.slice(0,4)]
- const start=+e.from.slice(0,4),end=e.to==='present'?2026:+(e.to||e.from).slice(0,4)
+ const start=+e.from.slice(0,4),end=e.to==='present'?Math.max(start,new Date().getFullYear()):+(e.to||e.from).slice(0,4)
  return Array.from({length:end-start+1},(_,i)=>String(end-i))
 }
 function tools(page){
@@ -492,7 +496,7 @@ function timelineChoice(e,active){
  const type=experience?(school?'experience':'work'):({papers:'paper',articles:'article',projects:'project'})[e.group]
  const role=type==='paper'&&e.kind[0]!=='专利申请'?txt(e.sub).split(' · ')[0]:''
  const category=home&&!school?label(e.group):type==='article'?txt(e.sub):txt(e.kind)
- const note=home?(type==='article'?txt(e.sub).split(' · ')[0]:txt(e.kind)):role
+ const note=e.periodLabel?txt(e.periodLabel):home?(type==='article'?txt(e.sub).split(' · ')[0]:txt(e.kind)):role
  return `<button type="button" ${action} data-type="${e.group}" aria-controls="${panel}" aria-expanded="${active===e}">
  <span class="railDate"><time datetime="${e.from}">${date(e.from)}</time>${e.to?`<time>${date(e.to)}</time>`:''}</span>
  <span class="railTrack" aria-hidden="true"></span>
@@ -604,7 +608,7 @@ function filtered(){
  // Keep multiword place names like “Sha Tin” together in the search.
  const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
  const terms=place?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -647,20 +651,25 @@ function revealTimelineStart(){
  }
 }
 function movie(auto=false){
- return `<figure class="movie"><video ${auto?'autoplay ':''}muted controls playsinline preload="none" width="1440" height="1080" poster="assets/g1-six-poster.webp" src="assets/g1-six.mp4" aria-label="${t('宇树 G1 在 MuJoCo 中连续完成六段舞步','Unitree G1 performing six consecutive dance sequences in MuJoCo')}"></video>
+ return `<figure class="movie"><video ${auto?'autoplay ':''}muted controls playsinline preload="none" width="1440" height="1080" poster="assets/g1-six-poster.webp" src="${esc(byId.g1.milestones?.[0]?.video||"assets/g1-six.mp4")}" aria-label="${t('宇树 G1 在 MuJoCo 中连续完成六段舞步','Unitree G1 performing six consecutive dance sequences in MuJoCo')}"></video>
  <figcaption>${t('MuJoCo 仿真原速回放 · 41.2 秒 · 50 帧/秒','MuJoCo simulation at normal speed · 41.2 s · 50 fps')}</figcaption></figure>`
 }
 function openDemo(){
  const d=$('#demo')
- d.innerHTML=`<div class="demoTitle"><h2 id="demoHeading">${t('宇树 G1 · 六段连跳','Unitree G1 · Six dance sequences')}</h2><button data-close aria-label="${t('关闭','Close')}">${icon('close')}</button></div>${movie(true)}<a class="more" href="${href(byId.g1)}">${t('查看 G1 项目','View G1 project')}${icon('next',17)}</a>`
+ d.innerHTML=`<div class="demoTitle"><h2 id="demoHeading">${t('G1 舞蹈仿真 · 六段连跳','G1 dance simulation · Six-part routine')}</h2><button data-close aria-label="${t('关闭','Close')}">${icon('close')}</button></div>${movie(true)}<a class="more" href="${href(byId.g1)}">${t('查看机器人舞蹈项目','View the robot dance project')}${icon('next',17)}</a>`
  d.showModal()
+}
+function danceMilestone(m){
+ if(!m)return ''
+ return `<div class="danceMilestone"><div class="milestoneDate">${t('阶段性成果','Project milestone')} · <time datetime="${m.date}">${date(m.date)}</time></div>
+ <h2>${esc(txt(m.title))}</h2><p>${esc(txt(m.summary))}</p></div>`
 }
 function danceReplay(){
  const chapters=g1Chapters.map(([time,zh,eng])=>{
   const stamp='0:'+String(Math.floor(time)).padStart(2,'0')
   return `<button type="button" data-seek="${time}"><span>${stamp}</span>${t(zh,eng)}</button>`
  }).join('')
- return `<section class="danceReplay">${movie()}
+ return `${danceMilestone(byId.g1.milestones?.[0])}<section class="danceReplay">${movie()}
  <div class="danceSteps"><h2>${t('跳转到舞步','Jump to a sequence')}</h2><div>${chapters}</div></div></section>`
 }
 function danceResults(){
@@ -740,8 +749,10 @@ function projectEvidence(e){
    <dl>${scope.map(([label,explanation])=>`<div><dt>${label}</dt><dd>${explanation}</dd></div>`).join('')}</dl></div>`
  }
  if(e.id==='g1')return `${danceResults()}
+  ${(e.milestones||[]).slice(1).map(m=>`${danceMilestone(m)}
+  <a class="more danceClip" href="${esc(m.video)}">${icon('play',15)}${t('观看','Watch')} ${esc(txt(m.title))}</a>`).join('')}
   <section class="waveEvidence">
-   <h2>${t('真机实测 · 远程挥手','Hardware test · Remote waving')}</h2>
+   <h2>${t('独立真机测试 · 远程挥手','Separate hardware test · Remote waving')}</h2>
    <p>${t('服务器发出一次指令，G1 在板端连续完成 <b>50 次</b>挥手。三轮计时中，从服务器发令到检测到右肘起动平均约需 <b>0.56 秒</b>，完整抬臂耗时 <b>3.5 秒</b>。','With one server command, the G1 completed <b>50 consecutive waves</b> under onboard control. Across three timing trials, the right elbow began moving about <b>0.56 s</b> after the command on average. The full arm lift took <b>3.5 s</b>.')}</p>
    <a class="more" href="${href(byId['g1-wave'])}">${t('查看控制架构与计时记录','View the control architecture and timing results')}${icon('next',17)}</a>
   </section>`
@@ -759,7 +770,7 @@ function detail(e,embedded=false){
  return `<article ${embedded?'id="projectPanel" class="detail" aria-labelledby="projectTitle"':'class="wrap page detail"'}>
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
- <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>${experienceLocation(e)}${embedded?copy:''}</div>
+ <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
@@ -795,10 +806,10 @@ function about(){
  <p>${t('基于 MuJoCo 搭建机械臂物理仿真环境，完成开盖、物品拾取与投放等典型操作场景的建模、物理交互及双相机渲染验证，并接入控制器与 π0.5 操作策略。','I built a robot arm simulation in MuJoCo for tasks such as opening lids and picking up and placing objects. I verified the physical interactions and dual-camera rendering, then integrated a controller and the π0.5 manipulation policy.')}</p>
  <div class="resources"><a class="more" href="${href(byId['robotwin'])}">${t('查看 RoboTwin 评测方法','Explore the RoboTwin benchmark')}${icon('next',17)}</a>${exampleLink(byId.robotwin)}</div></section>
  <section class="bioTopic"><h2><span class="bioNumber">02</span> ${t('人形机器人运动控制与强化学习','Humanoid motion control and reinforcement learning')}</h2>
- <p>${t('面向人形机器人全身运动控制，开展动作重定向、强化学习、运动跟踪及跨仿真迁移研究。','My research on whole-body control for humanoids covers motion retargeting, reinforcement learning, motion tracking and transfer between simulators.')}</p>
+ <p>${t('我正在为宇树 G1 开发舞蹈动作，研究如何让机器人在不同舞步之间平稳转移重心。六段连跳是其中一项 MuJoCo 仿真成果。','I’m developing dance routines for the Unitree G1 and studying how to shift its weight smoothly between steps. One milestone is a six-part dance simulated in MuJoCo.')}</p>
  <p>${t('基于宇树 G1 人形机器人，将单目视频中的人体动作映射到机器人的 29 个关节，结合 Isaac Lab、MuJoCo 与 ONNX 开展运动策略训练、动作过渡优化和 Sim-to-Sim 验证，重点研究动作跟踪精度、起步与收尾稳定性以及外部扰动下的鲁棒性。','I mapped human motion from monocular video to the 29 joints of a Unitree G1. Using Isaac Lab, MuJoCo and ONNX, I trained control policies, refined transitions and validated the policies across simulators. I measured tracking accuracy, stability at the start and end of each motion, and robustness to external disturbances.')}</p>
  <p>${t('完成 GPU 服务器与 G1 板载计算平台之间的跨网段通信及任务调度，实现远程动作下发、实时状态反馈、连续挥手与异常保护。经过执行流程优化，三轮真机测试的平均抬手起动响应时间缩短至约 0.56 秒。','I connected a GPU server to the G1’s onboard computer across subnets and implemented task scheduling, remote commands, real-time state feedback, continuous waving and safety checks. After optimizing the execution sequence, the time from issuing a command to receiving feedback that the arm had started moving averaged 0.56 seconds over three trials on the robot.')}</p>
- <div class="resources"><a class="more" href="${href(byId['g1-wave'])}">${t('阅读 G1 远程挥手实测记录','Read the G1 remote control case study')}${icon('next',17)}</a>${exampleLink(byId.g1)}</div></section>
+ <div class="resources"><a class="more" href="${href(byId.g1)}">${t('查看机器人舞蹈项目','Explore the robot dance project')}${icon('next',17)}</a><a class="more" href="${href(byId['g1-wave'])}">${t('阅读 G1 远程挥手实测记录','Read the G1 remote control case study')}${icon('next',17)}</a>${exampleLink(byId.g1)}</div></section>
  <section class="bioTopic"><h2><span class="bioNumber">03</span> ${t('机器人视觉感知与多模态理解','Robot vision and multimodal understanding')}</h2>
  <p>${t('负责商用服务机器人视觉感知算法研发，面向酒店迎宾、客房巡检和人机交互等真实应用场景，开展多类别目标检测、物品识别、实例分割、人体姿态分析、人物属性识别及行为判断。','I develop perception algorithms for commercial service robots that greet hotel guests, inspect rooms and interact with people. My work covers multi-class object detection, object recognition, instance segmentation, human pose analysis, attribute recognition and behavior assessment.')}</p>
  <p>${t('结合传统计算机视觉、深度学习与视觉语言模型（VLM），构建融合目标类别、空间位置、物体轮廓及场景语义的视觉感知流程。基于 Qwen3-VL 与 SAM 2.1 开展图像和视频中的目标定位、物品实例分割及逐帧轮廓提取。','I combine classical computer vision, deep learning and vision-language models (VLMs) to interpret object categories, spatial locations, contours and scene semantics. In offline image and video analysis, I use Qwen3-VL and SAM 2.1 to locate objects, segment individual instances and extract contours frame by frame.')}</p>
@@ -853,7 +864,7 @@ function render(reset=false){
  const summary=item?txt(item.desc):({
   home:t('程术，具身智能算法工程师，中国科学院大学博士。研究 VLA、WAM 和世界模型，在 RoboTwin 2.0 中比较 19 个模型，并将视觉算法部署到商用机器人。','Shu Cheng, embodied AI engineer and PhD from the University of Chinese Academy of Sciences. I evaluate VLA and world action models and deploy vision systems on service robots.'),
   about:t('程术的研究与工程经历、八个核心技术方向及联系方式。','Research, engineering experience, eight core technology areas and contact details for Shu Cheng.'),
-  projects:t('RoboTwin 2.0 模型评测、宇树 G1 运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 motion control, robot vision and applied research.'),
+  projects:t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.'),
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.'),
   articles:t('机器人部署、真机实测与远程开发技术记录。','Notes on robot deployment, hardware testing and remote development.'),
   papers:t('程术的期刊论文、会议报告、在审工作与专利申请。','Shu Cheng’s journal articles, conference presentations, manuscripts under review and patent applications.')
