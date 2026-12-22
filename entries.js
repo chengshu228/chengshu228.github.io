@@ -358,8 +358,8 @@ const portfolio = {
     "Research Collaborator · ESG text classification"
    ],
    "location": [
-    "深圳",
-    "Shenzhen"
+    "深圳市南山区",
+    "Nanshan District, Shenzhen"
    ],
    "desc": [
     "我参与南方科技大学的招聘文本研究，负责将非结构化职位描述整理为可训练的数据，并微调 FinBERT，识别招聘信息中的环境与社会议题。",
@@ -625,8 +625,8 @@ const portfolio = {
     "Part-time Lecturer · Python & machine learning"
    ],
    "location": [
-    "上海",
-    "Shanghai"
+    "上海市杨浦区",
+    "Yangpu District, Shanghai"
    ],
    "desc": [
     "我在中国科学院大学和复旦大学兼职授课，面向硕士、博士研究生讲授 Python 编程、数据分析与机器学习，负责课程设计和实践案例开发。",
