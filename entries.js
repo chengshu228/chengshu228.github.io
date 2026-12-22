@@ -2490,64 +2490,137 @@ const portfolio = {
    ],
    "title": [
     "供水管网智能泄漏检测的挑战与研究方向",
-    "AI for leak detection in water distribution systems"
+    "AI-Based Leak Detection in Water Distribution Systems: A Review of Challenges and Future Directions"
    ],
    "sub": [
     "第一作者 · Journal of Pipeline Systems Engineering and Practice",
     "First author · Journal of Pipeline Systems Engineering and Practice"
    ],
    "desc": [
-    "综述机器学习、深度学习与多模态传感融合在泄漏检测中的应用，整理八组文献补充表。",
-    "A review of machine learning, deep learning and multimodal sensing for leak detection, with eight supplementary tables."
+    "综述纳入 179 篇同行评议研究，分析数据稀缺、噪声干扰与多源不确定性如何影响 AI 泄漏检测从实验室走向真实供水管网。",
+    "A systematic review of 179 peer-reviewed studies examines why AI leak detectors can lose reliability when they move from the lab to operating water networks."
    ],
    "body": [
     [
-     "我按模型家族梳理支持向量机、树模型、神经网络、物理信息神经网络和迁移学习方法，比较不同研究的问题设定与数据条件。",
-     "I organized studies by method, covering support vector machines, tree models, neural networks, physics-informed models and transfer learning, and compared their assumptions and data."
+     "我们按照 PRISMA 流程，检索 Web of Science 核心合集和 Scopus 中 2015 年 1 月至 2026 年 5 月的研究，并向前、向后追踪引文。最终纳入 179 篇同行评议文献，覆盖水力仿真、实验管网和实际运行的供水系统。",
+     "Following PRISMA, we searched the Web of Science Core Collection and Scopus for work published from January 2015 through May 2026. We also traced references and citing papers. The final set comprised 179 peer-reviewed studies using hydraulic simulations, laboratory rigs or operating water networks."
     ],
     [
-     "文章重点讨论现场样本稀缺、跨域泛化和复杂环境下的鲁棒性，并分析物理约束与迁移学习在工业诊断中的应用。",
-     "The article examines scarce field labels, generalization across domains and robustness in complex settings, with a focus on physical constraints and transfer learning in industrial diagnostics."
+     "模型从实验室转到现场后，性能下降的幅度取决于管网和工况。真实泄漏样本少，管网也可能缺乏正常运行的历史基线。用水需求的变化会改变压力和流量，背景噪声会掩盖微弱的漏水声。管材、运行方式和水力模型假设又会引入额外的不确定性。",
+     "The drop in performance depends on the network and its operating conditions. Real leaks are sparsely labelled, and utilities may lack a reliable history of normal operation. Demand changes alter pressure and flow, while background noise can mask faint leak sounds. Pipe materials, operating practices and assumptions in hydraulic models introduce further uncertainty."
     ]
    ],
    "tags": [
-    "Review",
-    "Machine learning",
-    "Sensor fusion"
+    "Systematic review",
+    "PRISMA",
+    "Leak detection",
+    "Transfer learning"
    ],
    "metrics": [
     [
-     "8",
-     "文献补充表",
-     "Supplementary tables"
+     "179",
+     "纳入研究",
+     "Studies included"
+    ],
+    [
+     "138",
+     "来自数据库检索",
+     "From database searches"
+    ],
+    [
+     "41",
+     "来自引文追踪",
+     "From citation tracking"
     ]
    ],
    "links": [
     [
-     "综述补充表",
-     "Supplementary tables",
+     "8 张文献补充表",
+     "8 supplementary tables",
      "https://github.com/chengshu228/Challenges-in-Leak-Detection"
+    ],
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22AI-Based%20Leak%20Detection%20in%20Water%20Distribution%20Systems%3A%20A%20Review%20of%20Challenges%20and%20Future%20Directions%22"
+    ],
+    [
+     "Crossref 检索",
+     "Search Crossref",
+     "https://search.crossref.org/search/works?q=10.1061%2FJPSEA2%2FPSENG-2298"
     ]
    ],
    "group": "papers",
    "image": 5,
    "area": "misc",
    "question": [
-    "当传感器配置、漏损类型和数据来源不同，如何比较检测模型的表现？",
-    "How can leak detectors be compared when sensors, leak types and data sources differ?"
+    "为什么在实验室里能准确识别泄漏的模型，到了真实供水管网却容易漏报或误报？",
+    "Why can a leak detector that works in the lab miss leaks or raise false alarms in an operating water network?"
    ],
    "abstract": [
-    "综述按学习方法和观测条件梳理供水管网泄漏检测研究，比较支持向量机、树模型、深度神经网络和物理信息神经网络如何利用压力、流量等信号，并讨论迁移学习如何应对现场样本不足。",
-    "The review groups studies by learning method and measurement conditions. It compares how support vector machines, tree models, deep networks and physics-informed networks use signals such as pressure and flow, and examines transfer learning when field labels are scarce."
+    "我们按照 PRISMA 流程，检索 Web of Science 核心合集和 Scopus 中 2015 年 1 月至 2026 年 5 月的研究，并向前、向后追踪引文。最终纳入 179 篇同行评议文献，覆盖水力仿真、实验管网和实际运行的供水系统。",
+    "Following PRISMA, we searched the Web of Science Core Collection and Scopus for work published from January 2015 through May 2026. We also traced references and citing papers. The final set comprised 179 peer-reviewed studies using hydraulic simulations, laboratory rigs or operating water networks."
    ],
    "findings": [
-    "整理了 8 张文献补充表，便于按方法和数据条件查阅研究。综述指出，真实漏损样本稀缺、模型跨管网迁移和复杂工况下的稳定性仍是现场应用的主要难点。",
-    "Eight supplementary tables organize the evidence by method and data conditions. The review identifies three obstacles to field use. Real leaks are sparsely labelled, models can struggle on unfamiliar networks, and performance may change with operating conditions."
+    "模型从实验室转到现场后，性能下降的幅度取决于管网和工况。真实泄漏样本少，管网也可能缺乏正常运行的历史基线。用水需求的变化会改变压力和流量，背景噪声会掩盖微弱的漏水声。管材、运行方式和水力模型假设又会引入额外的不确定性。",
+    "The drop in performance depends on the network and its operating conditions. Real leaks are sparsely labelled, and utilities may lack a reliable history of normal operation. Demand changes alter pressure and flow, while background noise can mask faint leak sounds. Pipe materials, operating practices and assumptions in hydraulic models introduce further uncertainty."
    ],
    "availability": [
-    "论文已录用，目前可查阅文献补充表，暂无公开全文链接。",
-    "The paper has been accepted. The supplementary tables are available, but there is no public full-text link yet."
-   ]
+    "2026 年已录用，正在校样。ASCE 已分配 DOI，公开检索和 DOI 跳转可能稍后生效。",
+    "Accepted in 2026 and now at proof stage. ASCE has assigned a DOI. The DOI link and public indexes may take time to update."
+   ],
+   "authors": [
+    "程术（Shu Cheng）、Moez Louati",
+    "Shu Cheng and Moez Louati"
+   ],
+   "doi": "10.1061/JPSEA2/PSENG-2298",
+   "sections": [
+    {
+     "heading": [
+      "从发现泄漏到确定开挖点",
+      "From raising an alarm to choosing where to excavate"
+     ],
+     "text": [
+      "判断是否泄漏、缩小疑似区域、找准开挖点，以及估计漏口大小和类型，是四个不同的任务。一个模型即使能准确报警，也未必能指出该挖哪段路。比较检测模型时要看误报和漏报，比较定位模型时还要看距离误差。",
+      "Detecting a leak, narrowing the search area, pinpointing an excavation site and estimating leak size or type are four distinct tasks. A reliable alarm may still leave a crew unsure where to dig. Detection calls for measures of false alarms and missed events. Localization also requires a measure of distance error."
+     ]
+    },
+    {
+     "heading": [
+      "怎样比较不同研究的结果",
+      "How to compare results across studies"
+     ],
+     "text": [
+      "先看传感器测量的是压力、流量还是声学信号，再看测试数据来自仿真、实验平台还是真实管网。由于传感器布置、管网结构和验证方法差异很大，我们按任务和观测条件比较代表性研究，没有把各篇论文的准确率合并成一个总分。",
+      "We first distinguish pressure, flow and acoustic measurements, then separate simulated data from laboratory and field observations. Sensor placement, network layout and validation protocols vary substantially. We therefore compare studies by task and measurement conditions without pooling their accuracy scores."
+     ]
+    },
+    {
+     "heading": [
+      "如何提高现场可靠性",
+      "Improving reliability in the field"
+     ],
+     "text": [
+      "供水单位可以先用本地运行数据校准已有模型，再用少量真实漏损样本做迁移学习。综述还讨论了用贝叶斯方法随观测更新风险估计，以及用深度强化学习探索主动控漏。对运维人员而言，报警依据和不确定性有助于决定先到哪里排查。",
+      "Utilities can adapt an existing model to local operating data and use transfer learning when few labelled leaks are available. The review also examines Bayesian updating for adaptive risk estimates and deep reinforcement learning for proactive water loss management. Explaining the evidence and uncertainty behind an alert can help crews prioritize inspections."
+     ]
+    },
+    {
+     "heading": [
+      "8 张文献补充表",
+      "Eight supplementary tables"
+     ],
+     "text": [
+      "S1–S2 整理支持向量机和树模型，S3–S6 分别整理人工神经网络、卷积神经网络、循环神经网络和图神经网络。S7 关注如何引入物理约束，S8 关注如何把模型迁移到新的数据或管网。",
+      "S1–S2 cover support vector machines and tree models. S3–S6 cover artificial, convolutional, recurrent and graph neural networks, respectively. S7 focuses on physics-informed neural networks, and S8 on transfer learning across datasets or networks."
+     ]
+    }
+   ],
+   "citation": {
+    "apa": "Cheng, S., & Louati, M. (in press). AI-based leak detection in water distribution systems: A review of challenges and future directions. Journal of Pipeline Systems Engineering and Practice. https://doi.org/10.1061/JPSEA2/PSENG-2298",
+    "bib": "@article{ChengLouatiLeakDetection,\n  author = {Cheng, Shu and Louati, Moez},\n  title = {{AI}-Based Leak Detection in Water Distribution Systems: A Review of Challenges and Future Directions},\n  journal = {Journal of Pipeline Systems Engineering and Practice},\n  year = {in press},\n  doi = {10.1061/JPSEA2/PSENG-2298}\n}",
+    "journal": "Journal of Pipeline Systems Engineering and Practice"
+   }
   },
   {
    "id": "transfer",
