@@ -285,16 +285,16 @@ function setupShowcase(){
 }
 function coreTechnologies(){
  const topics=[
-  ['chip','具身智能','Embodied AI',['VLA','WAM','World Model','VLM']],
+  ['chip','具身智能基础模型','Foundation models for embodied AI',['VLA','WAM','World Model','VLM']],
   ['network','机器人学习','Robot learning',['Reinforcement Learning','Imitation Learning','Motion Tracking']],
+  ['chart','模型评测与选型','Model evaluation & selection',['RoboTwin 2.0','Policy Evaluation','Generalization','GPU Profiling']],
   ['arm','运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim']],
-  ['focus','视觉感知','Visual perception',['Object Detection','Instance Segmentation','Pose Estimation']],
-  ['layers','多模态算法','Multimodal algorithms',['Qwen3-VL','SAM 2.1','YOLO','Transformer']],
-  ['project','物理仿真','Physics simulation',['Isaac Lab','MuJoCo','RoboTwin']],
-  ['terminal','工程部署','Deployment',['ROS 2','DDS','ONNX','Linux']],
-  ['atom','科学智能','AI for science',['Sim-to-Real','Transfer Learning','Sensor Fusion']]
+  ['focus','机器人视觉感知','Robot vision',['Object Detection','Instance Segmentation','Pose Estimation','YOLO']],
+  ['layers','多模态感知与理解','Multimodal perception & understanding',['Qwen3-VL','SAM 2.1','Sensor Fusion']],
+  ['project','物理仿真与迁移学习','Physics simulation & transfer learning',['Isaac Lab','MuJoCo','Sim-to-Real','Transfer Learning']],
+  ['terminal','机器人系统与部署','Robotic systems & deployment',['ROS 2','DDS','ONNX','Linux']]
  ]
- return `<section class="wrap expertise">
+ return `<section id="expertise" class="wrap expertise">
  ${sectionHead('expertise','CORE TECHNOLOGIES')}
  <dl>${topics.map(([symbol,cn,english,terms])=>`<div><dt>${icon(symbol,20)}${t(cn,english)}</dt><dd lang="en">${tagList(terms)}</dd></div>`).join('')}</dl>
  </section>`
@@ -503,6 +503,7 @@ function render(reset=false){
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
  if(item?.id==='g1')plot(0)
+ if(route==='expertise')$('#expertise').scrollIntoView({block:'start'})
 }
 $('#language').onclick=()=>{en=!en;try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}render()}
 $('#theme').onclick=()=>{dark=!dark;try{localStorage.setItem('shu-technical-theme',dark?'dark':'light')}catch{}theme()}
@@ -530,7 +531,7 @@ document.addEventListener('click',async ev=>{
 })
 document.addEventListener('change',e=>{if(e.target.id==='year'){year=e.target.value;result()}})
 document.addEventListener('input',e=>{if(e.target.id==='search'){q=e.target.value;result()}})
-window.addEventListener('hashchange',()=>{if(demo.open)demo.close();render(true);scrollTo(0,0);$('main').focus({preventScroll:true})})
+window.addEventListener('hashchange',()=>{if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
 window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
 render(true)
 function methodGraphic(id){
