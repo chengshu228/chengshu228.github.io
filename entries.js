@@ -508,56 +508,61 @@ const portfolio = {
     "Motion control"
    ],
    "title": [
-    "宇树 G1 全身动作迁移与跨仿真验证",
-    "Unitree G1 motion transfer across simulators"
+    "宇树 G1 六段连跳的全身运动控制",
+    "Whole-body control for a six-part Unitree G1 dance"
    ],
    "sub": [
-    "人形机器人 · 全身运动控制",
-    "Humanoid robotics · Whole-body control"
+    "人形机器人 · 强化学习与动作跟踪",
+    "Humanoid robotics · Reinforcement learning and motion tracking"
    ],
    "desc": [
-    "将单目视频中的舞步映射到 G1 的 29 个关节，在 Isaac Lab 和 MuJoCo 中验证起步、跟踪与收尾。",
-    "I mapped dance motion from a single video to 29 G1 joints and tested transitions, tracking and balance in two simulators."
+    "我用同一套策略控制 G1 的 29 个关节，让它从站立起步，连续完成六段舞步后回到站姿。整段动作持续 41.2 秒，全程在 MuJoCo 中仿真。",
+    "I trained a single policy to control all 29 joints of the Unitree G1. In a 41.2-second MuJoCo simulation, the robot starts from standing, performs six dance sequences and returns to its starting posture."
    ],
    "body": [
     [
-     "原策略能跟随部分舞步，却容易在起步和收尾时失衡。我根据支撑脚生成站姿过渡，保留原舞段的 190 个控制采样点，训练时随机改变质量、摩擦和关节参数。",
-     "The original policy could follow parts of the dance but often lost balance during transitions. I designed transitions around the supporting foot, preserved all 190 motion samples and randomized mass, friction and joint parameters during training."
+     "把六段舞步连起来，难点在于转身和换步时如何转移重心，以及最后一步如何站稳。我保留了 37.2 秒的原始舞序，在首尾各加入 2 秒的站立与平滑过渡，并提高了训练中起步、转身和收势的采样频率。",
+     "The hardest part was transferring weight between the feet during turns, step changes and the final stop. I kept the original 37.2-second routine intact, added two seconds at each end for standing and transitions, and sampled starts, turns and finishes more often during training."
     ],
     [
-     "我在 Isaac Lab 中运行 PyTorch 策略，再导出 ONNX，在 MuJoCo 中独立回放。两端的物理仿真频率均为 200 Hz，控制动作每 20 毫秒更新一次。",
-     "I ran the PyTorch policy in Isaac Lab, exported it to ONNX and replayed it independently in MuJoCo. Both simulators used 200 Hz physics and a 20 ms control interval."
+     "我用近端策略优化算法（PPO）继续训练基线策略，在训练中改变电机响应、通信延迟、摩擦和质量参数，并对踝关节接近限位、手腕过于靠近身体等情况施加惩罚。导出 ONNX 后，我在独立的 MuJoCo 环境中复测，物理仿真频率为 200 Hz，控制频率为 50 Hz。",
+     "I fine-tuned the baseline policy with Proximal Policy Optimization (PPO), varying motor response, communication delay, friction and mass. I added penalties when the ankles approached their joint limits or the wrists came too close to the body. I exported the policy to ONNX and tested it in a separate MuJoCo environment with 200 Hz physics and 50 Hz control."
     ],
     [
-     "在轻微起步扰动下，两套仿真器各自的 64 次试验均稳定收尾。施加三倍中途扰动后，Isaac Lab 为 62/64，MuJoCo 为 56/64。稳定收尾和动作跟踪误差分开评估。",
-     "Under small initial perturbations, all 64 trials in each simulator finished stably. With threefold perturbations during the motion, stable finishes fell to 62/64 in Isaac Lab and 56/64 in MuJoCo. Tracking error was assessed separately."
+     "基线策略在高延迟和抖动叠加动力学变化时有 5 次失跟。新策略在该工况下完成了全部 128 次测试，在全部 9 种工况下共完成 1,152 次。主测试也用于选择策略。选定策略后，我用新的随机种子另测了 108 次，全部完成。",
+     "The baseline lost track five times when high latency and jitter coincided with changes in dynamics. The updated policy completed all 128 runs under that condition and all 1,152 runs across the nine conditions. I used the main tests for model selection, then froze the policy and ran 108 additional trials with new random seeds. It completed all 108."
     ],
     [
-     "这些统计结果仅针对 Whip 舞段，六段连跳是独立的仿真演示。真机适配限于双臂，站立平衡仍由原运控系统负责。",
-     "These results cover the Whip sequence only. The six-part dance is a separate simulation. On the physical robot, adaptation is limited to the arms. The original controller maintains standing balance."
+     "全程跟踪仍可能伴随关节越界、腕部空间不足或自碰撞。主测试中，至少出现其中一项的回合从 482 个降至 207 个，但发生自碰撞的回合从 25 个增至 30 个。新策略在 835 个回合中出现过力矩饱和。这些结果仅来自离线仿真，六段连跳尚未在真机上验证。",
+     "Across the main tests, the number of runs with a joint-limit violation, insufficient wrist clearance or self-collision fell from 482 to 207. Self-collisions alone rose from 25 to 30 runs, and actuator torque saturated in 835 runs with the updated policy. All results come from offline simulation. The six-part routine has not been tested on the physical robot."
     ]
    ],
    "tags": [
-    "Isaac Lab",
+    "PPO",
     "MuJoCo",
-    "ONNX",
+    "ONNX Runtime",
     "PyTorch"
    ],
    "metrics": [
     [
-     "29",
-     "映射关节",
-     "Joints mapped"
+     "1,152 / 1,152",
+     "主测试全程跟踪",
+     "Main runs completed"
     ],
     [
-     "190",
-     "原舞段采样点",
-     "Motion samples"
+     "108 / 108",
+     "独立补测全程跟踪",
+     "Holdout runs completed"
     ],
     [
-     "64",
-     "每组仿真次数",
-     "Trials per condition"
+     "8.53 cm",
+     "骨盆水平位置误差",
+     "Horizontal pelvis error"
+    ],
+    [
+     "7.20°",
+     "关节角平均绝对误差",
+     "Mean absolute joint error"
     ]
    ],
    "links": [],
@@ -2095,4 +2100,17 @@ const portfolio = {
   }
  ]
 };
-const trials = [[[8, 64], [2, 64]], [[7, 64], [0, 64]], [[9, 62], [4, 56]]];
+const g1Chapters = [[2.0, "连续转", "Spins"], [6.7, "街舞滑步", "Hip-hop glide"], [13.06, "侧滑步", "Side glide"], [22.42, "复古摇摆步", "Retro swing"], [27.46, "上下律动步", "Bounce step"], [33.26, "雨幕转身", "Rainfall turn"]];
+// Paired 41.2 s simulations. Errors use completed runs, event counts use all runs.
+const g1Trials = [
+ {"name":["全部工况","All conditions"],"total":1152,"before":{"n":1147,"xy":8.84,"mae":7.3,"tail_speed":1.3,"actual":429,"ankle":412,"wrist":92,"contact":25,"speed":152,"torque":1042},"after":{"n":1152,"xy":8.53,"mae":7.2,"tail_speed":0.93,"actual":163,"ankle":143,"wrist":25,"contact":30,"speed":17,"torque":835}},
+ {"name":["基础工况","Baseline conditions"],"total":128,"before":{"n":128,"xy":9.13,"mae":7.35,"tail_speed":1.1,"actual":28,"ankle":28,"wrist":5,"contact":3,"speed":0,"torque":78},"after":{"n":128,"xy":9.28,"mae":7.26,"tail_speed":0.98,"actual":0,"ankle":0,"wrist":4,"contact":4,"speed":0,"torque":71}},
+ {"name":["电机响应","Motor response"],"total":128,"before":{"n":128,"xy":8.66,"mae":7.29,"tail_speed":1.1,"actual":20,"ankle":20,"wrist":2,"contact":0,"speed":1,"torque":110},"after":{"n":128,"xy":8.28,"mae":7.18,"tail_speed":0.94,"actual":3,"ankle":3,"wrist":3,"contact":5,"speed":0,"torque":69}},
+ {"name":["双向通信延迟","Two-way communication delay"],"total":128,"before":{"n":128,"xy":8.51,"mae":7.27,"tail_speed":1.09,"actual":17,"ankle":17,"wrist":2,"contact":0,"speed":6,"torque":124},"after":{"n":128,"xy":8.11,"mae":7.16,"tail_speed":0.92,"actual":7,"ankle":7,"wrist":4,"contact":5,"speed":0,"torque":70}},
+ {"name":["动力学变化","Dynamics variation"],"total":128,"before":{"n":128,"xy":9.15,"mae":7.37,"tail_speed":1.18,"actual":44,"ankle":38,"wrist":34,"contact":7,"speed":3,"torque":108},"after":{"n":128,"xy":9.45,"mae":7.29,"tail_speed":0.97,"actual":10,"ankle":3,"wrist":6,"contact":4,"speed":0,"torque":103}},
+ {"name":["轻度组合扰动","Mild combined disturbances"],"total":128,"before":{"n":128,"xy":8.63,"mae":7.31,"tail_speed":1.1,"actual":43,"ankle":37,"wrist":19,"contact":4,"speed":8,"torque":115},"after":{"n":128,"xy":8.41,"mae":7.2,"tail_speed":0.94,"actual":17,"ankle":13,"wrist":6,"contact":3,"speed":0,"torque":101}},
+ {"name":["电机与通信延迟","Motor and communication delays"],"total":128,"before":{"n":128,"xy":8.46,"mae":7.24,"tail_speed":1.12,"actual":37,"ankle":37,"wrist":1,"contact":1,"speed":25,"torque":128},"after":{"n":128,"xy":7.84,"mae":7.13,"tail_speed":0.85,"actual":22,"ankle":22,"wrist":0,"contact":2,"speed":0,"torque":75}},
+ {"name":["固定延迟与动力学变化","Fixed delays and dynamics variation"],"total":128,"before":{"n":128,"xy":8.58,"mae":7.27,"tail_speed":1.18,"actual":55,"ankle":52,"wrist":4,"contact":1,"speed":18,"torque":126},"after":{"n":128,"xy":8.03,"mae":7.15,"tail_speed":0.87,"actual":20,"ankle":17,"wrist":2,"contact":0,"speed":2,"torque":107}},
+ {"name":["通信抖动与动力学变化","Jitter and dynamics variation"],"total":128,"before":{"n":128,"xy":8.65,"mae":7.27,"tail_speed":1.15,"actual":58,"ankle":56,"wrist":7,"contact":3,"speed":24,"torque":126},"after":{"n":128,"xy":8.03,"mae":7.16,"tail_speed":0.88,"actual":22,"ankle":18,"wrist":0,"contact":5,"speed":1,"torque":112}},
+ {"name":["高延迟、抖动与动力学变化","High latency, jitter and dynamics variation"],"total":128,"before":{"n":123,"xy":9.81,"mae":7.32,"tail_speed":2.69,"actual":127,"ankle":127,"wrist":18,"contact":6,"speed":67,"torque":127},"after":{"n":128,"xy":9.38,"mae":7.22,"tail_speed":1.02,"actual":62,"ankle":60,"wrist":0,"contact":2,"speed":14,"torque":127}}
+];

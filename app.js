@@ -107,7 +107,7 @@ function hero(){return `<section class="hero">
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
 const featureCopy={
- g1:[['宇树 G1 全身动作迁移','Unitree G1 motion transfer'],['将舞步映射到 29 个关节，在两套仿真器中验证动作稳定性。真机测试连续完成 50 次挥手。','I tested a 29-joint dance in two simulators. In a separate hardware test, G1 completed 50 consecutive waves.'],['运动控制','Motion control']],
+ g1:[['宇树 G1 六段连跳','Unitree G1 six-part dance'],['一套策略控制 29 个关节，在九种工况下完成六段连跳仿真。另在真机上连续完成 50 次挥手。','One policy controls 29 joints across six dance sequences in simulation. In a separate hardware test, G1 waved 50 times.'],['运动控制','Motion control']],
  robotwin:[['RoboTwin 2.0 双臂操作评测','RoboTwin 2.0 policy evaluation'],['搭建覆盖 50 项任务的评测环境，比较 19 个 VLA/WAM 模型的成功率、泛化能力与 GPU 需求。','I set up a 50-task benchmark and compared success rates, generalization and GPU needs across 19 VLA/WAM models.'],['具身智能','Embodied AI']],
  pipes:[['高层建筑供水管网泄漏检测','Leak detection in high-rises'],['用水力仿真数据预训练模型，再用少量现场样本微调，现场泄漏检测 F1 达到 0.94。','A model pretrained on hydraulic simulations and tuned on field samples reached an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']],
  vision:[['迎宾机器人端侧视觉','On-device robot vision'],['结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。','I used camera calibration, body orientation and dwell time to distinguish passersby from waiting visitors.'],['机器人视觉','Robot vision']],
@@ -398,23 +398,81 @@ function revealTimelineStart(){
  }
 }
 function movie(auto=false){
- return `<figure class="movie"><video ${auto?'autoplay muted':''} controls playsinline preload="none" width="1440" height="1080" poster="assets/g1-six-poster.webp" src="assets/g1-six.mp4" aria-label="${t('宇树 G1 在 MuJoCo 中连续完成六段舞步','Unitree G1 performing six consecutive dance sequences in MuJoCo')}"></video>
- <figcaption>${t('G1 从站立起步，连续完成六段舞步后回到站姿。MuJoCo 仿真原速回放。','G1 starts from standing, performs six dance sequences and returns to standing. MuJoCo simulation at normal speed.')}</figcaption></figure>`
+ return `<figure class="movie"><video ${auto?'autoplay ':''}muted controls playsinline preload="none" width="1440" height="1080" poster="assets/g1-six-poster.webp" src="assets/g1-six.mp4" aria-label="${t('宇树 G1 在 MuJoCo 中连续完成六段舞步','Unitree G1 performing six consecutive dance sequences in MuJoCo')}"></video>
+ <figcaption>${t('MuJoCo 仿真原速回放 · 41.2 秒 · 50 帧/秒','MuJoCo simulation at normal speed · 41.2 s · 50 fps')}</figcaption></figure>`
 }
 function openDemo(){
  const d=$('#demo')
  d.innerHTML=`<div class="demoTitle"><h2 id="demoHeading">${t('宇树 G1 · 六段连跳','Unitree G1 · Six dance sequences')}</h2><button data-close aria-label="${t('关闭','Close')}">${icon('close')}</button></div>${movie(true)}<a class="more" href="${href(byId.g1)}">${t('查看 G1 项目','View G1 project')}${icon('next',17)}</a>`
  d.showModal()
 }
-function chart(){
- return `<section class="experiment"><h2>${t('扰动下的稳定收尾次数','Stable finishes under perturbation')}</h2><p>${t('每组独立进行 64 次仿真，可切换扰动条件比较两套策略。','Each group ran 64 simulations. Choose a disturbance to compare the policies.')}</p>
- <div class="conditions">${[['轻微起步扰动','Mild start'],['中途扰动','Mid-motion'],['三倍中途扰动','3× mid-motion']].map((pair,i)=>`<button data-trial="${i}">${txt(pair)}</button>`).join('')}</div>
- <div id="chart" aria-live="polite"></div>
- <details><summary>${t('如何判断稳定收尾？','How is a stable finish defined?')}</summary><p>${t('全程未倒，最后 0.5 秒内双脚同时承重的采样占比达到 90%，骨盆平均速率低于 0.15 米/秒，躯干最大倾角小于 15°。动作跟踪误差单独统计。','No fall throughout. During the final 0.5 seconds, both feet carry load for at least 90% of samples, mean pelvis speed is below 0.15 m/s and maximum torso tilt is below 15°. Motion tracking error is measured separately.')}</p></details></section>`
+function danceReplay(){
+ const chapters=g1Chapters.map(([time,zh,eng])=>{
+  const stamp='0:'+String(Math.floor(time)).padStart(2,'0')
+  return `<button type="button" data-seek="${time}"><span>${stamp}</span>${t(zh,eng)}</button>`
+ }).join('')
+ return `<section class="danceReplay">${movie()}
+ <div class="danceSteps"><h2>${t('跳转到舞步','Jump to a sequence')}</h2><div>${chapters}</div></div></section>`
 }
-function plot(i){
- document.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.trial===i))
- $('#chart').innerHTML=trials[i].map((pair,j)=>`<section><strong>${j?'MuJoCo · ONNX':'Isaac Lab · PyTorch'}</strong>${pair.map((n,l)=>`<div class="barGraph"><span>${l?t('优化后','Updated'):t('原策略','Baseline')}</span><div><i style="width:${100*n/64}%"></i></div><b>${n} / 64</b></div>`).join('')}</section>`).join('')
+function danceResults(){
+ return `<section class="experiment">
+ <h2>${t('九种工况下的策略对比','Policy comparison across nine conditions')}</h2>
+ <p>${t('每种工况使用相同的 128 个随机种子，对两套策略逐一配对测试。选择工况可查看分组结果。','Both policies ran with the same 128 random seeds in each condition. Select a condition to see its results.')}</p>
+ <label class="trialPicker">${t('测试工况','Test condition')}<select id="trialCondition">${g1Trials.map((x,i)=>`<option value="${i}">${txt(x.name)}</option>`).join('')}</select></label>
+ <div id="chart" aria-live="polite"></div>
+ <p class="trialNote">${t('误差和速度取全程跟踪回合的平均值。各类事件按触发过该事件的回合数统计，同一回合可计入多类。','Errors and speed are means over completed runs. Each event is counted once per affected run. A run can appear in multiple categories.')}</p>
+ <details><summary>${t('怎样判断全程跟踪？','How is a completed run defined?')}</summary>
+ <p>${t('整个舞序共 2,060 帧。躯干或任一手腕、脚踝的高度偏差超过 25 cm，或躯干姿态指标偏差超过 0.8，即判为失跟。骨盆高度低于 40 cm 时终止试验。收势速度取最后 0.5 秒内骨盆的平均水平速率。','Each run covers 2,060 frames. Tracking fails if the torso, a wrist or an ankle deviates from its reference height by more than 25 cm, or if the torso orientation metric deviates by more than 0.8. A run stops if the pelvis drops below 40 cm. Final speed is the mean horizontal speed of the pelvis over the last 0.5 seconds.')}</p></details>
+ <details><summary>${t('怎样解读关节和碰撞数据？','How are joint limits and collisions measured?')}</summary>
+ <p>${t('关节角越界按仿真关节的实际角度统计，踝关节是其中的子集。两套策略的每个主测试回合都曾发出超出关节限位的目标角度。腕部净距以 80 mm 为预警阈值，来自模型几何估算。自碰撞指机器人自身的碰撞体发生穿透。','Joint-limit violations use simulated joint angles. Ankle violations are a subset. Both policies issued at least one out-of-range target angle in every main run. Wrist clearance is estimated from model geometry with an 80 mm warning threshold. Self-collision means that two parts of the robot overlap in the collision model.')}</p></details>
+ </section>`
+}
+function plotDance(index){
+ const {name,total,before,after}=g1Trials[index]
+ const count=n=>n.toLocaleString('en-US')
+ const row=(key,zh,eng,unit)=>{
+  const cells=[before,after].map(run=>{
+   const n=run[key]
+   const value=key==='n'?count(n)+' / '+count(total):unit?n.toFixed(2)+unit:count(n)
+   const bar=unit||key==='n'?'':`<span class="eventTrack" aria-hidden="true"><i style="width:${100*n/total}%"></i></span>`
+   return `<td>${value}${bar}</td>`
+  }).join('')
+  return `<tr><th scope="row">${t(zh,eng)}</th>${cells}</tr>`
+ }
+ $('#chart').innerHTML=`<table aria-label="${txt(name)}"><thead><tr>
+ <th scope="col">${t('指标','Metric')}</th><th scope="col">${t('基线','Baseline')} <span>A5280</span></th><th scope="col">${t('新策略','Updated')} <span>C5520</span></th></tr></thead>
+ <tbody>${row('n','全程跟踪','Completed runs')}
+ ${row('xy','骨盆水平位置误差','Horizontal pelvis error',' cm')}
+ ${row('mae','关节角平均绝对误差','Mean absolute joint error','°')}
+ ${row('tail_speed','收势时骨盆水平速率','Final pelvis speed',' cm/s')}</tbody>
+ <tbody><tr><th colspan="3" scope="rowgroup">${t('触发事件的回合数','Runs with each event')} · ${t('每套策略共 '+count(total)+' 次',count(total)+' runs per policy')}</th></tr>
+ ${row('actual','关节角越界','Joint limits exceeded')}
+ ${row('ankle','其中涉及踝关节','Including ankle violations')}
+ ${row('wrist','腕部净距不足 80 mm','Wrist clearance below 80 mm')}
+ ${row('contact','自碰撞','Self-collision')}
+ ${row('speed','关节速度超限','Joint speed limit exceeded')}
+ ${row('torque','力矩饱和','Torque saturation')}</tbody></table>`
+}
+let danceCondition=0
+function setupDance(){
+ const video=$('.danceReplay video'),buttons=[...document.querySelectorAll('[data-seek]')]
+ buttons.forEach(button=>button.onclick=()=>{
+  const bounds=video.getBoundingClientRect()
+  if(bounds.top<$('header').getBoundingClientRect().bottom||bounds.bottom>innerHeight)video.scrollIntoView({block:'center',behavior:'instant'})
+  video.currentTime=Number(button.dataset.seek)
+  video.play().catch(()=>video.focus())
+ })
+ video.addEventListener('timeupdate',()=>{
+  const time=video.currentTime
+  buttons.forEach((button,i)=>{
+   const end=g1Chapters[i+1]?.[0]??(video.duration-2)
+   button.setAttribute('aria-current',time>=g1Chapters[i][0]&&time<end?'true':'false')
+  })
+ })
+ const picker=$('#trialCondition')
+ picker.value=String(danceCondition)
+ picker.onchange=()=>{danceCondition=Number(picker.value);plotDance(danceCondition)}
+ plotDance(danceCondition)
 }
 const related={
  g1:['robotwin','arm'],robotwin:['arm','vision','zhonglu'],arm:['robotwin','inspect'],vision:['inspect','zhonglu'],inspect:['vision','arm'],pipes:['hkust','iahr-br','fusion','transfer','patent','review'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','robotwin','arm','inspect'],hkust:['pipes','review','iahr-br'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
@@ -429,7 +487,7 @@ function projectEvidence(e){
   return `<div class="benchmarkEvidence">${methodGraphic(e.id)}
    <dl>${scope.map(([label,explanation])=>`<div><dt>${label}</dt><dd>${explanation}</dd></div>`).join('')}</dl></div>`
  }
- if(e.id==='g1')return `${chart()}
+ if(e.id==='g1')return `${danceResults()}
   <section class="waveEvidence">
    <h2>${t('真机实测 · 远程挥手','Hardware test · Remote waving')}</h2>
    <p>${t('服务器发出一次指令，G1 在板端连续完成 <b>50 次</b>挥手。三轮计时中，从服务器发令到检测到右肘起动平均约需 <b>0.56 秒</b>，完整抬臂耗时 <b>3.5 秒</b>。','With one server command, the G1 completed <b>50 consecutive waves</b> under onboard control. Across three timing trials, the right elbow began moving about <b>0.56 s</b> after the command on average. The full arm lift took <b>3.5 s</b>.')}</p>
@@ -448,10 +506,13 @@ function detail(e){
  <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time></div>
  <h1>${esc(txt(e.title))}</h1><div class="affil">${esc(txt(e.sub))}</div><p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
- ${isG?`${movie()}<h2 class="trialTitle">${t('Whip 舞段的跨仿真验证','Whip sequence across two simulators')}</h2>`:''}
+ ${isG?danceReplay():''}
  ${e.metrics.length?`<dl class="metrics">${e.metrics.map(([v,zh,eng])=>`<div><dt>${esc(t(zh,eng))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
  ${e.id==='robotwin'?'':methodGraphic(e.id)}
- <div class="prose">${e.body.map(v=>`<p>${esc(txt(v))}</p>`).join('')}</div>
+ <div class="prose">${e.body.map((v,i)=>{
+  const title=isG&&i===0?t('单一策略如何衔接六段舞步','Connecting six sequences with one policy'):isG&&i===2?t('仿真结果与局限','Results and limitations'):''
+  return (title?`<h2 class="trialTitle">${title}</h2>`:'')+`<p>${esc(txt(v))}</p>`
+ }).join('')}</div>
  ${projectEvidence(e)}
  ${e.links.length?`<div class="resources">${e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${other.length?`<section class="related"><h2>${t('延伸阅读','Related work')}</h2>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
@@ -548,7 +609,7 @@ function render(reset=false){
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
- if(item?.id==='g1')plot(0)
+ if(item?.id==='g1')setupDance()
  if(route==='expertise')$('#expertise').scrollIntoView({block:'start'})
 }
 // A translation can change the height of the introduction and every timeline entry.
@@ -569,12 +630,10 @@ function keepTimelinePosition(){
 $('#language').onclick=()=>{
  const restore=keepTimelinePosition()
  const openNotes=[...document.querySelectorAll('main details')].map(d=>d.open)
- const trial=$('[data-trial][aria-pressed=true]')?.dataset.trial
  en=!en
  try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}
  render()
  document.querySelectorAll('main details').forEach((d,i)=>{d.open=!!openNotes[i]})
- if(trial!==undefined&&item?.id==='g1')plot(Number(trial))
  restore?.()
 }
 $('#theme').onclick=()=>{dark=!dark;try{localStorage.setItem('shu-technical-theme',dark?'dark':'light')}catch{}theme()}
@@ -593,7 +652,6 @@ document.addEventListener('click',async ev=>{
  if(el.id==='sort'){reverse=!reverse;setFilters();$('#sort').focus({preventScroll:true})}
  if(el.hasAttribute('data-reset'))setFilters(true)
  if(el.hasAttribute('data-expand')){expanded=true;result();document.querySelectorAll('.timelineInfo')[9]?.focus({preventScroll:true})}
- if(el.dataset.trial!==undefined)plot(Number(el.dataset.trial))
  if(el.hasAttribute('data-copy')){
   try{await navigator.clipboard.writeText(location.href);el.innerHTML=icon('check',17)+t('已复制','Copied')}
   catch{let field=document.createElement('input');field.className='linkField';field.readOnly=true;field.value=location.href;field.ariaLabel=t('项目地址','Project link');el.replaceWith(field);field.select()}

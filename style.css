@@ -145,9 +145,9 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 .pageHead p{font-size:17px}
 .controls,.choices,.options,.lookup{gap:12px}
 .choices{flex-wrap:wrap;gap:6px}
-.choices button,.conditions button,.load{font-weight:535;font-size:14px;line-height:1.4;min-height:40px;padding:0 15px;color:var(--text);border-radius:8px;border:1px solid transparent;white-space:nowrap}
-.choices button[aria-pressed=true],.conditions button[aria-pressed=true]{background:var(--soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 28%,transparent);font-weight:630}
-.choices button:hover,.conditions button:hover,.load:hover,.sort:hover{color:var(--brand);background:var(--soft)}
+.choices button,.load{font-weight:535;font-size:14px;line-height:1.4;min-height:40px;padding:0 15px;color:var(--text);border-radius:8px;border:1px solid transparent;white-space:nowrap}
+.choices button[aria-pressed=true]{background:var(--soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 28%,transparent);font-weight:630}
+.choices button:hover,.load:hover,.sort:hover{color:var(--brand);background:var(--soft)}
 .year,.sort,.search,.load{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:14px}
 .year,.sort{min-height:40px;justify-content:center;flex:none}
 .year{position:relative}
@@ -204,13 +204,47 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .resources{margin-top:24px;gap:10px 24px}
 .experiment{margin:30px 0;background:var(--card);border:1px solid var(--line);padding:28px;border-radius:14px}
 .experiment p,summary{font-size:14.5px;line-height:1.78}
-.conditions{display:flex;align-items:center;margin-block:16px 25px;gap:6px}
-#chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
-.barGraph{display:grid;grid-template-columns:65px auto 58px;align-items:center;gap:9px;font-size:13px;margin:12px 0;color:var(--text)}
-.barGraph>div{background:var(--line);height:9px;border-radius:10px}
-.barGraph i{background:#68809e;display:block;border-radius:10px;height:100%}
-.barGraph:last-child i{background:linear-gradient(to right,#387ffb,#62c9ff)}
-.barGraph b{text-align:right;font-variant-numeric:tabular-nums}
+.danceReplay{display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:24px;align-items:start}
+.danceSteps h2{font-size:16px;margin-bottom:12px}
+.danceSteps>div{display:grid;gap:7px}
+.danceSteps button{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 12px;text-align:left;background:var(--chip);border-radius:8px;font-size:14px;font-weight:540;line-height:1.4}
+.danceSteps button span{font-size:12px;font-variant-numeric:tabular-nums;color:var(--brand)}
+.danceSteps button[aria-current=true],.danceSteps button:hover{background:var(--soft);color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.danceReplay+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.danceReplay+.metrics dd{font-size:clamp(20px,2.3vw,28px);font-variant-numeric:tabular-nums}
+.danceReplay+.metrics div{justify-content:flex-end}
+.trialPicker{display:flex;gap:12px;align-items:center;margin:18px 0;font-weight:570;font-size:14px}
+.trialPicker select{min-width:0;max-width:100%;font-weight:500;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px}
+#chart table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed;font-variant-numeric:tabular-nums}
+#chart th,#chart td{padding:10px 12px;text-align:right;line-height:1.45;border-bottom:1px solid var(--line)}
+#chart th:first-child{text-align:left;width:42%}
+#chart tbody th[scope=row]{color:var(--text);font-weight:500}
+#chart thead th,#chart th[scope=rowgroup]{background:var(--chip);font-weight:620}
+#chart thead th span{display:inline-block;font-weight:460}
+#chart td{white-space:nowrap}
+#chart :is(td,th:not(:first-child)):last-child{color:var(--brand);font-weight:600}
+.eventTrack{display:block;background:var(--line);height:5px;border-radius:5px;margin-top:5px}
+.eventTrack i{display:block;height:100%;border-radius:inherit;background:var(--quiet)}
+#chart td:last-child i{background:var(--brand)}
+.experiment .trialNote{margin-top:14px;font-size:13px;color:var(--quiet)}
+@media(max-width:860px){
+ .danceReplay{grid-template-columns:1fr;gap:14px}
+ .danceSteps h2{font-size:14px;margin-bottom:8px}
+ .danceSteps>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .danceReplay+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:610px){
+ .danceSteps>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .danceSteps button{font-size:13px;gap:8px;padding:7px 9px}
+ .danceReplay+.metrics dd{font-size:clamp(17px,5.15vw,22px)}
+ .trialPicker{display:grid;gap:5px;grid-template-columns:minmax(0,1fr)}
+ .trialPicker select{width:100%;font-size:14px}
+ #chart table{font-size:clamp(11px,3.15vw,13px)}
+ #chart th,#chart td{padding:9px 4px}
+ #chart th:first-child{width:37%}
+ #chart thead th span{display:block;font-size:11px}
+ #chart td:first-of-type{padding-left:0}
+}
 .experiment details{border-top:1px solid var(--line);margin-top:13px;padding-top:15px}summary{color:var(--brand);font-weight:540}details p{margin-top:12px}
 #demo{background:var(--card);border-radius:16px;border:1px solid var(--line);color:var(--ink);padding:16px 23px 18px;width:min(96%,880px,calc(126dvh - 193px));max-height:95dvh;overscroll-behavior:contain}
 #demo::backdrop{background:#020712d9;backdrop-filter:blur(6px)}
@@ -291,8 +325,8 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .detail{padding-top:14px}.detailIntro.paired{display:flex;flex-direction:column;align-items:stretch;gap:22px}
  .paired .art{aspect-ratio:2.05}.detailNav{margin-bottom:20px;padding-bottom:10px}.detailIntro{margin-bottom:20px}
  .detail .tags{margin-top:14px}.lead{margin-top:12px}.metrics{gap:15px;margin:21px 0;padding:17px 0}.metrics dt{font-size:12px}.metrics div{flex-basis:90px}.metrics dd{font-size:22px}
- .prose p,.tutorial p,.tutorial li,.about section p{font-size:15.5px;line-height:1.9}.experiment{padding:19px 14px}.experiment h2,.tutorial h2{font-size:19px}.conditions{gap:4px;flex-wrap:wrap}.conditions button{min-height:38px;font-size:12px;padding:0 7px}
- #chart{grid-template-columns:1fr;gap:8px}.barGraph{grid-template-columns:62px auto 55px}.experiment p,summary{font-size:13.5px}
+ .prose p,.tutorial p,.tutorial li,.about section p{font-size:15.5px;line-height:1.9}.experiment{padding:19px 14px}.experiment h2,.tutorial h2{font-size:19px}
+ .experiment p,summary{font-size:13.5px}
  .articleLink{grid-template-columns:1fr;gap:15px;padding:16px}.articleLink h2{font-size:19px}.articleLink p{font-size:14px}
  .skill{grid-template-columns:1fr 20px;gap:6px}.skill span{grid-column:1}.skill svg{grid-column:2;grid-row:1/3}
  #demo{padding:12px}.demoTitle h2{font-size:16px}.foot{gap:10px}.foot .brand{display:none}.foot button{margin-left:auto}
@@ -301,7 +335,7 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .hero picture{height:275px;right:-9%}.hero picture img{object-position:76% center}
  .intro h2{font-size:16px}.intro p{font-size:14px}.intro h2 i{height:14px}
  .intro{padding-top:34px}.intro h1{font-size:44px}html[lang=en] .intro h1{font-size:35px}
- .social{gap:15px}.kicker{font-size:9px}.conditions button{padding-inline:5px}
+ .social{gap:15px}.kicker{font-size:9px}
 }
 @media(max-width:380px){
  .wrap{width:calc(100% - 32px)}.actions{gap:7px}.btn{font-size:13px;padding:0 11px}.intro h2{font-size:14px}
