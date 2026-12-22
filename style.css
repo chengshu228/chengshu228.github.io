@@ -1010,7 +1010,6 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .studyEvidence .pathway{margin:16px 0}
 .studyEvidence h4{font-size:16px;font-weight:620;margin:0 0 13px;line-height:1.5}
 .studyEvidence .art{max-width:540px;aspect-ratio:600/280;margin-bottom:16px;border-radius:12px}
-.studyEvidence .tags{margin:10px 0 17px}
 .studyEvidence+.studyLinks{margin-top:1px}
 @media(max-width:760px){
  .studyEvidence .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(109px,1fr));gap:14px 10px}
@@ -1030,4 +1029,20 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 @media(max-width:760px){
  .projectByline .projectRole{font-size:14.5px}
  .timelineInfo .projectByline{gap:4px 8px}
+}
+
+/* Research and writing share the same bilingual keyword list. */
+.entryKeywords{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;min-width:0;max-width:100%;margin:10px 0 14px;line-height:1.5;text-align:start;grid-column:1/-1}
+.entryKeywords>small{color:var(--quiet);font-size:12px;font-weight:550;margin-inline-end:2px}
+.entryKeywords>span{padding:3px 9px;border-radius:5px;background:var(--soft);color:var(--hi);font-size:12.5px;font-weight:550;max-width:100%;overflow-wrap:anywhere}
+.timelineInfo .entryKeywords{margin:9px 0}
+.studyBody h3:has(+.entryKeywords){margin-bottom:0}
+.railContent .entryKeywords{gap:3px 6px;margin:0;color:var(--quiet)}
+.railContent .entryKeywords>small{display:none}
+.railContent .entryKeywords>span{background:none;color:inherit;padding:0;font-size:12px;font-weight:450}
+.railContent .entryKeywords>span+span:before{content:"·";margin-right:6px}
+@media(max-width:760px){
+ .entryKeywords{gap:5px;margin:8px 0 12px}
+ .entryKeywords>span{font-size:12px;padding:2px 7px}
+ .dateRail>button[aria-expanded=true] .entryKeywords{display:none}
 }
