@@ -104,8 +104,7 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
  .slideArrow[data-step="1"]{left:calc(100% + var(--arrow-gap))}
  .featured{padding-bottom:22px}
 }
-/* Leave one card on each side for the circular scroll. */
-@media(min-width:971px){.projectRail:has(>:nth-child(5)){--columns:3}}
+@media(min-width:971px){.projectRail{--columns:3}}
 @media(max-width:680px){
  .projectRail{--columns:1}
  .slideNav{justify-content:space-between;gap:3px;margin-top:16px}
