@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/g1/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=90141bab7f">
+<link rel="stylesheet" href="style.css?v=608bbf35f9">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
 <body data-route="projects/g1">
@@ -27,5 +27,5 @@
 <main id="main" tabindex="-1"><div class="wrap page"><h1>宇树 G1 六段连跳的全身运动控制</h1><p>我用同一套策略控制 G1 的 29 个关节，让它从站立起步，连续完成六段舞步后回到站姿。整段动作持续 41.2 秒，全程在 MuJoCo 中仿真。</p><p><a href="assets/g1-six.mp4">观看宇树 G1 六段连跳 · MuJoCo 仿真回放（41 秒）</a></p><h2>单一策略如何衔接六段舞步</h2><p>把六段舞步连起来，难点在于转身和换步时如何转移重心，以及最后一步如何站稳。我保留了 37.2 秒的原始舞序，在首尾各加入 2 秒的站立与平滑过渡，并提高了训练中起步、转身和收势的采样频率。</p><p>我用近端策略优化算法（PPO）继续训练基线策略，在训练中改变电机响应、通信延迟、摩擦和质量参数，并对踝关节接近限位、手腕过于靠近身体等情况施加惩罚。导出 ONNX 后，我在独立的 MuJoCo 环境中复测，物理仿真频率为 200 Hz，控制频率为 50 Hz。</p><h2>仿真结果与局限</h2><p>基线策略在高延迟和抖动叠加动力学变化时有 5 次失跟。新策略在该工况下完成了全部 128 次测试，在全部 9 种工况下共完成 1,152 次。主测试也用于选择策略。选定策略后，我用新的随机种子另测了 108 次，全部完成。</p><p>全程跟踪仍可能伴随关节越界、腕部空间不足或自碰撞。主测试中，至少出现其中一项的回合从 482 个降至 207 个，但发生自碰撞的回合从 25 个增至 30 个。新策略在 835 个回合中出现过力矩饱和。这些结果仅来自离线仿真，六段连跳尚未在真机上验证。</p><p>新策略在主测试中的骨盆水平位置误差为 8.53 cm，29 个关节的平均绝对角度误差为 7.20°。</p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=870cd8b401"></script><script src="icons.js?v=5b31fc0d82"></script><script src="g1-wave.js?v=6cfa726d5a"></script><script src="app.js?v=52626e0478"></script>
+<script src="entries.js?v=a0d4dbacf7"></script><script src="icons.js?v=5b31fc0d82"></script><script src="g1-wave.js?v=6cfa726d5a"></script><script src="app.js?v=1b21498b28"></script>
 </body></html>

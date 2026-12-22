@@ -357,18 +357,61 @@ function tools(page){
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
  <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${t('搜索项目、机构或技术','Search records')}"></label></div>`
 }
+const schoolMobile=matchMedia('(max-width:760px)')
+let selectedSchool=''
+function schoolBadges(e){
+ return e.distinctions?.length?`<div class="schoolBadges">${e.distinctions.map(pair=>`<span>${txt(pair)}</span>`).join('')}</div>`:''
+}
+function schoolBody(e){
+ return e.body.map((pair,i)=>`<section><h3>${txt(e.headings[i])}</h3><p>${esc(txt(pair))}</p></section>`).join('')
+}
+function schoolReader(list){
+ let active=list.findIndex(e=>e.id===selectedSchool)
+ if(active<0&&(!schoolMobile.matches||list.length===1))active=0
+ selectedSchool=list[active]?.id||''
+ const choices=list.map((e,i)=>`<button type="button" class="schoolButton" style="order:${i*2}" data-school="${e.id}" aria-controls="schoolPanel" aria-expanded="${active===i}">
+ <time>${span(e)}</time><strong>${txt(e.title)}</strong><span>${txt(e.sub)}</span>${icon('next',18)}</button>`).join('')
+ const entry=list[active]
+ return `<div class="schoolReader">
+ <div class="schoolChoices" role="group" aria-label="${t('选择学校','Select a university')}">${choices}</div>
+ <article id="schoolPanel" style="order:${active*2+1}" ${entry?'aria-labelledby="schoolTitle"':'hidden'}>
+ ${entry?`<div class="schoolTop"><time>${span(entry)}</time>${schoolBadges(entry)}</div>
+ <h2 id="schoolTitle">${txt(entry.title)}</h2><div class="schoolDegree">${txt(entry.sub)}</div>
+ <div class="schoolBody">${schoolBody(entry)}</div>
+ <div class="schoolLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}
+ <a href="${href(entry)}" class="more">${t('独立页面','Standalone page')}${icon('arrow',15)}</a></div>`:''}</article></div>`
+}
+function chooseSchool(id){
+ const same=selectedSchool===id&&filter==='education'
+ selectedSchool=same&&schoolMobile.matches&&filtered().length>1?'':id
+ if(filter!=='education'){
+  filter='education'
+  history.replaceState(null,'','#experience/education')
+  setFilters()
+ }else result()
+ const button=document.querySelector('[data-school="'+id+'"]')
+ if(!button)return
+ button.focus({preventScroll:true})
+ const target=schoolMobile.matches?button:$('.schoolReader')
+ const box=target.getBoundingClientRect()
+ if(box.top<$('header').getBoundingClientRect().bottom||box.top>innerHeight*.55)
+  target.scrollIntoView({block:'start',behavior:'instant'})
+}
+schoolMobile.addEventListener('change',()=>{
+ if($('.schoolReader')&&!schoolMobile.matches&&!selectedSchool)result()
+})
 function timelineRow(e){
  const kind=e.group==='experience'?txt(e.kind):e.group==='papers'?txt(e.kind):label(e.group)
  return `<article class="timelineRow" data-type="${e.group}">
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
- <a href="${href(e)}" class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span><span class="subtitle">${esc(txt(e.sub))}</span></div>
+ <a href="${href(e)}" ${k==='experience'&&e.headings?`data-school="${e.id}"`:''} class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span><span class="subtitle">${esc(txt(e.sub))}</span></div>
  <h3>${esc(txt(e.title))}</h3><p>${esc(txt(e.desc))}</p>${icon('arrow',19)}</a>
  </article>`
 }
 function filtered(){
  const terms=q.toLowerCase().trim().split(/\s+/)
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.tags,e.kind,e.body,e.desc,e.from,e.metrics].flat(2).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions].flat(2).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -380,10 +423,14 @@ function result(){
  const limit=k==='home'&&!expanded&&!q&&year==='all'&&filter==='all'?9:list.length
  $('#count').textContent=t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
  if(!list.length){out.innerHTML=`<div class="empty"><p>${t('没有匹配的记录。','No matching records.')}</p><button class="more" data-reset>${t('清除筛选条件','Clear filters')}</button></div>`;return}
+ if(k==='experience'&&filter==='education'){out.innerHTML=schoolReader(list);return}
  out.innerHTML=k==='projects'?`<div class="tiles">${list.map(e=>tile(e)).join('')}</div>`:`<div class="timeline">${list.slice(0,limit).map(timelineRow).join('')}</div>`+(list.length>limit?`<button class="load" data-expand>${t('展开其余 '+(list.length-limit)+' 条记录','Show '+(list.length-limit)+' more')}${icon('down',16)}</button>`:'')
 }
 function setFilters(reset=false){
- if(reset){year=filter='all';q='';reverse=false;expanded=false}
+ if(reset){
+  year=filter='all';q='';reverse=false;expanded=false
+  if(k==='experience')history.replaceState(null,'','#experience')
+ }
  if(!$('#results'))return
  const old=$('.controls')
  if(old){$('.lookup').remove();old.outerHTML=tools(k)}
@@ -499,20 +546,20 @@ function detail(e){
  if(e.id==='ssh')return sshPage()
  if(e.id==='g1-wave')return renderWaveGuide(e)
  const other=(related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
- const isG=e.id==='g1',isProject=e.group==='projects',visual=isProject&&!isG
+ const isSchool=!!e.headings,isG=e.id==='g1',isProject=e.group==='projects',visual=isProject&&!isG
  return `<article class="wrap page detail">
- <div class="detailNav"><a class="more" href="${go(e.group)}">${icon('back',17)}${label(e.group)}</a><button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
+ <div class="detailNav"><a class="more" href="${go(isSchool?'experience/education':e.group)}">${icon('back',17)}${label(isSchool?'education':e.group)}</a><button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time></div>
- <h1>${esc(txt(e.title))}</h1><div class="affil">${esc(txt(e.sub))}</div><p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}</div>
+ <h1>${esc(txt(e.title))}</h1><div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
  ${e.metrics.length?`<dl class="metrics">${e.metrics.map(([v,zh,eng])=>`<div><dt>${esc(t(zh,eng))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
  ${e.id==='robotwin'?'':methodGraphic(e.id)}
- <div class="prose">${e.body.map((v,i)=>{
+ ${isSchool?`<div class="schoolBody">${schoolBody(e)}</div>`:`<div class="prose">${e.body.map((v,i)=>{
   const title=isG&&i===0?t('单一策略如何衔接六段舞步','Connecting six sequences with one policy'):isG&&i===2?t('仿真结果与局限','Results and limitations'):''
   return (title?`<h2 class="trialTitle">${title}</h2>`:'')+`<p>${esc(txt(v))}</p>`
- }).join('')}</div>
+ }).join('')}</div>`}
  ${projectEvidence(e)}
  ${e.links.length?`<div class="resources">${e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${other.length?`<section class="related"><h2>${t('延伸阅读','Related work')}</h2>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
@@ -582,7 +629,10 @@ function render(reset=false){
  }
  k=navKeys.includes(page)?page:'home'
  item=pages[k]?.find(x=>x.id===id)
- if(reset){filter=year='all';q='';reverse=false;expanded=false}
+ if(reset){
+  filter=page==='experience'&&id==='education'?'education':'all'
+  year='all';q='';reverse=false;expanded=false;selectedSchool=''
+ }
  const chosen=item?txt(item.title):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+chosen
  document.documentElement.lang=t('zh-CN','en')
@@ -644,9 +694,14 @@ demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.cl
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button,a')
  if(!el)return
+ if(el.dataset.school){
+  if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return
+  ev.preventDefault();chooseSchool(el.dataset.school);return
+ }
  if(el.hasAttribute('data-play'))openDemo()
  if(el.dataset.filter){
   filter=el.dataset.filter;year='all';expanded=false
+  if(k==='experience')history.replaceState(null,'',filter==='education'?'#experience/education':'#experience')
   setFilters();[...document.querySelectorAll('[data-filter]')].find(m=>m.dataset.filter===filter)?.focus({preventScroll:true})
  }
  if(el.id==='sort'){reverse=!reverse;setFilters();$('#sort').focus({preventScroll:true})}

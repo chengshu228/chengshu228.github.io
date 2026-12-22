@@ -351,30 +351,35 @@ const portfolio = {
     "University of Chinese Academy of Sciences"
    ],
    "sub": [
-    "博士 · 固体地球物理学",
-    "PhD · Solid Earth geophysics"
+    "博士 · 自然科学（固体地球物理学）",
+    "PhD · Natural Sciences (Solid Earth Geophysics)"
    ],
    "desc": [
-    "在计算地球动力学重点实验室师从石耀霖院士，研究多尺度时间序列预测。",
-    "I studied multiscale time-series forecasting under Prof. Yaolin Shi at the Key Laboratory of Computational Geodynamics."
+    "在计算地球动力学重点实验室师从石耀霖院士，用机器学习研究复杂系统中的时空变化与多尺度预测。",
+    "I studied spatiotemporal patterns and multiscale forecasting in complex systems under Prof. Yaolin Shi at the Key Laboratory of Computational Geodynamics."
    ],
    "body": [
     [
-     "我的博士论文《基于机器学习的时间序列分析：以太阳黑子、泉流量和地震预报为例》研究一个共同问题。要预测这三类变化，分别需要多长的观测历史？为此，我比较了 CNN、LSTM 和支持向量回归在不同时间窗口下的表现。",
-     "My dissertation, “Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction”, explored how much observation history each forecast requires. I compared CNNs, LSTMs and support vector regression across different time windows."
+     "在计算地球动力学重点实验室，我师从中国科学院院士石耀霖，研究机器学习与深度学习、复杂系统建模、时空数据分析和多尺度时间序列预测。",
+     "At the Key Laboratory of Computational Geodynamics, I worked with Prof. Yaolin Shi, a member of the Chinese Academy of Sciences. My research covered machine learning and deep learning, complex systems modeling, spatiotemporal data analysis and multiscale time-series forecasting."
     ],
     [
-     "我参与国家自然科学基金联合项目《基于数值模拟的确定性—概率性地震危险性分析》（U2039207）和《地震大数据与数值预测探索》（U1839207），承担数据集构建、震级分类与风险识别研究。",
-     "I contributed to two NSFC joint projects on seismic hazard analysis and numerical earthquake prediction (U2039207 and U1839207), building datasets and studying magnitude classification and risk detection."
+     "《基于机器学习的时间序列分析：以太阳黑子、泉流量和地震预报为例》研究了不同预测任务需要多长的观测历史。我比较了卷积神经网络（CNN）、长短期记忆网络（LSTM）和支持向量回归在不同时间窗口下的表现，研究长期时间序列预测、多源数据融合与非线性建模。",
+     "My dissertation, “Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction”, examined how much observation history each task required. I compared convolutional neural networks (CNNs), long short-term memory networks (LSTMs) and support vector regression across time windows, focusing on long-range forecasting, multi-source data fusion and nonlinear modeling."
     ],
     [
-     "第一作者论文发表于 Acta Geophysica 和《中国科学院大学学报》。博士论文的 LaTeX 源码于 2023 年归档。",
-     "My first-author papers appeared in Acta Geophysica and the Journal of University of Chinese Academy of Sciences. I archived the dissertation’s LaTeX source in 2023."
+     "我参与了国家自然科学基金联合项目《基于数值模拟的确定性—概率性地震危险性分析》（U2039207）和《地震大数据与数值预测探索》（U1839207），开展数据集构建、震级分类和智能风险识别研究。",
+     "I contributed to two joint projects funded by the National Natural Science Foundation of China. One combined deterministic and probabilistic seismic hazard analysis through numerical simulation (U2039207). The other explored seismic big data and numerical prediction (U1839207). I built datasets and studied earthquake magnitude classification and machine learning for risk identification."
+    ],
+    [
+     "我以第一作者在 Acta Geophysica、《中国科学院大学学报》等期刊发表论文，并参与多项人工智能与地球科学交叉研究。2023 年，我公开了博士论文的 LaTeX 源码。",
+     "I published first-author papers in Acta Geophysica and the Journal of University of Chinese Academy of Sciences, among other journals. I also contributed to interdisciplinary research in AI and Earth science. I made my dissertation’s LaTeX source public in 2023."
     ]
    ],
    "tags": [
-    "Geophysics",
+    "CNN",
     "LSTM",
+    "SVR",
     "Time series"
    ],
    "metrics": [],
@@ -387,7 +392,31 @@ const portfolio = {
    ],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "distinctions": [
+    [
+     "双一流",
+     "Double First-Class"
+    ]
+   ],
+   "headings": [
+    [
+     "研究方向与课题组",
+     "Research and supervision"
+    ],
+    [
+     "博士论文",
+     "Dissertation"
+    ],
+    [
+     "科研项目",
+     "Research projects"
+    ],
+    [
+     "学术成果",
+     "Publications"
+    ]
+   ]
   },
   {
    "id": "cas",
@@ -439,27 +468,52 @@ const portfolio = {
    ],
    "sub": [
     "硕士 · 劳动经济学",
-    "Master’s degree · Labor economics"
+    "Master’s degree · Labor Economics"
    ],
    "desc": [
-    "学习计量经济学、概率统计和运筹学，开展经济数据的实证分析。",
-    "I studied econometrics, statistics and operations research and applied them to economic data."
+    "从计算机科学转入劳动经济学，学习用统计模型分析经济数据中多种因素的共同影响。",
+    "I moved from computer science into labor economics and studied how to model the joint effects of multiple factors in economic data."
    ],
    "body": [
     [
-     "从计算机科学转入劳动经济学后，我系统学习了微观经济学和宏观经济学，训练如何用统计模型分析多种因素的共同影响。",
-     "Moving from computer science to labor economics, I studied microeconomics and macroeconomics and learned how to model the joint effects of multiple factors."
+     "我系统学习了计量经济学、概率统计、运筹学、微观经济学和宏观经济学。",
+     "I studied econometrics, probability and statistics, operations research, microeconomics and macroeconomics."
+    ],
+    [
+     "在经济数据的实证研究中，我接受了统计建模和多因素分析训练，学习如何把经济问题转化为可检验的数量关系，并结合数据解释分析结果。",
+     "Through empirical work with economic data, I trained in statistical modeling and multivariable analysis. I learned to turn economic questions into testable quantitative relationships and interpret the results in light of the data."
     ]
    ],
    "tags": [
     "Econometrics",
-    "Statistics"
+    "Statistics",
+    "Operations research"
    ],
    "metrics": [],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "distinctions": [
+    [
+     "211 工程",
+     "Project 211"
+    ],
+    [
+     "双一流",
+     "Double First-Class"
+    ]
+   ],
+   "headings": [
+    [
+     "核心课程",
+     "Core coursework"
+    ],
+    [
+     "定量分析与实证研究",
+     "Quantitative and empirical research"
+    ]
+   ]
   },
   {
    "id": "bachelors",
@@ -475,28 +529,45 @@ const portfolio = {
    ],
    "sub": [
     "本科 · 计算机科学（网络工程）",
-    "Bachelor’s degree · Computer science (network engineering)"
+    "Bachelor’s degree · Computer Science (Network Engineering)"
    ],
    "desc": [
-    "从编程与数据结构起步，学习计算机网络、数据库和数字信号处理。",
-    "My undergraduate training covered programming, data structures, networking, databases and digital signal processing."
+    "从编程与数据结构起步，系统学习计算机网络、数据库原理和数字信号处理。",
+    "I studied programming, data structures, computer networks, database systems and digital signal processing."
    ],
    "body": [
     [
-     "课程涉及 C、C++、Java、SQL 和 Oracle。后来处理观测序列、训练神经网络和联调机器人时，我一直在使用这些编程与数据处理基础。",
-     "Coursework included C, C++, Java, SQL and Oracle. This background carried into my later work with time series, neural networks and robotics."
+     "我在网络工程方向系统学习了计算机程序设计、数据结构、计算机网络、数据库原理和数字信号处理。",
+     "My network engineering coursework covered computer programming, data structures, computer networks, database principles and digital signal processing."
+    ],
+    [
+     "课程中，我用 C、C++ 和 Java 练习程序设计，学习使用 SQL 和 Oracle 管理与查询数据。这些训练为后来的软件开发、数据建模和机器人系统联调打下了基础。",
+     "I practiced programming in C, C++ and Java and used SQL and Oracle to manage and query data. This training laid the groundwork for my later work in software development, data modeling and robot systems integration."
     ]
    ],
    "tags": [
+    "C",
     "C++",
     "Java",
-    "SQL"
+    "SQL",
+    "Oracle"
    ],
    "metrics": [],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "distinctions": [],
+   "headings": [
+    [
+     "核心课程",
+     "Core coursework"
+    ],
+    [
+     "编程与软件开发",
+     "Programming and software development"
+    ]
+   ]
   }
  ],
  "projects": [
