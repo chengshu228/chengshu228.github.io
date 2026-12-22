@@ -84,7 +84,7 @@ for step in range(end // dt + 1):
 <p>For a repeatable check, replay the fixed targets from the same starting pose. Log simulation time, command ID, both capture times gripper opening and object position at each step. If targets change too fast, inspect where the command index advances. If the views correspond to different physics steps, check whether the simulation advanced between renders.</p>
 <p>Once the timestamps agree, compare gripper closure with the moment the object leaves the ground to check contact and grip stability. If simulation keeps running during inference, also count the physics steps between image capture and application of the new target.</p>
 <h2>Related project</h2>
-<a href="projects/arm/index.html">Room inspection robot · Single-arm litter pickup and disposal</a>
+<a href="projects/arm/index.html">Room inspection robot · Litter detection and localization, single-arm pickup and disposal</a>
 </details>
 <h2>技术背景</h2>
 <p>回放单臂捡垃圾的动作时，夹爪刚碰到垃圾就开始抬升，物体还留在原地。是策略太早发出了抬升指令，还是控制器过快地执行完了抓取动作？可以先固定动作序列，逐条核对指令生效的时刻。</p>
@@ -141,9 +141,9 @@ for step in range(end // dt + 1):
 <p>复测时，先从相同初始姿态回放固定目标，逐步记录仿真时间、动作编号、两路取图时间和夹爪开度和物体位置。若目标切换过快，先查动作索引在哪里递增。若两幅图对应不同物理步，就检查两次渲染之间是否推进了仿真。</p>
 <p>时间对齐后，再对照夹爪闭合的时刻与物体离地的时刻，检查夹爪接触和抓取是否稳定。若推理期间仿真仍在推进，还要单独记录从取图到新目标生效经过的仿真步数。</p>
 <h2>相关项目</h2>
-<a href="projects/arm/index.html">查房机器人｜单臂垃圾拾取与投放</a>
+<a href="projects/arm/index.html">查房机器人｜垃圾识别与定位、单臂拾取与投放</a>
 </article></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=68ac5a788a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=4bd5502617"></script>
+<script src="entries.js?v=f535c47201"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=f914f0aef5"></script>
 </body></html>
