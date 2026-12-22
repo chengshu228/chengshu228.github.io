@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>花洒挂好了吗？用两条线段判断是否归位 · 程术 Shu Cheng</title>
+<meta name="description" content="用三个坐标示例拆解夹角、交点和距离，再看 31 个支架样本的离线回放验证了什么。">
+<meta name="theme-color" content="#070e1a">
+<meta property="og:type" content="article">
+<meta property="article:section" content="计算机视觉">
+<meta property="og:title" content="花洒挂好了吗？用两条线段判断是否归位 · 程术 Shu Cheng">
+<meta property="og:description" content="用三个坐标示例拆解夹角、交点和距离，再看 31 个支架样本的离线回放验证了什么。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/scene-2.webp">
+<meta property="og:url" content="https://chengshu228.github.io/articles/shower-geometry/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chengshu228.github.io/articles/shower-geometry/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=60d5101aa6">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/shower-geometry">
+<header><div class="wrap bar">
+<a class="brand" href="index.html#home"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page waveGuide articleBody">
+<span class="kicker">计算机视觉</span><h1>花洒挂好了吗？用两条线段判断是否归位</h1>
+<details lang="en"><summary>Read in English</summary><h2>Is the shower head in place? A two-segment geometry test</h2>
+<h2>Background</h2>
+<p>Before a hotel room is ready for its next guest, the inspection robot needs to tell whether the shower head is back in its holder. A handle resting beside the holder can still overlap it in the camera image. The most useful evidence lies in a much smaller region, where the handle should meet the holder opening.</p>
+<h2>Mark the handle and opening</h2>
+<p>In the room inspection design, a vision-language model can help identify the item. Geometric rules check where it sits. I packaged the shower head check as a ROS 2 service. For offline testing, I used manual annotations of a segment along the handle’s centerline and the two endpoints of the holder opening. The endpoints preserve the extent of each segment.</p>
+<h2>Check the angle, intersection and distance</h2>
+<p>First check the angle between the handle axis and the opening. If the lines are nearly parallel, a slight shift in an annotation can move their intersection a long way. Next, locate the intersection along the opening. If it falls beyond an endpoint, check how far it lies outside the allowed tolerance. Finally, measure the shortest distance from the intersection to the visible handle segment. A handle can point straight at the opening and still stop well short of it.</p>
+<h2>Three right angles, three positions</h2>
+<p>These examples use illustrative pixel coordinates. The blue line marks the opening from (20, 60) to (80, 60). Each vertical handle makes a 90° angle with it. For an intersection with horizontal coordinate x, the fractional position is (x − 20) ÷ 60. A value of 0 marks the left endpoint and 1 marks the right.</p>
+<dl class="guideChecks"><div><dt>A · Centered</dt><dd>The handle runs from (50, 25) to (50, 85). The intersection at (50, 60) is halfway along the opening and lies on the handle segment. The distance is zero.</dd></div><div><dt>B · To the right</dt><dd>Shift the handle 48 pixels to the right. The intersection moves to (98, 60), at a fractional position of 1.3, or 18 pixels past the right endpoint.</dd></div><div><dt>C · Aligned but short</dt><dd>The visible handle runs from (50, 5) to (50, 15). Its extended axis still crosses the midpoint, but the lower end is 45 pixels from the intersection.</dd></div></dl>
+<h2>An empty holder or an unclear view?</h2>
+<p>When a reviewer confirms that the holder is empty, the service returns “unseated.” Missing or invalid points yield “unknown” and leave the case open for review. For example, if only one end of the opening is visible, the missing endpoint makes it impossible to tell whether the intersection falls beyond it.</p>
+<h2>Offline results for 31 holders</h2>
+<p>I split the data by original scene and replayed one holder at a time. The rule classified all 16 validation cases correctly, including 7 seated and 9 unseated handles. It also got all 15 test cases right, with 10 seated and 5 unseated.</p>
+<p>These 31 cases tested the geometric rule with manual annotations. End-to-end accuracy starting from raw images remains unmeasured. A useful next test would run the same images twice, once with manual points and once with automatically detected points, then compare the decisions and count unknowns separately.</p>
+<h2>Related project</h2>
+<a href="projects/inspect/index.html">Room inspection · Object detection, placement checks and waste pickup</a>
+</details>
+<h2>技术背景</h2>
+<p>酒店交房前，巡检机器人需要判断花洒有没有放回支架。想象一下，手柄斜靠在支架旁，从相机看过去，两个检测框仍可能重叠。要区分搭在旁边和插进卡口这两种情况，得把视线缩小到手柄与卡口相接的那一小段。</p>
+<h2>标出手柄和卡口</h2>
+<p>在客房巡检方案里，视觉语言模型可以辅助识别物品类别，位置关系交给几何规则判断。我把花洒归位的判定逻辑封装成了 ROS 2 服务。离线验证时，输入来自人工标注。沿手柄中线标出一段轴线，再用两个端点标出卡口边缘，保留线段的实际范围。</p>
+<h2>依次检查夹角、交点和距离</h2>
+<p>先看手柄轴线与卡口边缘的夹角。两条线接近平行时，标注点稍有偏移，交点就可能移动很远。再算交点沿卡口边缘的相对位置。交点落在端点外侧时，要看偏离量是否超过允许的误差。最后量交点到可见手柄线段的最短距离。即使轴线正对卡口，手柄也可能还悬在上方。</p>
+<h2>三个直角，三种位置</h2>
+<p>下面用假设的像素坐标演算。蓝线表示卡口，从 (20, 60) 到 (80, 60)。三个示例中的手柄都是竖直的，与卡口成 90°。交点的横坐标记为 x，从左端算起的相对位置就是 (x − 20) ÷ 60。0 对应左端，1 对应右端。</p>
+<dl class="guideChecks"><div><dt>A · 穿过中点</dt><dd>手柄从 (50, 25) 到 (50, 85)。交点 (50, 60) 位于卡口的 0.5 处，也在手柄线段上，距离为 0。</dd></div><div><dt>B · 偏到右侧</dt><dd>把手柄向右平移 48 像素。交点变为 (98, 60)，相对位置为 1.3，超出卡口右端 18 像素。</dd></div><div><dt>C · 对准但悬空</dt><dd>可见手柄从 (50, 5) 到 (50, 15)。延长轴线仍穿过卡口中点，但手柄下端离交点还有 45 像素。</dd></div></dl>
+<h2>区分空卡口和看不清</h2>
+<p>人工确认卡口为空时，服务返回“未归位”。如果缺少必要的标注点，或点位无效，就返回“未知”，留待复核。例如，画面里只能看清卡口的一端，便无法确定另一端在哪里，也就无法判断交点是否超出了卡口。</p>
+<h2>31 个支架样本的回放结果</h2>
+<p>我按原始场景划分数据，逐个回放支架样本。验证集中的 7 个已归位、9 个未归位全部判对，合计 16/16。测试集中的 10 个已归位、5 个未归位也全部判对，合计 15/15。</p>
+<p>这 31 个样本验证了人工标注输入下的几何规则。从原始图像自动定位手柄和卡口，再判断归位，端到端准确率仍未验证。下一步可以在同一批图像上分别输入人工点位和自动检测点位，比对哪些判定发生变化，并单独记录“未知”的数量。</p>
+<h2>相关项目</h2>
+<a href="projects/inspect/index.html">客房巡检机器人｜物品检测、归位判断与垃圾拾取</a>
+</article></main>
+<footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=f23a488924"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
+</body></html>
