@@ -155,12 +155,12 @@ function hero(){return `<section class="hero">
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
 const featureCopy={
- g1:[['迎宾机器人舞蹈与平衡控制','Dance and balance for a reception robot'],['我用宇树 G1 测试转身换步时的重心转移。六段连跳是其中一项 MuJoCo 仿真试验，我还在两个仿真环境中测试了 Whip 舞段。','I test how a simulated Unitree G1 shifts its weight between steps. One trial links six dance segments in MuJoCo. Another tests the Whip routine in two simulators.'],['运动控制','Motion control']],
- robotwin:[['RoboTwin 2.0 双臂操作评测','RoboTwin 2.0 policy evaluation'],['搭建覆盖 50 项任务的评测环境，比较 19 个 VLA/WAM 模型的成功率、泛化能力与 GPU 需求。','I set up a 50-task benchmark and compared success rates, generalization and GPU needs across 19 VLA/WAM models.'],['具身智能','Embodied AI']],
- pipes:[['高层建筑供水管网泄漏检测','Leak detection in high-rises'],['用水力仿真数据预训练模型，再用少量现场样本微调，现场泄漏检测 F1 达到 0.94。','A model pretrained on hydraulic simulations and tuned on field samples reached an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']],
- vision:[['迎宾机器人端侧视觉','On-device robot vision'],['结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。','I used camera calibration, body orientation and dwell time to distinguish passersby from waiting visitors.'],['机器人视觉','Robot vision']],
- arm:[['MuJoCo 机械臂操作仿真','Robot arms in MuJoCo'],['在 MuJoCo 中模拟马桶盖开合、垃圾拾取与投放，接入 π0.5 和 GR00T 策略，验证物理交互与双相机渲染。','I integrated π0.5 and GR00T in MuJoCo for toilet lid operation and litter disposal, checking contact physics and both camera views.'],['操作仿真','Manipulation']],
- fault:[['断层反演与地震序列建模','Faults and seismicity'],['用卷积网络研究测站位移与断层参数的关系，用 LSTM 分析三个地区的地震序列。','I used CNNs to study fault parameters and LSTMs to model earthquake sequences in three regions.'],['科学计算','Scientific computing']]
+ vision:[['迎宾机器人 · 视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
+ g1:[['迎宾机器人 · 舞蹈与平衡控制','Reception robot · Dance and balance'],['我为迎宾机器人编排舞蹈，测试转身换步时的重心转移。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I test how the robot shifts its weight between dance steps. In one MuJoCo experiment, a simulated Unitree G1 linked six dance sequences.'],['运动控制','Motion control']],
+ inspect:[['查房机器人 · 客房物品视觉检查','Room inspection robot · Visual checks'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
+ arm:[['查房机器人 · 机械臂拾取与投放垃圾','Room inspection robot · Litter pickup with a robotic arm'],['我在 MuJoCo 中模拟机械臂抓取、移动和投放垃圾，接入 π0.5 和 GR00T 策略，并用两路相机画面核对动作。','In MuJoCo, I integrated π0.5 and GR00T and used two camera views to check how the arm grasps, moves and releases litter.'],['机械臂仿真','Arm simulation']],
+ pipes:[['高层住宅供水管网泄漏检测','Leak detection in high-rise buildings'],['在香港 ITF 智能管网项目中，我用水力仿真数据预训练模型，再用少量现场样本微调。高层住宅现场测试的 F1 达到 0.94。','For the ITF smart water network project, I trained a leak detector on hydraulic simulations and fine-tuned it on field data. It achieved an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']],
+ fault:[['断层反演与地震序列建模','Fault inversion and earthquake sequences'],['我独立编写了两套代码，用卷积网络从测站位移反演断层参数，用 LSTM 分析南加州、日本和川滇地区的历史地震序列。','I wrote the code for both studies, using CNNs to infer fault parameters from station displacements and LSTMs to analyze earthquake sequences in three regions.'],['地球物理','Geophysics']]
 }
 // Keep example repositories separate from the full project and its demos.
 const exampleTitles={
@@ -188,7 +188,7 @@ function tile(x,featured=false){
 function sectionHead(key,enTitle,target=''){
  return `<div class="sectionHead"><h2>${label(key)}${en?'':`<small>${enTitle}</small>`}</h2>${target?`<a class="more" href="${go(target)}">${t('全部项目','All projects')}${icon('next',17)}</a>`:''}</div>`
 }
-const featuredIds=['robotwin','g1','arm','vision','pipes','fault']
+const featuredIds=Object.keys(featureCopy)
 function selectedProjects(){
  const arrow=(n,name,svg)=>`<button type="button" class="slideArrow" data-step="${n}" aria-label="${name}" aria-controls="projectRail">${icon(svg,21)}</button>`
  return `<section class="wrap featured" aria-label="${label('featured')}" aria-roledescription="${t('轮播','carousel')}">
