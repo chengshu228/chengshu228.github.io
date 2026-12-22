@@ -2709,6 +2709,24 @@ const portfolio = {
       "Review of water network leak detection methods",
       "review"
      ]
+    ],
+    "keywords": [
+     [
+      "高层住宅供水",
+      "High-rise water supply"
+     ],
+     [
+      "泄漏诊断",
+      "Leak diagnosis"
+     ],
+     [
+      "多传感器融合",
+      "Sensor fusion"
+     ],
+     [
+      "多任务学习",
+      "Multitask learning"
+     ]
     ]
    }
   },
@@ -2816,6 +2834,24 @@ const portfolio = {
      [
       "数据规模与模型成果",
       "Dataset and model outputs"
+     ]
+    ],
+    "keywords": [
+     [
+      "招聘文本",
+      "Job postings"
+     ],
+     [
+      "ESG 分类",
+      "ESG classification"
+     ],
+     [
+      "大模型辅助标注",
+      "LLM-assisted labeling"
+     ],
+     [
+      "FinBERT 微调",
+      "FinBERT fine-tuning"
      ]
     ]
    },
@@ -2926,6 +2962,24 @@ const portfolio = {
      [
       "模型与分析成果",
       "Model and analysis outputs"
+     ]
+    ],
+    "keywords": [
+     [
+      "房地产新闻",
+      "Real estate news"
+     ],
+     [
+      "股价波动",
+      "Stock price movements"
+     ],
+     [
+      "主题建模",
+      "Topic modeling"
+     ],
+     [
+      "LSTM",
+      "LSTM"
      ]
     ]
    }
@@ -3039,6 +3093,24 @@ const portfolio = {
      [
       "实验结果 · 三级分类准确率 96%",
       "Results · 96% three-class accuracy"
+     ]
+    ],
+    "keywords": [
+     [
+      "全视野病理切片",
+      "Whole-slide images"
+     ],
+     [
+      "中性粒细胞密度",
+      "Neutrophil density"
+     ],
+     [
+      "图像块分级",
+      "Patch grading"
+     ],
+     [
+      "迁移学习",
+      "Transfer learning"
      ]
     ]
    },
@@ -3190,6 +3262,24 @@ const portfolio = {
       "实验结果与公开成果",
       "Findings and public outputs"
      ]
+    ],
+    "keywords": [
+     [
+      "二维渗流",
+      "2D percolation"
+     ],
+     [
+      "蒙特卡洛模拟",
+      "Monte Carlo simulation"
+     ],
+     [
+      "卷积神经网络",
+      "CNN"
+     ],
+     [
+      "抗噪测试",
+      "Noise robustness"
+     ]
     ]
    },
    "dissertation": {
@@ -3332,7 +3422,29 @@ const portfolio = {
      ]
     ],
     "sourceReleased": "2023-06",
-    "to": "2022-01"
+    "to": "2022-01",
+    "keywords": [
+     [
+      "自然时间序列",
+      "Natural time series"
+     ],
+     [
+      "太阳黑子",
+      "Sunspots"
+     ],
+     [
+      "泉流量预测",
+      "Spring discharge forecasting"
+     ],
+     [
+      "地震预报",
+      "Earthquake prediction"
+     ],
+     [
+      "LSTM",
+      "LSTM"
+     ]
+    ]
    }
   }
  ],
@@ -3494,6 +3606,24 @@ const portfolio = {
    "innovation": [
     "把模型结果与实际维修决策对应起来。能触发报警的模型未必能确定开挖位置，因此分别考察误报、漏报和定位误差，并追溯数据稀缺与传感噪声对这些指标的影响。",
     "I linked each evaluation measure to a maintenance decision. An alarm alone may leave an excavation site uncertain. I therefore distinguished false alarms and missed events from localization error and examined how data scarcity and sensor noise affect each measure."
+   ],
+   "keywords": [
+    [
+     "供水管网泄漏",
+     "Water network leaks"
+    ],
+    [
+     "PRISMA",
+     "PRISMA"
+    ],
+    [
+     "数据稀缺",
+     "Data scarcity"
+    ],
+    [
+     "传感器噪声",
+     "Sensor noise"
+    ]
    ]
   },
   {
@@ -3605,6 +3735,24 @@ const portfolio = {
       "Simulated leaks can be repeated much more easily than field tests. The experiments varied how many pretrained layers were kept fixed for the same field task. Separate scores for open and closed valves show whether the detector works under both hydraulic conditions."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "高层建筑泄漏检测",
+     "High-rise leak detection"
+    ],
+    [
+     "水力仿真",
+     "Hydraulic simulation"
+    ],
+    [
+     "1D-CNN",
+     "1D-CNN"
+    ],
+    [
+     "迁移学习",
+     "Transfer learning"
+    ]
    ]
   },
   {
@@ -3721,6 +3869,24 @@ const portfolio = {
       "With the valve closed, pressure alone already gave an F1 of 0.9851. Adding flow raised it to 0.9924. A deployment decision also depends on installation, synchronization and maintenance costs, which these scores do not measure."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "泄漏检测",
+     "Leak detection"
+    ],
+    [
+     "压力与流量",
+     "Pressure and flow"
+    ],
+    [
+     "多模态卷积网络",
+     "Multimodal CNN"
+    ],
+    [
+     "传感器成本效益",
+     "Sensor cost-effectiveness"
+    ]
    ]
   },
   {
@@ -3832,6 +3998,24 @@ const portfolio = {
       "Simulations supply examples with known operating states. Measurements from the target building then calibrate the model. The application covers both the workflow and the system that implements it. The application number identifies the filing."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "住宅供水管网",
+     "Residential water networks"
+    ],
+    [
+     "泄漏监测",
+     "Leak monitoring"
+    ],
+    [
+     "仿真预训练",
+     "Simulation pretraining"
+    ],
+    [
+     "现场微调",
+     "Field fine-tuning"
+    ]
    ]
   },
   {
@@ -3963,6 +4147,24 @@ const portfolio = {
       "Two lattices can have the same fraction of occupied sites while only one has a path across it. Comparing regression, threshold classification and dimensionality reduction on the same configurations separates sensitivity to occupancy from evidence of a transition in connectivity."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "渗流临界点",
+     "Percolation threshold"
+    ],
+    [
+     "临界状态识别",
+     "Critical state classification"
+    ],
+    [
+     "变分自编码器",
+     "VAE"
+    ],
+    [
+     "主成分分析",
+     "PCA"
+    ]
    ]
   },
   {
@@ -4083,6 +4285,24 @@ const portfolio = {
       "An example counted as a miss even when the floor and flat were correct if the leak point was wrong. The 95.33% score requires all three predictions to match. Additional simulations varied the noise level to test sensitivity to degraded signals."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "供水管网仿真",
+     "Water network simulation"
+    ],
+    [
+     "漏点定位",
+     "Leak localization"
+    ],
+    [
+     "多任务卷积网络",
+     "Multitask CNN"
+    ],
+    [
+     "楼层与住户识别",
+     "Floor and unit identification"
+    ]
    ]
   },
   {
@@ -4215,6 +4435,24 @@ const portfolio = {
       "The design starts with simulation pretraining and then uses measurements from Tower 4 at HKUST. The paper proposes using 30% of the measurements for adaptation and reserving 70% for validation. Field validation was still in progress when the paper appeared."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "水力瞬变",
+     "Hydraulic transients"
+    ],
+    [
+     "小波系数",
+     "Wavelet coefficients"
+    ],
+    [
+     "物理约束学习",
+     "Physics-informed learning"
+    ],
+    [
+     "泄漏量估计",
+     "Leak rate estimation"
+    ]
    ]
   },
   {
@@ -4338,6 +4576,24 @@ const portfolio = {
       "The magnitude 7.2 earthquake in April 2010 offers a case that can be examined month by month. The evaluation also accounts for false alarms and missed events over the full test period. Model 2’s R score of 0.62 applies to a magnitude threshold of 6 and does not estimate the probability of a particular earthquake."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "南加州地震",
+     "Southern California earthquakes"
+    ],
+    [
+     "时空特征",
+     "Spatiotemporal features"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "回溯检验",
+     "Retrospective testing"
+    ]
    ]
   },
   {
@@ -4462,6 +4718,24 @@ const portfolio = {
       "Ordering each month’s sunspot areas by latitude reveals the migration of active bands toward the equator. Time runs horizontally and latitude vertically. Annual counts, monthly counts and area by latitude describe different aspects of activity, so peaks must be compared at the same temporal resolution."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "太阳黑子周期",
+     "Sunspot cycles"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "1D-CNN",
+     "1D-CNN"
+    ],
+    [
+     "蝴蝶图重建",
+     "Butterfly diagram reconstruction"
+    ]
    ]
   },
   {
@@ -4594,6 +4868,24 @@ const portfolio = {
       "With a 70/30 split, the 2008 Wenchuan earthquake falls in the test period. An 80/20 split extends the training history and changes which large events remain for testing. Interpreting an R score requires both the evaluation period and the magnitude threshold."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "川滇地震活动",
+     "Sichuan–Yunnan seismicity"
+    ],
+    [
+     "滑动时空窗口",
+     "Sliding space-time windows"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "年最大震级",
+     "Annual maximum magnitude"
+    ]
    ]
   },
   {
@@ -4717,6 +5009,24 @@ const portfolio = {
       "The study varied the spatial boundary and the weight given to large events in the loss function. These checks probe how sensitive the case study is to modelling choices. The full test set also reveals how often estimates were too high or too low, two errors with different consequences."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "汶川地震",
+     "Wenchuan earthquake"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "强震样本加权",
+     "Large-event weighting"
+    ],
+    [
+     "震级误差",
+     "Magnitude error"
+    ]
    ]
   },
   {
@@ -4841,6 +5151,28 @@ const portfolio = {
       "Mean absolute error was 0.0254 for the multilayer perceptron and 0.0272 for the LSTM, giving the same ranking as RMSE. The scores were computed on normalized series. Interpreting them in discharge units requires the original scale and normalization parameters."
      ]
     }
+   ],
+   "keywords": [
+    [
+     "龙子祠泉",
+     "Longzici Spring"
+    ],
+    [
+     "泉流量预测",
+     "Discharge forecasting"
+    ],
+    [
+     "MLP",
+     "MLP"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "SVR",
+     "SVR"
+    ]
    ]
   }
  ],
@@ -5009,7 +5341,29 @@ const portfolio = {
      40
     ]
    ],
-   "project": "arm"
+   "project": "arm",
+   "keywords": [
+    [
+     "RoboTwin 2.0",
+     "RoboTwin 2.0"
+    ],
+    [
+     "单臂垃圾拾取",
+     "Single-arm litter pickup"
+    ],
+    [
+     "VLA/WAM",
+     "VLA/WAM"
+    ],
+    [
+     "策略筛选",
+     "Policy selection"
+    ],
+    [
+     "场景随机化",
+     "Scene randomization"
+    ]
+   ]
   },
   {
    "id": "wsi-map",
@@ -5142,7 +5496,25 @@ const portfolio = {
    },
    "metrics": [],
    "links": [],
-   "figureAt": 3
+   "figureAt": 3,
+   "keywords": [
+    [
+     "图像分块",
+     "Image tiling"
+    ],
+    [
+     "坐标映射",
+     "Coordinate mapping"
+    ],
+    [
+     "重叠区域平均",
+     "Overlap averaging"
+    ],
+    [
+     "热力图重建",
+     "Heatmap reconstruction"
+    ]
+   ]
   },
   {
    "id": "review-retrieval",
@@ -5289,6 +5661,24 @@ const portfolio = {
      "RAG paper",
      "https://arxiv.org/abs/2005.11401"
     ]
+   ],
+   "keywords": [
+    [
+     "RAG",
+     "RAG"
+    ],
+    [
+     "表格问答",
+     "Table QA"
+    ],
+    [
+     "按行检索",
+     "Row retrieval"
+    ],
+    [
+     "删行验证",
+     "Row removal test"
+    ]
    ]
   },
   {
@@ -5424,7 +5814,29 @@ const portfolio = {
    },
    "metrics": [],
    "links": [],
-   "figureAt": 2
+   "figureAt": 2,
+   "keywords": [
+    [
+     "MuJoCo",
+     "MuJoCo"
+    ],
+    [
+     "VLA",
+     "VLA"
+    ],
+    [
+     "动作分块",
+     "Action chunking"
+    ],
+    [
+     "控制周期",
+     "Control interval"
+    ],
+    [
+     "相机时间戳",
+     "Camera timestamps"
+    ]
+   ]
   },
   {
    "id": "shower-geometry",
@@ -5550,7 +5962,25 @@ const portfolio = {
    },
    "metrics": [],
    "links": [],
-   "figureAt": 3
+   "figureAt": 3,
+   "keywords": [
+    [
+     "花洒归位",
+     "Shower head placement"
+    ],
+    [
+     "线段夹角",
+     "Angle between segments"
+    ],
+    [
+     "交点定位",
+     "Intersection location"
+    ],
+    [
+     "点到线段距离",
+     "Point-to-segment distance"
+    ]
+   ]
   },
   {
    "id": "esg-labeling",
@@ -5680,7 +6110,25 @@ const portfolio = {
     ]
    },
    "metrics": [],
-   "links": []
+   "links": [],
+   "keywords": [
+    [
+     "ESG 标注",
+     "ESG labeling"
+    ],
+    [
+     "提示词设计",
+     "Prompt design"
+    ],
+    [
+     "人工复核",
+     "Human review"
+    ],
+    [
+     "FinBERT 微调",
+     "FinBERT fine-tuning"
+    ]
+   ]
   },
   {
    "id": "robotwin-coverage",
@@ -5844,7 +6292,25 @@ const portfolio = {
      "https://github.com/chengshu228/robotwin-eval-kit"
     ]
    ],
-   "figureAt": 4
+   "figureAt": 4,
+   "keywords": [
+    [
+     "RoboTwin 2.0",
+     "RoboTwin 2.0"
+    ],
+    [
+     "评测覆盖率",
+     "Evaluation coverage"
+    ],
+    [
+     "缺失回合",
+     "Missing episodes"
+    ],
+    [
+     "成功率排名",
+     "Success rate ranking"
+    ]
+   ]
   },
   {
    "id": "greeting-agent",
@@ -5979,7 +6445,25 @@ const portfolio = {
     ]
    },
    "metrics": [],
-   "links": []
+   "links": [],
+   "keywords": [
+    [
+     "迎宾机器人",
+     "Reception robot"
+    ],
+    [
+     "停留时间",
+     "Dwell time"
+    ],
+    [
+     "状态机",
+     "State machine"
+    ],
+    [
+     "请求去重",
+     "Request deduplication"
+    ]
+   ]
   },
   {
    "id": "agent-loop",
@@ -6082,7 +6566,25 @@ const portfolio = {
    "from": "2026-12",
    "group": "articles",
    "image": 9,
-   "area": "agent"
+   "area": "agent",
+   "keywords": [
+    [
+     "智能体决策",
+     "Agent decisions"
+    ],
+    [
+     "工具调用",
+     "Tool calling"
+    ],
+    [
+     "视觉模型评测",
+     "Vision model evaluation"
+    ],
+    [
+     "机器人抓取",
+     "Robot grasping"
+    ]
+   ]
   },
   {
    "id": "robot-updates",
@@ -6146,7 +6648,25 @@ const portfolio = {
    "from": "2026-12",
    "group": "articles",
    "image": 1,
-   "area": "practice"
+   "area": "practice",
+   "keywords": [
+    [
+     "ROS 2",
+     "ROS 2"
+    ],
+    [
+     "全量部署",
+     "Full deployment"
+    ],
+    [
+     "单模块更新",
+     "Single-module updates"
+    ],
+    [
+     "版本回滚",
+     "Rollback"
+    ]
+   ]
   },
   {
    "id": "g1-wave",
@@ -6209,7 +6729,25 @@ const portfolio = {
    "from": "2026-12",
    "group": "articles",
    "image": 9,
-   "area": "practice"
+   "area": "practice",
+   "keywords": [
+    [
+     "宇树 G1",
+     "Unitree G1"
+    ],
+    [
+     "DDS Router",
+     "DDS Router"
+    ],
+    [
+     "状态回传",
+     "Telemetry"
+    ],
+    [
+     "起动延迟",
+     "Motion onset latency"
+    ]
+   ]
   },
   {
    "id": "ssh",
@@ -6274,7 +6812,25 @@ const portfolio = {
    "from": "2026-12",
    "group": "articles",
    "image": 9,
-   "area": "practice"
+   "area": "practice",
+   "keywords": [
+    [
+     "Ubuntu",
+     "Ubuntu"
+    ],
+    [
+     "SSH",
+     "SSH"
+    ],
+    [
+     "主机指纹",
+     "Host key fingerprint"
+    ],
+    [
+     "公钥认证",
+     "Public key authentication"
+    ]
+   ]
   }
  ]
 };
