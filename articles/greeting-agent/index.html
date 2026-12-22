@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/articles/greeting-agent/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9a4829bdaf">
+<link rel="stylesheet" href="style.css?v=b07d93508a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -28,7 +28,9 @@
 </div></header>
 <main id="main" tabindex="-1"><article class="wrap page waveGuide articleBody">
 <span class="kicker">Agent</span><h1>迎宾 Agent 如何避免向同一位访客反复问好？</h1>
+<span class="entryKeywords"><small>关键词</small><span>迎宾机器人</span><span>停留时间</span><span>状态机</span><span>请求去重</span></span>
 <details lang="en"><summary>Read in English</summary><h2>How can a reception agent avoid greeting the same visitor twice?</h2>
+<span class="entryKeywords"><small>Keywords</small><span>Reception robot</span><span>Dwell time</span><span>State machine</span><span>Request deduplication</span></span>
 <h2>Background</h2>
 <p>Imagine a visitor pausing in a hotel lobby for four seconds. Just after the third second, the robot says hello. In the next frame, the visitor is still there and still qualifies for a greeting. What stops the robot from saying hello again?</p>
 <p>On a reception robot, I used ROS 2 to pass observations of position, orientation and dwell time to the interaction module. The offline example uses a state machine to build a reception agent around the project’s far-field dwell rule. Its job is to decide when to call the greeting tool and when to update its memory.</p>
@@ -115,5 +117,5 @@ print(3300, observe(a, 3300))</code></pre>
 </article></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=3caec60b7f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9f73f64c2b"></script>
+<script src="entries.js?v=1844f83c1e"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=b6a0a8f3e7"></script>
 </body></html>
