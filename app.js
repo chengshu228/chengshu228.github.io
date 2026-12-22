@@ -8,7 +8,7 @@ const labels={
   home:['首页','Home'],experience:['个人经历','Experience'],projects:['工程项目','Projects'],papers:['学术研究','Research'],articles:['技术文章','Articles'],about:['关于我','About'],
   ssh:['通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'],all:['全部','All'],education:['教育','Education'],job:['工作与合作','Work & research'],
   robot:['机器人','Robotics'],science:['科学智能','AI for science'],ml:['视觉与语言','Vision & NLP'],misc:['其他','Other'],
-  featured:['代表项目','Selected projects'],history:['时间轴','Timeline'],source:['有公开资料','Public resources']
+  featured:['代表项目','Selected projects'],expertise:['核心技术','Core technologies'],history:['时间轴','Timeline'],source:['有公开资料','Public resources']
 }
 let en=false,dark=true
 try{en=localStorage.getItem('shu-locale')==='en';dark=localStorage.getItem('shu-technical-theme')!=='light'}catch{}
@@ -94,9 +94,10 @@ function hero(){return `<section class="hero">
  <div class="kicker">ROBOTICS &amp; EMBODIED AI</div>
  <h1>${t('程术 <small>Shu Cheng</small>','Shu Cheng <small>程术</small>')}</h1>
  <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Embodied AI Engineer <i></i> PhD from UCAS')}</h2>
- <p>${t('我在上海研发服务机器人，曾在复旦大学和香港科技大学从事博士后研究。从博士阶段至今，我积累了 8 年以上的机器学习研究与工程实践经验。','I build service robots in Shanghai. I have over eight years of experience in machine learning, including postdoctoral research at Fudan University and HKUST.')}</p>
- <p>${t('我研究视觉语言动作模型（VLA）、世界模型和世界动作模型（WAM）。我独立搭建了包含 50 项操作任务的 RoboTwin 2.0 评测环境，部署并评测了 <strong>19 个 VLA/WAM 模型</strong>，比较任务成功率、场景泛化能力和 GPU 需求。','I study vision-language-action (VLA) models, world models and world action models (WAMs). I set up the 50-task RoboTwin 2.0 benchmark, then deployed and evaluated <strong>19 VLA/WAM models</strong>, comparing success rates, generalization and GPU requirements.')}</p>
- <p>${t('我的工作还包括机械臂操作、人形机器人运动控制，以及商用机器人的目标检测与实例分割。我在 MuJoCo 和 Isaac Lab 中验证运动策略，并通过 ROS 2 将视觉算法接入真机。','I test robot arm and humanoid control policies in MuJoCo and Isaac Lab. My vision work covers object detection, instance segmentation and ROS 2 integration on service robots.')}</p>
+ <p>${t('中国科学院大学博士，曾在复旦大学、香港科技大学从事博士后研究，拥有 8 年以上机器学习科研与工程应用经验，现专注于具身智能、机器人学习、视觉感知与多模态算法研发。','I earned my PhD at the University of Chinese Academy of Sciences and held postdoctoral positions at Fudan University and HKUST. With over eight years in machine learning research and engineering, I now focus on embodied AI, robot learning, perception and multimodal algorithms.')}</p>
+ <p>${t('研究与实践方向涵盖视觉语言动作模型（VLA）、世界模型与世界动作模型（WAM）、人形机器人运动控制、机械臂操作策略，以及目标检测、实例分割与多模态场景理解。','My work spans vision-language-action (VLA) models, world models, world action models (WAMs), humanoid motion control, robotic manipulation, object detection, instance segmentation and multimodal scene understanding.')}</p>
+ <p>${t('独立搭建 RoboTwin 2.0 评测环境，围绕 50 项机器人操作任务开展 <strong>19 个 VLA/WAM 模型</strong>的部署、评测与选型分析。基于 MuJoCo、Isaac Lab 开展机械臂操作仿真、人形机器人动作迁移与跨仿真验证，并负责商用机器人视觉算法开发、ROS 2 系统联调及真机应用验证。','I set up the 50-task RoboTwin 2.0 benchmark and deployed, evaluated and compared <strong>19 VLA/WAM models</strong>. I use MuJoCo and Isaac Lab to simulate manipulation, retarget humanoid motions and test policies across simulators. I also develop vision algorithms for commercial robots, integrate them with ROS 2 and test them on hardware.')}</p>
+ <p>${t('致力于将前沿人工智能算法转化为能够感知环境、理解任务并在真实场景中可靠执行的机器人能力。','My goal is to turn advances in AI into robots that perceive their surroundings, understand tasks and carry them out reliably in the real world.')}</p>
  ${motto}
  <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 仿真演示','G1 simulation')}<span>${t('23 秒','23s')}</span></button></div>
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
@@ -229,7 +230,23 @@ function setupShowcase(){
  rail.onpointerup=rail.onpointercancel=rail.onlostpointercapture=release
  rail.onpointerleave=e=>{if(!rail.hasPointerCapture(e.pointerId))release(e)}
 }
-function home(){return hero()+selectedProjects()+`
+function coreTechnologies(){
+ const topics=[
+  ['具身智能','Embodied AI',['VLA','WAM','World Model','VLM']],
+  ['机器人学习','Robot learning',['Reinforcement Learning','Imitation Learning','Motion Tracking']],
+  ['运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim']],
+  ['视觉感知','Visual perception',['Object Detection','Instance Segmentation','Pose Estimation']],
+  ['多模态算法','Multimodal algorithms',['Qwen3-VL','SAM 2.1','YOLO','Transformer']],
+  ['物理仿真','Physics simulation',['Isaac Lab','MuJoCo','RoboTwin']],
+  ['工程部署','Deployment',['ROS 2','DDS','ONNX','Linux']],
+  ['科学智能','AI for science',['Sim-to-Real','Transfer Learning','Sensor Fusion']]
+ ]
+ return `<section class="wrap expertise">
+ ${sectionHead('expertise','CORE TECHNOLOGIES')}
+ <dl>${topics.map(([cn,english,terms])=>`<div><dt>${t(cn,english)}</dt><dd lang="en">${tagList(terms)}</dd></div>`).join('')}</dl>
+ </section>`
+}
+function home(){return hero()+selectedProjects()+coreTechnologies()+`
  <section class="wrap history" id="history">${sectionHead('history','TIMELINE')}${tools('home')}<div id="results"></div></section>`}
 function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1><p>${txt(copy)}</p></div>`}
 function listPage(k){
@@ -365,27 +382,36 @@ function about(){
   ['科学机器学习','Scientific ML','CNN · LSTM · VAE · Sim-to-Real · '+t('迁移学习 · 物理约束建模','Transfer learning · Physics-informed learning'),'pipes'],
   ['工程工具','Engineering tools','Python · PyTorch · NumPy · pandas · SQL · Linux · Git','arm']
  ]
- return `<div class="wrap page about">${titleBlock('about',['我是程术，一名在上海研发商用机器人的具身智能算法工程师。我在中国科学院大学获得固体地球物理学博士学位，曾在复旦大学和香港科技大学从事博士后研究，也曾在香港理工大学参与跨学科研究。在 8 年多的机器学习研究与实践中，我一直关注模型如何适应真实环境，从分析传感器数据到让机器人看清物体、选择动作并稳定执行。','I’m Shu Cheng, an embodied AI engineer building commercial robots in Shanghai. I earned my PhD in solid Earth geophysics at the University of Chinese Academy of Sciences, held postdoctoral positions at Fudan University and the Hong Kong University of Science and Technology, and conducted interdisciplinary research at The Hong Kong Polytechnic University. For over eight years, I’ve studied how machine learning works in real settings, from interpreting sensor data to helping robots identify objects, choose actions and execute them reliably.'])}
+ return `<div class="wrap page about">
+ <div class="pageHead"><span class="kicker">ABOUT ME</span><h1>${label('about')}</h1>
+ <h2>${t('个人简介','Profile')}</h2>
+ <p>${t('我是一名具身智能算法工程师，现于上海从事机器人算法研发。博士毕业于中国科学院大学，曾在复旦大学、香港科技大学从事博士后研究，并在香港理工大学等科研机构参与跨学科研究。','I’m an embodied AI engineer developing robotics algorithms in Shanghai. I earned my PhD at the University of Chinese Academy of Sciences, held postdoctoral positions at Fudan University and the Hong Kong University of Science and Technology (HKUST), and conducted interdisciplinary research at The Hong Kong Polytechnic University.')}</p>
+ <p>${t('拥有计算机科学、经济学与地球物理学的交叉学科背景，以及 8 年以上机器学习科研与应用经验（含博士阶段）。目前主要聚焦具身智能基础模型、机器人视觉感知、运动控制及多模态智能系统，关注人工智能算法从模型评测、物理仿真到真实机器人部署的全过程。','My background spans computer science, economics and geophysics. I have over eight years of experience in machine learning research and applications, including my doctoral studies. I work on foundation models for embodied AI, robot vision, motion control and multimodal systems, from model evaluation and physics simulation to deployment on real robots.')}</p>
+ </div>
  ${motto}
- <section><h2>${t('具身智能模型与机器人学习','Embodied AI and robot learning')}</h2>
- <p>${t('为了给客房巡检机器人选择操作策略，我独立搭建了包含 50 项双臂操作任务的 RoboTwin 2.0 评测环境，部署并评测了 19 个视觉语言动作模型（VLA）和世界动作模型（WAM），其中包括 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM 和 Zero-WAM。','To select a manipulation policy for a hotel room inspection robot, I set up the RoboTwin 2.0 benchmark with 50 bimanual tasks. I deployed and evaluated 19 vision-language-action (VLA) and world action models (WAM), including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM.')}</p>
- <p>${t('我比较了不同模型的任务成功率、跨场景泛化能力和 GPU 需求。部分模型只提供了少数任务的权重，因此我把完整评测、部分任务实测和论文报告的结果分开记录，注明每组实验的任务数与回合数。','I compared success rates, generalization across scenes and GPU requirements. Some models had weights for only a few tasks, so I distinguished full runs, partial tests and published results, recording the task and episode counts for each comparison.')}</p>
- <p>${t('在 MuJoCo 中，我搭建了机械臂开盖和物品拾放场景，验证了接触过程与双相机视角，并接入控制器和 π0.5 策略，观察机器人如何根据视觉输入调整动作。','In MuJoCo, I built scenes for opening a lid and picking up and placing objects. I verified contact dynamics and two camera views, then integrated a controller and the π0.5 policy to study how the arm responds to visual input.')}</p>
+ <section class="bioTopic"><h2><span class="bioNumber">01</span> ${t('具身智能基础模型与机器人学习','Foundation models for embodied AI and robot learning')}</h2>
+ <p>${t('围绕视觉语言动作模型（VLA）、世界模型（World Model）及世界动作模型（WAM），开展机器人操作策略评测、模型选型与仿真验证。','I study vision-language-action (VLA) models, world models and world action models (WAMs), focusing on how to evaluate, select and validate robot manipulation policies in simulation.')}</p>
+ <p>${t('独立搭建 RoboTwin 2.0 评测环境，围绕 50 项机器人操作任务，对 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM、Zero-WAM 等 19 个候选模型开展部署与评测，综合分析任务完成表现、场景适用性及 GPU 算力需求，为机器人操作模型选型提供实验依据。','I independently set up the RoboTwin 2.0 benchmark, which covers 50 manipulation tasks. I deployed and evaluated 19 candidate models, including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. To guide model selection, I compared task performance, suitability for different scenarios and GPU requirements.')}</p>
+ <p>${t('基于 MuJoCo 搭建机械臂物理仿真环境，完成开盖、物品拾取与投放等典型操作场景的建模、物理交互及双相机渲染验证，并接入控制器与 π0.5 操作策略。','I built a robot arm simulation in MuJoCo for tasks such as opening lids and picking up and placing objects. I verified the physical interactions and dual-camera rendering, then integrated a controller and the π0.5 manipulation policy.')}</p>
  <a class="more" href="${href(byId['robotwin'])}">${t('查看 RoboTwin 评测方法','Explore the RoboTwin benchmark')}${icon('next',17)}</a></section>
- <section><h2>${t('人形机器人运动控制与强化学习','Humanoid motion control and reinforcement learning')}</h2>
- <p>${t('我将单目视频中的舞步映射到宇树 G1 的 29 个关节。机器人在仿真中能跟上舞步，却容易在起步和收尾时失去平衡。我根据支撑脚的位置重新设计过渡动作，在 Isaac Lab 中用强化学习训练跟踪策略，再通过 ONNX 将策略迁移到 MuJoCo，比较两套仿真环境中的跟踪误差和抗扰动能力。','I retargeted dance steps from a single video to 29 joints on the Unitree G1. The simulated robot could follow the steps but often lost its balance at the start and finish. I redesigned the transitions around the supporting foot, trained a tracking policy with reinforcement learning in Isaac Lab and transferred it to MuJoCo via ONNX to compare tracking errors and responses to disturbances.')}</p>
- <p>${t('在真机上，我打通了 GPU 服务器与 G1 板载计算机之间的跨网段通信。服务器下发动作任务并接收状态反馈，板载程序负责执行和异常保护。G1 完成了连续 50 次挥手。优化执行流程后，三轮测试中，从服务器发令到收到右肘开始运动的反馈，平均用时约 0.56 秒。','On the physical G1, I connected a GPU server and the onboard computer across subnets. The server sends tasks and receives state updates, while the onboard program executes motions and handles safety checks. The robot completed 50 consecutive waves. After I optimized the execution sequence, the time from sending a command to receiving the first sign of elbow motion averaged 0.56 seconds over three trials.')}</p>
+ <section class="bioTopic"><h2><span class="bioNumber">02</span> ${t('人形机器人运动控制与强化学习','Humanoid motion control and reinforcement learning')}</h2>
+ <p>${t('面向人形机器人全身运动控制，开展动作重定向、强化学习、运动跟踪及跨仿真迁移研究。','My research on whole-body control for humanoids covers motion retargeting, reinforcement learning, motion tracking and transfer between simulators.')}</p>
+ <p>${t('基于宇树 G1 人形机器人，将单目视频中的人体动作映射到机器人的 29 个关节，结合 Isaac Lab、MuJoCo 与 ONNX 开展运动策略训练、动作过渡优化和 Sim-to-Sim 验证，重点研究动作跟踪精度、起步与收尾稳定性以及外部扰动下的鲁棒性。','I mapped human motion from monocular video to the 29 joints of a Unitree G1. Using Isaac Lab, MuJoCo and ONNX, I trained control policies, refined transitions and validated the policies across simulators. I measured tracking accuracy, stability at the start and end of each motion, and robustness to external disturbances.')}</p>
+ <p>${t('完成 GPU 服务器与 G1 板载计算平台之间的跨网段通信及任务调度，实现远程动作下发、实时状态反馈、连续挥手与异常保护。经过执行流程优化，三轮真机测试的平均抬手起动响应时间缩短至约 0.56 秒。','I connected a GPU server to the G1’s onboard computer across subnets and implemented task scheduling, remote commands, real-time state feedback, continuous waving and safety checks. After optimizing the execution sequence, the time from issuing a command to receiving feedback that the arm had started moving averaged 0.56 seconds over three trials on the robot.')}</p>
  <a class="more" href="${href(byId['g1-wave'])}">${t('阅读 G1 远程挥手实测记录','Read the G1 remote control case study')}${icon('next',17)}</a></section>
- <section><h2>${t('机器人视觉感知与多模态理解','Robot perception and multimodal understanding')}</h2>
- <p>${t('我为商用服务机器人开发视觉算法，覆盖酒店迎宾、客房巡检和人机交互。在大堂，机器人需要判断谁在等候。我结合相机标定、距离估计、人体姿态、朝向和停留时间做判断。当前后两位访客站在同一位置时，系统需要识别人员变化，重新计时。','I develop perception algorithms for commercial service robots that greet guests and inspect hotel rooms. To tell who is waiting in a lobby, I combine camera calibration and distance estimates with body pose, orientation and dwell time. When a new guest takes the same spot, the robot needs to detect the change and restart the timer.')}</p>
- <p>${t('在物品识别与实例分割中，我用 Qwen3-VL 定位和识别目标，再用 SAM 2.1 提取每个物体的轮廓，离线分析图像和视频中的逐帧结果。在真机部署中，我负责多类别目标检测、人物属性与表情识别，并通过 ROS 2 联调，逐项核对视觉输出与下游模块收到的数据。','For object recognition and instance segmentation, I use Qwen3-VL to identify and locate items and SAM 2.1 to trace individual objects in images and video frames offline. On physical robots, I work on multi-class object detection, human attributes and facial expressions. I verify the ROS 2 integration by comparing perception outputs with the data received by downstream modules.')}</p>
+ <section class="bioTopic"><h2><span class="bioNumber">03</span> ${t('机器人视觉感知与多模态理解','Robot vision and multimodal understanding')}</h2>
+ <p>${t('负责商用服务机器人视觉感知算法研发，面向酒店迎宾、客房巡检和人机交互等真实应用场景，开展多类别目标检测、物品识别、实例分割、人体姿态分析、人物属性识别及行为判断。','I develop perception algorithms for commercial service robots that greet hotel guests, inspect rooms and interact with people. My work covers multi-class object detection, object recognition, instance segmentation, human pose analysis, attribute recognition and behavior assessment.')}</p>
+ <p>${t('结合传统计算机视觉、深度学习与视觉语言模型（VLM），构建融合目标类别、空间位置、物体轮廓及场景语义的视觉感知流程。基于 Qwen3-VL 与 SAM 2.1 开展图像和视频中的目标定位、物品实例分割及逐帧轮廓提取。','I combine classical computer vision, deep learning and vision-language models (VLMs) to interpret object categories, spatial locations, contours and scene semantics. In offline image and video analysis, I use Qwen3-VL and SAM 2.1 to locate objects, segment individual instances and extract contours frame by frame.')}</p>
+ <p>${t('具备相机内外参标定、图像矫正、空间几何计算、目标测距、视觉模型部署及 ROS 2 系统联调经验，关注复杂场景下的识别精度、实时性能和系统可靠性。','I work with intrinsic and extrinsic camera calibration, image rectification, spatial geometry, distance estimation, vision model deployment and ROS 2 integration. On physical robots, I focus on accuracy, real-time performance and reliability in complex environments.')}</p>
  <a class="more" href="${href(byId['vision'])}">${t('查看迎宾机器人视觉项目','Explore the reception robot’s vision system')}${icon('next',17)}</a></section>
- <section><h2>${t('多模态融合与科学机器学习','Multimodal learning and AI for science')}</h2>
- <p>${t('我的学科背景横跨计算机科学、劳动经济学与地球物理学。读博期间，我用机器学习分析太阳黑子、泉流量和地震序列。在复旦大学，我研究病理图像块分类与细胞分布。在香港理工大学，我分析新闻主题与股价波动的关系。我也有处理大规模非结构化文本和微调大语言模型的经验。','My academic background spans computer science, labor economics and geophysics. During my PhD, I modeled sunspot activity, spring discharge and earthquake sequences. At Fudan, I classified tissue patches in pathology slides and studied cell distributions. At PolyU, I examined how news topics related to stock price movements. I have also processed large collections of unstructured text and fine-tuned large language models.')}</p>
- <p>${t('在香港科技大学，我主导香港创新及科技基金（ITF）资助的智能管网项目算法研究，并负责对接政府和企业合作伙伴。真实漏水样本很少，我先用水力仿真数据预训练模型，再用少量现场传感器数据微调。在一栋高层住宅的现场测试中，泄漏检测的 F1 分数达到 0.94。','At HKUST, I led algorithm research for a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF) and worked with government and industry partners. Because real leaks were rare, I pretrained the model on hydraulic simulations and fine-tuned it on a small set of field sensor readings. It achieved an F1 score of 0.94 in a high-rise residential building.')}</p>
+ <section class="bioTopic"><h2><span class="bioNumber">04</span> ${t('多模态融合与科学智能','Multimodal fusion and AI for science')}</h2>
+ <p>${t('曾主导香港创新及科技基金（ITF）智能管网项目的算法研究及政企合作对接，开展多源传感器融合、异常检测、迁移学习与物理约束机器学习研究。','I led algorithm research and coordinated government and industry partnerships for a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF). My research covered multisensor fusion, anomaly detection, transfer learning and physics-informed machine learning.')}</p>
+ <p>${t('针对真实故障样本不足的问题，构建基于水力仿真与现场观测数据的 Sim-to-Real 迁移学习框架，在高层住宅现场实验中实现泄漏检测 F1 = 0.94。','To address the shortage of real fault data, I built a sim-to-real transfer learning framework combining hydraulic simulations with field observations. It achieved a leak detection F1 score of 0.94 in field tests at a high-rise residential building.')}</p>
+ <p>${t('此外，具有医学病理图像分类、大规模非结构化文本处理、自然语言处理、预训练语言模型微调及复杂时间序列建模经验。','I also have experience in pathology image classification, large-scale unstructured text processing, natural language processing, fine-tuning pretrained language models and modeling complex time series.')}</p>
  <a class="more" href="${href(byId['pipes'])}">${t('查看管网泄漏检测项目','Explore the leak detection project')}${icon('next',17)}</a></section>
- <section><h2>${t('我关注的研究问题','Research questions')}</h2>
- <p>${t('当物品位置、光照或接触条件改变时，机器人能否根据视觉、语言和物理反馈预测下一步动作的结果？我关注如何用世界模型学习这些变化，让操作策略在新场景中及时调整，并把仿真中学到的动作可靠地迁移到真机。','When an object moves, the lighting changes or a gripper makes unexpected contact, can a robot use vision, language and physical feedback to predict the outcome of its next action? I’m interested in how world models can help policies adapt to unfamiliar scenes and transfer skills from simulation to real robots.')}</p>
+ <section class="bioTopic"><h2><span class="bioNumber">05</span> ${t('我的研究方向','Research interests')}</h2>
+ <p>${t('我希望探索如何让机器人从视觉、语言和物理交互中学习，理解环境的动态变化，预测不同动作可能产生的结果，并将这些能力转化为可靠的决策与运动行为。','I study how robots can learn from vision, language and physical interaction to understand changing environments, predict the consequences of different actions and use those predictions to make reliable decisions and move effectively.')}</p>
+ <p>${t('长期关注具身智能模型的泛化能力、世界模型驱动的机器人学习、视觉与运动控制的协同，以及从仿真环境向真实世界的迁移。','My long-term interests include generalization in embodied AI, robot learning with world models, coordination between vision and motion control, and transfer from simulation to the real world.')}</p>
  <a class="more" href="${go('experience')}">${t('查看工作与教育时间轴','Explore my career and education')}${icon('next',17)}</a></section>
  <section><h2>${t('技术方向','Technical focus')}</h2>${skills.map(([a,b,s,id])=>`<a class="skill" href="${href(byId[id])}"><strong>${t(a,b)}</strong><span>${s}</span>${icon('arrow',17)}</a>`).join('')}</section>
  <section><h2>${t('语言与资格','Languages & qualifications')}</h2><p>${t('普通话为母语，英语可用于商务沟通，粤语可用于基础交流。','Native Mandarin, business English and conversational Cantonese at a basic level.')}</p><p>${t('大学英语六级 · 普通话二级甲等 · C2 驾驶证','CET-6 · Mandarin Level 2-A · C2 driving licence')}</p></section>
