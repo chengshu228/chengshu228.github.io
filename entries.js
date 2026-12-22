@@ -26,12 +26,12 @@ const portfolio = {
    ],
    "body": [
     [
-     "独立搭建覆盖 50 项机器人操作任务的 RoboTwin 2.0 评测环境，部署并实测 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。根据各模型实际支持的任务，横向比较任务成功率与 GPU 资源需求，形成模型选型报告和算力配置建议。",
-     "I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 models across two families, vision-language-action models (VLAs) and world action models (WAMs). I compared success rates and GPU requirements on the tasks each model supported, then produced a model selection report and GPU sizing recommendations."
+     "为查房机器人的单臂垃圾拾取任务筛选策略。独立搭建覆盖 50 项机器人操作任务的 RoboTwin 2.0 评测环境，部署并实测 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。根据各模型实际支持的任务，横向比较任务成功率与 GPU 资源需求，形成模型选型报告和算力配置建议。",
+     "To shortlist policies for single-arm litter pickup, I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 models across two families, vision-language-action models (VLAs) and world action models (WAMs). I compared success rates and GPU requirements on the tasks each model supported, then produced a model selection report and GPU sizing recommendations."
     ],
     [
-     "基于 MuJoCo 搭建马桶盖开合、垃圾拾取与投放两类操作场景，验证物体与机械臂的物理交互及双相机渲染效果。接入控制器及 π0.5、GR00T 两种策略，交付可复用的仿真代码、场景配置和操作文档。",
-     "I built two MuJoCo scenarios for opening and closing a toilet lid and for picking up and disposing of litter. I verified arm–object interactions and rendering from both cameras, integrated a controller and the π0.5 and GR00T policies, and delivered reusable simulation code, scene configurations and operating instructions."
+     "在 MuJoCo 中搭建单臂垃圾拾取与投放场景，接入控制器和 π0.5、GR00T 两种策略。对照两路相机画面与物体运动，逐步核对抓取、移动和释放，交付可复用的仿真代码、场景配置和操作文档。",
+     "I built a single-arm litter pickup and disposal scene in MuJoCo and integrated a controller, π0.5 and GR00T. I compared two camera views with object motion during grasping, transport and release, then delivered reusable code, scene settings and instructions."
     ],
     [
      "负责迎宾机器人的相机内外参标定，开发年龄估计、儿童识别、人物属性、面部表情、着装及动物识别模块。参与远距离多人观察功能开发，结合姿态、朝向、距离和停留时间区分路过与等候的访客，并设计轮椅、儿童车和行李的检测方案。",
@@ -82,8 +82,8 @@ const portfolio = {
     ],
     [
      "2",
-     "机械臂仿真场景",
-     "Arm simulation scenarios"
+     "接入的拾取策略",
+     "Pickup policies integrated"
     ]
    ],
    "links": [],
@@ -102,8 +102,8 @@ const portfolio = {
        "Evaluating and selecting manipulation models"
       ],
       [
-       "机械臂仿真与策略验证",
-       "Robot arm simulation and policy validation"
+       "单臂垃圾拾取仿真与策略验证",
+       "Single-arm litter pickup simulation and policy testing"
       ],
       [
        "迎宾视觉与多人行为判断",
@@ -130,8 +130,8 @@ const portfolio = {
        "Dance motion control for reception robots"
       ],
       [
-       "查房机器人的垃圾检测与拾取",
-       "Litter detection and pick-up with VLA models"
+       "查房机器人的垃圾定位与单臂拾取",
+       "Litter localization and single-arm pickup"
       ],
       [
        "客房物品识别与检测",
@@ -168,14 +168,14 @@ const portfolio = {
      "50 项操作任务",
      "的 RoboTwin 2.0 评测环境，实测 ",
      "19 个 VLA/WAM 模型",
-     "，并在 MuJoCo 中验证开盖和垃圾拾取场景。"
+     "，并在 MuJoCo 中验证单臂垃圾拾取与投放流程。"
     ],
     [
      "I built a RoboTwin 2.0 benchmark covering ",
      "50 manipulation tasks",
      ", tested ",
      "19 VLA/WAM models",
-     " on the tasks they supported and verified lid opening and litter pickup in MuJoCo."
+     " on the tasks they supported and checked single-arm litter pickup and disposal in MuJoCo."
     ]
    ]
   },
@@ -1468,6 +1468,48 @@ const portfolio = {
      "结果边界 · 仍需优化的动作",
      "Limitations · Remaining motion issues"
     ]
+   ],
+   "role": [
+    "算法工程师 · 动作重定向与全身控制",
+    "Algorithm Engineer · Motion retargeting and whole-body control"
+   ],
+   "skills": [
+    [
+     "动作重定向",
+     "Motion retargeting"
+    ],
+    [
+     "PPO",
+     "PPO"
+    ],
+    [
+     "全身跟踪",
+     "Whole-body tracking"
+    ],
+    [
+     "Isaac Lab",
+     "Isaac Lab"
+    ],
+    [
+     "MuJoCo",
+     "MuJoCo"
+    ]
+   ],
+   "outcome": [
+    [
+     "用一套策略控制 G1 的 29 个关节，在 MuJoCo 中完成 ",
+     "41.2 秒六段连跳",
+     "，在 ",
+     "1,152 次主测试",
+     "中均保持全程跟踪。"
+    ],
+    [
+     "In MuJoCo, one policy controlled all 29 G1 joints through a ",
+     "41.2-second, six-part dance",
+     " and maintained tracking throughout ",
+     "all 1,152 main trials",
+     "."
+    ]
    ]
   },
   {
@@ -1553,6 +1595,44 @@ const portfolio = {
      "迎宾舞蹈 · 持续优化中",
      "Reception dance · In progress"
     ]
+   ],
+   "role": [
+    "算法工程师 · 视觉感知与意图判断",
+    "Algorithm Engineer · Vision and visitor intent"
+   ],
+   "skills": [
+    [
+     "相机标定",
+     "Camera calibration"
+    ],
+    [
+     "地面投影",
+     "Ground-plane projection"
+    ],
+    [
+     "OpenCV DNN",
+     "OpenCV DNN"
+    ],
+    [
+     "ONNX",
+     "ONNX"
+    ],
+    [
+     "ROS 2",
+     "ROS 2"
+    ]
+   ],
+   "outcome": [
+    [
+     "结合访客的距离、朝向和停留时间区分路过与等候，并在",
+     "视觉测试台、ROS 2 消息和接收端",
+     "逐项核对同一次观测。"
+    ],
+    [
+     "I used distance, orientation and dwell time to identify waiting visitors, then checked each observation across ",
+     "the vision test bench, ROS 2 messages and receiving service",
+     "."
+    ]
    ]
   },
   {
@@ -1564,52 +1644,56 @@ const portfolio = {
     "Manipulation"
    ],
    "title": [
-    "查房机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证",
-    "Room inspection robot · Testing π0.5 and GR00T in MuJoCo arm simulations"
+    "查房机器人｜单臂垃圾拾取与投放",
+    "Room inspection robot · Single-arm litter pickup and disposal"
    ],
    "sub": [
-    "算法工程师 · 机械臂操作与物理仿真",
-    "Algorithm Engineer · Robot manipulation and physics simulation"
+    "算法工程师 · 单臂抓取与策略验证",
+    "Algorithm Engineer · Single-arm grasping and policy evaluation"
    ],
    "desc": [
-    "客房清洁涉及两种不同的操作。开关马桶盖时，机械臂需要沿铰链约束的轨迹控制盖体。拾取垃圾时，机械臂要完成抓取、移动和投放。我在 MuJoCo 中搭建了这两类场景，方便在真机测试前重复验证操作策略。",
-    "Guest-room cleaning involves two distinct types of manipulation. Opening and closing a toilet lid requires following a hinged path. Disposing of litter requires grasping, carrying and releasing an object. I built both scenarios in MuJoCo to repeat tests before hardware trials."
+    "查房机器人要用一只机械臂捡起客房里的垃圾，移到指定位置再松开夹爪。我在仿真里逐步检查它能否夹稳垃圾、移动时是否掉落，以及松开后垃圾落在何处。",
+    "The room inspection robot uses one arm to pick up litter and carry it to a designated spot. In simulation, I checked whether the gripper held the object securely, whether it slipped in transit and where it landed after release."
    ],
    "body": [
     [
-     "我负责马桶盖开合、垃圾拾取与投放两类场景的建模，配置机械臂与物体的接触关系和两路相机视角，接入控制器以及 π0.5 和 GR00T 两种策略。",
-     "I modelled toilet lid opening and closing, as well as litter pickup and disposal. I configured arm–object contact and both camera views, then integrated a controller and the π0.5 and GR00T policies."
+     "我在 MuJoCo 中搭建单臂垃圾拾取与投放场景，配置夹爪与物体的接触关系，设置两路相机视角。我把控制器和 π0.5、GR00T 两种策略接入同一场景，以便在相同条件下复测。",
+     "I built a single-arm litter pickup and disposal scene in MuJoCo, configured contact between the gripper and the object, and set up two camera views. I connected a controller and both policies, π0.5 and GR00T, to the same scene for repeatable tests."
     ],
     [
-     "开合任务重点检查机械臂接触后盖体的转动，垃圾清理任务逐步核验抓取、移动和释放。我将两路相机的画面与仿真中物体的实际运动对照，分别检查物理交互、视觉输入和控制器执行结果。",
-     "For the lid, I checked rotation after contact with the arm. For litter, I examined grasping, transport and release in sequence. I compared both camera views with simulated object motion to check the physics, visual inputs and controller outputs separately."
+     "我把两路相机的回放与仿真中的物体位置逐步对照。抓取时看夹爪何时接触物体，移动时看物体能否跟随夹爪，投放时看物体何时脱离夹爪。这样可以分别检查视觉观测、控制指令和物理交互。",
+     "I compared both camera feeds with the simulated object position. I checked when the gripper made contact, whether the object moved with it and when the object came free. This let me check the visual observations, controller commands and physical interactions separately."
     ],
     [
-     "完成两类场景的物理交互和双相机渲染验证，交付可复用的仿真代码、场景配置及操作文档，可在相同条件下复测两种策略。当前结果涵盖仿真验证与策略接入，尚无真机任务成功率。",
-     "I verified physical interaction and dual-camera rendering in both scenarios. I delivered reusable simulation code, scene configurations and instructions so both policies can be retested under matched conditions. These results cover simulation and integration. Hardware success rates have yet to be measured."
+     "我验证了夹爪与物体的接触以及双相机渲染，交付了仿真代码、场景配置和操作文档。真实客房中的垃圾定位与单臂抓取仍在联调，尚无真机拾取成功率。",
+     "I verified gripper contact and rendering from both cameras, then delivered the simulation code, scene configuration and operating instructions. I am still testing how well litter localization and single-arm grasping work together in real rooms. Hardware pickup success rates have yet to be measured."
     ]
    ],
    "tags": [
     "MuJoCo",
     "π0.5",
     "GR00T",
-    "VLA"
+    "VLA",
+    "单臂捡垃圾",
+    "单臂垃圾拾取",
+    "Single-arm litter pickup",
+    "waste collection"
    ],
    "metrics": [
     [
      "2",
-     "操作场景",
-     "Manipulation scenarios"
+     "接入的操作策略",
+     "Integrated policies"
     ],
     [
      "2",
-     "渲染相机",
+     "相机视角",
      "Camera views"
     ],
     [
-     "2",
-     "接入的策略",
-     "Integrated policies"
+     "3",
+     "核对环节 · 抓取、移动、投放",
+     "Stages checked · Grasp, carry, release"
     ]
    ],
    "repositoryUrl": null,
@@ -1619,16 +1703,58 @@ const portfolio = {
    "area": "robot",
    "projectSections": [
     [
-     "个人职责 · 两类操作场景",
-     "My role · Two manipulation scenarios"
+     "个人职责 · 搭建单臂拾取场景",
+     "My role · Building the single-arm pickup scene"
     ],
     [
-     "技术方法 · 物理交互与双相机验证",
-     "Method · Physics and dual-camera validation"
+     "验证方法 · 抓取、移动与投放",
+     "Method · Grasp, carry and release"
     ],
     [
-     "验证结果与交付物",
-     "Validation and deliverables"
+     "仿真交付与真机验证进度",
+     "Simulation deliverables and hardware testing"
+    ]
+   ],
+   "role": [
+    "算法工程师 · 单臂抓取与策略验证",
+    "Algorithm Engineer · Single-arm grasping and policy evaluation"
+   ],
+   "skills": [
+    [
+     "MuJoCo",
+     "MuJoCo"
+    ],
+    [
+     "π0.5",
+     "π0.5"
+    ],
+    [
+     "GR00T",
+     "GR00T"
+    ],
+    [
+     "接触建模",
+     "Contact modeling"
+    ],
+    [
+     "双相机渲染",
+     "Dual-camera rendering"
+    ]
+   ],
+   "outcome": [
+    [
+     "在 MuJoCo 中接入 ",
+     "π0.5 和 GR00T",
+     "，用两路相机逐步核对单臂抓取、移动和投放垃圾的过程，交付了",
+     "可复用的仿真场景和测试代码",
+     "。"
+    ],
+    [
+     "I integrated ",
+     "π0.5 and GR00T",
+     " in MuJoCo, used two camera views to check each stage of litter pickup and disposal, and delivered ",
+     "reusable scenes and test code",
+     "."
     ]
    ]
   },
@@ -1715,6 +1841,44 @@ const portfolio = {
      "数据核查 · 洗护用品在位与缺件",
      "Data audit · Toiletry placement and missing items"
     ]
+   ],
+   "role": [
+    "算法工程师 · 客房物品检测与归位判断",
+    "Algorithm Engineer · Object detection and placement checks"
+   ],
+   "skills": [
+    [
+     "目标检测",
+     "Object detection"
+    ],
+    [
+     "几何判定",
+     "Geometric checks"
+    ],
+    [
+     "VLM",
+     "VLM"
+    ],
+    [
+     "ROS 2",
+     "ROS 2"
+    ]
+   ],
+   "outcome": [
+    [
+     "将花洒归位规则封装为 ROS 2 服务，离线回放",
+     "人工标注的支架样本",
+     "，验证集 ",
+     "16/16、测试集 15/15",
+     " 均判定正确。"
+    ],
+    [
+     "I built a ROS 2 service to check shower head placement and correctly classified ",
+     "16/16 validation and 15/15 test cases",
+     " in offline replay using ",
+     "manual annotations",
+     "."
+    ]
    ]
   },
   {
@@ -1787,6 +1951,40 @@ const portfolio = {
     [
      "阶段成果 · 概念设计",
      "Outcome · Concept design"
+    ]
+   ],
+   "role": [
+    "机械结构设计者 · 引导臂与末端接口",
+    "Mechanical designer · Leader arms and end effectors"
+   ],
+   "skills": [
+    [
+     "双臂遥操作",
+     "Bimanual teleoperation"
+    ],
+    [
+     "关节映射",
+     "Joint mapping"
+    ],
+    [
+     "可调支架",
+     "Adjustable mount"
+    ],
+    [
+     "末端接口",
+     "End-effector interfaces"
+    ]
+   ],
+   "outcome": [
+    [
+     "按机器人上肢的关节布局设计",
+     "一对可调式引导臂",
+     "，提出灵巧手和夹爪两种接口方案，映射误差与操控延迟待样机验证。"
+    ],
+    [
+     "I designed ",
+     "two adjustable leader arms",
+     " with interfaces for dexterous hands and grippers, with mapping error and control latency still to be measured on a prototype."
     ]
    ]
   },
@@ -1870,6 +2068,48 @@ const portfolio = {
     [
      "交付与验证",
      "Delivery and validation"
+    ]
+   ],
+   "role": [
+    "前端开发者 · 双语网站维护",
+    "Front-end developer · Bilingual website maintenance"
+   ],
+   "skills": [
+    [
+     "JavaScript",
+     "JavaScript"
+    ],
+    [
+     "HTML",
+     "HTML"
+    ],
+    [
+     "CSS",
+     "CSS"
+    ],
+    [
+     "响应式设计",
+     "Responsive design"
+    ],
+    [
+     "GitHub Pages",
+     "GitHub Pages"
+    ]
+   ],
+   "outcome": [
+    [
+     "将经历、项目、研究和文章接入",
+     "同一条双语时间轴",
+     "，在 ",
+     "320 至 1,440 像素",
+     "宽的视口下检查语言切换、筛选、详情展开和视频入口。"
+    ],
+    [
+     "I built ",
+     "one bilingual timeline",
+     " for experience, projects, research and articles, testing language switching, filters, details and video links at viewport widths of ",
+     "320 to 1,440 pixels",
+     "."
     ]
    ]
   },
@@ -1987,7 +2227,49 @@ const portfolio = {
     "apa": "Cheng, S. (2021). Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction [Doctoral dissertation, University of Chinese Academy of Sciences]. GitHub. https://github.com/chengshu228/phd-thesis",
     "bib": "@phdthesis{Cheng2021TimeSeries,\n  author = {Cheng, Shu},\n  title = {{Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction}},\n  school = {University of Chinese Academy of Sciences},\n  year = {2021},\n  month = {December},\n  language = {Chinese},\n  url = {https://github.com/chengshu228/phd-thesis}\n}",
     "journal": "Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction"
-   }
+   },
+   "role": [
+    "博士论文作者 · 时序建模与源码整理",
+    "Dissertation author · Time series modeling and source release"
+   ],
+   "skills": [
+    [
+     "CNN",
+     "CNN"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "支持向量回归",
+     "SVR"
+    ],
+    [
+     "时空特征提取",
+     "Spatiotemporal features"
+    ],
+    [
+     "LaTeX",
+     "LaTeX"
+    ]
+   ],
+   "outcome": [
+    [
+     "以",
+     "太阳黑子、泉流量和地震预报",
+     "为例，研究历史窗口与预测跨度对模型表现的影响，公开含实验分析与图表的",
+     "博士论文 LaTeX 源码",
+     "。"
+    ],
+    [
+     "I studied how history length and forecast horizon affected models for ",
+     "sunspots, spring discharge and earthquakes",
+     " and published ",
+     "the LaTeX source of my dissertation",
+     "."
+    ]
+   ]
   },
   {
    "id": "spectra",
@@ -2066,6 +2348,40 @@ const portfolio = {
     [
      "实验产出",
      "Experimental output"
+    ]
+   ],
+   "role": [
+    "算法开发者 · 质谱序列建模",
+    "Algorithm developer · Mass spectral sequence modeling"
+   ],
+   "skills": [
+    [
+     "Seq2Seq",
+     "Seq2Seq"
+    ],
+    [
+     "Transformer",
+     "Transformer"
+    ],
+    [
+     "SMILES",
+     "SMILES"
+    ],
+    [
+     "序列解码",
+     "Sequence decoding"
+    ]
+   ],
+   "outcome": [
+    [
+     "将质谱与 SMILES 字符串配对，公开 ",
+     "Seq2Seq 和 Transformer 两套实现",
+     "，涵盖从谱峰预处理到生成候选分子结构的全过程。"
+    ],
+    [
+     "I paired mass spectra with SMILES strings and released ",
+     "Seq2Seq and Transformer implementations",
+     " covering peak preprocessing, training and generation of candidate molecular structures."
     ]
    ]
   },
@@ -2154,6 +2470,40 @@ const portfolio = {
      "代码与研究结果",
      "Code and research findings"
     ]
+   ],
+   "role": [
+    "独立开发 · 断层反演与地震时序分析",
+    "Independent developer · Fault inversion and seismic time series"
+   ],
+   "skills": [
+    [
+     "CNN",
+     "CNN"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "时空特征提取",
+     "Spatiotemporal features"
+    ],
+    [
+     "回溯检验",
+     "Retrospective testing"
+    ]
+   ],
+   "outcome": [
+    [
+     "独立开发并公开",
+     "两套研究代码",
+     "，用 CNN 从测站位移反演断层参数，用 LSTM 分析南加州、日本和川滇地区的历史地震序列。"
+    ],
+    [
+     "I released ",
+     "two codebases",
+     " that use CNNs to infer fault parameters from station displacements and LSTMs to analyze earthquake records from Southern California, Japan and Sichuan–Yunnan."
+    ]
    ]
   },
   {
@@ -2240,6 +2590,44 @@ const portfolio = {
      "实验结果",
      "Experimental results"
     ]
+   ],
+   "role": [
+    "论文第一作者 · 水文时序建模",
+    "First author · Hydrological time series modeling"
+   ],
+   "skills": [
+    [
+     "MLP",
+     "MLP"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "SVR",
+     "SVR"
+    ],
+    [
+     "滞后窗口分析",
+     "Lag window analysis"
+    ]
+   ],
+   "outcome": [
+    [
+     "用龙子祠泉 ",
+     "32 年降水与流量记录",
+     "比较三种模型，MLP 和 LSTM 的归一化 RMSE 分别为 ",
+     "0.0318 和 0.0329",
+     "，均低于 SVR。"
+    ],
+    [
+     "Using ",
+     "32 years of Longzici Spring data",
+     ", I compared three models and found lower normalized RMSE for ",
+     "MLP (0.0318) and LSTM (0.0329)",
+     " than for SVR."
+    ]
    ]
   },
   {
@@ -2320,6 +2708,44 @@ const portfolio = {
     [
      "分析成果",
      "Analysis outputs"
+    ]
+   ],
+   "role": [
+    "算法开发者 · 主题建模与情感分析",
+    "Algorithm developer · Topic modeling and sentiment analysis"
+   ],
+   "skills": [
+    [
+     "Jieba",
+     "Jieba"
+    ],
+    [
+     "LDA",
+     "LDA"
+    ],
+    [
+     "Gensim",
+     "Gensim"
+    ],
+    [
+     "SnowNLP",
+     "SnowNLP"
+    ]
+   ],
+   "outcome": [
+    [
+     "用留出的 20% 语料比较 ",
+     "1 至 9 个主题",
+     "的 LDA 模型困惑度，并公开关键词、词云和",
+     "分组情感分布",
+     "的分析与展示代码。"
+    ],
+    [
+     "I compared LDA models with ",
+     "one to nine topics",
+     " using perplexity on a 20% holdout and published code for keywords, word clouds and ",
+     "sentiment distributions by group",
+     "."
     ]
    ]
   }
@@ -4513,14 +4939,14 @@ const portfolio = {
     "Technical article"
    ],
    "from": "2026-12",
-   "image": 3,
+   "image": 10,
    "title": [
-    "RoboTwin 双臂操作模型评测",
-    "Evaluating bimanual manipulation models in RoboTwin"
+    "如何用 RoboTwin 为单臂垃圾拾取筛选策略？",
+    "Using RoboTwin to shortlist policies for single-arm litter pickup"
    ],
    "desc": [
-    "VLAct 和 FastWAM 在 1,000 回合里只差 1 次成功。把结果拆到同一项积木排序任务，两者在随机化场景下却分别是 0/10 和 10/10。",
-    "VLAct and FastWAM finished one success apart in 1,000 episodes. On a single randomized block-sorting task, their scores were 0/10 and 10/10."
+    "为查房机器人选策略时，VLAct 和 FastWAM 在 RoboTwin 的 1,000 回合里只差 1 次成功。拆开看，随机化场景下的积木排序却分别是 0/10 和 10/10。",
+    "I compared policies for a room inspection robot. VLAct and FastWAM finished one success apart in 1,000 RoboTwin episodes, yet scored 0/10 and 10/10 on randomized block sorting."
    ],
    "sub": [
     "RoboTwin 2.0 · 50 项任务实测",
@@ -4530,11 +4956,9 @@ const portfolio = {
     "RoboTwin 2.0",
     "VLA",
     "WAM",
-    "双臂操作",
     "模型评测",
     "随机化场景",
     "GPU",
-    "bimanual manipulation",
     "policy evaluation",
     "demo_clean",
     "demo_randomized",
@@ -4550,7 +4974,9 @@ const portfolio = {
     "Flash-WAM",
     "SmolVLA",
     "X-VLA",
-    "Zero-WAM"
+    "Zero-WAM",
+    "单臂垃圾拾取",
+    "single-arm litter pickup"
    ],
    "headings": [
     [
@@ -4576,8 +5002,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "为查房机器人挑选双臂操作策略时，我遇到了一个问题。VLAct 成功了 915 次，FastWAM 成功了 914 次。如果机械臂要按颜色排列积木，该先试哪一个？\n\n我从 2026 年 10 月开始搭建 RoboTwin 2.0 评测环境。选型工作涉及 19 个候选模型，涵盖视觉语言动作模型（VLA）和世界动作模型（WAM）。本文从团队的评测记录中选出 12 个完成相同任务、场景和回合数的模型，逐项核对成功次数。",
-     "When choosing a two-arm manipulation policy for a room inspection robot, I faced a close call. VLAct succeeded 915 times and FastWAM succeeded 914 times. Which would I test first if the arms had to arrange blocks by color?\n\nI began setting up the RoboTwin 2.0 benchmark in October 2026. We considered 19 candidates across vision-language-action models (VLAs) and world action models (WAMs). For this comparison I checked the task counts in our team’s records for 12 models that completed the same tasks, conditions and number of episodes."
+     "查房机器人要用单臂捡起客房里的垃圾，再把它送到指定位置。我用 RoboTwin 2.0 的通用操作任务为单臂垃圾拾取筛选候选策略。这里的成功率只反映基准任务表现，不能直接推算真机捡垃圾的成功率。\n\nVLAct 成功了 915 次，FastWAM 成功了 914 次。只看总分，很难判断该先试哪个模型。以按颜色排列积木为例，拆开各项任务和场景后，差异就清楚了。\n\n我从 2026 年 10 月开始搭建 RoboTwin 2.0 评测环境。选型工作涉及 19 个候选模型，涵盖视觉语言动作模型（VLA）和世界动作模型（WAM）。本文从团队的评测记录中选出 12 个完成相同任务、场景和回合数的模型，逐项核对成功次数。",
+     "The room inspection robot needs to pick up litter with one arm and carry it to a designated spot. I used the general manipulation tasks in RoboTwin 2.0 to shortlist policies for single-arm litter pickup. Benchmark scores do not measure pickup success on the physical robot.\n\nVLAct recorded 915 successes and FastWAM recorded 914. Which should I try first? Breaking down a benchmark task such as sorting blocks by color shows what the totals hide.\n\nI began setting up the RoboTwin 2.0 benchmark in October 2026. We considered 19 candidates across vision-language-action models (VLAs) and world action models (WAMs). For this comparison I checked the task counts in our team’s records for 12 models that completed the same tasks, conditions and number of episodes."
     ],
     [
      "每个模型跑 50 项任务。每项在标准场景（demo_clean）和随机化场景（demo_randomized）各跑 10 回合。表中两列分别记录 500 回合中的成功次数，合计成功率等于两列之和除以 1,000。以 OpenWAM 为例，(455 + 453) ÷ 1,000 = 90.8%。",
@@ -4592,8 +5018,8 @@ const portfolio = {
      "ACT completed only the clean condition, with 5 successes in 500 episodes. Its randomized score is missing. CogACT succeeded in 34 of 80 episodes across four tasks. A fair comparison would restrict the other models to those same four tasks.\n\nLingBot-VLA 2.0 ran 100 episodes per task and condition, with 9,244 successes in 10,000 episodes. This run is distinct from LingBot-VA in the table. The notes contain only published results for TurboWAM, so I keep it separate from the measured runs."
     ],
     [
-     "我会先固定目标任务和一批新的随机种子，让候选模型在相同初始条件下重跑，再按失败阶段查看回放。比如 π0.5 从标准场景的 376/500 降至随机化场景的 263/500，成功率下降了 22.6 个百分点。下一步要查清哪些任务贡献了这 113 次差额。\n\n进入机械臂仿真验证前，我还会在目标 GPU 上记录显存峰值、一次推理耗时和每段动作能执行多久。如果下一段动作还没算好，上一段就已执行完，机械臂会停下来等。下方的开源示例用合成数据演示成功率和覆盖率的计算，表中的实测值来自这次评测记录。",
-     "I would rerun the candidates on the target tasks with a fresh, shared set of initial seeds, then review failures by stage. For example, π0.5 went from 376/500 in clean scenes to 263/500 in randomized scenes, a drop of 22.6 percentage points. I would trace those 113 lost successes back to individual tasks.\n\nBefore arm simulation trials, I also check peak GPU memory, inference time and how much motion each action chunk covers. If a chunk ends before the next one is ready, the arm has to wait. The linked repository uses synthetic episodes to illustrate success and coverage calculations. The table reports measured runs from our evaluation."
+     "我会先固定目标任务和一批新的随机种子，让候选模型在相同初始条件下重跑，再按失败阶段查看回放。比如 π0.5 从标准场景的 376/500 降至随机化场景的 263/500，成功率下降了 22.6 个百分点。下一步要查清哪些任务贡献了这 113 次差额。\n\n进入单臂垃圾拾取仿真验证前，我还会在目标 GPU 上记录显存峰值、一次推理耗时和每段动作能执行多久。如果下一段动作还没算好，上一段就已执行完，机械臂会停下来等。下方的开源示例用合成数据演示成功率和覆盖率的计算，表中的实测值来自这次评测记录。",
+     "I would rerun the candidates on the target tasks with a fresh, shared set of initial seeds, then review failures by stage. For example, π0.5 went from 376/500 in clean scenes to 263/500 in randomized scenes, a drop of 22.6 percentage points. I would trace those 113 lost successes back to individual tasks.\n\nBefore simulating single-arm litter pickup, I also check peak GPU memory, inference time and how much motion each action chunk covers. If a chunk ends before the next one is ready, the arm has to wait. The linked repository uses synthetic episodes to illustrate success and coverage calculations. The table reports measured runs from our evaluation."
     ]
    ],
    "metrics": [],
@@ -5015,12 +5441,12 @@ const portfolio = {
    ],
    "body": [
     [
-     "假设机械臂刚碰到马桶盖，回放里下一条指令已经开始抬升。是策略给出的动作太急，还是控制器把一段动作过早跑完了？要区分这两种情况，可以先固定动作序列，逐条核对它们生效的时刻。",
-     "Suppose a replay shows the arm starting to lift just as it touches the toilet lid. Did the policy ask it to lift too soon, or did the controller run through its commands too quickly? One way to tell is to replay a fixed sequence and check exactly when each command takes effect."
+     "回放单臂捡垃圾的动作时，夹爪刚碰到垃圾就开始抬升，物体还留在原地。是策略太早发出了抬升指令，还是控制器过快地执行完了抓取动作？可以先固定动作序列，逐条核对指令生效的时刻。",
+     "Suppose the gripper starts to lift as soon as it touches a piece of litter, leaving the object behind. Did the policy command the lift too soon, or did the controller run through the grasp too quickly? Replay a fixed sequence and check when each command takes effect."
     ],
     [
-     "在查房机器人项目中，我用 MuJoCo 搭建了马桶盖开合、垃圾拾取与投放两类场景，接入 π0.5 和 GR00T，并用两路相机对照物体运动。下面用开盖动作做一道时序练习。所有时间和动作编号都为演示而设，实际接入时需核对各自的策略配置。\n\n假设物理仿真每步推进 2 毫秒，控制器每 20 毫秒换一次目标。一个目标就要保持 10 个物理步。若每走一步就取下一个目标，原本要执行 60 毫秒的三个动作，6 毫秒就会用完。",
-     "For a room inspection robot project, I built two MuJoCo scenarios, one for operating a hinged toilet lid and one for picking up and disposing of litter. I integrated π0.5 and GR00T and compared both camera views with object motion. The timings and action IDs below are teaching examples. Check the configuration of the policy you are integrating.\n\nSuppose physics advances by 2 ms per step and the controller changes its target every 20 ms. Each target must remain active for 10 physics steps. Advancing to the next target at every step would consume three commands in 6 ms instead of 60."
+     "在查房机器人项目中，我用 MuJoCo 模拟单臂垃圾拾取与投放，接入 π0.5 和 GR00T，并用两路相机对照物体运动。下面用抓取和抬升动作演示如何核对时序。时间和动作编号均为示例，实际接入时需核对各自的策略配置。\n\n假设物理仿真每步推进 2 毫秒，控制器每 20 毫秒换一次目标。一个目标就要保持 10 个物理步。若每走一步就取下一个目标，原本要执行 60 毫秒的三个动作，6 毫秒就会用完。",
+     "I integrated π0.5 and GR00T in a MuJoCo simulation of single-arm litter pickup and disposal for a room inspection robot. I compared both camera views with object motion. The timings and action IDs in this grasp-and-lift example are illustrative. Check the configuration of the policy you are integrating.\n\nSuppose physics advances by 2 ms per step and the controller changes its target every 20 ms. Each target must remain active for 10 physics steps. Advancing to the next target at every step would consume three commands in 6 ms instead of 60."
     ],
     [
      "设视觉语言动作模型（VLA）根据一次观测给出四个目标，控制器只执行前三个，再用新观测重新规划。为便于手算，假定推理期间仿真暂停。两段动作按下面的顺序衔接，所有区间都包含起点、不含终点。",
@@ -5035,8 +5461,8 @@ const portfolio = {
      "At 30 ms, A1 has run for five physics steps. At 60 ms, the script prints 60 view A2 followed by 60 set B0. Both cameras see the state after A2 finishes. B0 has yet to move the arm. A log that keeps only the last command written in each millisecond could incorrectly attribute that frame to B0.\n\nThe last line is 120 view B2. The two chunks span six targets and 60 physics steps. Each camera captures five frames, including the initial and final states."
     ],
     [
-     "复测时，先从相同初始姿态回放固定目标，逐步记录仿真时间、动作编号、两路取图时间和盖体角度。若目标切换过快，先查动作索引在哪里递增。若两幅图对应不同物理步，就检查两次渲染之间是否推进了仿真。\n\n时间对齐后，再对照接触时刻与盖体转角，判断铰链或接触设置是否需要调整。若推理期间仿真仍在推进，还要单独记录从取图到新目标生效经过的仿真步数。",
-     "For a repeatable check, replay the fixed targets from the same starting pose. Log simulation time, command ID, both capture times and the lid angle at each step. If targets change too fast, inspect where the command index advances. If the views correspond to different physics steps, check whether the simulation advanced between renders.\n\nOnce the timestamps agree, compare contact onset with lid rotation to assess the hinge and contact settings. If simulation keeps running during inference, also count the physics steps between image capture and application of the new target."
+     "复测时，先从相同初始姿态回放固定目标，逐步记录仿真时间、动作编号、两路取图时间和夹爪开度和物体位置。若目标切换过快，先查动作索引在哪里递增。若两幅图对应不同物理步，就检查两次渲染之间是否推进了仿真。\n\n时间对齐后，再对照夹爪闭合的时刻与物体离地的时刻，检查夹爪接触和抓取是否稳定。若推理期间仿真仍在推进，还要单独记录从取图到新目标生效经过的仿真步数。",
+     "For a repeatable check, replay the fixed targets from the same starting pose. Log simulation time, command ID, both capture times gripper opening and object position at each step. If targets change too fast, inspect where the command index advances. If the views correspond to different physics steps, check whether the simulation advanced between renders.\n\nOnce the timestamps agree, compare gripper closure with the moment the object leaves the ground to check contact and grip stability. If simulation keeps running during inference, also count the physics steps between image capture and application of the new target."
     ]
    ],
    "examples": {
@@ -5047,8 +5473,8 @@ const portfolio = {
        "0–40 ms"
       ],
       [
-       "A0、A1 各保持 20 毫秒，让末端分两次靠近盖沿。",
-       "A0 and A1 each last 20 ms, bringing the end effector closer to the rim in two stages."
+       "A0、A1 各保持 20 毫秒，让夹爪靠近垃圾并合拢。",
+       "A0 and A1 each last 20 ms. The gripper approaches the piece of litter and closes around it."
       ]
      ],
      [
@@ -5067,8 +5493,8 @@ const portfolio = {
        "60–120 ms"
       ],
       [
-       "根据新观测沿铰链轨迹继续抬升。B0、B1、B2 分别在 60、80、100 毫秒生效。",
-       "Continue along the hinged path using the new observation. B0, B1 and B2 take effect at 60, 80 and 100 ms respectively."
+       "根据新观测继续抬升并向投放位置移动。B0、B1、B2 分别在 60、80、100 毫秒生效。",
+       "Use the new observation to keep lifting and move toward the drop-off point. B0, B1 and B2 take effect at 60, 80 and 100 ms respectively."
       ]
      ]
     ]
@@ -5349,13 +5775,13 @@ const portfolio = {
     "Technical article"
    ],
    "from": "2026-12",
-   "image": 3,
+   "image": 10,
    "title": [
     "RoboTwin 评测中，83.3% 的成功率一定比 70% 好吗？",
     "Does 83.3% beat 70% in a RoboTwin evaluation?"
    ],
    "desc": [
-    "用两项双臂操作任务的合成记录，追踪 4 个缺失回合如何改变 VLA/WAM 模型的排名。",
+    "用两项操作任务的合成记录，追踪 4 个缺失回合如何改变 VLA/WAM 模型的排名。",
     "A synthetic example with two manipulation tasks shows how four missing episodes can change the ranking of VLA and WAM policies."
    ],
    "sub": [
@@ -5367,7 +5793,6 @@ const portfolio = {
     "VLA",
     "WAM",
     "机器人操作",
-    "双臂操作",
     "成功率",
     "覆盖率",
     "随机化场景",
@@ -5376,7 +5801,9 @@ const portfolio = {
     "policy evaluation",
     "coverage",
     "success rate",
-    "randomization"
+    "randomization",
+    "单臂垃圾拾取",
+    "single-arm litter pickup"
    ],
    "headings": [
     [
@@ -5406,8 +5833,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "为查房机器人选双臂操作策略时，有些模型能跑完整套任务，有些只公开了少数任务的权重。看平均成功率，很容易忽略各自测过哪些任务。\n\n在下面的合成示例里，随机化场景下 Jade 成功 5 次，Amber 成功 7 次。为什么表上反而是 Jade 领先？",
-     "While choosing a bimanual manipulation policy for a room inspection robot, I ran into a practical problem. Some models had public checkpoints for only a few tasks. Others could run the whole suite. A single column of average scores hid which tasks each policy had actually attempted.\n\nConsider a synthetic example. In randomized scenes, Jade recorded five successes and Amber recorded seven. Why did Jade top the table?"
+     "为查房机器人的单臂垃圾拾取任务筛选策略时，有些模型能跑完整套任务，有些只公开了少数任务的权重。看平均成功率，很容易忽略各自测过哪些任务。\n\n在下面的合成示例里，随机化场景下 Jade 成功 5 次，Amber 成功 7 次。为什么表上反而是 Jade 领先？",
+     "While choosing a policy for single-arm litter pickup on a room inspection robot, I ran into a practical problem. Some models had public checkpoints for only a few tasks. Others could run the whole suite. A single column of average scores hid which tasks each policy had actually attempted.\n\nConsider a synthetic example. In randomized scenes, Jade recorded five successes and Amber recorded seven. Why did Jade top the table?"
     ],
     [
      "我在 RoboTwin 2.0 中部署并实测了 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。一次完整评测包含 50 项任务，每项在标准场景和随机化场景各跑 10 回合，共 1,000 回合。对权重不全的模型，我单列实际任务和回合数。\n\n每个回合由模型、任务、场景和回合编号唯一确定。先查重，再逐项对照计划，区分失败和缺失。",
