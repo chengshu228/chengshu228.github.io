@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>RoboTwin 评测中，83.3% 的成功率一定比 70% 好吗？ · 程术 Shu Cheng</title>
+<meta name="description" content="用两项双臂操作任务的合成记录，追踪 4 个缺失回合如何改变 VLA/WAM 模型的排名。">
+<meta name="theme-color" content="#070e1a">
+<meta property="og:type" content="article">
+<meta property="article:section" content="VLA/WAM">
+<meta property="og:title" content="RoboTwin 评测中，83.3% 的成功率一定比 70% 好吗？ · 程术 Shu Cheng">
+<meta property="og:description" content="用两项双臂操作任务的合成记录，追踪 4 个缺失回合如何改变 VLA/WAM 模型的排名。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/scene-3.webp">
+<meta property="og:url" content="https://chengshu228.github.io/articles/robotwin-coverage/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chengshu228.github.io/articles/robotwin-coverage/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=60d5101aa6">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/robotwin-coverage">
+<header><div class="wrap bar">
+<a class="brand" href="index.html#home"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page waveGuide articleBody">
+<span class="kicker">VLA/WAM</span><h1>RoboTwin 评测中，83.3% 的成功率一定比 70% 好吗？</h1>
+<details lang="en"><summary>Read in English</summary><h2>Does 83.3% beat 70% in a RoboTwin evaluation?</h2>
+<h2>Background</h2>
+<p>While choosing a bimanual manipulation policy for a room inspection robot, I ran into a practical problem. Some models had public checkpoints for only a few tasks. Others could run the whole suite. A single column of average scores hid which tasks each policy had actually attempted.</p>
+<p>Consider a synthetic example. In randomized scenes, Jade recorded five successes and Amber recorded seven. Why did Jade top the table?</p>
+<h2>Define a complete run</h2>
+<p>I deployed and tested 19 vision-language-action (VLA) and world action models (WAMs) in RoboTwin 2.0. A full run covered 50 tasks, with 10 episodes per task in each of two settings, standard and randomized. That adds up to 1,000 episodes. For models with limited checkpoint availability, I reported the actual tasks and episode counts separately.</p>
+<p>Identify each attempt by policy, task, scene condition and episode number. Check for duplicates, then compare those identifiers against the plan. This separates a recorded failure from a missing result.</p>
+<h2>Reproduce the scores with synthetic data</h2>
+<p>The public RoboTwin Eval Kit illustrates the calculation with fictional policies and tasks. Each policy has 20 planned episodes across two tasks and two conditions, with five attempts per task and condition. These figures are independent of the results for the 19 models I tested.</p>
+<p>Download the example repository and run these commands from its root with Python 3.10 or later. The first reads the plan and episode log. The second runs 12 tests. Both use only the Python standard library and run without a GPU.</p>
+<pre class="promptText"><code>python3 -B evaluate.py
+python3 -B -m unittest -v</code></pre>
+<h2>Trace the missing episodes to one task</h2>
+<p>Success rate divides wins by recorded attempts. Coverage divides recorded attempts by planned attempts. Jade has 16 of 20 episodes overall, but only 6 of 10 in randomized scenes. Filter examples/episodes.csv to randomized and group the rows by task to locate the four omissions.</p>
+<dl class="guideChecks"><div><dt>stack_tiles</dt><dd>Jade and Amber both scored 4/5 on this task.</dd></div><div><dt>sort_rings</dt><dd>Amber scored 3/5. Jade won its only recorded attempt, episode 1. Episodes 2 through 5 are missing.</dd></div><div><dt>Across both tasks</dt><dd>Jade scored 5/6 (83.3%) and Amber 7/10 (70%). Their denominators differ by four attempts.</dd></div></dl>
+<h2>What would change the ranking?</h2>
+<p>If Jade wins k of the four outstanding episodes, its final randomized score will be (5 + k) / 10. Two more wins would tie Amber, and at least three would put Jade ahead. The observed 5/6 leaves both outcomes open.</p>
+<p>The tool reports the gap between standard and randomized success rates only for complete runs. Jade scored 7/10 in standard scenes. Depending on the missing outcomes, even the sign of its gap could change.</p>
+<dl class="guideChecks"><div><dt>Four losses</dt><dd>The randomized score falls to 50%, giving a gap of +20 percentage points.</dd></div><div><dt>Four wins</dt><dd>The randomized score rises to 90%, giving a gap of −20 percentage points.</dd></div></dl>
+<h2>Choose which policies to test next</h2>
+<p>With a budget for four more episodes, I would run Jade on the four missing randomized sort_rings trials and then inspect both tasks separately. If a checkpoint is unavailable, compare the policies on the subset of tasks that both completed and name that subset in the report.</p>
+<p>For the room inspection project, I reported complete runs, partial runs and published figures separately. Target tasks and GPU requirements guided the shortlist for arm simulation. Even with all episodes present, a ranking from this small example cannot predict performance on hardware.</p>
+<h2>Related project</h2>
+<a href="projects/robotwin/index.html">Room inspection · Bimanual policy evaluation in RoboTwin</a>
+<p><a href="https://github.com/chengshu228/robotwin-eval-kit">GitHub · Compare success rates with synthetic episodes</a></p>
+</details>
+<h2>技术背景</h2>
+<p>为客房巡检机器人选双臂操作策略时，有些模型能跑完整套任务，有些只公开了少数任务的权重。看平均成功率，很容易忽略各自测过哪些任务。</p>
+<p>在下面的合成示例里，随机化场景下 Jade 成功 5 次，Amber 成功 7 次。为什么表上反而是 Jade 领先？</p>
+<h2>先列出每个模型该跑的回合</h2>
+<p>我在 RoboTwin 2.0 中部署并实测了 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。一次完整评测包含 50 项任务，每项在标准场景和随机化场景各跑 10 回合，共 1,000 回合。对权重不全的模型，我单列实际任务和回合数。</p>
+<p>每个回合由模型、任务、场景和回合编号唯一确定。先查重，再逐项对照计划，区分失败和缺失。</p>
+<h2>用合成记录复算成功率</h2>
+<p>RoboTwin Eval Kit 中的策略和任务均为虚构，与 19 个模型的实测成绩无关。每个策略计划跑 2 项任务 × 2 种场景 × 5 回合，共 20 回合。</p>
+<p>在示例仓库根目录，用 Python 3.10 或更高版本读取计划和回合记录，再运行 12 项测试。只需标准库，无需 GPU。</p>
+<pre class="promptText"><code>python3 -B evaluate.py
+python3 -B -m unittest -v</code></pre>
+<h2>按任务查找缺失回合</h2>
+<p>成功率 = 成功回合数 / 已记录回合数。覆盖率 = 已记录回合数 / 计划回合数。Jade 的总覆盖率为 16/20，但随机化场景只覆盖 6/10。在 examples/episodes.csv 中筛选 randomized，按任务分组即可找到缺口。</p>
+<dl class="guideChecks"><div><dt>stack_tiles</dt><dd>Jade 和 Amber 均为 4/5，两个策略在这项任务上打平。</dd></div><div><dt>sort_rings</dt><dd>Amber 为 3/5。Jade 只记录了第 1 回合，成绩为 1/1，第 2 至 5 回合缺失。</dd></div><div><dt>合并两项任务</dt><dd>Jade 为 5/6，约 83.3%。Amber 为 7/10，即 70%。两者分母相差 4 个回合。</dd></div></dl>
+<h2>补齐后，排名会怎样变化？</h2>
+<p>假设缺失的 4 个回合中有 k 次成功，Jade 最终的随机化成功率就是 (5 + k) / 10。它还需成功 2 次才能追平 Amber，至少成功 3 次才能超过 Amber。仅凭目前的 5/6，无法确定最终排名。</p>
+<p>工具只在全部回合齐全时计算场景差距，即标准成功率减去随机化成功率。Jade 的标准成绩为 7/10，缺失回合甚至能改变差距的正负号。</p>
+<dl class="guideChecks"><div><dt>补跑全部失败</dt><dd>随机化成功率为 50%，场景差距为 +20 个百分点。</dd></div><div><dt>补跑全部成功</dt><dd>随机化成功率为 90%，场景差距为 −20 个百分点。</dd></div></dl>
+<h2>把评测结果用于模型选型</h2>
+<p>如果只能补跑 4 个回合，我会补齐 Jade 在随机化场景下的 sort_rings，再分任务比较。若缺少权重，就只比较双方都跑完的任务，并列出任务清单。</p>
+<p>在客房巡检项目中，我把完整实测、部分任务实测和论文报告值分开列示，结合目标任务与 GPU 需求选择进入机械臂仿真的候选策略。即使补齐回合，这个小样本的排名也不能直接预测真机表现。</p>
+<h2>相关项目</h2>
+<a href="projects/robotwin/index.html">客房巡检机器人｜RoboTwin 双臂操作模型评测</a>
+<p><a href="https://github.com/chengshu228/robotwin-eval-kit">GitHub · 用合成数据比较评测成功率</a></p>
+</article></main>
+<footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=f23a488924"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
+</body></html>
