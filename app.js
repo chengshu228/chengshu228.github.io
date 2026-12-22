@@ -16,9 +16,10 @@ const t=(a,b)=>en?b:a,txt=p=>Array.isArray(p)?p[+en]:p,label=k=>txt(labels[k]||[
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const ln='target="_blank" rel="noopener noreferrer"'
 const direct=document.body.dataset.route
+const defaultPreview=document.querySelector('meta[property="og:image"]').content
 const github='https://github.com/chengshu228'
 const go=key=>(direct?'index.html':'')+'#'+key
-const href=e=>e.group+'/'+e.id+'/index.html'
+const href=e=>e.group==='experience'&&e.kind[0]==='教育'?go('experience/education/'+e.id):e.group+'/'+e.id+'/index.html'
 const onSite=x=>x.startsWith('#')?go(x.slice(1)):x
 const linkOut=(url,name)=>`<a ${ln} href="${esc(onSite(url))}">${esc(name)}${icon('arrow',15)}</a>`
 const social=[['GitHub',github],['LinkedIn','https://www.linkedin.com/in/shu-cheng-06986b335/']]
@@ -361,7 +362,7 @@ const compactExperience=matchMedia('(max-width:760px)')
 const selectedExperience={education:null,job:null}
 const experienceCategory=e=>e.kind[0]==='教育'?'education':'job'
 function schoolBadges(e){
- return e.distinctions?.length?`<div class="schoolBadges">${e.distinctions.map(pair=>`<span>${txt(pair)}</span>`).join('')}</div>`:''
+ return e.distinctions?.length?`<span class="schoolBadges">${e.distinctions.map(pair=>`<span>${txt(pair)}</span>`).join('')}</span>`:''
 }
 function schoolBody(e){
  return e.body.map((pair,i)=>`<section><h3>${txt(e.headings[i])}</h3><p>${esc(txt(pair))}</p></section>`).join('')
@@ -383,8 +384,8 @@ function experiencePanel(entry){
  <div class="experienceTop"><time>${span(entry)}</time>${school?schoolBadges(entry):`<span class="jobKind">${txt(entry.kind)}</span>`}</div>
  <h2 id="experienceTitle">${esc(txt(entry.title))}</h2><div class="experienceRole">${esc(txt(entry.sub))}</div>
  ${school?`<div class="schoolBody">${schoolBody(entry)}</div>`:jobBody(entry)}
- <div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}
- <a href="${href(entry)}" class="more">${t('独立页面','Standalone page')}${icon('arrow',15)}</a></div></article>`
+ ${!school||entry.links.length?`<div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}
+ ${school?'':`<a href="${href(entry)}" class="more">${t('独立页面','Standalone page')}${icon('arrow',15)}</a>`}</div>`:''}</article>`
 }
 function experienceReader(list){
  const mobile=compactExperience.matches,selected=selectedExperience[filter]
@@ -393,7 +394,7 @@ function experienceReader(list){
  selectedExperience[filter]=active?.id??selected
  const panel=experiencePanel(active)
  const choices=list.map(e=>`<button type="button" class="experienceButton" data-record="${e.id}" aria-controls="experiencePanel" aria-expanded="${active===e}">
- <time>${span(e)}</time><strong>${esc(txt(e.title))}</strong><span>${esc(txt(e.sub))}</span>${icon('next',18)}</button>${mobile&&active===e?panel:''}`).join('')
+ <time>${span(e)}</time><strong>${esc(txt(e.title))}</strong><span>${esc(txt(e.sub))}</span>${schoolBadges(e)}${icon('next',18)}</button>${mobile&&active===e?panel:''}`).join('')
  const group=filter==='education'?t('选择学校','Select a university'):t('选择工作或合作单位','Select an organization')
  return `<div class="experienceReader" data-section="${filter}">
  <div class="experienceChoices" role="group" aria-label="${group}">${choices}</div>
@@ -403,9 +404,10 @@ function chooseExperience(id){
  const category=experienceCategory(byId[id]),fromTimeline=filter!==category
  const close=compactExperience.matches&&!fromTimeline&&selectedExperience[category]===id
  selectedExperience[category]=close?'':id
+ if(category==='education')history.replaceState(null,'',go('experience/education'+(close?'':'/'+id)))
  if(fromTimeline){
   filter=category
-  history.replaceState(null,'','#experience/'+filter)
+  if(category!=='education')history.replaceState(null,'',go('experience/'+filter))
   setFilters()
  }else result()
  const button=document.querySelector('button[data-record="'+id+'"]')
@@ -418,7 +420,61 @@ function chooseExperience(id){
  if(fromTimeline&&!compactExperience.matches&&button.getBoundingClientRect().bottom>innerHeight)
   button.scrollIntoView({block:'nearest',behavior:'instant'})
 }
-compactExperience.addEventListener('change',()=>{if($('.experienceReader'))result()})
+compactExperience.addEventListener('change',()=>{if($('.experienceReader,.projectReader'))result()})
+let selectedProject=null
+function projectReader(list){
+ const mobile=compactExperience.matches
+ let active=list.find(e=>e.id===selectedProject)
+ if(!active&&(!mobile||list.length===1&&selectedProject!==''))active=list[0]
+ selectedProject=active?.id??(selectedProject===''?'':null)
+ const panel=active?detail(active,true):'<article id="projectPanel" hidden></article>'
+ const choices=list.map(e=>`<button type="button" data-project="${e.id}" aria-controls="projectPanel" aria-expanded="${active===e}">
+ <span class="projectThumb"><img alt="" loading="lazy" src="assets/${e.id==='g1'?'g1-six-cover':'scene-'+e.image}.webp"></span>
+ <span><time>${date(e.from)}</time><strong>${esc(txt(e.title))}</strong></span>${icon('next',16)}</button>${mobile&&active===e?panel:''}`).join('')
+ return `<div class="projectReader">
+ <div class="projectChoices" role="group" aria-label="${t('选择工程项目','Select a project')}">${choices}</div>
+ ${mobile&&active?'':panel}</div>`
+}
+function showProject(out,list){
+ const top=$('.projectChoices')?.scrollTop||0
+ out.innerHTML=projectReader(list)
+ const rail=$('.projectChoices'),current=rail.querySelector('[aria-expanded="true"]')
+ if(!compactExperience.matches&&current){
+  rail.scrollTop=top
+  const row=current.getBoundingClientRect(),box=rail.getBoundingClientRect()
+  if(row.top<box.top)rail.scrollTop+=row.top-box.top
+  if(row.bottom>box.bottom)rail.scrollTop+=row.bottom-box.bottom
+ }
+ if(selectedProject==='g1')setupDance()
+}
+function chooseProject(id){
+ const mobile=compactExperience.matches
+ if(!mobile&&selectedProject===id){
+  $('#projectPanel').scrollIntoView({block:'start',behavior:'instant'})
+  return
+ }
+ selectedProject=mobile&&selectedProject===id?'':id
+ result()
+ const button=document.querySelector('button[data-project="'+id+'"]')
+ button.focus({preventScroll:true})
+ const target=mobile?button:$('#projectPanel')
+ if(target.getBoundingClientRect().top<$('header').getBoundingClientRect().bottom||mobile&&selectedProject)
+  target.scrollIntoView({block:'start',behavior:'instant'})
+}
+function syncProjectLink(){
+ const chosen=byId[selectedProject]
+ const next=chosen?'projects/'+chosen.id:'projects'
+ const route=location.hash.slice(1)||direct
+ if(route!==next&&!(route==='projects'&&chosen===projects[0]))history.replaceState(null,'',go(next))
+ document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(chosen?txt(chosen.title):label('projects'))
+ $('meta[property="og:title"]').content=document.title
+ $('meta[property="og:url"]').content=location.href
+ const summary=chosen?txt(chosen.desc):t('具身智能、机器人视觉、运动控制与跨领域研究。','Embodied AI, robot vision, motion control and interdisciplinary research.')
+ $('meta[name="description"]').content=summary
+ $('meta[property="og:description"]').content=summary
+ $('meta[property="og:image"]').content=new URL('assets/'+(chosen?(chosen.id==='g1'?'g1-six-cover':'scene-'+chosen.image):'hero-1680')+'.webp',document.baseURI).href
+}
+
 function timelineRow(e){
  const kind=e.group==='experience'?txt(e.kind):e.group==='papers'?txt(e.kind):label(e.group)
  return `<article class="timelineRow" data-type="${e.group}">
@@ -441,9 +497,16 @@ function result(){
  let list=filtered()
  const limit=k==='home'&&!expanded&&!q&&year==='all'&&filter==='all'?9:list.length
  $('#count').textContent=t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
- if(!list.length){out.innerHTML=`<div class="empty"><p>${t('没有匹配的记录。','No matching records.')}</p><button class="more" data-reset>${t('清除筛选条件','Clear filters')}</button></div>`;return}
+ if(!list.length){
+  if(k==='projects'){selectedProject=null;syncProjectLink()}
+  out.innerHTML=`<div class="empty"><p>${t('没有匹配的记录。','No matching records.')}</p><button class="more" data-reset>${t('清除筛选条件','Clear filters')}</button></div>`;return}
  if(k==='experience'&&filter!=='all'){out.innerHTML=experienceReader(list);return}
- out.innerHTML=k==='projects'?`<div class="tiles">${list.map(e=>tile(e)).join('')}</div>`:`<div class="timeline">${list.slice(0,limit).map(timelineRow).join('')}</div>`+(list.length>limit?`<button class="load" data-expand>${t('展开其余 '+(list.length-limit)+' 条记录','Show '+(list.length-limit)+' more')}${icon('down',16)}</button>`:'')
+ if(k==='projects'){
+  showProject(out,list)
+  syncProjectLink()
+  return
+ }
+ out.innerHTML=`<div class="timeline">${list.slice(0,limit).map(timelineRow).join('')}</div>`+(list.length>limit?`<button class="load" data-expand>${t('展开其余 '+(list.length-limit)+' 条记录','Show '+(list.length-limit)+' more')}${icon('down',16)}</button>`:'')
 }
 function setFilters(reset=false){
  if(reset){
@@ -564,17 +627,19 @@ function projectEvidence(e){
   </section>`
  return ''
 }
-function detail(e){
+function detail(e,embedded=false){
  if(e.id==='ssh')return sshPage()
  if(e.id==='g1-wave')return renderWaveGuide(e)
  const other=relatedEntries(e)
  const section=e.group==='experience'?experienceCategory(e):null
  const isSchool=!!e.headings,isG=e.id==='g1',isProject=e.group==='projects',visual=isProject&&!isG
- return `<article class="wrap page detail">
- <div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a><button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
+ const copy=`<button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button>`
+ const title=esc(txt(e.title))
+ return `<article ${embedded?'id="projectPanel" class="detail" aria-labelledby="projectTitle"':'class="wrap page detail"'}>
+ ${embedded?'':`<div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
- <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time></div>
- <h1>${esc(txt(e.title))}</h1><div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}</div>
+ <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>${embedded?copy:''}</div>
+ ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
  ${metricsList(e)}
@@ -586,6 +651,7 @@ function detail(e){
  ${projectEvidence(e)}
  ${e.links.length?`<div class="resources">${e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${other.length?`<section class="related"><h2>${t('延伸阅读','Related work')}</h2>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
+ ${embedded?`<button class="more projectReturn" data-collapse-project>${icon('up',16)}${t('收起项目','Collapse project')}</button>`:''}
  </article>`
 }
 function about(){
@@ -644,16 +710,19 @@ function render(reset=false){
  disposeShowcase=null
  if(reset)firstProject=0
  const route=location.hash.slice(1)||direct||'home'
- let [page,id]=route.split('/')
+ let [page,id,schoolId]=route.split('/')
+ if(page==='experience'&&byId[id]?.kind[0]==='教育'){schoolId=id;id='education'}
  if(articles.some(e=>e.id===page)){id=page;page='articles'}
  if(direct&&page==='articles'&&typeof waveCover!=='function'){
   location.replace(new URL(go(id||'articles'),document.baseURI))
   return
  }
  k=navKeys.includes(page)?page:'home'
- item=pages[k]?.find(x=>x.id===id)
+ item=k==='projects'?null:pages[k]?.find(x=>x.id===id)
  if(reset){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
+  if(k==='projects')selectedProject=byId[id]?.group==='projects'?id:null
+  if(filter==='education')selectedExperience.education=byId[schoolId]?.kind[0]==='教育'?schoolId:null
   year='all';q='';reverse=false;expanded=false
  }
  const chosen=item?txt(item.title):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
@@ -668,6 +737,7 @@ function render(reset=false){
   papers:t('程术的期刊论文、会议报告、在审工作与专利申请。','Shu Cheng’s journal articles, conference presentations, manuscripts under review and patent applications.')
  })[k]
  $('meta[property="og:title"]').content=document.title
+ if(k!=='projects')$('meta[property="og:image"]').content=defaultPreview
  if(summary){
   $('meta[name="description"]').content=summary
   $('meta[property="og:description"]').content=summary
@@ -682,7 +752,12 @@ function render(reset=false){
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
- if(item?.id==='g1')setupDance()
+ if(reset&&((k==='projects'&&id)||(filter==='education'&&schoolId))){
+  requestAnimationFrame(()=>{
+   const target=compactExperience.matches?$('.projectChoices [aria-expanded=true],.experienceChoices [aria-expanded=true]'):$('#projectPanel,#experiencePanel')
+   target?.scrollIntoView({block:'start',behavior:'instant'})
+  })
+ }
  if(route==='expertise')$('#expertise').scrollIntoView({block:'start'})
 }
 // A translation can change the height of the introduction and every timeline entry.
@@ -717,6 +792,8 @@ demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.cl
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button,a')
  if(!el)return
+ if(el.hasAttribute('data-collapse-project')){chooseProject(selectedProject);return}
+ if(el.dataset.project){chooseProject(el.dataset.project);return}
  if(el.dataset.record){
   if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return
   ev.preventDefault();chooseExperience(el.dataset.record);return
@@ -724,15 +801,16 @@ document.addEventListener('click',async ev=>{
  if(el.hasAttribute('data-play'))openDemo()
  if(el.dataset.filter){
   filter=el.dataset.filter;year='all';expanded=false
-  if(k==='experience')history.replaceState(null,'',filter==='all'?'#experience':'#experience/'+filter)
+  if(k==='experience')history.replaceState(null,'',go(filter==='all'?'experience':'experience/'+filter))
   setFilters();[...document.querySelectorAll('[data-filter]')].find(m=>m.dataset.filter===filter)?.focus({preventScroll:true})
  }
  if(el.id==='sort'){reverse=!reverse;setFilters();$('#sort').focus({preventScroll:true})}
  if(el.hasAttribute('data-reset'))setFilters(true)
  if(el.hasAttribute('data-expand')){expanded=true;result();document.querySelectorAll('.timelineInfo')[9]?.focus({preventScroll:true})}
  if(el.hasAttribute('data-copy')){
-  try{await navigator.clipboard.writeText(location.href);el.innerHTML=icon('check',17)+t('已复制','Copied')}
-  catch{let field=document.createElement('input');field.className='linkField';field.readOnly=true;field.value=location.href;field.ariaLabel=t('项目地址','Project link');el.replaceWith(field);field.select()}
+  const shareURL=k==='projects'&&selectedProject?new URL(href(byId[selectedProject]),document.baseURI).href:location.href
+  try{await navigator.clipboard.writeText(shareURL);el.innerHTML=icon('check',17)+t('已复制','Copied')}
+  catch{let field=document.createElement('input');field.className='linkField';field.readOnly=true;field.value=shareURL;field.ariaLabel=t('项目地址','Project link');el.replaceWith(field);field.select()}
  }
  if(el.tagName==='A'&&el.href===location.href&&el.closest('header,footer')){ev.preventDefault();scrollTo(0,0)}
 })

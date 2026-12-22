@@ -573,3 +573,93 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .experienceLinks{margin-top:16px;padding-top:11px}
 }
 @media(max-height:600px){.experienceReader[data-section=education] .experienceChoices{position:static}}
+
+.projectReader{display:grid;align-items:start;grid-template-columns:minmax(248px,30%) minmax(0,1fr);gap:clamp(18px,2.2vw,32px)}
+.projectChoices{display:grid;min-width:0;gap:9px;position:sticky;top:calc(var(--header-height) + 14px);max-height:calc(100dvh - var(--header-height) - 28px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--grid) transparent;padding-right:5px;overflow-anchor:none}
+.projectChoices>button{display:grid;grid-template-columns:64px minmax(0,1fr) 16px;align-items:center;text-align:left;gap:12px;padding:13px 11px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.projectChoices>button:focus-visible{outline-offset:-3px}
+.projectChoices>button>svg{color:var(--quiet)}
+.projectChoices>button[aria-expanded=true]{background:var(--soft);border-color:var(--brand)}
+.projectChoices>button[aria-expanded=true] :is(strong,svg){color:var(--brand)}
+.projectChoices time{display:block;font-size:12px;color:var(--quiet);font-variant-numeric:tabular-nums;margin-bottom:3px}
+.projectChoices strong{display:block;text-wrap:balance;font-size:15px;line-height:1.46;font-weight:615}
+.projectThumb{border-radius:7px;overflow:hidden}
+.projectThumb img{width:100%;height:56px;object-fit:cover}
+#projectPanel{container:project / inline-size;width:100%;max-width:none;margin:0;padding:clamp(20px,2.2vw,32px);border:1px solid var(--line);border-radius:15px;background:var(--card);min-width:0}
+#projectPanel .detailIntro{margin-bottom:22px}
+#projectPanel .meta{justify-content:flex-start;gap:7px 13px;font-size:13px}
+#projectPanel .meta time{font-size:13px}
+#projectPanel .meta .more{margin-left:auto;font-size:13px;min-height:32px}
+#projectTitle{font-size:clamp(22px,2.2vw,29px);line-height:1.35;margin:12px 0 9px;letter-spacing:-.02em}
+#projectPanel .lead,#projectPanel .prose p{font-size:15.5px;line-height:1.86}
+#projectPanel .detailIntro.paired{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:21px}
+#projectPanel .paired .art{width:100%;aspect-ratio:1.5}
+#projectPanel .metrics dd{font-size:clamp(21px,3.25cqw,27px)}
+#projectPanel .metrics dt{font-size:13px}
+#projectPanel .related{padding-bottom:0}
+#projectPanel .related h2,#projectPanel .experiment h2,#projectPanel .trialTitle{font-size:21px}
+#projectPanel .related a{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:48px;font-size:15px}
+#projectPanel .related a:last-child{border-bottom:0}
+#projectPanel .danceReplay{gap:16px;grid-template-columns:minmax(0,1fr) 164px}
+#projectPanel .danceSteps button{gap:9px;font-size:13px;padding:7px 10px}
+#projectPanel .projectReturn{display:none}
+@container project (max-width:680px){
+ #projectPanel .detailIntro.paired{display:flex;flex-direction:column;align-items:stretch}
+ #projectPanel .paired .art{aspect-ratio:1.95}
+ #projectPanel .danceReplay{grid-template-columns:1fr}
+ #projectPanel .danceSteps>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #projectPanel .danceReplay+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #projectPanel .experiment{padding:18px 14px}
+ #projectPanel .trialPicker{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+ #projectPanel .trialPicker select{width:100%}
+ #projectPanel .benchmarkEvidence dl>div{grid-template-columns:1fr}
+ #projectPanel .pathway{padding:13px}
+ #projectPanel .pathway>div{gap:6px}
+ #projectPanel .pathway strong{font-size:13px;line-height:1.5}
+ #projectPanel #chart thead th span{display:block}
+ #projectPanel #chart :is(th,td){padding:9px 4px}
+ #projectPanel #chart th:first-child{width:37%}
+}
+@container project (max-width:510px){
+ #projectPanel .danceSteps>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #projectPanel .experiment{padding:15px 9px;margin-inline:-6px}
+ #projectPanel #chart table{font-size:clamp(10.5px,3.6cqw,13px)}
+ #projectPanel #chart :is(th,td){padding:8px 2px}
+ #projectPanel .meta .more{margin-left:0}
+ #projectPanel .metrics dd{font-size:clamp(16px,5.75cqw,22px)}
+ #projectPanel .metrics dt{font-size:12px}
+ #projectPanel .metrics{gap:14px 10px}
+ #projectPanel .danceSteps button{gap:6px;padding-inline:7px;font-size:12px}
+ #projectPanel .related h2,#projectPanel .experiment h2,#projectPanel .trialTitle{font-size:18px}
+ #projectPanel .pathway>div{flex-direction:column;align-items:stretch}
+ #projectPanel .pathway>div svg{align-self:center;transform:rotate(90deg)}
+ #projectPanel .waveEvidence{padding-left:12px}
+}
+@media(min-width:761px) and (max-width:1040px){
+ .projectChoices>button{grid-template-columns:46px minmax(0,1fr) 14px;gap:8px;padding:11px 8px}
+ .projectThumb img{height:47px}
+ .projectChoices strong{font-size:14px}
+}
+@media(max-width:760px){
+ .projectReader{grid-template-columns:minmax(0,1fr)}
+ .projectChoices{position:static;max-height:none;overflow:visible;padding:0}
+ .projectChoices>button{grid-template-columns:60px minmax(0,1fr) 16px;gap:11px}
+ .projectChoices>button>svg{transform:rotate(90deg)}
+ .projectChoices>button[aria-expanded=true]>svg{transform:rotate(-90deg)}
+ #projectPanel{padding:15px 13px;margin:-4px 0 5px;border-radius:12px}
+ #projectPanel .projectReturn{display:flex;min-height:42px;margin:16px auto 0}
+ #projectPanel .detailIntro{margin-bottom:16px}
+ #projectPanel .lead,#projectPanel .prose p{font-size:15px}
+ #projectPanel .meta,#projectPanel .meta time,#projectPanel .meta .more{font-size:12px}
+ #projectPanel .meta{gap:3px 10px}
+ #projectPanel .affil{font-size:13px}
+ #projectTitle{font-size:20px}
+}
+
+.experienceButton .schoolBadges{margin-top:3px}
+.experienceButton .schoolBadges span{font-weight:550;font-size:12px;color:var(--brand);padding:2px 7px}
+.experienceButton[aria-expanded=true] .schoolBadges span{background:var(--card)}
+@media(max-width:760px){
+ #experiencePanel .schoolBadges{display:none}
+ #experiencePanel .schoolBody section:first-child{margin-top:0}
+}

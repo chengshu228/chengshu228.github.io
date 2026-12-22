@@ -557,7 +557,12 @@ const portfolio = {
    "group": "experience",
    "image": 9,
    "area": "misc",
-   "distinctions": [],
+   "distinctions": [
+    [
+     "省重点",
+     "Provincial Key University"
+    ]
+   ],
    "headings": [
     [
      "核心课程",
