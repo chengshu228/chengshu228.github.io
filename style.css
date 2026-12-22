@@ -176,9 +176,6 @@ figcaption{font-size:.845rem;color:var(--quiet);line-height:1.6;margin-top:10px}
 .dialogBody p.testNote,.dialogBody details p{font-size:.9rem;line-height:1.65}
 details{margin-top:12px;font-size:.9rem}
 summary{cursor:pointer;color:var(--brand)}
-@media(min-width:1532px){
- .landscape{background-position:center center;mask-image:linear-gradient(90deg,transparent 5%,black 28%,black calc(50% + 575px),transparent calc(50% + 698px))}
-}
 @media(max-width:1199px){
  .wrap{width:88%}.intro{height:369px}.intro h1{font-size:3.8rem}.intro h2{font-size:1.25rem}.intro p{font-size:1rem}.landscape{background-position:70% center}
  .item{grid-template-columns:85px 50px minmax(0,1fr)}.card{padding:17px;gap:21px}.copy{padding-right:6px}.card .visual{width:27.5%}.grid .visual{width:100%}.card .tags{margin-top:11px}
@@ -289,4 +286,22 @@ summary{cursor:pointer;color:var(--brand)}
  html[lang=en] .intro h2{font-size:.79rem}
  .intro .social{gap:6px}.network.rg{margin-left:0}
  .eyebrow{font-size:.63rem}
+}
+
+/* Desktop layout keeps the header, hero and content edges aligned. */
+@media (min-width: 1200px) {
+  .wrap { width: calc(100% - 2 * clamp(48px, 4vw, 112px)); }
+  .intro { height: clamp(395px, 32vw, min(64vh, 810px)); }
+  .landscape { background-size: auto 100%; background-position: right center; }
+  .about { max-width: none; }
+  .about > p { max-width: 75ch; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); }
+  .item .card .visual { width: clamp(260px, 21vw, 400px); }
+  .item .copy p { max-width: 85ch; }
+}
+@media (min-width: 1600px) {
+  .intro h1 { font-size: clamp(5.1rem, 5vw, 7rem); }
+  .intro h2 { font-size: clamp(1.52rem, 1.55vw, 2rem); }
+  .intro p, .item .card p { font-size: clamp(1.1rem, 1vw, 1.3rem); }
+  .item .card { gap: 2vw; padding: 1.35vw; }
 }
