@@ -642,13 +642,15 @@ function groupName(name){
  if(labels[name])return label(name)
  return txt(research.find(x=>x.kind[0]===name)?.kind||[name,name])
 }
+function readerCategory(e){
+ return e.group==='papers'?e.kind[0]:e.area
+}
 function match(e,c){
  if(c==='all')return true
  if(k==='home')return c===e.group
  if(k==='experience')return experienceCategory(e)===c
- if(k==='projects')return c==='source'?Boolean(e.links.length||e.repositoryUrl):e.area===c
- if(k==='articles')return e.area===c
- return c===e.kind[0]
+ if(k==='projects'&&c==='source')return Boolean(e.links.length||e.repositoryUrl)
+ return readerCategory(e)===c
 }
 function years(e){
  if(e.group!=='experience'&&!e.to)return [e.from.slice(0,4)]
@@ -660,18 +662,18 @@ function tools(page){
   const count=page==='articles'?` <small>${articles.filter(e=>match(e,c)).length}</small>`:''
   return `<button data-filter="${c}" aria-pressed="${c===filter}">${groupName(c)}${count}</button>`
  }).join('')
- if(page==='articles')return `<div class="controls articleFilters">
- <div class="choices" role="group" aria-label="${t('文章领域','Article fields')}">${categoriesHtml}</div></div>
- <div class="lookup articleLookup"><span id="count" role="status"></span>
- <label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索技术文章','Search articles')}" type="search" value="${esc(q)}" placeholder="${t('搜索文章或领域','Search articles')}"></label></div>`
+ const writing=page==='articles'
+ const categoryLabel=writing?t('文章领域','Article fields'):t('分类','Category')
+ const searchLabel=writing?t('搜索技术文章','Search articles'):t('搜索记录','Search records')
+ const placeholder=writing?t('搜索文章或领域','Search articles'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):page==='experience'?t('搜索单位、地点或方向','Organization, place or field'):t('搜索项目或机构','Project or org')
  const list=allFor(page)
  const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
  if(!ys.includes(year))year='all'
- return `<div class="controls">${page==='home'?sectionHead('history','TIMELINE'):''}
- <div class="choices" role="group" aria-label="${t('分类','Category')}">${categoriesHtml}</div>
+ return `<div class="controls${writing?' articleFilters':''}">${page==='home'?sectionHead('history','TIMELINE'):''}
+ <div class="choices" role="group" aria-label="${categoryLabel}">${categoriesHtml}</div>
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
- <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):page==='experience'?t('搜索单位、地点或方向','Organization, place or field'):t('搜索项目或机构','Project or org')}"></label></div>`
+ <div class="lookup${writing&&filter!=='all'?' articleLookup':''}"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${searchLabel}" type="search" value="${esc(q)}" placeholder="${placeholder}"></label></div>`
 }
 const compactExperience=matchMedia('(max-width:760px)')
 const selectedExperience={education:null,job:null}
@@ -763,8 +765,12 @@ compactExperience.addEventListener('change',()=>{
 })
 let selectedRecord=null
 const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
-const projectTimeline=()=>k==='projects'&&filter==='all'
-const projectsSummary=()=>t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.')
+const allTimeline=()=>filter==='all'&&(k==='experience'||hasReader())
+function readerSummary(){
+ if(k==='projects')return t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.')
+ if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.')
+ return t('程术的学术研究。','Research by Shu Cheng.')
+}
 function timelineChoice(e,active){
  const experience=e.group==='experience',school=experience&&experienceCategory(e)==='education'
  const home=k==='home'
@@ -874,8 +880,8 @@ function chooseRecord(id){
   return
  }
  selectedRecord=mobile&&same?'':id
- if(projectTimeline()){
-  filter=byId[id].area
+ if(allTimeline()){
+  filter=readerCategory(byId[id])
   setFilters()
  }else result()
  const button=$(`.dateRail button[${home?'data-history':'data-project'}="${id}"]`)
@@ -891,22 +897,23 @@ function syncRecordLink(){
  const chosen=byId[selectedRecord]
  const next=chosen?k+'/'+chosen.id:k
  const route=location.hash.slice(1)||direct
- if(route!==next&&!(k!=='projects'&&route===k&&chosen===pages[k][0]))history.replaceState(null,'',go(next))
+ if(route!==next)history.replaceState(null,'',go(next))
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(chosen?txt(chosen.title):label(k))
  $('meta[property="og:title"]').content=document.title
  $('meta[property="og:url"]').content=location.href
- const summary=chosen?txt(chosen.desc):k==='projects'?projectsSummary():t('具身智能、机器人视觉、运动控制与跨领域研究。','Embodied AI, robot vision, motion control and interdisciplinary research.')
+ const summary=chosen?txt(chosen.desc):readerSummary()
  $('meta[name="description"]').content=summary
  $('meta[property="og:description"]').content=summary
  $('meta[property="og:image"]').content=new URL('assets/'+(chosen?(chosen.id==='g1'?'g1-six-cover':'scene-'+chosen.image):'hero-1680')+'.webp',document.baseURI).href
 }
 
 function timelineRow(e){
- const project=e.group==='projects'
- const kind=txt(project&&e.periodLabel?e.periodLabel:e.kind)
- const symbol=project?'project':experienceCategory(e)==='education'?'experience':'work'
+ const project=e.group==='projects',experience=e.group==='experience'
+ const kind=e.group==='articles'?label(e.area):txt(project&&e.periodLabel?e.periodLabel:e.kind)
+ const job=experience&&experienceCategory(e)==='job'
+ const symbol=experience?(job?'work':'experience'):({projects:'project',papers:'paper',articles:'article'})[e.group]
  const context=project&&kind!==label(e.area)?`<span class="experienceLocation">${icon('layers',14)}${esc(label(e.area))}</span>`:experienceLocation(e)
- const url=!project&&experienceCategory(e)==='job'?go('experience/job/'+e.id):href(e)
+ const url=job?go('experience/job/'+e.id):href(e)
  return `<article class="timelineRow" data-type="${e.group}">
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
@@ -922,6 +929,8 @@ function filtered(){
  const host=Object.keys(hostLabels).find(id=>[...hostLabels[id],...(byId[id]?.title||[])].some(name=>name.toLowerCase()===query))
  const terms=place||host?[query]:query.split(' ')
  const chosen=allFor(k).filter(e=>(!host||e.group!=='projects'||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ // Reverse the editorial order as well when articles share a publication month.
+ if(k==='articles'&&reverse)chosen.reverse()
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -937,8 +946,8 @@ function result(){
   const emptyArea=k==='articles'&&filter!=='all'&&!articles.some(e=>match(e,filter))
   const message=emptyArea?t(`「${label(filter)}」领域暂无文章。`,`No articles in ${label(filter)} yet.`):k==='articles'?t('没有匹配的文章。','No matching articles.'):t('没有匹配的记录。','No matching records.')
   out.innerHTML=`<div class="empty"><p>${message}</p><button class="more" data-reset>${emptyArea?t('查看全部文章','View all articles'):t('清除筛选条件','Clear filters')}</button></div>`;return}
- if(projectTimeline()||(k==='experience'&&filter==='all')){
-  if(k==='projects'&&selectedRecord!==null){selectedRecord=null;syncRecordLink()}
+ if(allTimeline()){
+  if(hasReader()&&selectedRecord!==null){selectedRecord=null;syncRecordLink()}
   out.innerHTML=`<div class="timeline">${list.map(timelineRow).join('')}</div>`
   return
  }
@@ -1193,7 +1202,7 @@ function render(reset=false){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
   if(k==='home')selectedRecord=null
   else if(hasReader())selectedRecord=byId[id]?.group===k?id:null
-  if(k==='projects'&&selectedRecord)filter=byId[selectedRecord].area
+  if(hasReader()&&selectedRecord)filter=readerCategory(byId[selectedRecord])
   if(k==='experience'&&filter!=='all'){
    const entry=byId[recordId]
    selectedExperience[filter]=entry?.group==='experience'&&experienceCategory(entry)===filter?recordId:null
@@ -1203,13 +1212,10 @@ function render(reset=false){
  const chosen=item?txt(item.title):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+chosen
  document.documentElement.lang=t('zh-CN','en')
- const summary=item?txt(item.desc):({
+ const summary=item?txt(item.desc):hasReader()?readerSummary():({
   home:t('程术，具身智能算法工程师，中国科学院大学博士，曾在香港科技大学、香港理工大学和复旦大学从事科学研究。现于上海研发机器人算法，为迎宾机器人编排舞蹈。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','Shu Cheng, embodied AI engineer in Shanghai and PhD from the University of Chinese Academy of Sciences. I develop dance routines for our reception robot. One experiment simulates a six-part dance on the Unitree G1 in MuJoCo.'),
   about:t('程术的研究与工程经历、八个核心技术方向及联系方式。','Research, engineering experience, eight core technology areas and contact details for Shu Cheng.'),
-  projects:projectsSummary(),
-  experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.'),
-  articles:t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.'),
-  papers:t('程术的学术研究。','Research by Shu Cheng.')
+  experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.')
  })[k]
  $('meta[property="og:title"]').content=document.title
  if(!hasReader())$('meta[property="og:image"]').content=defaultPreview
@@ -1303,7 +1309,7 @@ document.addEventListener('click',async ev=>{
  if(el.dataset.record){
   if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return
   ev.preventDefault()
-  if(k==='projects')chooseRecord(el.dataset.record)
+  if(hasReader())chooseRecord(el.dataset.record)
   else chooseExperience(el.dataset.record)
   return
  }
