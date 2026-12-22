@@ -66,6 +66,38 @@ html[lang=en] .intro p{max-width:min(510px,51%)}
 .tileBottom{padding:0 21px 17px;gap:7px;flex-wrap:wrap}
 .tags,.resources{gap:7px;flex-wrap:wrap}
 .tags span{background:var(--chip);color:var(--tag);padding:4px 9px;font-weight:540;font-size:12px;line-height:1.4;border-radius:6px}
+.showcase{position:relative}
+.projectRail{--columns:3;--space:clamp(16px,1.75vw,24px);position:relative;display:grid;grid-auto-flow:column;gap:var(--space);grid-auto-columns:calc((100% + var(--space)) / var(--columns) - var(--space));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:5px 0 10px;margin:-5px 0 -10px;user-select:none;-webkit-user-select:none}
+.projectRail::-webkit-scrollbar{display:none}
+.projectRail .tile{min-width:0}
+.projectRail [data-start]{scroll-snap-align:start}
+.projectRail.sliding{scroll-snap-type:none}
+.projectRail.sliding,.projectRail.sliding *{cursor:grabbing}
+.projectRail.sliding .tile{transform:none}
+.slideNav,.slidePages,.slideArrow,.slidePages button{display:flex;align-items:center;justify-content:center}
+.slideNav{margin-top:17px;gap:16px}
+.slideArrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.slideArrow:hover,.slideArrow:focus-visible{background:var(--soft);border-color:var(--brand);color:var(--brand)}
+.slidePages button{width:30px;height:32px;border-radius:8px}
+.slidePages button:before{content:"";height:6px;width:8px;background:var(--quiet);opacity:.54;border-radius:6px;transition:width .2s,background-color .2s}
+.slidePages button[aria-current=true]:before{background:var(--brand);width:24px;opacity:1}
+.slidePages button:hover:before{background:var(--brand);opacity:1}
+.slideStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:1171px){
+ .slideArrow{position:absolute;top:calc((100% - 49px)/2);transform:translateY(-50%)}
+ .slideArrow[data-step="-1"]{right:calc(100% + 16px)}
+ .slideArrow[data-step="1"]{left:calc(100% + 16px)}
+ .featured{padding-bottom:22px}
+}
+@media(max-width:970px){.projectRail{--columns:2}}
+@media(max-width:680px){
+ .projectRail{--columns:1}
+ .slideNav{justify-content:space-between;gap:6px;margin-top:16px}
+ .slidePages button{width:clamp(24px,7.4vw,32px);height:44px}
+ .slidePages button[aria-current=true]:before{width:20px}
+}
+@media(max-width:430px){.featured .sectionHead small{display:none}}
+@media(max-width:365px){.featured .sectionHead h2{font-size:19px}}
 .history{border-top:1px solid var(--line);padding:39px 0 80px}
 .page{padding:46px 0 80px}
 .pageHead{margin-bottom:34px}
@@ -164,7 +196,7 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .hero picture img{object-position:56% center}.intro p,.intro h2{max-width:56%}.intro h2{font-size:17px}.intro h1{font-size:52px}
  html[lang=en] .intro h2{display:block}.intro h2 i{display:inline-block;vertical-align:middle}
  .intro{min-height:365px}.intro p{font-size:15px}.hero:after{background:linear-gradient(90deg,#030815 0%,#030815ba 34%,#03081562 54%,transparent 76%)}
- .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.featured .meta time{display:none}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .meta time{display:none}
  .tileText{padding:15px}.featured .tileText p{font-size:14px}.art{aspect-ratio:1.75}
  .controls{align-items:flex-start;flex-wrap:wrap}.choices{gap:4px}.choices button{padding-inline:10px}.page{padding-block:35px 60px}
  .timelineRow{grid-template-columns:149px 14px minmax(0,1fr);gap:16px}.timelineRow time{font-size:13px}
@@ -187,7 +219,7 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .actions{margin-top:20px;gap:10px}.btn{padding:0 15px;font-size:14px;gap:7px;min-height:44px}.btn span{padding-left:7px}
  .social{gap:18px;font-size:13px;margin-top:6px}
  .featured{padding:26px 0 30px}.sectionHead{margin-bottom:17px}.sectionHead h2{font-size:22px;gap:10px}.sectionHead small{font-size:10px;letter-spacing:.12em}.more{font-size:13px}
- .featured .tiles,.tiles{grid-template-columns:1fr;gap:18px}.art{aspect-ratio:2.18}.tileText{padding:17px 18px 19px}.tile h3{font-size:19px}
+ .tiles{grid-template-columns:1fr;gap:18px}.art{aspect-ratio:2.18}.tileText{padding:17px 18px 19px}.tile h3{font-size:19px}
  .featured .meta time{display:block}.tileBottom{padding:0 18px 16px}.history{padding:26px 0 48px}
  .pageHead h1,.detail h1,.tutorial h1{font-size:28px;margin:12px 0}.pageHead p,.lead{font-size:15.5px}.pageHead{margin-bottom:23px}
  .choices{gap:5px}.choices button{padding-inline:10px;min-height:37px;font-size:13px}
