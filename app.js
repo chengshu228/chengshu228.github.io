@@ -54,7 +54,7 @@ function hero(){
    <div class="wrap intro">
      <div class="eyebrow" lang="en">ROBOTICS &amp; EMBODIED AI</div>
      <h1>${en?'Shu Cheng <small>程术</small>':'程术 <small>Shu Cheng</small>'}</h1>
-     <h2>${t('具身智能算法工程师 <i></i> 地球物理学博士','Robotics Engineer <i></i> PhD in Geophysics')}</h2>
+     <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Robotics Engineer <i></i> PhD from UCAS')}</h2>
      <p>${t('专注于人形机器人运动控制、视觉感知与强化学习。','I build and evaluate humanoid motion policies and robotic vision systems.')}</p>
      <div class="social">
        <a class="primary" href="#projects">${icon('layers',19)}${t('查看项目','View projects')}</a>
