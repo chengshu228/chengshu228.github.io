@@ -1648,14 +1648,18 @@ const portfolio = {
     "Room inspection robot · Single-arm litter pickup and disposal"
    ],
    "sub": [
-    "算法工程师 · 单臂抓取与策略验证",
-    "Algorithm Engineer · Single-arm grasping and policy evaluation"
+    "算法工程师 · 垃圾识别、定位与单臂抓取",
+    "Algorithm Engineer · Litter detection, localization and single-arm grasping"
    ],
    "desc": [
-    "查房机器人要用一只机械臂捡起客房里的垃圾，移到指定位置再松开夹爪。我在仿真里逐步检查它能否夹稳垃圾、移动时是否掉落，以及松开后垃圾落在何处。",
-    "The room inspection robot uses one arm to pick up litter and carry it to a designated spot. In simulation, I checked whether the gripper held the object securely, whether it slipped in transit and where it landed after release."
+    "查房机器人需要先从客房图像中识别并定位垃圾，再用一只机械臂把垃圾拾起并投放到指定位置。除了找对目标，还要确保夹爪能夹稳垃圾，移动时不会掉落。",
+    "The room inspection robot needs to identify and locate litter in guest-room images before using one arm to pick it up and place it in a designated spot. The challenge is to select the right object and keep it from slipping during transport."
    ],
    "body": [
+    [
+     "我把视觉任务分成两步。先根据清理指令判断客房图像中哪些物品需要拾取，再确定目标在画面中的位置。我正在研究如何让视觉语言动作模型（VLA）结合这些视觉信息和指令生成单臂抓取动作。",
+     "I split the visual task into identifying which items the cleanup instruction refers to and locating each one in the guest-room image. I am studying how a vision-language-action (VLA) model can combine these observations with the instruction to generate a grasp for a single arm."
+    ],
     [
      "我在 MuJoCo 中搭建单臂垃圾拾取与投放场景，配置夹爪与物体的接触关系，设置两路相机视角。我把控制器和 π0.5、GR00T 两种策略接入同一场景，以便在相同条件下复测。",
      "I built a single-arm litter pickup and disposal scene in MuJoCo, configured contact between the gripper and the object, and set up two camera views. I connected a controller and both policies, π0.5 and GR00T, to the same scene for repeatable tests."
@@ -1665,8 +1669,8 @@ const portfolio = {
      "I compared both camera feeds with the simulated object position. I checked when the gripper made contact, whether the object moved with it and when the object came free. This let me check the visual observations, controller commands and physical interactions separately."
     ],
     [
-     "我验证了夹爪与物体的接触以及双相机渲染，交付了仿真代码、场景配置和操作文档。真实客房中的垃圾定位与单臂抓取仍在联调，尚无真机拾取成功率。",
-     "I verified gripper contact and rendering from both cameras, then delivered the simulation code, scene configuration and operating instructions. I am still testing how well litter localization and single-arm grasping work together in real rooms. Hardware pickup success rates have yet to be measured."
+     "我验证了夹爪与物体的接触以及双相机渲染，交付了仿真代码、场景配置和操作文档。在真实客房中，我仍在联调垃圾识别、定位与单臂抓取，尚未统计真机拾取成功率。",
+     "I verified gripper contact and rendering from both cameras, then delivered the simulation code, scene configuration and operating instructions. I am still testing how litter detection, localization and single-arm grasping work together in real rooms. Hardware pickup success rates have yet to be measured."
     ]
    ],
    "tags": [
@@ -1677,7 +1681,11 @@ const portfolio = {
     "单臂捡垃圾",
     "单臂垃圾拾取",
     "Single-arm litter pickup",
-    "waste collection"
+    "waste collection",
+    "垃圾识别",
+    "垃圾定位",
+    "Litter detection",
+    "Litter localization"
    ],
    "metrics": [
     [
@@ -1703,6 +1711,10 @@ const portfolio = {
    "area": "robot",
    "projectSections": [
     [
+     "视觉感知 · 垃圾识别与定位",
+     "Perception · Litter detection and localization"
+    ],
+    [
      "个人职责 · 搭建单臂拾取场景",
      "My role · Building the single-arm pickup scene"
     ],
@@ -1716,8 +1728,8 @@ const portfolio = {
     ]
    ],
    "role": [
-    "算法工程师 · 单臂抓取与策略验证",
-    "Algorithm Engineer · Single-arm grasping and policy evaluation"
+    "算法工程师 · 垃圾识别、定位与单臂抓取",
+    "Algorithm Engineer · Litter detection, localization and single-arm grasping"
    ],
    "skills": [
     [
@@ -1733,6 +1745,10 @@ const portfolio = {
      "GR00T"
     ],
     [
+     "垃圾识别与定位",
+     "Litter detection and localization"
+    ],
+    [
      "接触建模",
      "Contact modeling"
     ],
@@ -1743,18 +1759,18 @@ const portfolio = {
    ],
    "outcome": [
     [
-     "在 MuJoCo 中接入 ",
+     "我正在研究",
+     "垃圾识别与定位",
+     "，并在 MuJoCo 中接入 ",
      "π0.5 和 GR00T",
-     "，用两路相机逐步核对单臂抓取、移动和投放垃圾的过程，交付了",
-     "可复用的仿真场景和测试代码",
-     "。"
+     "，用两路相机核对单臂抓取、移动和投放的过程，交付了可复用的仿真场景和测试代码。"
     ],
     [
-     "I integrated ",
+     "I am working on ",
+     "litter detection and localization",
+     ". In MuJoCo, I integrated ",
      "π0.5 and GR00T",
-     " in MuJoCo, used two camera views to check each stage of litter pickup and disposal, and delivered ",
-     "reusable scenes and test code",
-     "."
+     ", checked each grasp, transfer and release using two camera views, and delivered reusable scenes and test code."
     ]
    ]
   },
