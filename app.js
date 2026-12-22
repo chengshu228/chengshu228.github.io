@@ -861,6 +861,15 @@ function projectStory(e,embedded){
   return `<section class="projectStep"><h${level}>${esc(txt(e.projectSections[i]))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
  }).join('')}</div>`
 }
+function projectRepository(e){
+ if(e.repositoryUrl===undefined)return ''
+ const url=e.repositoryUrl||github+'?tab=repositories'
+ const text=e.repositoryUrl?t('GitHub 代码库','GitHub repository'):t('GitHub 仓库列表','GitHub repositories')
+ const note=e.repositoryUrl?'':`<span class="affil">${t('项目代码链接待核实','Project link pending verification')}</span>`
+ return `<div class="paperSources paperAccess"><div class="resources">
+  <a ${ln} href="${esc(url)}">${icon('github',16)}${text}${icon('arrow',15)}</a>${note}
+ </div></div>`
+}
 function detail(e,embedded=false){
 
  const other=relatedEntries(e)
@@ -874,7 +883,9 @@ function detail(e,embedded=false){
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
- ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${isProject?`<span class="projectContext">${t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
+ ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>
+ ${isProject?projectRepository(e):''}
+ ${isSchool?schoolBadges(e):`<p class="lead">${isProject?`<span class="projectContext">${t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
  ${metricsList(e)}
