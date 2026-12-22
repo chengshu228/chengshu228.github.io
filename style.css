@@ -172,14 +172,14 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .wrap{width:calc(100% - 40px)}
  .bar{height:61px}.brand{font-size:18px}.brand img{width:32px;height:32px}
  .tools,.intro h2{gap:3px}.tools button,.tools a{min-width:36px}.tools i{margin:0 3px}.tools a{display:none}#octo,.tools i{display:none}
- .hero picture{height:79%;inset:0 0 auto 0}.hero picture img{object-position:67% center}
+ .hero picture{height:min(78%,340px);inset:0 0 auto 0;mask-image:linear-gradient(180deg,#000 36%,transparent 87%)}.hero picture img{object-position:67% center}
  .hero:after{background:linear-gradient(90deg,#030815ed 0%,#030815ae 32%,#0308151a 77%),linear-gradient(0deg,#030815 22%,#030815cf 31%,transparent 67%)}
  .intro{padding:40px 0 18px;min-height:368px;justify-content:flex-start}
  .kicker{gap:9px;font-size:10px;letter-spacing:.14em}.kicker:before{width:24px}
  .intro h1{font-size:46px;display:block;margin-top:17px;line-height:1.16}
  .intro h1 small{display:block;font-size:27px;letter-spacing:-.035em;margin-top:4px}
  .intro h2{max-width:100%;font-size:17px;line-height:1.65;margin-top:20px;text-shadow:0 1px 7px #000}
- .intro p,html[lang=en] .intro p{max-width:420px;margin-top:7px;font-size:14.5px;color:#cad8ef;line-height:1.72}
+ .intro p,html[lang=en] .intro p{max-width:100%;margin-top:7px;font-size:14.5px;color:#cad8ef;line-height:1.8}
  html[lang=en] .intro h1{font-size:40px}html[lang=en] .intro h1 small{font-size:26px}html[lang=en] .intro h2{font-size:16px}
  .motto{font-size:clamp(15px,4.2vw,17px);padding-left:10px}
  .intro .motto{max-width:100%;margin-top:13px}
