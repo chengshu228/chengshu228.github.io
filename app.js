@@ -724,7 +724,7 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['robotwin','arm'],robotwin:['arm','vision','zhonglu'],arm:['robotwin','inspect'],vision:['inspect','zhonglu'],inspect:['vision','arm'],pipes:['hkust','iahr-br','fusion','transfer','patent','review'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','review','iahr-br'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
+ g1:['robotwin','arm'],robotwin:['arm','vision','zhonglu'],arm:['robotwin','inspect'],vision:['inspect','zhonglu'],inspect:['vision','arm'],pipes:['hkust','iahr-br','fusion','transfer','patent','review'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)

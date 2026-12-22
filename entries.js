@@ -161,29 +161,64 @@ const portfolio = {
     "Sha Tin District, Hong Kong"
    ],
    "desc": [
-    "我在 HYELE 负责工业故障诊断与异常检测算法研究，重点分析供水管网的运行数据。",
-    "At HYELE, I researched algorithms for industrial fault diagnosis and anomaly detection, focusing on data from water distribution networks."
+    "我在 HYELE 负责工业故障诊断与异常检测算法研究，分析供水管网运行数据，并参与工业智能监测技术方案评审。",
+    "At HYELE, I developed methods for industrial fault diagnosis and anomaly detection using water network operating data. I also reviewed proposed monitoring systems."
    ],
    "body": [
     [
-     "从管网运行记录中提取故障特征，评估不同机器学习方法识别异常、区分故障类型的能力。",
-     "I extracted fault signatures from operating data and evaluated how well different machine learning methods detected anomalies and distinguished between fault types."
+     "分析供水管网运行记录，提取反映异常状态的信号特征，比较不同故障类型在这些特征上的差异。",
+     "I extracted features from water network records and compared how those features varied across fault types."
     ],
     [
-     "参与工业智能监测技术方案评审，优化工业异常数据的分类算法，并就故障识别和智能监测提出技术建议。",
-     "I helped review proposals for intelligent industrial monitoring, refined algorithms for classifying anomalies and advised on fault identification and monitoring."
+     "比较不同机器学习方法识别异常和区分故障类型的表现，分别评估模型能否发现异常、能否判断异常属于哪类故障。",
+     "I compared machine learning methods on two tasks, detecting abnormal operating conditions and identifying the type of fault behind each anomaly."
+    ],
+    [
+     "根据对比结果优化工业异常数据分类算法，并在方案评审中就故障特征的选择和识别方法提出建议。",
+     "I used the comparison to refine the anomaly classifier. During technical reviews, I recommended which signal features and classification methods to use for fault identification."
     ]
    ],
    "tags": [
     "Fault diagnosis",
     "Anomaly detection",
+    "Feature extraction",
     "Machine learning"
    ],
    "metrics": [],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "workSections": [
+    {
+     "title": [
+      "项目职责与技术方法",
+      "Responsibilities and methods"
+     ],
+     "topics": [
+      [
+       "运行数据与故障特征",
+       "Fault signatures in operating data"
+      ],
+      [
+       "异常检测与故障分类",
+       "Detecting and classifying anomalies"
+      ]
+     ]
+    },
+    {
+     "title": [
+      "算法改进与方案评审",
+      "Algorithm improvements and design review"
+     ],
+     "topics": [
+      [
+       "分类算法优化",
+       "Refining the classifier"
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "hkust",
@@ -206,44 +241,105 @@ const portfolio = {
     "Hong Kong"
    ],
    "desc": [
-    "主导香港创新及科技基金智能管道项目的算法研究，协调政府、企业与高校的实验需求。",
-    "I led algorithm research for an Innovation and Technology Fund project on smart pipes and coordinated experiments with government, industry and academic partners."
+    "作为香港创新及科技基金（ITF）智能管网项目的子课题负责人，我主导高层住宅供水管网泄漏检测与定位的算法研究，协调政府、企业与高校的实验需求。",
+    "I led the algorithm workstream for Smart Pipes for Sustainable Buildings, supported by Hong Kong’s Innovation and Technology Fund (ITF). I coordinated government, industry and university partners on leak detection and localization experiments in high-rise housing."
    ],
    "body": [
     [
-     "担任子课题负责人期间，我用水力仿真数据预训练一维卷积网络，再用少量现场标注数据微调。高层住宅现场的泄漏检测 F1 达到 0.94。",
-     "As a workstream lead, I pretrained a 1D CNN on hydraulic simulations and fine-tuned it with a small labeled field dataset. The model achieved an F1 score of 0.94 for leak detection in a high-rise residential building."
+     "把合作方对泄漏检测、定位和传感器部署成本的需求转化为对比实验，制定技术路线，组织不同传感器组合、网络架构与训练策略的验证。",
+     "I translated partners’ requirements for detection, localization and sensor cost into experiments comparing sensor combinations, network architectures and training strategies."
     ],
     [
-     "我对比了压力、振动和流量的不同组合，评估增加传感器能带来多少性能提升，并探索在深度学习模型中引入物理约束。",
-     "I compared pressure, vibration and flow signals to quantify the value of additional sensors and explored how physical constraints could inform deep learning models."
+     "针对真实泄漏样本稀缺的问题，用水力仿真数据预训练一维卷积神经网络（1D-CNN），再用少量现场标注数据微调。模型在高层住宅现场实验中的泄漏检测 F1 达到 0.94。",
+     "Because labelled leaks were scarce, I pretrained a one-dimensional convolutional network (1D-CNN) on hydraulic simulations and fine-tuned it on a small set of labelled field measurements. The detector achieved an F1 score of 0.94 in a high-rise residential building."
     ],
     [
-     "相关研究在新加坡和巴西的 IAHR 会议上展示。我撰写了第一作者论文，并参与一项发明专利申请。",
-     "I presented this work at IAHR meetings in Singapore and Brazil, wrote first-author papers and contributed to a patent application."
+     "构建多模态卷积神经网络，比较压力、振动和流量信号单独使用与融合后的表现，并探索用水力学约束指导泄漏定位与泄漏量估计。",
+     "I built a multimodal convolutional network to compare pressure, vibration and flow signals separately and in combination. I also investigated how hydraulic constraints could guide leak localization and estimation of leak size."
+    ],
+    [
+     "在关阀实验中，仅用压力信号的分类准确率为 97.53%，F1 为 0.9851。加入流量信号后，F1 升至 0.9924。两者相差 0.0073，为评估额外传感器的部署成本与检测收益提供了依据。",
+     "With the valve closed, pressure alone yielded 97.53% classification accuracy and an F1 score of 0.9851. Adding flow measurements raised F1 to 0.9924. The gain of 0.0073 helped the team weigh the benefit against the cost of another sensor."
+    ],
+    [
+     "在覆盖 4 层、12 户的住宅管网仿真中，使用多任务模型同时预测泄漏楼层、住户和具体位置。无噪声条件下，三项全部正确的比例为 95.33%，并进一步测试了不同噪声水平下的稳定性。",
+     "I trained a multitask model to predict the floor, household and leak point in a simulated four-storey building with 12 households. All three predictions were correct in 95.33% of noise-free cases. I also tested sensitivity to noise."
+    ],
+    [
+     "撰写技术报告及多篇第一作者英文论文，参与住宅楼供水管网泄漏检测发明专利申请，并在新加坡和巴西的 IAHR 国际会议上报告研究成果。",
+     "I wrote technical reports and several first-author manuscripts, contributed to an invention patent application for residential water leak detection and presented the research at IAHR meetings in Singapore and Brazil."
     ]
    ],
    "tags": [
     "Sim-to-Real",
     "1D-CNN",
-    "Sensor fusion"
+    "Sensor fusion",
+    "Multi-task learning",
+    "Physics-informed learning"
    ],
    "metrics": [
     [
      "0.94",
-     "现场泄漏检测 F1",
+     "高层住宅现场检测 F1",
      "Field detection F1"
+    ],
+    [
+     "0.9851",
+     "关阀实验仅用压力的 F1",
+     "Pressure-only F1, valve closed"
     ],
     [
      "95.33%",
      "无噪声仿真联合定位准确率",
-     "Joint accuracy in noise-free simulation"
+     "Joint localization accuracy, noise-free simulation"
     ]
    ],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "workSections": [
+    {
+     "title": [
+      "项目职责与技术方法",
+      "Responsibilities and methods"
+     ],
+     "topics": [
+      [
+       "跨机构实验设计",
+       "Experimental design across partners"
+      ],
+      [
+       "从水力仿真到现场检测",
+       "Transferring a detector from simulation to the field"
+      ],
+      [
+       "多传感器融合与物理约束",
+       "Sensor fusion and physical constraints"
+      ]
+     ]
+    },
+    {
+     "title": [
+      "实验结果与研究产出",
+      "Experimental results and research outputs"
+     ],
+     "topics": [
+      [
+       "增加流量传感器的收益",
+       "Value of adding a flow sensor"
+      ],
+      [
+       "楼层、住户与泄漏点联合定位",
+       "Locating the floor, household and leak point"
+      ],
+      [
+       "论文、专利申请与国际交流",
+       "Papers, patent application and conference presentations"
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "sustech",
@@ -266,36 +362,75 @@ const portfolio = {
     "Shenzhen"
    ],
    "desc": [
-    "参与约 3 TB 招聘文本的清洗、自动标注与 FinBERT 微调。",
-    "I contributed to data cleaning, assisted labeling and FinBERT fine-tuning on roughly 3 TB of job postings."
+    "我参与南方科技大学的招聘文本研究，负责将非结构化职位描述整理为可训练的数据，并微调 FinBERT，识别招聘信息中的环境与社会议题。",
+    "I contributed to a study of environmental and social issues in job postings at SUSTech. I prepared unstructured job descriptions for model training and fine-tuned FinBERT to classify the text."
    ],
    "body": [
     [
-     "我将大语言模型接入标注流程，用提示词设计和人工复核建立训练样本，微调 FinBERT 区分环境、社会和非 ESG 文本。",
-     "I incorporated a language model into the annotation process, combined prompt design with human review to build training data, and fine-tuned FinBERT to distinguish environmental, social and non-ESG text."
+     "参与清洗约 3 TB 的原始招聘文本，将非结构化职位描述整理为后续标注与分类使用的语料。",
+     "I helped clean approximately 3 TB of raw recruitment text and prepared job descriptions for annotation and classification."
+    ],
+    [
+     "设计提示词，引导大语言模型按研究所需的类别标注文本，再结合人工复核构建训练样本。",
+     "I designed prompts for a large language model to assign the study labels and used human review to turn those annotations into training examples."
+    ],
+    [
+     "使用复核后的样本微调金融领域预训练模型 FinBERT，实现环境、社会和非 ESG 三类文本的自动识别，形成从语料清洗、辅助标注到模型分类的完整流程。",
+     "I fine-tuned the financial language model FinBERT on the reviewed examples to classify postings as environmental, social or non-ESG. The resulting workflow connected corpus preparation and assisted labelling to automated classification."
     ]
    ],
    "tags": [
+    "NLP",
+    "LLM annotation",
     "FinBERT",
-    "LLM",
-    "NLP"
+    "Text classification"
    ],
    "metrics": [
     [
      "≈3 TB",
-     "原始文本规模",
-     "Text corpus"
+     "原始招聘文本规模",
+     "Raw job posting corpus"
     ],
     [
      "3",
-     "分类类别",
-     "Classes"
+     "文本类别",
+     "Text classes"
     ]
    ],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "workSections": [
+    {
+     "title": [
+      "项目职责与技术方法",
+      "Responsibilities and methods"
+     ],
+     "topics": [
+      [
+       "大规模语料清洗",
+       "Preparing the corpus"
+      ],
+      [
+       "大语言模型标注与人工复核",
+       "LLM-assisted annotation and human review"
+      ]
+     ]
+    },
+    {
+     "title": [
+      "模型与数据成果",
+      "Model and dataset"
+     ],
+     "topics": [
+      [
+       "FinBERT 三分类",
+       "Three-way classification with FinBERT"
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "polyu",
@@ -318,25 +453,64 @@ const portfolio = {
     "Hong Kong"
    ],
    "desc": [
-    "将房地产新闻中的主题变化与金融时间序列结合，研究新闻与股价波动之间的关系。",
-    "I modeled how shifts in real estate news topics relate to stock price movements."
+    "作为项目核心参与人，我研究房地产新闻的主题变化与股价波动之间的关联，负责将新闻文本转化为可与金融时间序列共同建模的特征。",
+    "As a core contributor to a study of real estate news and stock price movements, I turned news coverage into features that could be modelled alongside financial time series."
    ],
    "body": [
     [
-     "作为项目核心参与人，我用主题模型提取新闻中的语义特征，再将这些特征与结构化金融数据合并，构建 LSTM 多因子预测模型并评估预测表现。",
-     "As a core contributor, I extracted semantic features with topic models, combined them with structured financial data, and trained and evaluated a multivariate LSTM."
+     "对房地产市场新闻进行主题建模，从非结构化报道中提取语义特征，用这些特征描述新闻关注点如何随时间变化。",
+     "I used topic modelling to extract semantic features from real estate reporting and track shifts in the subjects covered over time."
+    ],
+    [
+     "将新闻主题特征与结构化金融数据按时间对应，构建长短期记忆网络（LSTM）多因子预测模型，让模型同时利用文本信息和市场数据。",
+     "I aligned topic features with structured market data over time and built a multifactor long short-term memory (LSTM) model using both sources."
+    ],
+    [
+     "完成多因子模型的训练与预测性能评估。将新闻主题的变化表示为时间序列后，可以对照同期股价走势，分析特定议题的关注度与市场波动之间的关系。",
+     "I trained the forecasting model and evaluated its predictions. The time-indexed topic features let us examine how changes in news coverage coincided with stock price movements."
     ]
    ],
    "tags": [
     "NLP",
     "Topic modeling",
+    "Time series",
     "LSTM"
    ],
    "metrics": [],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "workSections": [
+    {
+     "title": [
+      "项目职责与技术方法",
+      "Responsibilities and methods"
+     ],
+     "topics": [
+      [
+       "提取随时间变化的新闻主题",
+       "Tracking themes in news coverage"
+      ],
+      [
+       "文本与金融时序联合建模",
+       "Combining text with financial time series"
+      ]
+     ]
+    },
+    {
+     "title": [
+      "研究成果",
+      "Research outputs"
+     ],
+     "topics": [
+      [
+       "预测模型与性能评估",
+       "Model training and evaluation"
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "fudan",
@@ -359,40 +533,80 @@ const portfolio = {
     "Shanghai"
    ],
    "desc": [
-    "开发全视野病理切片分析系统，按中性粒细胞密度对 5 万余个图像块进行三级分类。",
-    "I developed a whole-slide analysis system that graded over 50,000 image patches by neutrophil density."
+    "我参与国家级医学影像研究项目，负责开发全视野病理切片（WSI）自动分析系统，依据中性粒细胞密度对局部图像块进行分级。",
+    "I worked on a national medical imaging project at Fudan University, developing a whole-slide image (WSI) analysis system that graded individual patches by neutrophil density."
    ],
    "body": [
     [
-     "我参与国家级医学影像研究项目，负责病理切片的预处理、视觉特征提取、迁移学习训练和性能评估。",
-     "I contributed to a national medical imaging project, working on slide preprocessing, visual feature extraction, transfer learning and model evaluation."
+     "负责全视野病理切片的预处理与视觉特征提取。以图像块为分析单元，保留同一张切片不同区域的中性粒细胞密度差异。",
+     "I preprocessed whole-slide images and extracted visual features from individual patches. Working at patch level preserved local variation in neutrophil density across a slide."
     ],
     [
-     "模型在图像块三级分类任务上取得 96% 的准确率。评估单位为图像块，研究范围限于这项分级任务。",
-     "The model achieved 96% accuracy in a three-class grading task evaluated at the image-patch level."
+     "采用迁移学习训练图像分类模型，根据中性粒细胞密度将每个图像块划分为三个等级之一，并负责模型性能评估。",
+     "I used transfer learning to train an image classifier that assigned each patch to one of three neutrophil density grades. I was also responsible for evaluating its predictions."
+    ],
+    [
+     "完成 5 万余个病理图像块的自动分级，三级分类准确率达到 96%。评估以图像块为单位，未评估整张切片或患者层面的诊断准确率。",
+     "The system graded more than 50,000 pathology image patches and achieved 96% accuracy on the three-class task. This metric applies to individual patches and does not establish diagnostic accuracy for whole slides or patients."
     ]
    ],
    "tags": [
     "WSI",
     "Computer vision",
-    "Transfer learning"
+    "Transfer learning",
+    "Image classification"
    ],
    "metrics": [
     [
      "50,000+",
      "病理图像块",
-     "Image patches"
+     "Pathology image patches"
+    ],
+    [
+     "3",
+     "中性粒细胞密度等级",
+     "Neutrophil density grades"
     ],
     [
      "96%",
      "图像块分类准确率",
-     "Patch accuracy"
+     "Patch classification accuracy"
     ]
    ],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "workSections": [
+    {
+     "title": [
+      "项目职责与技术方法",
+      "Responsibilities and methods"
+     ],
+     "topics": [
+      [
+       "切片预处理与特征提取",
+       "Slide preparation and feature extraction"
+      ],
+      [
+       "迁移学习与自动分级",
+       "Transfer learning for automated grading"
+      ]
+     ]
+    },
+    {
+     "title": [
+      "实验结果",
+      "Experimental results"
+     ],
+     "topics": [
+      [
+       "图像块三级分类",
+       "Three-class patch grading"
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "teaching",
@@ -415,31 +629,75 @@ const portfolio = {
     "Shanghai"
    ],
    "desc": [
-    "面向 80 余名硕博研究生讲授 Python 编程、数据分析和机器学习。",
-    "I taught Python programming, data analysis and machine learning to over 80 graduate students."
+    "我在中国科学院大学和复旦大学兼职授课，面向硕士、博士研究生讲授 Python 编程、数据分析与机器学习，负责课程设计和实践案例开发。",
+    "I taught Python programming, data analysis and machine learning to master’s and doctoral students at the University of Chinese Academy of Sciences and Fudan University. I designed the curriculum and developed the programming exercises."
    ],
    "body": [
     [
-     "我负责课程体系设计、算法原理讲解和编程实践案例开发，让学生通过编程练习理解机器学习方法。",
-     "I designed the curriculum, explained the algorithms and developed practical coding exercises to connect theory with implementation."
+     "设计课程体系，把 Python 编程、数据分析和机器学习串联起来。讲解算法时，将原理与处理数据所需的编程步骤逐一对应。",
+     "I designed a curriculum that connected Python programming with data analysis and machine learning. I paired explanations of each algorithm with the programming steps used to process the data."
+    ],
+    [
+     "为课程开发 Python 实践案例，让学生通过编写和运行代码，把课堂上的算法原理应用到数据分析中。",
+     "I developed Python exercises in which students wrote and ran code to apply the algorithms to data analysis tasks."
+    ],
+    [
+     "在两所高校累计为 80 余名硕博研究生授课，完成课程体系设计与配套编程案例开发，覆盖从数据处理到机器学习方法实现的实践环节。",
+     "I taught more than 80 graduate students across the two universities. The course materials included practical examples spanning data preparation and the implementation of machine learning methods."
     ]
    ],
    "tags": [
     "Python",
     "Data analysis",
-    "Machine learning"
+    "Machine learning",
+    "Curriculum design"
    ],
    "metrics": [
     [
      "80+",
      "硕博研究生",
-     "Graduate students"
+     "Graduate students taught"
+    ],
+    [
+     "2",
+     "授课高校",
+     "Universities"
     ]
    ],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "workSections": [
+    {
+     "title": [
+      "教学职责与方法",
+      "Teaching responsibilities and methods"
+     ],
+     "topics": [
+      [
+       "从编程基础到算法原理",
+       "From programming to algorithms"
+      ],
+      [
+       "编程实践案例",
+       "Hands-on programming examples"
+      ]
+     ]
+    },
+    {
+     "title": [
+      "教学成果",
+      "Teaching outcomes"
+     ],
+     "topics": [
+      [
+       "课程覆盖与教学材料",
+       "Reach and materials"
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "phd",
@@ -546,24 +804,75 @@ const portfolio = {
     "Beijing"
    ],
    "desc": [
-    "整合多个城市十年的气象记录，分析降雨和气温的变化趋势。",
-    "I combined ten years of weather observations from several Chinese cities to study rainfall and temperature trends."
+    "在中国科学院实习期间，我整理国内多个城市的气象观测记录，利用多年历史数据预测降雨和气温的变化趋势。",
+    "During my internship at the Chinese Academy of Sciences in Beijing, I combined historical weather records from several Chinese cities to study rainfall and temperature trends."
    ],
    "body": [
     [
-     "我将各地气象记录整理为统一的时空数据集，用 Holt-Winters 指数平滑和机器学习方法开展趋势预测。",
-     "I standardized the records into a spatiotemporal dataset and used Holt-Winters exponential smoothing and machine learning to forecast trends."
+     "按城市和观测时间整理十年的气象记录，将不同地区的降雨与气温数据统一为标准化时空数据集。",
+     "I organized ten years of weather observations by city and observation time, bringing rainfall and temperature records into a standardized spatiotemporal dataset."
+    ],
+    [
+     "使用 Holt-Winters 指数平滑方法刻画时间序列的趋势和季节性变化，并结合机器学习方法开展降雨与气温趋势预测。",
+     "I used Holt-Winters exponential smoothing to model trends and seasonal variation, alongside machine learning methods for forecasting rainfall and temperature."
+    ],
+    [
+     "完成降雨和气温两项气象变量的趋势预测。整理后的数据可按城市提取连续观测序列，也可在相同时间范围内比较不同城市的变化。",
+     "I produced trend forecasts for both weather variables. The dataset supports retrieving a time series for one city or comparing several cities over the same period."
     ]
    ],
    "tags": [
+    "Time series",
     "Holt-Winters",
-    "Time series"
+    "Machine learning",
+    "Spatiotemporal data"
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "10",
+     "气象观测数据年数",
+     "Years of observations"
+    ],
+    [
+     "2",
+     "预测变量",
+     "Weather variables"
+    ]
+   ],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "workSections": [
+    {
+     "title": [
+      "项目职责与技术方法",
+      "Responsibilities and methods"
+     ],
+     "topics": [
+      [
+       "多城市观测数据整合",
+       "Combining observations across cities"
+      ],
+      [
+       "趋势与季节性建模",
+       "Modelling trend and seasonality"
+      ]
+     ]
+    },
+    {
+     "title": [
+      "数据与分析成果",
+      "Data and analysis outputs"
+     ],
+     "topics": [
+      [
+       "降雨与气温趋势预测",
+       "Rainfall and temperature forecasts"
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "masters",

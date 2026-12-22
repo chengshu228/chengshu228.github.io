@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>香港科技大学 · 程术 Shu Cheng</title>
-<meta name="description" content="主导香港创新及科技基金智能管道项目的算法研究，协调政府、企业与高校的实验需求。">
+<meta name="description" content="博士后 · 多模态算法 · 香港。作为香港创新及科技基金（ITF）智能管网项目的子课题负责人，我主导高层住宅供水管网泄漏检测与定位的算法研究，协调政府、企业与高校的实验需求。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="香港科技大学 · 程术 Shu Cheng">
-<meta property="og:description" content="主导香港创新及科技基金智能管道项目的算法研究，协调政府、企业与高校的实验需求。">
+<meta property="og:description" content="博士后 · 多模态算法 · 香港。作为香港创新及科技基金（ITF）智能管网项目的子课题负责人，我主导高层住宅供水管网泄漏检测与定位的算法研究，协调政府、企业与高校的实验需求。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-9.webp">
 <meta property="og:url" content="https://chengshu228.github.io/experience/hkust/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/experience/hkust/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4f9401dd8f">
+<link rel="stylesheet" href="style.css?v=734234bdb5">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,8 +25,21 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>香港科技大学</h1><p>2024.09 – 2025.12 · 香港 · 博士后 · 多模态算法</p><p>主导香港创新及科技基金智能管道项目的算法研究，协调政府、企业与高校的实验需求。</p><p>担任子课题负责人期间，我用水力仿真数据预训练一维卷积网络，再用少量现场标注数据微调。高层住宅现场的泄漏检测 F1 达到 0.94。</p><p>我对比了压力、振动和流量的不同组合，评估增加传感器能带来多少性能提升，并探索在深度学习模型中引入物理约束。</p><p>相关研究在新加坡和巴西的 IAHR 会议上展示。我撰写了第一作者论文，并参与一项发明专利申请。</p></div></main>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>香港科技大学</h1>
+<p>2024.09 – 2025.12 · 香港 · 博士后 · 多模态算法</p>
+<p>作为香港创新及科技基金（ITF）智能管网项目的子课题负责人，我主导高层住宅供水管网泄漏检测与定位的算法研究，协调政府、企业与高校的实验需求。</p>
+<dl class="metrics"><div><dt>高层住宅现场检测 F1</dt><dd>0.94</dd></div><div><dt>关阀实验仅用压力的 F1</dt><dd>0.9851</dd></div><div><dt>无噪声仿真联合定位准确率</dt><dd>95.33%</dd></div></dl>
+<section class="workSection"><h2>项目职责与技术方法</h2>
+<div class="workTopic"><h3>跨机构实验设计</h3><p>把合作方对泄漏检测、定位和传感器部署成本的需求转化为对比实验，制定技术路线，组织不同传感器组合、网络架构与训练策略的验证。</p></div>
+<div class="workTopic"><h3>从水力仿真到现场检测</h3><p>针对真实泄漏样本稀缺的问题，用水力仿真数据预训练一维卷积神经网络（1D-CNN），再用少量现场标注数据微调。模型在高层住宅现场实验中的泄漏检测 F1 达到 0.94。</p></div>
+<div class="workTopic"><h3>多传感器融合与物理约束</h3><p>构建多模态卷积神经网络，比较压力、振动和流量信号单独使用与融合后的表现，并探索用水力学约束指导泄漏定位与泄漏量估计。</p></div>
+</section>
+<section class="workSection"><h2>实验结果与研究产出</h2>
+<div class="workTopic"><h3>增加流量传感器的收益</h3><p>在关阀实验中，仅用压力信号的分类准确率为 97.53%，F1 为 0.9851。加入流量信号后，F1 升至 0.9924。两者相差 0.0073，为评估额外传感器的部署成本与检测收益提供了依据。</p></div>
+<div class="workTopic"><h3>楼层、住户与泄漏点联合定位</h3><p>在覆盖 4 层、12 户的住宅管网仿真中，使用多任务模型同时预测泄漏楼层、住户和具体位置。无噪声条件下，三项全部正确的比例为 95.33%，并进一步测试了不同噪声水平下的稳定性。</p></div>
+<div class="workTopic"><h3>论文、专利申请与国际交流</h3><p>撰写技术报告及多篇第一作者英文论文，参与住宅楼供水管网泄漏检测发明专利申请，并在新加坡和巴西的 IAHR 国际会议上报告研究成果。</p></div>
+</section></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=875c006190"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=1ccef0f951"></script>
+<script src="entries.js?v=fdc8614838"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=fd38057d2a"></script>
 </body></html>
