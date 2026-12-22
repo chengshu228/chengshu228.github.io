@@ -435,8 +435,7 @@ function experiencePanel(entry){
  <div class="experienceTop"><time>${span(entry)}</time>${experienceLocation(entry)}${school?schoolBadges(entry):`<span class="jobKind">${txt(entry.kind)}</span>`}</div>
  <h2 id="experienceTitle">${esc(txt(entry.title))}</h2><div class="experienceRole">${esc(txt(entry.sub))}</div>
  ${school?`<div class="schoolBody">${schoolBody(entry)}</div>`:jobBody(entry)}
- ${!school||entry.links.length?`<div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}
- ${school?'':`<a href="${href(entry)}" class="more">${t('独立页面','Standalone page')}${icon('arrow',15)}</a>`}</div>`:''}
+ ${entry.links.length?`<div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${school&&k!=='home'?'':`<button type="button" class="more jobReturn" data-close-job="${entry.id}">${icon('up',16)}${t('收起详情','Collapse details')}</button>`}</article>`
 }
 function experienceReader(list){
