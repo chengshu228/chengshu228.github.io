@@ -2,7 +2,7 @@ const {experience,research,articles}=portfolio
 // Research owns these records. Also recognize older cached catalogs that filed them under projects.
 const studies=portfolio.researchProjects||[]
 const studyIds=new Set(studies.map(x=>x.project))
-const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&x.id!=='leak')
+const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide'].includes(x.id))
 const studyDetails=studies.map(x=>x.detail||{...portfolio.projects.find(p=>p.id===x.project),group:'studies'})
 const pages={experience,projects,papers:research,articles}
 const records=[...projects,...experience,...research,...articles]
@@ -44,7 +44,7 @@ function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
 const projectHost={
  g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
  pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
- guide:'personal',page:'personal',thesis:'personal',
+ page:'personal',thesis:'personal',
  spectra:'personal',fault:'personal',spring:'personal',nlp:'personal'
 }
 const hostLabels={
@@ -172,7 +172,6 @@ const featureCopy={
  arm:[['查房机器人 · 单臂垃圾拾取与投放','Room inspection robot · Single-arm litter pickup and disposal'],['我在 MuJoCo 中接入 π0.5 和 GR00T，用两路相机核对单臂抓取、移动和投放垃圾的过程。','In MuJoCo, I integrated π0.5 and GR00T and used two camera views to check how the arm grasps, moves and releases litter.'],['机械臂仿真','Arm simulation']],
  vision:[['迎宾机器人 · 视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
  inspect:[['查房机器人 · 物品检测','Room inspection robot · Object detection'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
- guide:[['双臂遥操作 · 可调式引导臂设计','Adjustable leader arms for teleoperation'],['我从操作员臂长和机器人关节布局出发，设计可调式引导臂，让双臂动作更容易映射到机器人。','I designed adjustable leader arms around the operator’s reach and the robot’s joint layout to simplify mapping between the two.'],['双臂遥操作','Teleoperation']],
  fault:[['断层反演与地震序列建模','Fault inversion and earthquake sequences'],['我独立编写了两套代码，用卷积网络从测站位移反演断层参数，用 LSTM 分析南加州、日本和川滇地区的历史地震序列。','I wrote the code for both studies, using CNNs to infer fault parameters from station displacements and LSTMs to analyze earthquake sequences in three regions.'],['地球物理','Geophysics']]
 }
 // Keep example repositories separate from the full project and its demos.
