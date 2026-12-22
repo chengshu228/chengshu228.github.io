@@ -1957,176 +1957,6 @@ const portfolio = {
    ]
   },
   {
-   "id": "pipes",
-   "from": "2024-09",
-   "to": "2025-12",
-   "kind": [
-    "智能诊断",
-    "Fault diagnostics"
-   ],
-   "title": [
-    "香港 ITF 智能管道项目｜多模态感知与泄漏诊断",
-    "Hong Kong ITF Smart Pipes · Multimodal sensing and leak diagnosis"
-   ],
-   "sub": [
-    "香港科技大学 · 博士后研究员 · 主导算法研究与合作对接",
-    "HKUST · Postdoctoral Researcher · Algorithm lead and partner liaison"
-   ],
-   "desc": [
-    "香港创新及科技基金（ITF）资助的 Smart Pipes for Sustainable Buildings 项目研究高层住宅供水监测。现场泄漏样本稀少，建筑运行条件多变，每增加一种传感器都会带来部署成本。项目需要回答怎样检测泄漏、定位到户，以及额外传感器能带来多少收益。",
-    "Smart Pipes for Sustainable Buildings, funded by Hong Kong’s Innovation and Technology Fund (ITF), addressed high-rise water monitoring. Real leaks were scarce, operating conditions varied and additional sensors cost money. We studied how to detect a leak, locate the affected household and quantify the value of extra sensors."
-   ],
-   "body": [
-    [
-     "作为子课题负责人，我对接政府、企业与高校的监测需求，制定技术路线和实验方案，组织传感器组合、模型架构与训练策略的对比实验，并负责技术报告和学术论文撰写。",
-     "I led the algorithm workstream and coordinated requirements with government, industry and university partners. I designed experiments comparing sensor combinations, network architectures and training strategies, and wrote technical reports and manuscripts."
-    ],
-    [
-     "我用水力仿真数据预训练一维卷积神经网络（1D-CNN），再用少量带标签的现场数据微调。模型在高层住宅现场实验中的泄漏检测 F1 达到 0.94。",
-     "I pretrained a one-dimensional convolutional network (1D-CNN) on hydraulic simulations and fine-tuned it with a small labelled field dataset. Leak detection reached an F1 score of 0.94 in a high-rise residential field trial."
-    ],
-    [
-     "我构建多模态卷积网络，比较压力、振动和流量的不同组合。关阀实验中，仅使用压力信号时，分类准确率为 97.53%，F1 为 0.9851。融合流量后 F1 达到 0.9924，绝对增量为 0.0073，可据此权衡加装流量传感器的成本。",
-     "I compared combinations of pressure, vibration and flow with a multimodal convolutional network. In the closed-valve experiment, pressure alone achieved 97.53% classification accuracy and 0.9851 F1. Adding flow raised F1 to 0.9924. The absolute gain of 0.0073 provided a basis for weighing the cost of a flow sensor."
-    ],
-    [
-     "在覆盖 4 层、12 户的住宅供水管网仿真中，我用多任务模型同时预测楼层、住户和具体泄漏点。无噪声测试中，三项全部判对的样本占 95.33%。我还评估了噪声对定位的影响，并探索引入水力学约束。",
-     "I trained a multitask model to identify the floor, household and leak point in a simulated four-storey network serving 12 households. All three predictions were correct in 95.33% of noise-free test cases. I also evaluated sensitivity to noise and explored hydraulic constraints."
-    ],
-    [
-     "相关成果形成第一作者论文和技术报告。我参与了住宅供水管网泄漏检测发明专利申请，并在新加坡和巴西举办的 IAHR 国际会议上报告研究进展。",
-     "I prepared first-author manuscripts and technical reports, contributed to an invention patent application for residential leak detection, and presented findings at IAHR meetings in Singapore and Brazil."
-    ]
-   ],
-   "tags": [
-    "Sim-to-Real",
-    "1D-CNN",
-    "Sensor fusion",
-    "Multi-task learning"
-   ],
-   "metrics": [
-    [
-     "0.94",
-     "住宅现场泄漏检测 F1",
-     "Field detection F1"
-    ],
-    [
-     "+0.0073",
-     "关阀时增加流量信号的 F1 增量",
-     "F1 gain with flow, valve closed"
-    ],
-    [
-     "95.33%",
-     "无噪声仿真联合定位准确率",
-     "Joint localization, noise-free simulation"
-    ]
-   ],
-   "repositoryUrl": null,
-   "links": [
-    [
-     "综述补充表",
-     "Review tables",
-     "https://github.com/chengshu228/Challenges-in-Leak-Detection"
-    ]
-   ],
-   "group": "projects",
-   "image": 5,
-   "area": "science",
-   "projectSections": [
-    [
-     "个人职责 · 算法研究与政企合作",
-     "My role · Algorithm research and partnerships"
-    ],
-    [
-     "技术方法与现场结果 · 仿真迁移",
-     "Method and field results · Transfer from simulation"
-    ],
-    [
-     "对比实验 · 多装一个传感器的收益",
-     "Sensor comparison · The benefit of an extra sensor"
-    ],
-    [
-     "仿真结果 · 楼层、住户与泄漏点联合定位",
-     "Simulation results · Floor, household and leak point"
-    ],
-    [
-     "研究产出",
-     "Research outputs"
-    ]
-   ]
-  },
-  {
-   "id": "esg",
-   "from": "2024-04",
-   "to": "2024-08",
-   "kind": [
-    "自然语言处理",
-    "Natural language processing"
-   ],
-   "title": [
-    "从招聘文本中识别环境与社会信息",
-    "Identifying environmental and social themes in job postings"
-   ],
-   "sub": [
-    "南方科技大学 · 研究合作",
-    "SUSTech · Research collaboration"
-   ],
-   "desc": [
-    "职位描述把岗位职责、技能要求和企业表述写在一起。为研究企业招聘中的环境与社会议题，需要从大规模非结构化文本中识别相关内容。",
-    "Job descriptions mix responsibilities, skill requirements and corporate statements. To study environmental and social themes in recruitment, we needed to identify relevant passages in a large unstructured corpus."
-   ],
-   "body": [
-    [
-     "我参与南方科技大学的招聘文本研究，负责语料清洗、标注流程设计及金融领域预训练语言模型 FinBERT 的微调。",
-     "I worked on the SUSTech recruitment text study, contributing to corpus cleaning, designing the annotation workflow and fine-tuning the financial language model FinBERT."
-    ],
-    [
-     "我设计提示词，让大语言模型按研究定义给文本分配初始标签，再结合人工复核构建训练样本。用复核后的样本训练 FinBERT，把逐条阅读转化为可批量执行的分类任务。",
-     "I designed prompts for an LLM to propose labels using the study definitions. Human review produced the training examples used to fine-tune FinBERT for batch classification."
-    ],
-    [
-     "参与清洗约 3 TB 原始招聘文本，完成环境、社会和非 ESG 三分类流程。3 TB 指原始语料规模，人工复核针对其中的训练样本。",
-     "I helped clean approximately 3 TB of raw job postings and implemented a three-way classifier for environmental, social and non-ESG text. The volume refers to the source corpus. Human review covered the training examples."
-    ]
-   ],
-   "tags": [
-    "FinBERT",
-    "LLM",
-    "Text classification"
-   ],
-   "metrics": [
-    [
-     "≈3 TB",
-     "原始招聘文本",
-     "Raw recruitment text"
-    ],
-    [
-     "3",
-     "文本类别",
-     "Text classes"
-    ]
-   ],
-   "repositoryUrl": null,
-   "links": [],
-   "group": "projects",
-   "image": 13,
-   "area": "ml",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法 · 大模型标注与人工复核",
-     "Method · Assisted annotation and review"
-    ],
-    [
-     "数据规模与模型成果",
-     "Dataset and model outputs"
-    ]
-   ]
-  },
-  {
    "id": "page",
    "title": [
     "GitHub 个人网站维护",
@@ -2324,72 +2154,6 @@ const portfolio = {
     "bib": "@phdthesis{Cheng2021TimeSeries,\n  author = {Cheng, Shu},\n  title = {{Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction}},\n  school = {University of Chinese Academy of Sciences},\n  year = {2021},\n  month = {December},\n  language = {Chinese},\n  url = {https://github.com/chengshu228/phd-thesis}\n}",
     "journal": "Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction"
    }
-  },
-  {
-   "id": "finance",
-   "from": "2023-05",
-   "to": "2024-03",
-   "kind": [
-    "金融时序",
-    "Financial modeling"
-   ],
-   "title": [
-    "房地产新闻主题与股价波动",
-    "Real estate news and stock price movements"
-   ],
-   "sub": [
-    "香港理工大学 · 金融文本分析",
-    "PolyU · Financial text analysis"
-   ],
-   "desc": [
-    "房地产报道的关注点会随时间变化。研究希望把新闻主题与同期市场数据放在同一时间轴上，考察新闻语义与股价波动的动态关联。",
-    "The focus of real estate reporting changes over time. We aligned news topics with market observations to study how shifts in coverage coincided with stock price movements."
-   ],
-   "body": [
-    [
-     "作为香港理工大学项目的核心参与人，我负责新闻文本的特征提取、多因子预测模型开发、训练和性能评估。",
-     "As a core contributor at The Hong Kong Polytechnic University, I extracted features from news articles and developed, trained and evaluated a multifactor forecasting model."
-    ],
-    [
-     "我对房地产报道进行主题建模，提取反映各时期报道重点的语义特征，再与结构化金融时间序列按时间对齐，输入长短期记忆网络（LSTM）。",
-     "I used topic modelling to capture changes in real estate coverage over time. I aligned the resulting semantic features with structured financial time series and used both as inputs to a long short-term memory (LSTM) network."
-    ],
-    [
-     "完成新闻文本与市场数据的联合建模及预测性能评估。得到的主题特征序列可与同期股价走势逐段对照，用来分析哪些时期出现了关注点变化与股价波动并存的现象。",
-     "I trained and evaluated a joint forecasting model. The time-indexed topic features allow period-by-period comparisons with prices, highlighting intervals when coverage and market volatility changed together."
-    ]
-   ],
-   "tags": [
-    "NLP",
-    "Topic modeling",
-    "LSTM"
-   ],
-   "metrics": [
-    [
-     "2",
-     "联合建模的数据来源",
-     "Data sources modelled together"
-    ]
-   ],
-   "repositoryUrl": null,
-   "links": [],
-   "group": "projects",
-   "image": 17,
-   "area": "ml",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法 · 从新闻主题到时序特征",
-     "Method · Turning topics into time series"
-    ],
-    [
-     "模型与分析成果",
-     "Model and analysis outputs"
-    ]
-   ]
   },
   {
    "id": "spectra",
@@ -2724,166 +2488,6 @@ const portfolio = {
      "Analysis outputs"
     ]
    ]
-  },
-  {
-   "id": "wsi",
-   "from": "2022-03",
-   "to": "2023-04",
-   "kind": [
-    "医学视觉",
-    "Medical imaging"
-   ],
-   "title": [
-    "全视野病理切片的图像块分级",
-    "Grading image patches from whole-slide scans"
-   ],
-   "sub": [
-    "复旦大学 · 博士后研究员 · 计算机视觉",
-    "Fudan University · Postdoctoral Researcher · Computer vision"
-   ],
-   "desc": [
-    "一张全视野病理切片（WSI）中，不同区域的中性粒细胞密度可能差异很大。复旦大学的医学影像研究需要保留这种局部差异，并对大量图像块进行一致分级。",
-    "Neutrophil density can vary widely across a whole-slide image (WSI). This medical imaging study at Fudan University needed consistent grading across many patches while preserving local variation."
-   ],
-   "body": [
-    [
-     "负责开发全视野病理切片自动分析系统，承担图像预处理、视觉特征提取、模型训练与性能评估。",
-     "I developed an automated system for analyzing whole-slide pathology images. I handled image preprocessing, visual feature extraction, model training and performance evaluation."
-    ],
-    [
-     "以局部图像块为分析单元，用迁移学习训练分类模型。模型根据每个图像块中的中性粒细胞密度预测三个等级之一，保留同一切片不同区域的分级结果。",
-     "I trained a classifier through transfer learning with individual patches as the unit of analysis. It assigns each patch to one of three neutrophil density grades, retaining regional variation across the slide."
-    ],
-    [
-     "完成 5 万余个病理图像块的自动分级，模型在图像块三级分类任务上的准确率达到 96%。评估范围限于图像块，不能据此推断整张切片或患者层面的诊断准确率。",
-     "The system graded more than 50,000 pathology image patches and achieved 96% accuracy on the three-class patch task. This evaluation does not establish diagnostic accuracy for whole slides or patients."
-    ]
-   ],
-   "tags": [
-    "WSI",
-    "Transfer learning",
-    "Computer vision"
-   ],
-   "metrics": [
-    [
-     "50,000+",
-     "图像块",
-     "Patches"
-    ],
-    [
-     "3",
-     "密度等级",
-     "Density grades"
-    ],
-    [
-     "96%",
-     "图像块分类准确率",
-     "Patch accuracy"
-    ]
-   ],
-   "repositoryUrl": null,
-   "links": [],
-   "group": "projects",
-   "image": 8,
-   "area": "ml",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法 · 局部图像块分级",
-     "Method · Local patch grading"
-    ],
-    [
-     "实验结果 · 三级分类准确率 96%",
-     "Results · 96% three-class accuracy"
-    ]
-   ]
-  },
-  {
-   "id": "lattice",
-   "title": [
-    "二维渗流模型与临界状态识别",
-    "Phase transitions in 2D percolation"
-   ],
-   "sub": [
-    "中国科学院大学 · 核心参与人",
-    "UCAS · Core contributor"
-   ],
-   "kind": [
-    "科学智能",
-    "AI for science"
-   ],
-   "desc": [
-    "二维格点上，占据概率改变到一定程度时，会出现贯穿系统的连通结构。我们研究神经网络能否根据格点图识别这一临界区间，以及在缺少标签时能提取哪些物理信息。",
-    "As site occupation increases on a two-dimensional lattice, a spanning cluster emerges. We studied whether networks could identify the transition region from lattice images and what physical information could be extracted without labels."
-   ],
-   "body": [
-    [
-     "作为项目核心参与人，我参与构建蒙特卡洛模拟数据集，设计并比较 4 种卷积网络，负责扰动样本生成、抗噪测试和无监督特征分析。",
-     "As a core contributor, I helped generate a Monte Carlo dataset, designed and compared four CNN architectures, and worked on perturbed samples, robustness tests and unsupervised feature analysis."
-    ],
-    [
-     "我用卷积网络进行阈值分类和物理参数预测，通过变分自编码器（VAE）与卷积 VAE 生成扰动样本，考察模型对噪声和分布变化的敏感性。另用主成分分析（PCA）和 K-means 检查无标签结构。",
-     "I used CNNs for threshold classification and physical parameter prediction. A variational autoencoder (VAE) and a convolutional VAE generated perturbed samples for tests of noise sensitivity and generalization. I also explored unlabelled patterns using PCA and K-means."
-    ],
-    [
-     "基于阈值分类的卷积网络能够定位相变区间。PCA 可提取与格点占据概率相关的信息，但未能同样恢复描述系统连通性的序参量。研究预印本于 2021 年公开，代码于 2022 年发布。",
-     "Threshold-based CNN classifiers located the transition region. PCA captured information related to site occupation probability but did not recover the order parameter describing connectivity as effectively. The preprint appeared in 2021, and the code was released in 2022."
-    ]
-   ],
-   "tags": [
-    "Monte Carlo",
-    "CNN",
-    "VAE",
-    "PCA",
-    "K-means"
-   ],
-   "links": [
-    [
-     "GitHub · 渗流模型",
-     "GitHub · Percolation models",
-     "https://github.com/chengshu228/Percolation_Model_ML",
-     "code"
-    ],
-    [
-     "预印本",
-     "Preprint",
-     "https://arxiv.org/abs/2101.08928"
-    ]
-   ],
-   "metrics": [
-    [
-     "4",
-     "对比的 CNN 架构",
-     "CNN architectures"
-    ],
-    [
-     "2",
-     "变分自编码器类型",
-     "VAE variants"
-    ]
-   ],
-   "from": "2020-01",
-   "to": "2020-12",
-   "group": "projects",
-   "image": 14,
-   "area": "science",
-   "projectSections": [
-    [
-     "个人职责",
-     "My role"
-    ],
-    [
-     "技术方法 · 有监督与无监督对照",
-     "Method · Supervised and unsupervised comparisons"
-    ],
-    [
-     "实验结果与公开成果",
-     "Findings and public outputs"
-    ]
-   ]
   }
  ],
  "researchProjects": [
@@ -2908,8 +2512,8 @@ const portfolio = {
       "Sim-to-real transfer"
      ],
      [
-      "在香港创新及科技基金（ITF）资助的智能管网项目中，我用水力学数值模拟构建数据集，预训练一维卷积神经网络（1D-CNN），再用少量现场标注数据微调。高层住宅现场测试中，泄漏检测 **F1 达到 0.94**。",
-      "For a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF), I built a dataset from hydraulic simulations, pretrained a 1D convolutional neural network (1D-CNN) and fine-tuned it on a small set of labeled field data. Leak detection achieved **an F1 score of 0.94** in a high-rise residential building."
+      "在香港创新及科技基金（ITF）资助的智能管网项目中，我主导算法研究，对接政府、高校和企业。我用水力仿真数据预训练一维卷积神经网络（1D-CNN），再用少量现场标注数据微调。高层住宅现场测试中，泄漏检测 **F1 达到 0.94**。",
+      "I led algorithm research for a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF) and worked with government, university and industry partners. I pretrained a 1D convolutional neural network (1D-CNN) on hydraulic simulations and fine-tuned it with a small labeled field dataset. Leak detection reached **an F1 score of 0.94** in a high-rise residential field trial."
      ]
     ],
     [
@@ -2918,18 +2522,18 @@ const portfolio = {
       "Sensor fusion"
      ],
      [
-      "我构建多模态卷积神经网络（MCNN），提取并融合压力、振动和流量信号的特征。通过比较不同传感器组合的检测性能和部署成本，评估增加传感器的价值。",
-      "I built a multimodal convolutional neural network (MCNN) to extract and fuse features from pressure, vibration and flow signals. I compared detection performance and deployment costs across sensor combinations to assess the value of additional sensors."
+      "我用多模态卷积神经网络（MCNN）比较压力、振动和流量信号的不同组合。在另一组关阀实验中，仅用压力信号时，分类准确率为 **97.53%**，F1 为 **0.9851**。加入流量信号后，F1 升至 **0.9924**。我据此权衡 F1 的绝对增量（**+0.0073**）与加装流量传感器的成本。",
+      "I compared combinations of pressure, vibration and flow signals using a multimodal convolutional neural network (MCNN). In a separate closed-valve experiment, pressure alone achieved **97.53%** classification accuracy and an F1 score of **0.9851**. Adding flow raised F1 to **0.9924**. I weighed the absolute F1 gain (**+0.0073**) against the cost of installing a flow sensor."
      ]
     ],
     [
      [
-      "物理信息深度学习",
-      "Physics-informed deep learning"
+      "定位与物理约束",
+      "Physics-informed localization"
      ],
      [
-      "我研究如何把水力学约束引入深度神经网络，探索用混合模型检测管网异常、定位故障并量化泄漏程度。",
-      "I explored how to incorporate hydraulic constraints into deep neural networks to detect anomalies, locate faults and estimate leak severity."
+      "在覆盖 **4 层、12 户**的住宅管网仿真中，多任务模型同时预测楼层、住户和泄漏点。无噪声测试中，三项全部判对的样本占 **95.33%**。我还评估了噪声对定位的影响，探索将水力学约束引入神经网络，用于异常检测、故障定位和泄漏量估计。",
+      "In a simulated network serving **12 households on 4 floors**, a multitask model identified the floor, household and leak point together in **95.33%** of noise-free test cases. I also assessed how noise affected localization and explored adding hydraulic constraints to neural networks to detect anomalies, locate faults and estimate leak rates."
      ]
     ]
    ],
@@ -2949,7 +2553,106 @@ const portfolio = {
      "Physics-informed modeling",
      "papers/iahr-br/"
     ]
-   ]
+   ],
+   "detail": {
+    "id": "pipes",
+    "from": "2024-09",
+    "to": "2025-12",
+    "kind": [
+     "智能诊断",
+     "Fault diagnostics"
+    ],
+    "title": [
+     "香港 ITF 智能管道项目｜多模态感知与泄漏诊断",
+     "Hong Kong ITF Smart Pipes · Multimodal sensing and leak diagnosis"
+    ],
+    "sub": [
+     "香港科技大学 · 博士后研究员 · 主导算法研究与合作对接",
+     "HKUST · Postdoctoral Researcher · Algorithm lead and partner liaison"
+    ],
+    "desc": [
+     "香港创新及科技基金（ITF）资助的 Smart Pipes for Sustainable Buildings 项目研究高层住宅供水监测。现场泄漏样本稀少，建筑运行条件多变，每增加一种传感器都会带来部署成本。项目需要回答怎样检测泄漏、定位到户，以及额外传感器能带来多少收益。",
+     "Smart Pipes for Sustainable Buildings, funded by Hong Kong’s Innovation and Technology Fund (ITF), addressed high-rise water monitoring. Real leaks were scarce, operating conditions varied and additional sensors cost money. We studied how to detect a leak, locate the affected household and quantify the value of extra sensors."
+    ],
+    "body": [
+     [
+      "作为子课题负责人，我对接政府、企业与高校的监测需求，制定技术路线和实验方案，组织传感器组合、模型架构与训练策略的对比实验，并负责技术报告和学术论文撰写。",
+      "I led the algorithm workstream and coordinated requirements with government, industry and university partners. I designed experiments comparing sensor combinations, network architectures and training strategies, and wrote technical reports and manuscripts."
+     ],
+     [
+      "我用水力仿真数据预训练一维卷积神经网络（1D-CNN），再用少量带标签的现场数据微调。模型在高层住宅现场实验中的泄漏检测 F1 达到 0.94。",
+      "I pretrained a one-dimensional convolutional network (1D-CNN) on hydraulic simulations and fine-tuned it with a small labelled field dataset. Leak detection reached an F1 score of 0.94 in a high-rise residential field trial."
+     ],
+     [
+      "我构建多模态卷积网络，比较压力、振动和流量的不同组合。关阀实验中，仅使用压力信号时，分类准确率为 97.53%，F1 为 0.9851。融合流量后 F1 达到 0.9924，绝对增量为 0.0073，可据此权衡加装流量传感器的成本。",
+      "I compared combinations of pressure, vibration and flow with a multimodal convolutional network. In the closed-valve experiment, pressure alone achieved 97.53% classification accuracy and 0.9851 F1. Adding flow raised F1 to 0.9924. The absolute gain of 0.0073 provided a basis for weighing the cost of a flow sensor."
+     ],
+     [
+      "在覆盖 4 层、12 户的住宅供水管网仿真中，我用多任务模型同时预测楼层、住户和具体泄漏点。无噪声测试中，三项全部判对的样本占 95.33%。我还评估了噪声对定位的影响，并探索引入水力学约束。",
+      "I trained a multitask model to identify the floor, household and leak point in a simulated four-storey network serving 12 households. All three predictions were correct in 95.33% of noise-free test cases. I also evaluated sensitivity to noise and explored hydraulic constraints."
+     ],
+     [
+      "相关成果形成第一作者论文和技术报告。我参与了住宅供水管网泄漏检测发明专利申请，并在新加坡和巴西举办的 IAHR 国际会议上报告研究进展。",
+      "I prepared first-author manuscripts and technical reports, contributed to an invention patent application for residential leak detection, and presented findings at IAHR meetings in Singapore and Brazil."
+     ]
+    ],
+    "tags": [
+     "Sim-to-Real",
+     "1D-CNN",
+     "Sensor fusion",
+     "Multi-task learning"
+    ],
+    "metrics": [
+     [
+      "0.94",
+      "住宅现场泄漏检测 F1",
+      "Field detection F1"
+     ],
+     [
+      "+0.0073",
+      "关阀时增加流量信号的 F1 增量",
+      "F1 gain with flow, valve closed"
+     ],
+     [
+      "95.33%",
+      "无噪声仿真联合定位准确率",
+      "Joint localization, noise-free simulation"
+     ]
+    ],
+    "repositoryUrl": null,
+    "links": [
+     [
+      "综述补充表",
+      "Review tables",
+      "https://github.com/chengshu228/Challenges-in-Leak-Detection"
+     ]
+    ],
+    "group": "studies",
+    "image": 5,
+    "area": "science",
+    "projectSections": [
+     [
+      "个人职责 · 算法研究与政企合作",
+      "My role · Algorithm research and partnerships"
+     ],
+     [
+      "技术方法与现场结果 · 仿真迁移",
+      "Method and field results · Transfer from simulation"
+     ],
+     [
+      "对比实验 · 多装一个传感器的收益",
+      "Sensor comparison · The benefit of an extra sensor"
+     ],
+     [
+      "仿真结果 · 楼层、住户与泄漏点联合定位",
+      "Simulation results · Floor, household and leak point"
+     ],
+     [
+      "研究产出",
+      "Research outputs"
+     ]
+    ]
+   }
   },
   {
    "project": "esg",
@@ -2972,8 +2675,8 @@ const portfolio = {
       "Corpus and annotation"
      ],
      [
-      "我参与清洗**约 3 TB** 的非结构化招聘文本，设计提示词，把大语言模型接入自动标注流程，再通过人工复核构建训练集。",
-      "I helped clean **about 3 TB** of unstructured job postings and designed prompts for large language models (LLMs) to label training examples automatically. We manually reviewed the labels to build the training set."
+      "我参与清洗了约 **3 TB** 的非结构化招聘文本，设计提示词，让大语言模型按研究定义初步标注文本，再对选作训练样本的标注进行人工复核。",
+      "I helped clean **about 3 TB** of raw, unstructured job postings. I designed prompts for large language models (LLMs) to assign initial labels using the study definitions. We manually reviewed the labels of the training examples."
      ]
     ],
     [
@@ -2982,9 +2685,87 @@ const portfolio = {
       "Text classification"
      ],
      [
-      "我微调金融领域预训练语言模型 FinBERT，自动将文本分为环境、社会和非 ESG 三类。",
-      "I fine-tuned FinBERT, a language model pretrained on financial text, to classify passages as environmental, social or non-ESG."
+      "我用复核后的样本微调金融领域预训练语言模型 FinBERT，批量识别环境、社会和非 ESG 三类文本。",
+      "I used the reviewed examples to fine-tune FinBERT, a language model pretrained on financial text. It classifies passages in batches as environmental, social or non-ESG."
      ]
+    ]
+   ],
+   "detail": {
+    "id": "esg",
+    "from": "2024-04",
+    "to": "2024-08",
+    "kind": [
+     "自然语言处理",
+     "Natural language processing"
+    ],
+    "title": [
+     "从招聘文本中识别环境与社会信息",
+     "Identifying environmental and social themes in job postings"
+    ],
+    "sub": [
+     "南方科技大学 · 研究合作",
+     "SUSTech · Research collaboration"
+    ],
+    "desc": [
+     "职位描述把岗位职责、技能要求和企业表述写在一起。为研究企业招聘中的环境与社会议题，需要从大规模非结构化文本中识别相关内容。",
+     "Job descriptions mix responsibilities, skill requirements and corporate statements. To study environmental and social themes in recruitment, we needed to identify relevant passages in a large unstructured corpus."
+    ],
+    "body": [
+     [
+      "我参与南方科技大学的招聘文本研究，负责语料清洗、标注流程设计及金融领域预训练语言模型 FinBERT 的微调。",
+      "I worked on the SUSTech recruitment text study, contributing to corpus cleaning, designing the annotation workflow and fine-tuning the financial language model FinBERT."
+     ],
+     [
+      "我设计提示词，让大语言模型按研究定义给文本分配初始标签，再结合人工复核构建训练样本。用复核后的样本训练 FinBERT，把逐条阅读转化为可批量执行的分类任务。",
+      "I designed prompts for an LLM to propose labels using the study definitions. Human review produced the training examples used to fine-tune FinBERT for batch classification."
+     ],
+     [
+      "参与清洗约 3 TB 原始招聘文本，完成环境、社会和非 ESG 三分类流程。3 TB 指原始语料规模，人工复核针对其中的训练样本。",
+      "I helped clean approximately 3 TB of raw job postings and implemented a three-way classifier for environmental, social and non-ESG text. The volume refers to the source corpus. Human review covered the training examples."
+     ]
+    ],
+    "tags": [
+     "FinBERT",
+     "LLM",
+     "Text classification"
+    ],
+    "metrics": [
+     [
+      "≈3 TB",
+      "原始招聘文本",
+      "Raw recruitment text"
+     ],
+     [
+      "3",
+      "文本类别",
+      "Text classes"
+     ]
+    ],
+    "repositoryUrl": null,
+    "links": [],
+    "group": "studies",
+    "image": 13,
+    "area": "ml",
+    "projectSections": [
+     [
+      "个人职责",
+      "My role"
+     ],
+     [
+      "技术方法 · 大模型标注与人工复核",
+      "Method · Assisted annotation and review"
+     ],
+     [
+      "数据规模与模型成果",
+      "Dataset and model outputs"
+     ]
+    ]
+   },
+   "sources": [
+    [
+     "标注流程示例",
+     "Annotation example",
+     "articles/esg-labeling/"
     ]
    ]
   },
@@ -3009,8 +2790,8 @@ const portfolio = {
       "Combining text and time series"
      ],
      [
-      "我用主题建模提取房地产市场新闻的语义特征，按时间与结构化金融数据对齐，将新闻主题和市场时间序列纳入同一模型。",
-      "I used topic modeling to extract semantic features from real estate news. I aligned these features with structured financial time series by date and modeled both sources together."
+      "我用主题建模提取房地产新闻的语义特征，将新闻主题与结构化金融时间序列按日期对齐，再将两类数据共同输入模型。",
+      "I used topic modeling to extract semantic features from real estate news. I aligned news topics with structured financial time series by date and fed both data sources into the same model."
      ]
     ],
     [
@@ -3019,11 +2800,77 @@ const portfolio = {
       "Multifactor forecasting"
      ],
      [
-      "我构建、训练并评估基于长短期记忆网络（LSTM）的多因子预测模型，分析新闻主题变化与股价波动之间的动态关联。",
-      "I built, trained and evaluated a multifactor forecasting model using a long short-term memory network (LSTM) to study how changes in news topics tracked stock price movements over time."
+      "我构建、训练并评估基于长短期记忆网络（LSTM）的多因子预测模型。通过逐段对照新闻主题与同期股价走势，我分析了哪些时期报道重点的变化与股价波动同时出现。",
+      "I built, trained and evaluated a multifactor forecasting model using a long short-term memory network (LSTM). I compared news topics and stock prices period by period to identify when shifts in coverage coincided with changes in prices."
      ]
     ]
-   ]
+   ],
+   "detail": {
+    "id": "finance",
+    "from": "2023-05",
+    "to": "2024-03",
+    "kind": [
+     "金融时序",
+     "Financial modeling"
+    ],
+    "title": [
+     "房地产新闻主题与股价波动",
+     "Real estate news and stock price movements"
+    ],
+    "sub": [
+     "香港理工大学 · 金融文本分析",
+     "PolyU · Financial text analysis"
+    ],
+    "desc": [
+     "房地产报道的关注点会随时间变化。研究希望把新闻主题与同期市场数据放在同一时间轴上，考察新闻语义与股价波动的动态关联。",
+     "The focus of real estate reporting changes over time. We aligned news topics with market observations to study how shifts in coverage coincided with stock price movements."
+    ],
+    "body": [
+     [
+      "作为香港理工大学项目的核心参与人，我负责新闻文本的特征提取、多因子预测模型开发、训练和性能评估。",
+      "As a core contributor at The Hong Kong Polytechnic University, I extracted features from news articles and developed, trained and evaluated a multifactor forecasting model."
+     ],
+     [
+      "我对房地产报道进行主题建模，提取反映各时期报道重点的语义特征，再与结构化金融时间序列按时间对齐，输入长短期记忆网络（LSTM）。",
+      "I used topic modelling to capture changes in real estate coverage over time. I aligned the resulting semantic features with structured financial time series and used both as inputs to a long short-term memory (LSTM) network."
+     ],
+     [
+      "完成新闻文本与市场数据的联合建模及预测性能评估。得到的主题特征序列可与同期股价走势逐段对照，用来分析哪些时期出现了关注点变化与股价波动并存的现象。",
+      "I trained and evaluated a joint forecasting model. The time-indexed topic features allow period-by-period comparisons with prices, highlighting intervals when coverage and market volatility changed together."
+     ]
+    ],
+    "tags": [
+     "NLP",
+     "Topic modeling",
+     "LSTM"
+    ],
+    "metrics": [
+     [
+      "2",
+      "联合建模的数据来源",
+      "Data sources modelled together"
+     ]
+    ],
+    "repositoryUrl": null,
+    "links": [],
+    "group": "studies",
+    "image": 17,
+    "area": "ml",
+    "projectSections": [
+     [
+      "个人职责",
+      "My role"
+     ],
+     [
+      "技术方法 · 从新闻主题到时序特征",
+      "Method · Turning topics into time series"
+     ],
+     [
+      "模型与分析成果",
+      "Model and analysis outputs"
+     ]
+    ]
+   }
   },
   {
    "project": "wsi",
@@ -3046,8 +2893,8 @@ const portfolio = {
       "Visual features and transfer learning"
      ],
      [
-      "我负责全视野病理切片的图像预处理与视觉特征提取，使用迁移学习训练分类模型并评估性能。",
-      "I preprocessed whole-slide images (WSIs), extracted visual features, trained a classifier using transfer learning and evaluated its performance."
+      "我开发了全视野病理切片自动分析系统，负责图像预处理、视觉特征提取、迁移学习模型训练与性能评估。",
+      "I developed an automated system for analyzing whole-slide images (WSIs). I preprocessed the images, extracted visual features, trained a classifier using transfer learning and evaluated its performance."
      ]
     ],
     [
@@ -3056,9 +2903,92 @@ const portfolio = {
       "Patch-level grading"
      ],
      [
-      "我以中性粒细胞密度为依据，将 **5 万余个病理图像块**分为三个等级，图像块三级分类准确率达到 **96%**。",
-      "I graded **more than 50,000 pathology image patches** into three levels based on neutrophil density. The model achieved **96% accuracy** on this three-class, patch-level task."
+      "为保留同一切片各区域的差异，我按中性粒细胞密度将 **5 万余个病理图像块**分为三个等级。模型在图像块三级分类任务上的准确率为 **96%**。评估范围限于图像块，未评估整张切片或患者层面的诊断准确率。",
+      "To preserve regional differences within each slide, I graded **more than 50,000 pathology image patches** by neutrophil density. The model achieved **96% accuracy** on the three-class patch task. The evaluation covered individual patches only. It did not measure diagnostic accuracy for whole slides or patients."
      ]
+    ]
+   ],
+   "detail": {
+    "id": "wsi",
+    "from": "2022-03",
+    "to": "2023-04",
+    "kind": [
+     "医学视觉",
+     "Medical imaging"
+    ],
+    "title": [
+     "全视野病理切片的图像块分级",
+     "Grading image patches from whole-slide scans"
+    ],
+    "sub": [
+     "复旦大学 · 博士后研究员 · 计算机视觉",
+     "Fudan University · Postdoctoral Researcher · Computer vision"
+    ],
+    "desc": [
+     "一张全视野病理切片（WSI）中，不同区域的中性粒细胞密度可能差异很大。复旦大学的医学影像研究需要保留这种局部差异，并对大量图像块进行一致分级。",
+     "Neutrophil density can vary widely across a whole-slide image (WSI). This medical imaging study at Fudan University needed consistent grading across many patches while preserving local variation."
+    ],
+    "body": [
+     [
+      "负责开发全视野病理切片自动分析系统，承担图像预处理、视觉特征提取、模型训练与性能评估。",
+      "I developed an automated system for analyzing whole-slide pathology images. I handled image preprocessing, visual feature extraction, model training and performance evaluation."
+     ],
+     [
+      "以局部图像块为分析单元，用迁移学习训练分类模型。模型根据每个图像块中的中性粒细胞密度预测三个等级之一，保留同一切片不同区域的分级结果。",
+      "I trained a classifier through transfer learning with individual patches as the unit of analysis. It assigns each patch to one of three neutrophil density grades, retaining regional variation across the slide."
+     ],
+     [
+      "完成 5 万余个病理图像块的自动分级，模型在图像块三级分类任务上的准确率达到 96%。评估范围限于图像块，不能据此推断整张切片或患者层面的诊断准确率。",
+      "The system graded more than 50,000 pathology image patches and achieved 96% accuracy on the three-class patch task. This evaluation does not establish diagnostic accuracy for whole slides or patients."
+     ]
+    ],
+    "tags": [
+     "WSI",
+     "Transfer learning",
+     "Computer vision"
+    ],
+    "metrics": [
+     [
+      "50,000+",
+      "图像块",
+      "Patches"
+     ],
+     [
+      "3",
+      "密度等级",
+      "Density grades"
+     ],
+     [
+      "96%",
+      "图像块分类准确率",
+      "Patch accuracy"
+     ]
+    ],
+    "repositoryUrl": null,
+    "links": [],
+    "group": "studies",
+    "image": 8,
+    "area": "ml",
+    "projectSections": [
+     [
+      "个人职责",
+      "My role"
+     ],
+     [
+      "技术方法 · 局部图像块分级",
+      "Method · Local patch grading"
+     ],
+     [
+      "实验结果 · 三级分类准确率 96%",
+      "Results · 96% three-class accuracy"
+     ]
+    ]
+   },
+   "sources": [
+    [
+     "图像块分级示例",
+     "Patch grading example",
+     "articles/wsi-map/"
     ]
    ]
   },
@@ -3083,8 +3013,8 @@ const portfolio = {
       "Spatial representations"
      ],
      [
-      "我参与蒙特卡洛模拟，构建二维渗流数据集，设计并比较 **4 种 CNN 架构**，研究如何从空间结构中提取特征、预测物理参数并识别临界状态。",
-      "I helped build a two-dimensional percolation dataset using Monte Carlo simulations. I designed and compared **four CNN architectures** for spatial feature extraction, physical parameter prediction and critical-state detection."
+      "我参与蒙特卡洛模拟，构建二维渗流数据集，设计并比较 **4 种 CNN 架构**，提取空间特征并预测物理参数。通过阈值分类，卷积网络能够定位从局部连通到整体贯通的相变区间。",
+      "I helped build a two-dimensional percolation dataset using Monte Carlo simulations. I designed and compared **four CNN architectures** for spatial feature extraction and physical parameter prediction. Threshold-based CNN classifiers identified the transition region where a cluster first spans the lattice."
      ]
     ],
     [
@@ -3103,8 +3033,8 @@ const portfolio = {
       "Unsupervised learning"
      ],
      [
-      "我结合主成分分析（PCA）与 K-means 聚类，研究如何在没有标签的情况下提取特征、识别相变临界点。相关论文《Machine Learning Percolation Model》于 2021 年以预印本形式在 arXiv 公开。",
-      "I used principal component analysis (PCA) and K-means clustering to explore whether unlabeled data could reveal useful features and the phase transition point. We posted “Machine Learning Percolation Model” as an arXiv preprint in 2021."
+      "我用主成分分析（PCA）和 K-means 聚类研究无标签数据中的临界现象。PCA 提取了与格点占据概率相关的信息，但未能同样有效地恢复描述系统连通性的序参量。论文《Machine Learning Percolation Model》于 2021 年在 arXiv 公开，代码于 2022 年发布。",
+      "I used principal component analysis (PCA) and K-means clustering to study the transition in unlabeled data. PCA captured information about site occupation probability but did not recover the order parameter that describes connectivity as effectively. We posted “Machine Learning Percolation Model” on arXiv in 2021 and released the code in 2022."
      ]
     ]
    ],
@@ -3119,7 +3049,91 @@ const portfolio = {
      "GitHub",
      "https://github.com/chengshu228/Percolation_Model_ML"
     ]
-   ]
+   ],
+   "detail": {
+    "id": "lattice",
+    "title": [
+     "二维渗流模型与临界状态识别",
+     "Phase transitions in 2D percolation"
+    ],
+    "sub": [
+     "中国科学院大学 · 核心参与人",
+     "UCAS · Core contributor"
+    ],
+    "kind": [
+     "科学智能",
+     "AI for science"
+    ],
+    "desc": [
+     "二维格点上，占据概率改变到一定程度时，会出现贯穿系统的连通结构。我们研究神经网络能否根据格点图识别这一临界区间，以及在缺少标签时能提取哪些物理信息。",
+     "As site occupation increases on a two-dimensional lattice, a spanning cluster emerges. We studied whether networks could identify the transition region from lattice images and what physical information could be extracted without labels."
+    ],
+    "body": [
+     [
+      "作为项目核心参与人，我参与构建蒙特卡洛模拟数据集，设计并比较 4 种卷积网络，负责扰动样本生成、抗噪测试和无监督特征分析。",
+      "As a core contributor, I helped generate a Monte Carlo dataset, designed and compared four CNN architectures, and worked on perturbed samples, robustness tests and unsupervised feature analysis."
+     ],
+     [
+      "我用卷积网络进行阈值分类和物理参数预测，通过变分自编码器（VAE）与卷积 VAE 生成扰动样本，考察模型对噪声和分布变化的敏感性。另用主成分分析（PCA）和 K-means 检查无标签结构。",
+      "I used CNNs for threshold classification and physical parameter prediction. A variational autoencoder (VAE) and a convolutional VAE generated perturbed samples for tests of noise sensitivity and generalization. I also explored unlabelled patterns using PCA and K-means."
+     ],
+     [
+      "基于阈值分类的卷积网络能够定位相变区间。PCA 可提取与格点占据概率相关的信息，但未能同样恢复描述系统连通性的序参量。研究预印本于 2021 年公开，代码于 2022 年发布。",
+      "Threshold-based CNN classifiers located the transition region. PCA captured information related to site occupation probability but did not recover the order parameter describing connectivity as effectively. The preprint appeared in 2021, and the code was released in 2022."
+     ]
+    ],
+    "tags": [
+     "Monte Carlo",
+     "CNN",
+     "VAE",
+     "PCA",
+     "K-means"
+    ],
+    "links": [
+     [
+      "GitHub · 渗流模型",
+      "GitHub · Percolation models",
+      "https://github.com/chengshu228/Percolation_Model_ML",
+      "code"
+     ],
+     [
+      "预印本",
+      "Preprint",
+      "https://arxiv.org/abs/2101.08928"
+     ]
+    ],
+    "metrics": [
+     [
+      "4",
+      "对比的 CNN 架构",
+      "CNN architectures"
+     ],
+     [
+      "2",
+      "变分自编码器类型",
+      "VAE variants"
+     ]
+    ],
+    "from": "2020-01",
+    "to": "2020-12",
+    "group": "studies",
+    "image": 14,
+    "area": "science",
+    "projectSections": [
+     [
+      "个人职责",
+      "My role"
+     ],
+     [
+      "技术方法 · 有监督与无监督对照",
+      "Method · Supervised and unsupervised comparisons"
+     ],
+     [
+      "实验结果与公开成果",
+      "Findings and public outputs"
+     ]
+    ]
+   }
   }
  ],
  "research": [
