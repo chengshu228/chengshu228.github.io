@@ -12,6 +12,17 @@
 <meta property="og:description" content="结合 LSTM 与一维卷积网络研究超过 300 年的太阳黑子观测，并重建太阳黑子蝴蝶图。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-7.webp">
 <meta property="og:url" content="https://chengshu228.github.io/papers/sun/">
+<meta name="citation_title" content="Predicting sunspot variations through neural network">
+<meta name="citation_author" content="Shu Cheng">
+<meta name="citation_author" content="Yaolin Shi">
+<meta name="citation_author" content="Huai Zhang">
+<meta name="citation_doi" content="10.7523/j.ucas.2021.0068">
+<meta name="citation_journal_title" content="Journal of University of Chinese Academy of Sciences">
+<meta name="citation_publication_date" content="2022">
+<meta name="citation_volume" content="39">
+<meta name="citation_issue" content="5">
+<meta name="citation_firstpage" content="615">
+<meta name="citation_lastpage" content="626">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/papers/sun/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -25,11 +36,25 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>基于神经网络预测太阳黑子变化</h1><div class="paperSources paperAccess" role="group" aria-label="原文与代码"><div class="resources"><a href="https://html.rhhz.net/ZGKXYDXXB/1635324143468-546264003.htm">论文原文</a><a href="https://github.com/chengshu228/Sunspot_ANN">GitHub</a></div></div><p>第一作者 · 中国科学院大学学报 39(5), 615–626</p><p>程术、石耀霖、张怀</p><p>DOI 10.7523/j.ucas.2021.0068</p><h2>研究背景</h2><p>同样的太阳黑子总数，可能对应完全不同的纬度分布。要研究太阳活动周期，既需要追踪黑子数量的起伏，也需要描述活动带如何向低纬度迁移。 神经网络能否同时刻画太阳活动的周期变化，以及黑子出现的纬度如何随时间迁移？</p><dl class="metrics"><div><dt>历史观测年数</dt><dd>300+</dd></div><div><dt>纬度分区</dt><dd>13</dd></div><div><dt>年均黑子数峰值预测</dt><dd>163.4</dd></div></dl>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>基于神经网络预测太阳黑子变化</h1><div class="resources"><a href="https://html.rhhz.net/ZGKXYDXXB/1635324143468-546264003.htm">论文原文</a> · <a href="https://github.com/chengshu228/Sunspot_ANN">GitHub</a></div><p lang="en">Predicting sunspot variations through neural network</p><p>已发表 · 2022-09 · 第一作者 · 中国科学院大学学报 39(5), 615–626</p><p>程术、石耀霖、张怀</p><p>DOI <a href="https://doi.org/10.7523/j.ucas.2021.0068"><code>10.7523/j.ucas.2021.0068</code></a></p><h2>研究背景</h2><p>同样的太阳黑子总数，可能对应完全不同的纬度分布。要研究太阳活动周期，既需要追踪黑子数量的起伏，也需要描述活动带如何向低纬度迁移。神经网络能否同时刻画太阳活动的周期变化，以及黑子出现的纬度如何随时间迁移？</p>
+<div class="resources"><a href="https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E9%A2%84%E6%B5%8B%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E5%8F%98%E5%8C%96%22">Google 学术检索</a> · <a href="https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E9%A2%84%E6%B5%8B%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E5%8F%98%E5%8C%96">百度学术检索</a></div>
 <h2>个人贡献</h2><p>作为第一作者，我整理年均黑子数、月均黑子数和月均黑子面积，构建神经网络预测模型，并将各纬度带的面积序列组合成时间与纬度对应的蝴蝶图。</p>
 <h2>技术方法</h2><p>用 LSTM 和一维卷积网络分析不同时间分辨率的记录。数量序列用于估计周期峰值，面积记录按 13 个纬度带分别建模，再沿纬度排列各带的月度结果。</p>
 <h2>创新点</h2><p>把周期强度与活动带迁移放在同一项研究中检验。分纬度重建保留了总量曲线看不到的空间变化，可以直观看出一个太阳周内活动区的位置如何移动。</p>
-<h2>论文摘要</h2><p>研究用 LSTM 与一维卷积网络分析自 1700 年起的年均黑子数、1749 年起的月均黑子数及 1874 年起的黑子面积记录。将面积按 13 个纬度带分别建模，重建太阳黑子蝴蝶图。</p><h2>研究成果</h2><p>重建了黑子面积随时间与纬度变化的蝴蝶图。论文对第 25 太阳周给出的年均黑子数峰值预测为 163.4（2025 年），月均峰值预测为 245.9（2024 年 10 月）。两项均为论文发表时的预测值，年均和月均采用不同的时间尺度。</p></div></main>
+<h2>研究成果</h2><p>重建了黑子面积随时间与纬度变化的蝴蝶图。论文对第 25 太阳周给出的年均黑子数峰值预测为 163.4（2025 年），月均峰值预测为 245.9（2024 年 10 月）。两项均为论文发表时的预测值，年均和月均采用不同的时间尺度。</p>
+<h2>论文摘要</h2><p>研究用 LSTM 与一维卷积网络分析自 1700 年起的年均黑子数、1749 年起的月均黑子数及 1874 年起的黑子面积记录。将面积按 13 个纬度带分别建模，重建太阳黑子蝴蝶图。</p>
+<h2>从一条曲线到蝴蝶图</h2><p>把每个月的黑子面积按纬度带排列，横轴为时间，纵轴为纬度，便能看见黑子活动带从较高纬度逐渐向赤道靠拢。年均数、月均数和分纬度面积各自回答不同问题，峰值要按相同的时间尺度比较。</p>
+<section class="paperCitation"><h2>引用格式</h2><p data-value="apa" lang="en">Cheng, S., Shi, Y., &amp; Zhang, H. (2022). Predicting sunspot variations through neural network. <em>Journal of University of Chinese Academy of Sciences, 39</em>(5), 615–626. https://doi.org/10.7523/j.ucas.2021.0068</p><details><summary>查看 BibTeX</summary><pre data-value="bib">@article{Cheng2022Sun,
+  author = {Cheng, Shu and Shi, Yaolin and Zhang, Huai},
+  title = {{Predicting sunspot variations through neural network}},
+  journal = {Journal of University of Chinese Academy of Sciences},
+  year = {2022},
+  volume = {39},
+  number = {5},
+  pages = {615--626},
+  doi = {10.7523/j.ucas.2021.0068},
+  language = {Chinese}
+}</pre></details></section></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
 <script src="entries.js?v=3ef4098680"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=a5c2c853f4"></script>
