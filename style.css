@@ -43,6 +43,9 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 .about .pageHead p{line-height:1.86}
 .about .pageHead p+p{margin-top:12px}
 .bioTopic h2{display:flex;align-items:baseline}
+.bioTopic h3{margin-top:22px}
+.bioTopic h3 .more{width:fit-content;max-width:100%;font-size:clamp(15px,1.3vw,17px);line-height:1.5;font-weight:620;letter-spacing:0}
+.about .bioTopic h3+p{margin-top:4px}
 .bioNumber{color:var(--brand);font:600 .8em/1.4 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .actions{gap:13px;margin-top:22px}
 .btn{gap:9px;padding:0 19px;justify-content:center;min-height:45px;font-size:15px;font-weight:595;letter-spacing:.015em;border:1px solid #506887;border-radius:9px;background:#0e192cd6;color:white}
