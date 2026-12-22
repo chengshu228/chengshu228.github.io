@@ -176,7 +176,7 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 .badge{color:var(--brand);gap:5px;font-weight:580}
 [data-type="papers"] .badge{color:var(--violet)}
 [data-type="articles"] .badge{color:var(--mint)}
-[data-type="experience"] .badge{color:var(--mint)}
+[data-type="experience"] .badge,.timelineRow[data-type="projects"] .badge{color:var(--mint)}
 .empty{margin:32px auto 0;justify-content:center;gap:8px;display:grid;justify-items:center;padding:65px 0}
 .foot{min-height:var(--footer-height);border-top:1px solid var(--line);color:var(--quiet);gap:20px;font-size:13px}.foot .brand{font-size:17px;color:var(--ink)}.foot button{gap:4px;min-height:42px}
 .detail,.about,.tutorial{max-width:915px}
