@@ -4,7 +4,12 @@ const records=[...projects,...experience,...research,...articles]
 const byId=Object.fromEntries(records.map(x=>[x.id,x]))
 const navKeys=['home','experience','projects','papers','articles','about']
 const englishMonths='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+const articleAreas={
+ cv:['计算机视觉','Computer Vision'],llm:['大语言模型','Large Language Models'],
+ 'vla-wam':['VLA/WAM','VLA/WAM'],agent:['Agent','Agent'],practice:['工程实践','Engineering Practice']
+}
 const labels={
+  ...articleAreas,
   home:['首页','Home'],experience:['个人经历','Experience'],projects:['工程项目','Projects'],papers:['学术研究','Research'],articles:['技术文章','Articles'],about:['关于我','About'],
   ssh:['通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'],all:['全部','All'],education:['教育','Education'],job:['工作与合作','Work & research'],
   robot:['机器人','Robotics'],science:['科学智能','AI for science'],ml:['视觉与语言','Vision & NLP'],misc:['其他','Other'],
@@ -332,7 +337,7 @@ function listPage(k){
   projects:['从具身模型评测、运动控制和视觉部署，到管网检测与科学计算。','Embodied AI benchmarks, motion control, robot vision, infrastructure monitoring and scientific computing.'],
   experience:['从计算机与经济学到地球物理，再到机器人研发。','From computer science and economics to geophysics and robotics.'],
   papers:['期刊论文、会议报告、在审工作与专利申请。摘要根据论文和研究材料整理。','Journal articles, presentations, work under review and a patent application. Abstracts are summaries of the papers and research materials.'],
-  articles:['记录工程实践中可以复用的步骤与排查方法。','Practical notes on building systems and diagnosing problems.']
+  articles:['按领域浏览技术文章，查找实验记录、操作步骤和排查方法。','Browse by field to find experiments, step-by-step guides and troubleshooting notes.']
  }
  return `<section class="wrap page">${titleBlock(k,descriptions[k])}${tools(k)}<div id="results"></div></section>`
 }
@@ -407,7 +412,7 @@ function articleDetail(entry){
  }
  const [kind,body]=guides[entry.id]
  return `<article id="projectPanel" class="tutorial articleDetail ${kind}" aria-labelledby="projectTitle">
- <div class="meta"><time datetime="${entry.from}">${date(entry.from)}</time><span>${esc(txt(entry.sub))}</span>
+ <div class="meta"><time datetime="${entry.from}">${date(entry.from)}</time><span class="articleArea">${label(entry.area)}</span><span>${esc(txt(entry.sub))}</span>
  <button class="more" data-copy>${icon('link',16)}${t('复制链接','Copy link')}</button></div>
  <h2 id="projectTitle" tabindex="-1">${esc(txt(entry.title))}</h2>
  <label class="chapterPicker">${icon('article',16)}<select data-chapter aria-label="${t('跳转到文章章节','Jump to a section')}"><option value="">${t('跳转到章节','Sections')}</option></select>${icon('down',15)}</label>
@@ -431,6 +436,7 @@ function categories(page){
  if(page==='home')return ['all','experience','projects','papers','articles']
  if(page==='experience')return ['all','job','education']
  if(page==='projects')return ['all','robot','ml','science','misc','source']
+ if(page==='articles')return ['all',...Object.keys(articleAreas)]
  return ['all','已发表','已录用','在审','会议','专利申请'].filter(c=>c==='all'||research.some(x=>x.kind[0]===c))
 }
 function groupName(name){
@@ -442,6 +448,7 @@ function match(e,c){
  if(k==='home')return c===e.group
  if(k==='experience')return experienceCategory(e)===c
  if(k==='projects')return c==='source'?e.links.length>0:e.area===c
+ if(k==='articles')return e.area===c
  return c===e.kind[0]
 }
 function years(e){
@@ -450,12 +457,17 @@ function years(e){
  return Array.from({length:end-start+1},(_,i)=>String(end-i))
 }
 function tools(page){
- if(page==='articles')return `<div class="lookup articleLookup"><span id="count" role="status"></span>
- <label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索技术文章','Search articles')}" type="search" value="${esc(q)}" placeholder="${t('搜索文章或关键词','Search articles')}"></label></div>`
+ const categoriesHtml=categories(page).map(c=>{
+  const count=page==='articles'?` <small>${articles.filter(e=>match(e,c)).length}</small>`:''
+  return `<button data-filter="${c}" aria-pressed="${c===filter}">${groupName(c)}${count}</button>`
+ }).join('')
+ if(page==='articles')return `<div class="controls articleFilters">
+ <div class="choices" role="group" aria-label="${t('文章领域','Article fields')}">${categoriesHtml}</div></div>
+ <div class="lookup articleLookup"><span id="count" role="status"></span>
+ <label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索技术文章','Search articles')}" type="search" value="${esc(q)}" placeholder="${t('搜索文章或领域','Search articles')}"></label></div>`
  const list=allFor(page)
  const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
  if(!ys.includes(year))year='all'
- const categoriesHtml=categories(page).map(c=>`<button data-filter="${c}" aria-pressed="${c===filter}">${groupName(c)}</button>`).join('')
  return `<div class="controls">${page==='home'?sectionHead('history','TIMELINE'):''}
  <div class="choices" role="group" aria-label="${t('分类','Category')}">${categoriesHtml}</div>
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
@@ -559,8 +571,8 @@ function timelineChoice(e,active){
  const action=home?`data-history="${e.id}"`:experience?`class="experienceButton" data-record="${e.id}"`:`data-project="${e.id}"`
  const type=experience?(school?'experience':'work'):({papers:'paper',articles:'article',projects:'project'})[e.group]
  const role=type==='paper'&&e.kind[0]!=='专利申请'?txt(e.sub).split(' · ')[0]:''
- const category=home&&!school?label(e.group):type==='article'?txt(e.sub):txt(e.kind)
- const note=e.periodLabel?txt(e.periodLabel):home?(type==='article'?txt(e.sub).split(' · ')[0]:txt(e.kind)):role
+ const category=home&&!school?label(e.group):type==='article'?label(e.area):txt(e.kind)
+ const note=type==='article'?(home?label(e.area):txt(e.sub)):e.periodLabel?txt(e.periodLabel):home?txt(e.kind):role
  return `<button type="button" ${action} data-type="${e.group}" aria-controls="${panel}" aria-expanded="${active===e}">
  <span class="railDate"><time datetime="${e.from}">${date(e.from)}</time>${e.to?`<time>${date(e.to)}</time>`:''}</span>
  <span class="railTrack" aria-hidden="true"></span>
@@ -692,7 +704,7 @@ function filtered(){
  // Keep multiword place names like “Sha Tin” together in the search.
  const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
  const terms=place?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.group==='articles'?articleAreas[e.area]:null,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -705,7 +717,9 @@ function result(){
   if(k==='home')selectedRecord=null
   if(hasReader()){selectedRecord=null;syncRecordLink()}
   if(k==='experience'&&filter==='job')syncWorkLink(null)
-  out.innerHTML=`<div class="empty"><p>${t('没有匹配的记录。','No matching records.')}</p><button class="more" data-reset>${t('清除筛选条件','Clear filters')}</button></div>`;return}
+  const emptyArea=k==='articles'&&filter!=='all'&&!articles.some(e=>match(e,filter))
+  const message=emptyArea?t(`「${label(filter)}」领域暂无文章。`,`No articles in ${label(filter)} yet.`):k==='articles'?t('没有匹配的文章。','No matching articles.'):t('没有匹配的记录。','No matching records.')
+  out.innerHTML=`<div class="empty"><p>${message}</p><button class="more" data-reset>${emptyArea?t('查看全部文章','View all articles'):t('清除筛选条件','Clear filters')}</button></div>`;return}
  if(k==='experience'&&filter!=='all'){showReader(out,list,true);return}
  if(k==='home'||hasReader()){
   showReader(out,list)
@@ -723,7 +737,6 @@ function setFilters(reset=false){
  if(!$('#results'))return
  const old=$('.controls')
  if(old){$('.lookup').remove();old.outerHTML=tools(k)}
- else if(k==='articles')$('.lookup').outerHTML=tools(k)
  result()
  revealTimelineStart()
 }
