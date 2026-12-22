@@ -518,6 +518,8 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 #experiencePanel .metrics dd{font-size:clamp(20px,2vw,26px)}
 #experiencePanel .metrics dt{font-size:13px}
 .jobBody p{margin-top:15px;font-size:15.5px;line-height:1.88}
+#experiencePanel .metrics:has(+ .workSection),.detail .metrics:has(+ .prose .workSection){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.metrics+.workSection,.metrics+.prose>.workSection:first-child{border-top:0;margin-top:0;padding-top:0}
 .workSection{margin-top:24px;padding-top:21px;border-top:1px solid var(--line)}
 .workSection>:is(h2,h3){font-size:19px;letter-spacing:-.01em;line-height:1.45}
 .workTopic{margin-top:16px}

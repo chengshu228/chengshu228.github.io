@@ -416,7 +416,8 @@ function workSummary(e,standalone=false){
 function jobBody(e){
  const projects=relatedEntries(e)
  return `<p class="jobIntro">${esc(txt(e.desc))}</p>${tagList(e.tags)}
- ${e.workSections?workSummary(e)+metricsList(e):metricsList(e)+`<div class="jobBody">${e.body.map(pair=>`<p>${esc(txt(pair))}</p>`).join('')}</div>`}
+ ${metricsList(e)}
+ ${e.workSections?workSummary(e):`<div class="jobBody">${e.body.map(pair=>`<p>${esc(txt(pair))}</p>`).join('')}</div>`}
  ${projects.length?`<section class="jobRelated"><h3>${t('相关项目与研究','Related projects and research')}</h3>
  ${projects.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',16)}</a>`).join('')}</section>`:''}`
 }
@@ -756,9 +757,9 @@ function detail(e,embedded=false){
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
- ${e.workSections?'':metricsList(e)}
+ ${metricsList(e)}
  ${e.id==='robotwin'?'':methodGraphic(e.id)}
- ${e.workSections?`<div class="prose">${workSummary(e,true)}</div>${metricsList(e)}`:isSchool?`<div class="schoolBody">${schoolBody(e)}</div>`:`<div class="prose">${e.body.map((v,i)=>{
+ ${e.workSections?`<div class="prose">${workSummary(e,true)}</div>`:isSchool?`<div class="schoolBody">${schoolBody(e)}</div>`:`<div class="prose">${e.body.map((v,i)=>{
   const title=isG&&i===0?t('单一策略如何衔接六段舞步','Connecting six sequences with one policy'):isG&&i===2?t('仿真结果与局限','Results and limitations'):''
   return (title?`<h2 class="trialTitle">${title}</h2>`:'')+`<p>${esc(txt(v))}</p>`
  }).join('')}</div>`}
