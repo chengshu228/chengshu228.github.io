@@ -34,8 +34,8 @@ const portfolio = {
      "I built two MuJoCo scenarios for opening and closing a toilet lid and for picking up and disposing of litter. I verified arm–object interactions and rendering from both cameras, integrated a controller and the π0.5 and GR00T policies, and delivered reusable simulation code, scene configurations and operating instructions."
     ],
     [
-     "负责商用轮式机器人的相机内外参标定，开发年龄估计、儿童识别、人物属性、面部表情、着装及动物识别模块。参与远距离多人观察功能开发，结合姿态、朝向、距离和停留时间区分路过与等候的访客，并设计轮椅、儿童车和行李的检测方案。",
-     "I calibrated camera intrinsics and extrinsics for commercial wheeled robots and developed modules for age estimation, child detection, and recognition of personal attributes, facial expressions, clothing and animals. I helped build a system that monitors groups at a distance and uses pose, orientation, distance and dwell time to distinguish passersby from waiting guests. I also designed detection methods for wheelchairs, strollers and luggage."
+     "负责迎宾机器人的相机内外参标定，开发年龄估计、儿童识别、人物属性、面部表情、着装及动物识别模块。参与远距离多人观察功能开发，结合姿态、朝向、距离和停留时间区分路过与等候的访客，并设计轮椅、儿童车和行李的检测方案。",
+     "I calibrated camera intrinsics and extrinsics for reception robots and developed modules for age estimation, child detection, and recognition of personal attributes, facial expressions, clothing and animals. I helped build a system that monitors groups at a distance and uses pose, orientation, distance and dwell time to distinguish passersby from waiting guests. I also designed detection methods for wheelchairs, strollers and luggage."
     ],
     [
      "维护虚拟大厅和真实摄像头测试环境，保存相机标定前后的画面对照，整理典型误判样本用于版本复测。建立三方数据一致性核验流程，逐项比对同一次观测在视觉测试台、ROS 2 消息和下游接收端的结果，区分视觉识别误差与接口传递问题。",
@@ -1136,8 +1136,8 @@ const portfolio = {
     "Robot vision"
    ],
    "title": [
-    "商用轮式机器人｜视觉感知与多场景智能交互",
-    "Vision and interaction for a wheeled service robot"
+    "迎宾机器人｜视觉感知与多场景智能交互",
+    "Reception robot · Vision and interaction"
    ],
    "sub": [
     "酒店迎宾 · 算法工程师",
@@ -1220,16 +1220,16 @@ const portfolio = {
     "Policy evaluation"
    ],
    "title": [
-    "客房巡检机器人｜RoboTwin 双臂操作模型评测",
-    "Room inspection · Bimanual policy evaluation in RoboTwin"
+    "查房机器人｜RoboTwin 双臂操作模型评测",
+    "Room inspection robot · Bimanual policy evaluation in RoboTwin"
    ],
    "sub": [
     "算法工程师 · 具身智能模型选型与算力评估",
     "Algorithm Engineer · Model selection and GPU requirements"
    ],
    "desc": [
-    "为客房巡检机器人选择操作策略时，需要同时考虑任务适用性、GPU 资源和真机试验成本。我用统一的双臂操作任务集比较候选模型，并记录每个结果实际覆盖的任务。",
-    "Choosing a manipulation policy for room inspection requires balancing task coverage, GPU requirements and the cost of hardware trials. I compared candidates on a common bimanual benchmark and documented the scope of each result."
+    "为查房机器人选择操作策略时，需要同时考虑任务适用性、GPU 资源和真机试验成本。我用统一的双臂操作任务集比较候选模型，并记录每个结果实际覆盖的任务。",
+    "Choosing a manipulation policy for a room inspection robot requires balancing task coverage, GPU requirements and the cost of hardware trials. I compared candidates on a common bimanual benchmark and documented the scope of each result."
    ],
    "body": [
     [
@@ -1302,8 +1302,8 @@ const portfolio = {
     "Manipulation"
    ],
    "title": [
-    "客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证",
-    "Room inspection · Testing π0.5 and GR00T in MuJoCo arm simulations"
+    "查房机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证",
+    "Room inspection robot · Testing π0.5 and GR00T in MuJoCo arm simulations"
    ],
    "sub": [
     "算法工程师 · 机械臂操作与物理仿真",
@@ -1378,8 +1378,8 @@ const portfolio = {
     "Room inspection"
    ],
    "title": [
-    "客房巡检机器人｜物品检测、归位判断与垃圾拾取",
-    "Room inspection · Object detection, placement checks and waste pickup"
+    "查房机器人｜物品检测、归位判断与垃圾拾取",
+    "Room inspection robot · Object detection, placement checks and waste pickup"
    ],
    "sub": [
     "算法工程师 · 视觉感知与操作策略",
@@ -4056,8 +4056,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "酒店交房前，巡检机器人需要判断花洒有没有放回支架。想象一下，手柄斜靠在支架旁，从相机看过去，两个检测框仍可能重叠。要区分搭在旁边和插进卡口这两种情况，得把视线缩小到手柄与卡口相接的那一小段。",
-     "Before a hotel room is ready for its next guest, the inspection robot needs to tell whether the shower head is back in its holder. A handle resting beside the holder can still overlap it in the camera image. The most useful evidence lies in a much smaller region, where the handle should meet the holder opening."
+     "酒店交房前，查房机器人需要判断花洒有没有放回支架。想象一下，手柄斜靠在支架旁，从相机看过去，两个检测框仍可能重叠。要区分搭在旁边和插进卡口这两种情况，得把视线缩小到手柄与卡口相接的那一小段。",
+     "Before a hotel room is ready for its next guest, the room inspection robot needs to tell whether the shower head is back in its holder. A handle resting beside the holder can still overlap it in the camera image. The most useful evidence lies in a much smaller region, where the handle should meet the holder opening."
     ],
     [
      "在客房巡检方案里，视觉语言模型可以辅助识别物品类别，位置关系交给几何规则判断。我把花洒归位的判定逻辑封装成了 ROS 2 服务。离线验证时，输入来自人工标注。沿手柄中线标出一段轴线，再用两个端点标出卡口边缘，保留线段的实际范围。",
@@ -4341,7 +4341,7 @@ const portfolio = {
    ],
    "body": [
     [
-     "为客房巡检机器人选双臂操作策略时，有些模型能跑完整套任务，有些只公开了少数任务的权重。看平均成功率，很容易忽略各自测过哪些任务。\n\n在下面的合成示例里，随机化场景下 Jade 成功 5 次，Amber 成功 7 次。为什么表上反而是 Jade 领先？",
+     "为查房机器人选双臂操作策略时，有些模型能跑完整套任务，有些只公开了少数任务的权重。看平均成功率，很容易忽略各自测过哪些任务。\n\n在下面的合成示例里，随机化场景下 Jade 成功 5 次，Amber 成功 7 次。为什么表上反而是 Jade 领先？",
      "While choosing a bimanual manipulation policy for a room inspection robot, I ran into a practical problem. Some models had public checkpoints for only a few tasks. Others could run the whole suite. A single column of average scores hid which tasks each policy had actually attempted.\n\nConsider a synthetic example. In randomized scenes, Jade recorded five successes and Amber recorded seven. Why did Jade top the table?"
     ],
     [
@@ -4361,8 +4361,8 @@ const portfolio = {
      "If Jade wins k of the four outstanding episodes, its final randomized score will be (5 + k) / 10. Two more wins would tie Amber, and at least three would put Jade ahead. The observed 5/6 leaves both outcomes open.\n\nThe tool reports the gap between standard and randomized success rates only for complete runs. Jade scored 7/10 in standard scenes. Depending on the missing outcomes, even the sign of its gap could change."
     ],
     [
-     "如果只能补跑 4 个回合，我会补齐 Jade 在随机化场景下的 sort_rings，再分任务比较。若缺少权重，就只比较双方都跑完的任务，并列出任务清单。\n\n在客房巡检项目中，我把完整实测、部分任务实测和论文报告值分开列示，结合目标任务与 GPU 需求选择进入机械臂仿真的候选策略。即使补齐回合，这个小样本的排名也不能直接预测真机表现。",
-     "With a budget for four more episodes, I would run Jade on the four missing randomized sort_rings trials and then inspect both tasks separately. If a checkpoint is unavailable, compare the policies on the subset of tasks that both completed and name that subset in the report.\n\nFor the room inspection project, I reported complete runs, partial runs and published figures separately. Target tasks and GPU requirements guided the shortlist for arm simulation. Even with all episodes present, a ranking from this small example cannot predict performance on hardware."
+     "如果只能补跑 4 个回合，我会补齐 Jade 在随机化场景下的 sort_rings，再分任务比较。若缺少权重，就只比较双方都跑完的任务，并列出任务清单。\n\n在查房机器人项目中，我把完整实测、部分任务实测和论文报告值分开列示，结合目标任务与 GPU 需求选择进入机械臂仿真的候选策略。即使补齐回合，这个小样本的排名也不能直接预测真机表现。",
+     "With a budget for four more episodes, I would run Jade on the four missing randomized sort_rings trials and then inspect both tasks separately. If a checkpoint is unavailable, compare the policies on the subset of tasks that both completed and name that subset in the report.\n\nFor the room inspection robot project, I reported complete runs, partial runs and published figures separately. Target tasks and GPU requirements guided the shortlist for arm simulation. Even with all episodes present, a ranking from this small example cannot predict performance on hardware."
     ]
    ],
    "examples": {
@@ -4505,8 +4505,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "假设一位访客在酒店大堂停了四秒。第三秒刚过，机器人说了一次“您好”。下一帧里，访客仍然站在原地，停留条件依然成立。机器人为什么不该再说一次？\n\n在商用轮式机器人项目中，我通过 ROS 2 把访客的位置、朝向和停留时间传给交互模块。这里用项目中的远场停留规则，通过状态机实现一个迎宾 Agent 的离线示例。它要解决的问题是，什么时候调用问候工具，什么时候只更新记忆。",
-     "Imagine a visitor pausing in a hotel lobby for four seconds. Just after the third second, the robot says hello. In the next frame, the visitor is still there and still qualifies for a greeting. What stops the robot from saying hello again?\n\nOn a wheeled service robot, I used ROS 2 to pass observations of position, orientation and dwell time to the interaction module. The offline example uses a state machine to build a reception agent around the project’s far-field dwell rule. Its job is to decide when to call the greeting tool and when to update its memory."
+     "假设一位访客在酒店大堂停了四秒。第三秒刚过，机器人说了一次“您好”。下一帧里，访客仍然站在原地，停留条件依然成立。机器人为什么不该再说一次？\n\n在迎宾机器人项目中，我通过 ROS 2 把访客的位置、朝向和停留时间传给交互模块。这里用项目中的远场停留规则，通过状态机实现一个迎宾 Agent 的离线示例。它要解决的问题是，什么时候调用问候工具，什么时候只更新记忆。",
+     "Imagine a visitor pausing in a hotel lobby for four seconds. Just after the third second, the robot says hello. In the next frame, the visitor is still there and still qualifies for a greeting. What stops the robot from saying hello again?\n\nOn a reception robot, I used ROS 2 to pass observations of position, orientation and dwell time to the interaction module. The offline example uses a state machine to build a reception agent around the project’s far-field dwell rule. Its job is to decide when to call the greeting tool and when to update its memory."
     ],
     [
      "远场停留条件要求同一人在距机器人 1.5 至 2.5 米的区域内连续停留超过 3 秒。甲停留两秒后离开，乙接着停留两秒，两个人都没有达到条件。计时应跟着各自的轨迹走。漏检、身份关联不清或时间戳异常时，重新计时。\n\n广角和近场相机分别计时。本例只让广角相机触发问候，用相机、临时轨迹编号和本次入区序号标记一次到访。这样，编号相同的两路观测也不会被误当作同一段轨迹。",
