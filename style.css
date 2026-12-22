@@ -513,45 +513,63 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .waveEvidence b{white-space:normal}
 }
 
-.schoolReader{display:grid;grid-template-columns:minmax(255px,30%) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start}
-.schoolChoices{display:grid;gap:10px;position:sticky;top:calc(var(--header-height) + 16px)}
-.schoolButton{display:grid;gap:5px;width:100%;text-align:left;padding:18px 34px 18px 19px;border-radius:12px;border:1px solid var(--line);background:var(--card);position:relative;line-height:1.48}
-.schoolButton time,.schoolTop time{color:var(--quiet);font-size:13px;font-variant-numeric:tabular-nums}
-.schoolButton strong{font-size:18px;line-height:1.35;letter-spacing:-.01em}
-.schoolButton span{font-size:13px;color:var(--text)}
-.schoolButton svg{position:absolute;right:13px;top:calc(50% - 9px);color:var(--quiet)}
-.schoolButton[aria-expanded=true]{background:var(--soft);border-color:var(--brand)}
-.schoolButton[aria-expanded=true] :is(strong,svg),.schoolButton:hover strong{color:var(--brand)}
-#schoolPanel{border:1px solid var(--line);border-radius:15px;padding:clamp(20px,2.4vw,34px);background:var(--card)}
-.schoolTop,.schoolLinks,.schoolBadges,.schoolLinks a{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
-.schoolTop{justify-content:space-between}
+.experienceReader{display:grid;grid-template-columns:minmax(255px,30%) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start}
+.experienceChoices{display:grid;gap:10px;min-width:0}
+.experienceReader[data-section=education] .experienceChoices,.experienceReader[data-section=job] #experiencePanel{position:sticky;top:calc(var(--header-height) + 16px)}
+.jobKind{color:var(--mint);font-size:13px;font-weight:580}
+.jobIntro{margin-top:18px;line-height:1.8}
+#experiencePanel .tags{margin-top:12px}
+#experiencePanel .metrics{margin:22px 0;gap:12px 16px;padding:17px 0}
+#experiencePanel .metrics div{flex-basis:120px;justify-content:flex-end}
+#experiencePanel .metrics dd{font-size:clamp(20px,2vw,26px)}
+#experiencePanel .metrics dt{font-size:13px}
+.jobBody p{margin-top:15px;font-size:15.5px;line-height:1.88}
+.jobRelated{margin-top:24px}
+.jobRelated h3{font-size:16px;margin-bottom:6px}
+.jobRelated a{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:42px;padding:8px 0;font-size:14px;color:var(--brand)}
+.jobRelated a+a{border-top:1px solid var(--line)}
+.jobRelated a:hover{text-decoration:underline}
+.experienceButton{display:grid;gap:5px;width:100%;text-align:left;padding:18px 34px 18px 19px;border-radius:12px;border:1px solid var(--line);background:var(--card);position:relative;line-height:1.48}
+.experienceButton time,.experienceTop time{color:var(--quiet);font-size:13px;font-variant-numeric:tabular-nums}
+.experienceButton strong{font-size:18px;line-height:1.35;letter-spacing:-.01em}
+.experienceButton span{font-size:13px;color:var(--text)}
+.experienceButton svg{position:absolute;right:13px;top:calc(50% - 9px);color:var(--quiet)}
+.experienceButton[aria-expanded=true]{background:var(--soft);border-color:var(--brand)}
+.experienceButton[aria-expanded=true] :is(strong,svg),.experienceButton:hover strong{color:var(--brand)}
+#experiencePanel{border:1px solid var(--line);border-radius:15px;padding:clamp(20px,2.4vw,34px);background:var(--card)}
+.experienceTop,.experienceLinks,.schoolBadges,.experienceLinks a{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.experienceTop{justify-content:space-between}
 .schoolBadges{gap:6px}
 .schoolBadges span{font-size:12px;line-height:1.6;border-radius:5px;padding:3px 9px;color:var(--brand);background:var(--soft);font-weight:540}
-#schoolTitle{font-size:clamp(23px,2vw,30px);margin:13px 0 4px}
-.schoolDegree{font-size:16px;color:var(--text)}
+#experienceTitle{font-size:clamp(23px,2vw,30px);margin:13px 0 4px}
+.experienceRole{font-size:16px;color:var(--text)}
 .schoolBody section{margin-top:23px}
 .schoolBody h3{font-size:16px;line-height:1.5;margin:0 0 5px}
 .schoolBody p{font-size:15.5px;line-height:1.88}
-.schoolLinks{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;gap:6px 24px}
-.schoolLinks a{gap:5px;color:var(--brand);font-size:14px;font-weight:550;min-height:34px}
-.schoolLinks a:hover{text-decoration:underline}
+.experienceLinks{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;gap:6px 24px}
+.experienceLinks a{gap:5px;color:var(--brand);font-size:14px;font-weight:550;min-height:34px}
+.experienceLinks a:hover{text-decoration:underline}
 .detailIntro .schoolBadges{margin-top:14px}
 .detail .schoolBody h3{font-size:19px}
 .detail .schoolBody p{font-size:16px}
 @media(max-width:760px){
- .schoolReader{display:flex;flex-direction:column;gap:10px;align-items:stretch}
- .schoolChoices{display:contents}
- .schoolButton{padding:14px 39px 14px 15px;gap:4px}
- .schoolButton strong{font-size:17px}
- .schoolButton svg{transform:rotate(90deg)}
- .schoolButton[aria-expanded=true] svg{transform:rotate(-90deg)}
- #schoolPanel{padding:16px;margin-top:-4px}
- #schoolTitle,.schoolDegree,.schoolTop time{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- #schoolTitle{margin:0}
+ .experienceReader{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+ .experienceChoices{width:100%}
+ .experienceReader[data-section=education] .experienceChoices,.experienceReader[data-section=job] #experiencePanel{position:static}
+ .jobIntro{margin-top:10px}.jobBody p,.jobIntro{font-size:15px;line-height:1.8}
+ #experiencePanel .metrics div{flex-basis:95px}
+ #experiencePanel .metrics dt{font-size:12px}
+ .experienceButton{padding:14px 39px 14px 15px;gap:4px}
+ .experienceButton strong{font-size:17px}
+ .experienceButton svg{transform:rotate(90deg)}
+ .experienceButton[aria-expanded=true] svg{transform:rotate(-90deg)}
+ #experiencePanel{padding:16px;margin-top:-4px}
+ #experienceTitle,.experienceRole,.experienceTop time{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #experienceTitle{margin:0}
  .schoolBody section{margin-top:17px}
  .schoolBody p,.detail .schoolBody p{font-size:15px;line-height:1.8}
  .schoolBody h3,.detail .schoolBody h3{font-size:16px}
- #schoolPanel:not(:has(.schoolBadges)) .schoolBody section:first-child{margin-top:0}
- .schoolLinks{margin-top:16px;padding-top:11px}
+ #experiencePanel:not(:has(.schoolBadges)) .schoolBody section:first-child{margin-top:0}
+ .experienceLinks{margin-top:16px;padding-top:11px}
 }
-@media(max-height:600px){.schoolChoices{position:static}}
+@media(max-height:600px){.experienceReader[data-section=education] .experienceChoices{position:static}}

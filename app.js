@@ -337,7 +337,7 @@ function groupName(name){
 function match(e,c){
  if(c==='all')return true
  if(k==='home')return c===e.group
- if(k==='experience')return c==='education'?e.kind[0]==='教育':e.kind[0]!=='教育'
+ if(k==='experience')return experienceCategory(e)===c
  if(k==='projects')return c==='source'?e.links.length>0:e.area===c
  return c===e.kind[0]
 }
@@ -357,55 +357,74 @@ function tools(page){
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
  <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${t('搜索项目、机构或技术','Search records')}"></label></div>`
 }
-const schoolMobile=matchMedia('(max-width:760px)')
-let selectedSchool=''
+const compactExperience=matchMedia('(max-width:760px)')
+const selectedExperience={education:null,job:null}
+const experienceCategory=e=>e.kind[0]==='教育'?'education':'job'
 function schoolBadges(e){
  return e.distinctions?.length?`<div class="schoolBadges">${e.distinctions.map(pair=>`<span>${txt(pair)}</span>`).join('')}</div>`:''
 }
 function schoolBody(e){
  return e.body.map((pair,i)=>`<section><h3>${txt(e.headings[i])}</h3><p>${esc(txt(pair))}</p></section>`).join('')
 }
-function schoolReader(list){
- let active=list.findIndex(e=>e.id===selectedSchool)
- if(active<0&&(!schoolMobile.matches||list.length===1))active=0
- selectedSchool=list[active]?.id||''
- const choices=list.map((e,i)=>`<button type="button" class="schoolButton" style="order:${i*2}" data-school="${e.id}" aria-controls="schoolPanel" aria-expanded="${active===i}">
- <time>${span(e)}</time><strong>${txt(e.title)}</strong><span>${txt(e.sub)}</span>${icon('next',18)}</button>`).join('')
- const entry=list[active]
- return `<div class="schoolReader">
- <div class="schoolChoices" role="group" aria-label="${t('选择学校','Select a university')}">${choices}</div>
- <article id="schoolPanel" style="order:${active*2+1}" ${entry?'aria-labelledby="schoolTitle"':'hidden'}>
- ${entry?`<div class="schoolTop"><time>${span(entry)}</time>${schoolBadges(entry)}</div>
- <h2 id="schoolTitle">${txt(entry.title)}</h2><div class="schoolDegree">${txt(entry.sub)}</div>
- <div class="schoolBody">${schoolBody(entry)}</div>
- <div class="schoolLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}
- <a href="${href(entry)}" class="more">${t('独立页面','Standalone page')}${icon('arrow',15)}</a></div>`:''}</article></div>`
+function metricsList(e){
+ return e.metrics.length?`<dl class="metrics">${e.metrics.map(([v,zh,eng])=>`<div><dt>${esc(t(zh,eng))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''
 }
-function chooseSchool(id){
- const same=selectedSchool===id&&filter==='education'
- selectedSchool=same&&schoolMobile.matches&&filtered().length>1?'':id
- if(filter!=='education'){
-  filter='education'
-  history.replaceState(null,'','#experience/education')
+function jobBody(e){
+ const projects=relatedEntries(e)
+ return `<p class="jobIntro">${esc(txt(e.desc))}</p>${tagList(e.tags)}${metricsList(e)}
+ <div class="jobBody">${e.body.map(pair=>`<p>${esc(txt(pair))}</p>`).join('')}</div>
+ ${projects.length?`<section class="jobRelated"><h3>${t('相关项目与研究','Related projects and research')}</h3>
+ ${projects.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',16)}</a>`).join('')}</section>`:''}`
+}
+function experiencePanel(entry){
+ if(!entry)return '<article id="experiencePanel" hidden></article>'
+ const school=experienceCategory(entry)==='education'
+ return `<article id="experiencePanel" aria-labelledby="experienceTitle">
+ <div class="experienceTop"><time>${span(entry)}</time>${school?schoolBadges(entry):`<span class="jobKind">${txt(entry.kind)}</span>`}</div>
+ <h2 id="experienceTitle">${esc(txt(entry.title))}</h2><div class="experienceRole">${esc(txt(entry.sub))}</div>
+ ${school?`<div class="schoolBody">${schoolBody(entry)}</div>`:jobBody(entry)}
+ <div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}
+ <a href="${href(entry)}" class="more">${t('独立页面','Standalone page')}${icon('arrow',15)}</a></div></article>`
+}
+function experienceReader(list){
+ const mobile=compactExperience.matches,selected=selectedExperience[filter]
+ let active=list.find(e=>e.id===selected)
+ if(!active&&(!mobile||list.length===1&&selected!==''))active=list[0]
+ selectedExperience[filter]=active?.id??selected
+ const panel=experiencePanel(active)
+ const choices=list.map(e=>`<button type="button" class="experienceButton" data-record="${e.id}" aria-controls="experiencePanel" aria-expanded="${active===e}">
+ <time>${span(e)}</time><strong>${esc(txt(e.title))}</strong><span>${esc(txt(e.sub))}</span>${icon('next',18)}</button>${mobile&&active===e?panel:''}`).join('')
+ const group=filter==='education'?t('选择学校','Select a university'):t('选择工作或合作单位','Select an organization')
+ return `<div class="experienceReader" data-section="${filter}">
+ <div class="experienceChoices" role="group" aria-label="${group}">${choices}</div>
+ ${mobile&&active?'':panel}</div>`
+}
+function chooseExperience(id){
+ const category=experienceCategory(byId[id]),fromTimeline=filter!==category
+ const close=compactExperience.matches&&!fromTimeline&&selectedExperience[category]===id
+ selectedExperience[category]=close?'':id
+ if(fromTimeline){
+  filter=category
+  history.replaceState(null,'','#experience/'+filter)
   setFilters()
  }else result()
- const button=document.querySelector('[data-school="'+id+'"]')
+ const button=document.querySelector('button[data-record="'+id+'"]')
  if(!button)return
  button.focus({preventScroll:true})
- const target=schoolMobile.matches?button:$('.schoolReader')
- const box=target.getBoundingClientRect()
- if(box.top<$('header').getBoundingClientRect().bottom||box.top>innerHeight*.55)
-  target.scrollIntoView({block:'start',behavior:'instant'})
+ const target=compactExperience.matches?button:$('#experiencePanel')
+ const header=$('header').getBoundingClientRect().bottom
+ const rect=target.getBoundingClientRect()
+ if(rect.top<header||rect.top>innerHeight*.55)target.scrollIntoView({block:'start',behavior:'instant'})
+ if(fromTimeline&&!compactExperience.matches&&button.getBoundingClientRect().bottom>innerHeight)
+  button.scrollIntoView({block:'nearest',behavior:'instant'})
 }
-schoolMobile.addEventListener('change',()=>{
- if($('.schoolReader')&&!schoolMobile.matches&&!selectedSchool)result()
-})
+compactExperience.addEventListener('change',()=>{if($('.experienceReader'))result()})
 function timelineRow(e){
  const kind=e.group==='experience'?txt(e.kind):e.group==='papers'?txt(e.kind):label(e.group)
  return `<article class="timelineRow" data-type="${e.group}">
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
- <a href="${href(e)}" ${k==='experience'&&e.headings?`data-school="${e.id}"`:''} class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span><span class="subtitle">${esc(txt(e.sub))}</span></div>
+ <a href="${href(e)}" ${k==='experience'?`data-record="${e.id}"`:''} class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span><span class="subtitle">${esc(txt(e.sub))}</span></div>
  <h3>${esc(txt(e.title))}</h3><p>${esc(txt(e.desc))}</p>${icon('arrow',19)}</a>
  </article>`
 }
@@ -423,7 +442,7 @@ function result(){
  const limit=k==='home'&&!expanded&&!q&&year==='all'&&filter==='all'?9:list.length
  $('#count').textContent=t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
  if(!list.length){out.innerHTML=`<div class="empty"><p>${t('没有匹配的记录。','No matching records.')}</p><button class="more" data-reset>${t('清除筛选条件','Clear filters')}</button></div>`;return}
- if(k==='experience'&&filter==='education'){out.innerHTML=schoolReader(list);return}
+ if(k==='experience'&&filter!=='all'){out.innerHTML=experienceReader(list);return}
  out.innerHTML=k==='projects'?`<div class="tiles">${list.map(e=>tile(e)).join('')}</div>`:`<div class="timeline">${list.slice(0,limit).map(timelineRow).join('')}</div>`+(list.length>limit?`<button class="load" data-expand>${t('展开其余 '+(list.length-limit)+' 条记录','Show '+(list.length-limit)+' more')}${icon('down',16)}</button>`:'')
 }
 function setFilters(reset=false){
@@ -524,6 +543,9 @@ function setupDance(){
 const related={
  g1:['robotwin','arm'],robotwin:['arm','vision','zhonglu'],arm:['robotwin','inspect'],vision:['inspect','zhonglu'],inspect:['vision','arm'],pipes:['hkust','iahr-br','fusion','transfer','patent','review'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','robotwin','arm','inspect'],hkust:['pipes','review','iahr-br'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
 }
+function relatedEntries(e){
+ return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
+}
 function projectEvidence(e){
  if(e.id==='robotwin'){
   const scope=[
@@ -545,16 +567,17 @@ function projectEvidence(e){
 function detail(e){
  if(e.id==='ssh')return sshPage()
  if(e.id==='g1-wave')return renderWaveGuide(e)
- const other=(related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
+ const other=relatedEntries(e)
+ const section=e.group==='experience'?experienceCategory(e):null
  const isSchool=!!e.headings,isG=e.id==='g1',isProject=e.group==='projects',visual=isProject&&!isG
  return `<article class="wrap page detail">
- <div class="detailNav"><a class="more" href="${go(isSchool?'experience/education':e.group)}">${icon('back',17)}${label(isSchool?'education':e.group)}</a><button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
+ <div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a><button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time></div>
  <h1>${esc(txt(e.title))}</h1><div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
- ${e.metrics.length?`<dl class="metrics">${e.metrics.map(([v,zh,eng])=>`<div><dt>${esc(t(zh,eng))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
+ ${metricsList(e)}
  ${e.id==='robotwin'?'':methodGraphic(e.id)}
  ${isSchool?`<div class="schoolBody">${schoolBody(e)}</div>`:`<div class="prose">${e.body.map((v,i)=>{
   const title=isG&&i===0?t('单一策略如何衔接六段舞步','Connecting six sequences with one policy'):isG&&i===2?t('仿真结果与局限','Results and limitations'):''
@@ -630,8 +653,8 @@ function render(reset=false){
  k=navKeys.includes(page)?page:'home'
  item=pages[k]?.find(x=>x.id===id)
  if(reset){
-  filter=page==='experience'&&id==='education'?'education':'all'
-  year='all';q='';reverse=false;expanded=false;selectedSchool=''
+  filter=page==='experience'&&['education','job'].includes(id)?id:'all'
+  year='all';q='';reverse=false;expanded=false
  }
  const chosen=item?txt(item.title):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+chosen
@@ -694,14 +717,14 @@ demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.cl
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button,a')
  if(!el)return
- if(el.dataset.school){
+ if(el.dataset.record){
   if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return
-  ev.preventDefault();chooseSchool(el.dataset.school);return
+  ev.preventDefault();chooseExperience(el.dataset.record);return
  }
  if(el.hasAttribute('data-play'))openDemo()
  if(el.dataset.filter){
   filter=el.dataset.filter;year='all';expanded=false
-  if(k==='experience')history.replaceState(null,'',filter==='education'?'#experience/education':'#experience')
+  if(k==='experience')history.replaceState(null,'',filter==='all'?'#experience':'#experience/'+filter)
   setFilters();[...document.querySelectorAll('[data-filter]')].find(m=>m.dataset.filter===filter)?.focus({preventScroll:true})
  }
  if(el.id==='sort'){reverse=!reverse;setFilters();$('#sort').focus({preventScroll:true})}
