@@ -111,24 +111,28 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 @media(max-width:365px){.slideArrow{width:40px;height:40px}.slideToggle{width:28px}.featured .sectionHead h2{font-size:19px}}
 .expertise{padding-block:32px 34px}
 .expertise dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,2vw,32px)}
-.expertise dt{display:flex;align-items:center;gap:9px;font-weight:620;line-height:1.4;margin-bottom:10px}
-.expertise dt svg{color:var(--brand);flex:none}
+.expertise dl>div{min-width:0}
+@supports(grid-template-rows:subgrid){
+ .expertise dl>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+ .expertise dd{align-self:start}
+}
+.expertise dt{display:flex;align-items:flex-start;gap:9px;text-wrap:balance;font-weight:620;line-height:1.4;margin-bottom:10px}
+.expertise dt svg{color:var(--brand);flex:none;margin-top:1px}
 .expertise .tags{gap:6px}
-.expertise .tags span{font-size:12.5px;font-weight:480;padding:4px 8px;border-radius:5px}
+.expertise .tags span{white-space:nowrap;font-size:12.5px;font-weight:480;padding:4px 8px;border-radius:5px}
 @media(max-width:1050px){
  .expertise dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
 }
 @media(max-width:730px){
  .expertise{padding-block:26px 28px}
  .expertise dl{gap:20px 16px}
- .expertise dl>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
- .expertise dt{align-items:flex-start;font-size:15px;gap:7px;margin-bottom:6px}
+ .expertise dt{font-size:15px;gap:7px;margin-bottom:6px}
  .expertise dt svg{width:17px;height:17px;margin-top:2px}
  .expertise .tags{gap:2px 10px}
  .expertise .tags span{padding:0;background:none;font-weight:440;color:var(--text);line-height:1.65}
  .about .bioTopic h2{font-size:19px;gap:9px}
 }
-@media(max-width:355px){
+@media(max-width:480px){
  .expertise dl{grid-template-columns:1fr;gap:15px}
  .expertise dt{margin-bottom:3px}
  .expertise .tags span{font-size:13px}
