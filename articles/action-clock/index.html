@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>在 MuJoCo 里，VLA 的一段动作该跑多久？ · 程术 Shu Cheng</title>
+<meta name="description" content="用两段动作和两路相机的时间戳，排查机械臂为何提前换动作，以及换段时画面记录的是哪一步。">
+<meta name="theme-color" content="#070e1a">
+<meta property="og:type" content="article">
+<meta property="article:section" content="VLA/WAM">
+<meta property="og:title" content="在 MuJoCo 里，VLA 的一段动作该跑多久？ · 程术 Shu Cheng">
+<meta property="og:description" content="用两段动作和两路相机的时间戳，排查机械臂为何提前换动作，以及换段时画面记录的是哪一步。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/scene-4.webp">
+<meta property="og:url" content="https://chengshu228.github.io/articles/action-clock/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chengshu228.github.io/articles/action-clock/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=60d5101aa6">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/action-clock">
+<header><div class="wrap bar">
+<a class="brand" href="index.html#home"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page waveGuide articleBody">
+<span class="kicker">VLA/WAM</span><h1>在 MuJoCo 里，VLA 的一段动作该跑多久？</h1>
+<details lang="en"><summary>Read in English</summary><h2>How long should a VLA action chunk run in MuJoCo?</h2>
+<h2>Background</h2>
+<p>Suppose a replay shows the arm starting to lift just as it touches the toilet lid. Did the policy ask it to lift too soon, or did the controller run through its commands too quickly? One way to tell is to replay a fixed sequence and check exactly when each command takes effect.</p>
+<h2>How many steps should one command last?</h2>
+<p>For a room inspection robot project, I built two MuJoCo scenarios, one for operating a hinged toilet lid and one for picking up and disposing of litter. I integrated π0.5 and GR00T and compared both camera views with object motion. The timings and action IDs below are teaching examples. Check the configuration of the policy you are integrating.</p>
+<p>Suppose physics advances by 2 ms per step and the controller changes its target every 20 ms. Each target must remain active for 10 physics steps. Advancing to the next target at every step would consume three commands in 6 ms instead of 60.</p>
+<h2>Switch chunks at 60 ms</h2>
+<p>Assume a vision-language-action (VLA) policy predicts four targets from one observation. The controller executes the first three, then replans from a fresh observation. For this exercise, simulation pauses during inference. Each interval below includes its start and excludes its end.</p>
+<figure class="holderFigure"><svg viewBox="0 0 360 124" role="img" aria-label="Each command lasts 20 ms. Dots mark simultaneous captures by both cameras. At 60 ms, the cameras record the result of A2 just before B0 is applied.">
+ <g fill="var(--ink)" text-anchor="middle" font-size="13" font-weight="600"><g transform="translate(25 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A0</text></g><g transform="translate(77 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A1</text></g><g transform="translate(129 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A2</text></g><g transform="translate(181 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B0</text></g><g transform="translate(233 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B1</text></g><g transform="translate(285 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B2</text></g><path d="M24 70H336" stroke="var(--quiet)"/><g transform="translate(24 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">0</text></g><g transform="translate(102 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">30</text></g><g transform="translate(180 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">60</text></g><g transform="translate(258 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">90</text></g><g transform="translate(336 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">120</text></g><text x="180" y="114" font-weight="400">Simulation time (ms)</text></g>
+ </svg><figcaption class="waveNote">Each command lasts 20 ms. Dots mark simultaneous captures by both cameras. At 60 ms, the cameras record the result of A2 just before B0 is applied.</figcaption></figure>
+<dl class="guideChecks"><div><dt>0–40 ms</dt><dd>A0 and A1 each last 20 ms, bringing the end effector closer to the rim in two stages.</dd></div><div><dt>40–60 ms</dt><dd>A2 begins the lift. After 30 physics steps in total, capture a new observation and discard the unused A3.</dd></div><div><dt>60–120 ms</dt><dd>Continue along the hinged path using the new observation. B0, B1 and B2 take effect at 60, 80 and 100 ms respectively.</dd></div></dl>
+<h2>Trace the schedule in Python</h2>
+<p>Both cameras capture the same simulation state every 30 ms. This standalone Python 3 script traces the schedule. The first column gives simulation time in milliseconds. A view line names the most recent target before capture. A set line names the target about to take effect.</p>
+<pre class="promptText"><code>dt, hold, camera = 2, 20, 30
+assert hold % dt == camera % dt == 0
+chunks = (&quot;A0 A1 A2 A3&quot;, &quot;B0 B1 B2 B3&quot;)
+run = [a for c in chunks for a in c.split()[:3]]
+end = len(run) * hold
+last = &quot;start&quot;
+for step in range(end // dt + 1):
+    t = step * dt
+    if t % camera == 0:
+        print(t, &quot;view&quot;, last)
+    if t &lt; end and t % hold == 0:
+        last = run[t // hold]
+        print(t, &quot;set&quot;, last)</code></pre>
+<h2>At a boundary, which action does the frame show?</h2>
+<p>At 30 ms, A1 has run for five physics steps. At 60 ms, the script prints 60 view A2 followed by 60 set B0. Both cameras see the state after A2 finishes. B0 has yet to move the arm. A log that keeps only the last command written in each millisecond could incorrectly attribute that frame to B0.</p>
+<p>The last line is 120 view B2. The two chunks span six targets and 60 physics steps. Each camera captures five frames, including the initial and final states.</p>
+<h2>Find the first timing error in simulation</h2>
+<p>For a repeatable check, replay the fixed targets from the same starting pose. Log simulation time, command ID, both capture times and the lid angle at each step. If targets change too fast, inspect where the command index advances. If the views correspond to different physics steps, check whether the simulation advanced between renders.</p>
+<p>Once the timestamps agree, compare contact onset with lid rotation to assess the hinge and contact settings. If simulation keeps running during inference, also count the physics steps between image capture and application of the new target.</p>
+<h2>Related project</h2>
+<a href="projects/arm/index.html">Room inspection robot · Testing π0.5 and GR00T in MuJoCo arm simulations</a>
+</details>
+<h2>技术背景</h2>
+<p>假设机械臂刚碰到马桶盖，回放里下一条指令已经开始抬升。是策略给出的动作太急，还是控制器把一段动作过早跑完了？要区分这两种情况，可以先固定动作序列，逐条核对它们生效的时刻。</p>
+<h2>一个动作要保持多少步？</h2>
+<p>在查房机器人项目中，我用 MuJoCo 搭建了马桶盖开合、垃圾拾取与投放两类场景，接入 π0.5 和 GR00T，并用两路相机对照物体运动。下面用开盖动作做一道时序练习。所有时间和动作编号都为演示而设，实际接入时需核对各自的策略配置。</p>
+<p>假设物理仿真每步推进 2 毫秒，控制器每 20 毫秒换一次目标。一个目标就要保持 10 个物理步。若每走一步就取下一个目标，原本要执行 60 毫秒的三个动作，6 毫秒就会用完。</p>
+<h2>在第 60 毫秒换段</h2>
+<p>设视觉语言动作模型（VLA）根据一次观测给出四个目标，控制器只执行前三个，再用新观测重新规划。为便于手算，假定推理期间仿真暂停。两段动作按下面的顺序衔接，所有区间都包含起点、不含终点。</p>
+<figure class="holderFigure"><svg viewBox="0 0 360 124" role="img" aria-label="每格是一条持续 20 毫秒的指令，圆点表示两路相机同时取图。60 毫秒处先记录 A2 的结果，再写入 B0。">
+ <g fill="var(--ink)" text-anchor="middle" font-size="13" font-weight="600"><g transform="translate(25 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A0</text></g><g transform="translate(77 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A1</text></g><g transform="translate(129 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"/>
+  <text x="25" y="21">A2</text></g><g transform="translate(181 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B0</text></g><g transform="translate(233 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B1</text></g><g transform="translate(285 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"/>
+  <text x="25" y="21">B2</text></g><path d="M24 70H336" stroke="var(--quiet)"/><g transform="translate(24 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">0</text></g><g transform="translate(102 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">30</text></g><g transform="translate(180 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">60</text></g><g transform="translate(258 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">90</text></g><g transform="translate(336 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">120</text></g><text x="180" y="114" font-weight="400">仿真时间 (ms)</text></g>
+ </svg><figcaption class="waveNote">每格是一条持续 20 毫秒的指令，圆点表示两路相机同时取图。60 毫秒处先记录 A2 的结果，再写入 B0。</figcaption></figure>
+<dl class="guideChecks"><div><dt>0–40 ms</dt><dd>A0、A1 各保持 20 毫秒，让末端分两次靠近盖沿。</dd></div><div><dt>40–60 ms</dt><dd>A2 开始抬升。第 30 个物理步结束时，取新观测，舍弃尚未执行的 A3。</dd></div><div><dt>60–120 ms</dt><dd>根据新观测沿铰链轨迹继续抬升。B0、B1、B2 分别在 60、80、100 毫秒生效。</dd></div></dl>
+<h2>用 Python 打印执行顺序</h2>
+<p>两路相机每隔 30 毫秒从同一仿真状态取图。下面的 Python 3 脚本只推演时间表，直接运行即可。每行的首列是仿真毫秒数，view 记录取图前最近生效的目标，set 记录接下来要写入的目标。</p>
+<pre class="promptText"><code>dt, hold, camera = 2, 20, 30
+assert hold % dt == camera % dt == 0
+chunks = (&quot;A0 A1 A2 A3&quot;, &quot;B0 B1 B2 B3&quot;)
+run = [a for c in chunks for a in c.split()[:3]]
+end = len(run) * hold
+last = &quot;start&quot;
+for step in range(end // dt + 1):
+    t = step * dt
+    if t % camera == 0:
+        print(t, &quot;view&quot;, last)
+    if t &lt; end and t % hold == 0:
+        last = run[t // hold]
+        print(t, &quot;set&quot;, last)</code></pre>
+<h2>同一时刻，先看画面还是先换动作？</h2>
+<p>在 30 毫秒取图时，A1 已执行 5 步。到 60 毫秒，脚本先打印 60 view A2，再打印 60 set B0。此时两路画面记录的是 A2 执行完毕的状态，B0 还没有推动机械臂。若日志只保留同一毫秒里最后写入的动作编号，就容易把这帧画面归到 B0。</p>
+<p>最后一帧为 120 view B2。两段共执行 6 个目标、60 个物理步，每路相机各得到 5 帧，包含起始帧和结束帧。</p>
+<h2>回到仿真里查错</h2>
+<p>复测时，先从相同初始姿态回放固定目标，逐步记录仿真时间、动作编号、两路取图时间和盖体角度。若目标切换过快，先查动作索引在哪里递增。若两幅图对应不同物理步，就检查两次渲染之间是否推进了仿真。</p>
+<p>时间对齐后，再对照接触时刻与盖体转角，判断铰链或接触设置是否需要调整。若推理期间仿真仍在推进，还要单独记录从取图到新目标生效经过的仿真步数。</p>
+<h2>相关项目</h2>
+<a href="projects/arm/index.html">查房机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证</a>
+</article></main>
+<footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=3caec60b7f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=832ba644e8"></script>
+</body></html>
