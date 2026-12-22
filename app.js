@@ -663,6 +663,13 @@ function actionClock(){
  return guideDiagram(caption,124,commands+`<path d="M24 70H336" stroke="var(--quiet)"/>`+frames+
   `<text x="180" y="114" font-weight="400">${t('仿真时间 (ms)','Simulation time (ms)')}</text>`)
 }
+function taskResults(){
+ return `${guideHeading(2,'50 项任务的成功率','Success rates for all 50 tasks')}
+ <p>${t('先看与垃圾拾取动作相近的两项任务。把瓶子放入垃圾桶（put_bottles_dustbin）时，VLAct 在两种场景都成功了 10/10，合计 100%。FastWAM 两种场景都是 7/10，合计 70%。换成把物体放进篮子（place_object_basket），FastWAM 为 19/20，VLAct 为 18/20。换一个放置目标，领先的模型也随之改变。','Two tasks illustrate how the target matters for litter pickup. On put_bottles_dustbin, VLAct scored 10/10 in both conditions (100% overall), while FastWAM scored 7/10 in each (70%). On place_object_basket, FastWAM finished ahead with 19/20 against VLAct’s 18/20. A different placement target changed which model led.')}</p>
+ <p>${t('表中每格上方是任务成功率，下方是成功次数与实测回合数。默认对比 12 个模型，切换场景可看标准和随机化成绩。单选模型还能查看 ACT、CogACT 和 LingBot-VLA 2.0 的不同评测条件。','Each cell shows a success rate above the number of successes and attempts. Compare 12 models across conditions, or select one model for all three scores. ACT, CogACT and LingBot-VLA 2.0 are available separately because their evaluation protocols differ.')}</p>
+ <robotwin-tasks lang="${en?'en':'zh-CN'}">${t('正在加载 50 项任务的实测结果…','Loading the 50 task results…')}</robotwin-tasks>
+ <p class="waveNote">${t('每个标准评测场景只有 10 回合。0/10 表示该组试验全部失败，横线表示未测。数据来自本次实测，任务定义与演示见','Each standard run has ten attempts per task and condition. A score of 0/10 means all ten attempts failed. A dash means untested. Scores are from our runs. For task definitions and videos, see')} ${linkOut('https://robotwin-platform.github.io/doc/tasks/index.html',t('RoboTwin 2.0 官方任务目录','the RoboTwin 2.0 task catalog'))}${t('。','.')}</p>`
+}
 function benchmarkResults(entry){
  const headers=t(['模型','标准','随机化','成功率'],['Model','Clean','Rand.','Overall'])
  const rows=entry.results.map(([model,clean,random])=>
@@ -671,12 +678,13 @@ function benchmarkResults(entry){
  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="${t('RoboTwin 实测结果','RoboTwin results')}">
  <table style="font-variant-numeric:tabular-nums">
  <caption>${t('12 个模型的实测结果，每种场景各 500 回合','12 models, 500 episodes each in clean and randomized scenes')}</caption>
- <thead><tr>${headers.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`
+ <thead><tr>${headers.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${taskResults()}`
 }
 const guideFigures={robotwin:benchmarkResults,'shower-geometry':holderDiagram,'robotwin-coverage':coverageDemo,'wsi-map':patchMap,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
-  const heading=i?guideHeading(i,...entry.headings[i]):''
+  const number=entry.id==='robotwin'&&i>entry.figureAt?i+1:i
+  const heading=i?guideHeading(number,...entry.headings[i]):''
   const text=txt(pair).split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')
   const sample=entry.code?.[i]
   const code=sample?`<button type="button" class="more" data-reference="snippet-${i}" aria-live="polite">${icon('link',15)}${entry.area==='llm'?t('复制提示词','Copy prompt'):t('复制代码','Copy code')}</button>
@@ -713,6 +721,10 @@ function articleDetail(entry){
  </article>`
 }
 function articleChapters(){
+ const panel=$('robotwin-tasks')
+ if(panel)import('./articles/robotwin/tasks.js?v=8e440f71d4').catch(()=>{
+  panel.textContent=t('任务明细加载失败，请刷新页面重试。','Task scores could not load. Refresh to try again.')
+ })
  const picker=$('[data-chapter]')
  if(!picker)return
  document.querySelectorAll('.articleBody h3').forEach((heading,i)=>{
