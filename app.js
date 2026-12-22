@@ -788,7 +788,7 @@ function articleDetail(entry){
 }
 function articleChapters(){
  const panel=$('robotwin-tasks')
- if(panel)import('./articles/robotwin/tasks.js?v=aa10abe9a6').catch(()=>{
+ if(panel)import('./articles/robotwin/tasks.js?v=f0f040ef83').catch(()=>{
   const comparison=$('robotwin-models')
   if(comparison)comparison.textContent=t('模型对比加载失败，请刷新页面重试。','Model comparisons could not load. Refresh to try again.')
   panel.textContent=t('任务明细加载失败，请刷新页面重试。','Task scores could not load. Refresh to try again.')
