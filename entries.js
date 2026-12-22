@@ -1641,16 +1641,16 @@ const portfolio = {
     "Room inspection"
    ],
    "title": [
-    "查房机器人｜物品检测、归位判断与垃圾拾取",
-    "Room inspection robot · Object detection, placement checks and waste pickup"
+    "查房机器人｜物品检测",
+    "Room inspection robot · Object detection"
    ],
    "sub": [
-    "算法工程师 · 视觉感知与操作策略",
-    "Algorithm Engineer · Visual perception and manipulation"
+    "算法工程师 · 视觉感知与物品检测",
+    "Algorithm Engineer · Visual perception and object detection"
    ],
    "desc": [
-    "酒店交房前，需要确认花洒是否挂牢、洗护用品是否配齐并放在规定位置，还要找出待清理的垃圾。我把这些需求拆成物品识别、位置与数量核验、拾取决策三类任务。",
-    "Before a hotel room is released, staff check that the shower head is seated, toiletries are complete and correctly placed, and no litter remains. I broke these checks down into object recognition, placement and quantity checks, and pickup decisions."
+    "酒店客房交付前，工作人员需要确认花洒是否放回支架、洗护用品是否配齐并摆放到位。我为查房机器人开发物品检测算法，识别客房里的物品，并按房型核对数量和位置。",
+    "Before a hotel room is ready for the next guest, staff check that the shower head is back in its holder and that all toiletries are in place. I develop object detection algorithms for the room inspection robot to identify items and check their counts and locations against the requirements for each room type."
    ],
    "body": [
     [
@@ -1668,18 +1668,13 @@ const portfolio = {
     [
      "我核查了 252 张图片及对应标注，共 630 个框，其中洗发水 174 个、沐浴露 159 个、润发乳 95 个，另有 202 个品类待确认。根据核查结果，整理了逐瓶补标、点位可见性和配置复核清单。判断缺件或错位时，还需对照房型和点位的应配数量。",
      "I audited 252 images containing 630 annotated boxes. Of these, 174 were labelled shampoo, 159 body wash and 95 conditioner. Another 202 needed category review. I prepared checklists for bottle-level relabelling, location visibility and configuration review. Detecting missing or misplaced items also requires the expected stock for that room type and location."
-    ],
-    [
-     "我正在研究如何从客房图像中识别并定位垃圾，让视觉语言动作模型（VLA）结合清理指令生成拾取动作。在 MuJoCo 的垃圾拾取与投放场景中，已接入控制器和 π0.5、GR00T 两种策略。真实客房中的视觉定位与机械臂协同仍在验证，尚无真机拾取成功率。",
-     "I am studying how to localize litter in guest-room images and use a vision-language-action model to generate grasps from cleanup instructions. I integrated a controller and the π0.5 and GR00T policies into the MuJoCo litter pickup and disposal scenario. Perception and arm coordination in real rooms are still under evaluation. Hardware pickup success has yet to be measured."
     ]
    ],
    "tags": [
     "ROS 2",
     "Object detection",
     "CV",
-    "VLM",
-    "VLA"
+    "VLM"
    ],
    "metrics": [
     [
@@ -1719,10 +1714,6 @@ const portfolio = {
     [
      "数据核查 · 洗护用品在位与缺件",
      "Data audit · Toiletry placement and missing items"
-    ],
-    [
-     "在研任务 · 垃圾定位与 VLA 拾取",
-     "In progress · Litter localization and VLA pickup"
     ]
    ]
   },
