@@ -1779,8 +1779,8 @@ const portfolio = {
   {
    "id": "page",
    "title": [
-    "双语个人网站与项目时间轴",
-    "Bilingual portfolio and project timeline"
+    "GitHub 个人网站维护",
+    "Maintaining my personal website on GitHub"
    ],
    "desc": [
     "我的项目、论文和技术文章原先分散在不同页面。读者需要从一段经历找到对应实验、演示和代码，也需要在手机上方便地切换中英文。",
