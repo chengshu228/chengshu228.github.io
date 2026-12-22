@@ -176,10 +176,10 @@ function hero(){return `<section class="hero">
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
 const featureCopy={
- g1:[['迎宾机器人 · 舞蹈与平衡控制','Reception robot · Dance and balance'],['我为迎宾机器人编排舞蹈，测试转身换步时的重心转移。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I test how the robot shifts its weight between dance steps. In one MuJoCo experiment, a simulated Unitree G1 linked six dance sequences.'],['运动控制','Motion control']],
+ g1:[['迎宾机器人｜舞蹈与平衡控制（宇树 G1）','Reception robot · Dance and balance (Unitree G1)'],['我为迎宾机器人编排舞蹈，测试转身换步时的重心转移。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I test how the robot shifts its weight between dance steps. In one MuJoCo experiment, a simulated Unitree G1 linked six dance sequences.'],['运动控制','Motion control']],
  arm:[['查房机器人｜垃圾识别与定位、单臂拾取与投放','Room inspection robot · Litter detection and localization, single-arm pickup and disposal'],['我负责垃圾识别与定位，用 RoboTwin 评测了 19 个候选模型，随后在 MuJoCo 中接入 π0.5 和 GR00T，验证抓取、移动和投放。','I work on litter detection and localization. I evaluated 19 models in RoboTwin, then integrated π0.5 and GR00T in MuJoCo to check grasping, transport and release.'],['视觉与抓取','Vision and grasping']],
- vision:[['迎宾机器人 · 视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
- inspect:[['查房机器人 · 物品检测','Room inspection robot · Object detection'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
+ vision:[['迎宾机器人｜视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
+ inspect:[['查房机器人｜物品检测','Room inspection robot · Object detection'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
 }
 // Keep example repositories separate from the full project and its demos.
 const exampleTitles={
