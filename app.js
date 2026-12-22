@@ -94,10 +94,10 @@ function hero(){return `<section class="hero">
  <div class="kicker">ROBOTICS &amp; EMBODIED AI</div>
  <h1>${t('程术 <small>Shu Cheng</small>','Shu Cheng <small>程术</small>')}</h1>
  <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Embodied AI Engineer <i></i> PhD from UCAS')}</h2>
- <p>${t('中国科学院大学博士，曾在复旦大学、香港科技大学从事博士后研究，拥有 8 年以上机器学习科研与工程应用经验，现专注于具身智能、机器人学习、视觉感知与多模态算法研发。','I earned my PhD at the University of Chinese Academy of Sciences and held postdoctoral positions at Fudan University and HKUST. With over eight years in machine learning research and engineering, I now focus on embodied AI, robot learning, perception and multimodal algorithms.')}</p>
- <p>${t('研究与实践方向涵盖视觉语言动作模型（VLA）、世界模型与世界动作模型（WAM）、人形机器人运动控制、机械臂操作策略，以及目标检测、实例分割与多模态场景理解。','My work spans vision-language-action (VLA) models, world models, world action models (WAMs), humanoid motion control, robotic manipulation, object detection, instance segmentation and multimodal scene understanding.')}</p>
- <p>${t('独立搭建 RoboTwin 2.0 评测环境，围绕 50 项机器人操作任务开展 <strong>19 个 VLA/WAM 模型</strong>的部署、评测与选型分析。基于 MuJoCo、Isaac Lab 开展机械臂操作仿真、人形机器人动作迁移与跨仿真验证，并负责商用机器人视觉算法开发、ROS 2 系统联调及真机应用验证。','I set up the 50-task RoboTwin 2.0 benchmark and deployed, evaluated and compared <strong>19 VLA/WAM models</strong>. I use MuJoCo and Isaac Lab to simulate manipulation, retarget humanoid motions and test policies across simulators. I also develop vision algorithms for commercial robots, integrate them with ROS 2 and test them on hardware.')}</p>
- <p>${t('致力于将前沿人工智能算法转化为能够感知环境、理解任务并在真实场景中可靠执行的机器人能力。','My goal is to turn advances in AI into robots that perceive their surroundings, understand tasks and carry them out reliably in the real world.')}</p>
+ <p>${t('我在上海研发服务机器人，曾在香港科技大学等高校从事博士后研究。从博士阶段至今，我积累了 8 年以上的机器学习研究与工程实践经验。','I build service robots in Shanghai. I have over eight years of experience in machine learning research and engineering, including postdoctoral work at the Hong Kong University of Science and Technology and other universities.')}</p>
+ <p>${t('我研究视觉语言动作模型（VLA）、世界模型和世界动作模型（WAM）。我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并评测了 <strong>19 个 VLA/WAM 模型</strong>，比较任务成功率、跨场景泛化能力和 GPU 需求。','I study vision-language-action (VLA) models, world models and world action models (WAMs). I independently set up the 50-task RoboTwin 2.0 benchmark, then deployed and evaluated <strong>19 VLA/WAM models</strong> for task success, generalization across scenes and GPU requirements.')}</p>
+ <p>${t('我用 MuJoCo 和 Isaac Lab 验证机械臂操作与人形机器人运动控制策略，并通过 ROS 2 将目标检测和实例分割算法部署到商用机器人上。','I test manipulation and humanoid control policies in MuJoCo and Isaac Lab, and use ROS 2 to deploy object detection and instance segmentation on commercial robots.')}</p>
+ <p>${t('在香港创新及科技基金（ITF）资助的智能管网项目中，我主导算法研究，对接政府部门和合作企业。我将迁移学习用于管网泄漏检测，模型在高层住宅现场测试中的 <strong>F1 分数达到 0.94</strong>。其他项目涵盖病理图像块分类、非结构化文本处理和大语言模型微调。','I led algorithm research and coordinated with government and industry partners on a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF). My transfer learning model detected leaks in a high-rise residential building with an <strong>F1 score of 0.94</strong>. I have also classified pathology image patches, processed unstructured text and fine-tuned large language models.')}</p>
  ${motto}
  <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 仿真演示','G1 simulation')}<span>${t('23 秒','23s')}</span></button></div>
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
@@ -130,81 +130,131 @@ function selectedProjects(){
  <div class="showcase">
   <div id="projectRail" class="projectRail">${featuredIds.map(id=>tile(byId[id],true)).join('')}</div>
   <div class="slideNav">
-   ${arrow(-1,t('上一组项目','Previous projects'),'back')}
+   ${arrow(-1,t('上一个项目','Previous project'),'back')}
    <div class="slidePages"></div>
-   ${arrow(1,t('下一组项目','Next projects'),'next')}
+   <button type="button" class="slideToggle" aria-controls="projectRail"></button>
+   ${arrow(1,t('下一个项目','Next project'),'next')}
    <span class="slideStatus" aria-live="polite" aria-atomic="true"></span>
   </div>
  </div></section>`
 }
-let firstProject=0,showcaseSize
+let firstProject=0,disposeShowcase,autoplayPaused=false
 function setupShowcase(){
- const rail=$('#projectRail'),box=rail.parentElement,pages=box.querySelector('.slidePages')
- const cards=[...rail.children],status=box.querySelector('.slideStatus')
- let perPage=0,current=-1,drag=null,settle
- const stride=()=>cards[perPage].getBoundingClientRect().left-cards[0].getBoundingClientRect().left||rail.clientWidth||1
- const range=i=>{
-  const first=i*perPage+1,last=Math.min(first+perPage-1,cards.length)
-  const span=first===last?first:first+'–'+last
-  return t(`第 ${span} 个项目，共 ${cards.length} 个`,`Projects ${span} of ${cards.length}`)
+ const rail=$('#projectRail'),box=rail.parentElement,section=box.closest('.featured')
+ const cards=[...rail.children],n=cards.length,wrap=i=>(i%n+n)%n
+ const pages=box.querySelector('.slidePages'),status=box.querySelector('.slideStatus'),toggle=box.querySelector('.slideToggle')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController()
+ const {signal}=events
+ let columns=1,base=firstProject,moving=false,drag=null,timer,settle
+ let visible=false,pressed=false,keyboard=false
+ let hovered=matchMedia('(any-hover: hover)').matches&&section.matches(':hover')
+ const stride=()=>rail.children[1].getBoundingClientRect().left-rail.children[0].getBoundingClientRect().left||rail.clientWidth
+ const paused=()=>autoplayPaused||motion.matches
+ function schedule(){
+  clearTimeout(timer)
+  if(!visible||document.hidden||hovered||keyboard||pressed||drag||paused())return
+  timer=setTimeout(()=>move(firstProject+1,true),5000)
  }
- function select(i){
-  if(i===current)return
-  current=i
-  firstProject=i*perPage
+ function paintToggle(){
+  const name=paused()?t('播放自动轮播','Start slideshow'):t('暂停自动轮播','Pause slideshow')
+  toggle.setAttribute('aria-label',name)
+  toggle.title=name
+  toggle.innerHTML=paused()?icon('play',18):'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.25"/><rect x="14" y="5" width="4" height="14" rx="1.25"/></svg>'
+  toggle.hidden=motion.matches
+ }
+ pages.innerHTML=cards.map((card,i)=>{
+  const name=t(`第 ${i+1} 个项目，共 ${n} 个`,`Project ${i+1} of ${n}`)
+  return `<button type="button" data-page="${i}" aria-controls="projectRail" aria-label="${name} · ${esc(card.querySelector('h3').textContent)}"></button>`
+ }).join('')
+ cards.forEach(c=>c.setAttribute('data-start',''))
+ function mark(i,announce=false){
+  firstProject=i
   Array.from(pages.children).forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))
-  status.textContent=range(i)
+  if(announce)status.textContent=pages.children[i].getAttribute('aria-label')
  }
- function move(i,animate=true){
+ // Keep a real card to the left of the viewport, rotating offscreen nodes after each step.
+ // No cloned links, duplicate SVG ids, or reverse animation at the end of the list.
+ function center(i){
   clearTimeout(settle)
-  const count=pages.children.length
-  i=(i+count)%count
-  const smooth=animate&&Math.abs(current-i)===1&&!matchMedia('(prefers-reduced-motion: reduce)').matches
-  rail.scrollTo({left:i*stride(),behavior:smooth?'smooth':'instant'})
-  select(i)
+  moving=false
+  base=i
+  const head=cards[wrap(i-1)]
+  if(rail.lastElementChild===head)rail.prepend(head)
+  else while(rail.firstElementChild!==head)rail.append(rail.firstElementChild)
+  rail.scrollTo({left:stride(),behavior:'instant'})
+  cards.forEach((c,j)=>{c.inert=wrap(j-i)>=columns})
  }
- function resize(){
-  const size=Number(getComputedStyle(rail).getPropertyValue('--columns'))||1
-  const restoreDot=pages.contains(document.activeElement)
-  const focused=cards.findIndex(c=>c.contains(document.activeElement))
-  if(size!==perPage){
-   perPage=size
-   current=-1
-   cards.forEach((card,j)=>card.toggleAttribute('data-start',j%size===0))
-   pages.innerHTML=Array.from({length:Math.ceil(cards.length/size)},(_,j)=>
-    `<button type="button" data-page="${j}" aria-controls="projectRail" aria-label="${range(j)}"></button>`).join('')
-  }
-  move(Math.floor((focused<0?firstProject:focused)/size),false)
-  if(restoreDot)pages.children[current].focus({preventScroll:true})
+ function move(to,automatic=false){
+  if(moving)center(firstProject)
+  const i=wrap(to),step=i===wrap(base+1)?1:i===wrap(base-1)?-1:0
+  mark(i,!automatic)
+  if(step&&!motion.matches){
+   moving=true
+   cards[i].inert=false
+   rail.scrollTo({left:(1+step)*stride(),behavior:'smooth'})
+  }else center(i)
+  schedule()
  }
- resize()
- showcaseSize=new ResizeObserver(resize)
- showcaseSize.observe(rail)
- box.querySelector('.slideNav').onclick=e=>{
-  const b=e.target.closest('button')
-  if(b)move(b.hasAttribute('data-step')?current+Number(b.dataset.step):Number(b.dataset.page))
- }
- // Announce only settled swipes, never the intermediate frames of a smooth scroll.
- function syncPosition(){
-  if(!drag&&rail.isConnected)select(Math.max(0,Math.min(pages.children.length-1,Math.round(rail.scrollLeft/stride()))))
+ function finish(){
+  if(drag||!rail.isConnected)return
+  const i=wrap(base+Math.round(rail.scrollLeft/stride())-1)
+  if(!moving&&i===base)return
+  const manual=i!==firstProject
+  if(manual)mark(i,true)
+  center(i)
+  if(manual)schedule()
  }
  rail.addEventListener('scroll',()=>{
   clearTimeout(settle)
-  settle=setTimeout(syncPosition,100)
+  if(!moving&&Math.abs(rail.scrollLeft-stride())>1)schedule()
+  settle=setTimeout(finish,110)
  },{passive:true})
+ function resize(){
+  columns=Number(getComputedStyle(rail).getPropertyValue('--columns'))||1
+  const focused=cards.findIndex(c=>c.contains(document.activeElement))
+  if(focused>=0&&wrap(focused-firstProject)>=columns)mark(focused)
+  center(firstProject)
+ }
+ mark(firstProject)
+ resize()
+ paintToggle()
+ const size=new ResizeObserver(resize)
+ size.observe(rail)
+ const view=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()})
+ view.observe(rail)
+ section.onpointerenter=e=>{if(e.pointerType==='mouse'){hovered=true;schedule()}}
+ section.onpointerleave=e=>{if(e.pointerType==='mouse'){hovered=false;schedule()}}
+ section.addEventListener('pointerdown',()=>{pressed=true;keyboard=false;clearTimeout(timer)})
+ function lift(){if(pressed){pressed=false;schedule()}}
+ window.addEventListener('pointerup',lift,{signal})
+ window.addEventListener('pointercancel',lift,{signal})
+ section.onfocusin=e=>{keyboard=!pressed&&e.target.matches(':focus-visible');schedule()}
+ section.onfocusout=()=>{keyboard=false;schedule()}
+ document.addEventListener('visibilitychange',schedule,{signal})
+ window.addEventListener('pagehide',()=>clearTimeout(timer),{signal})
+ window.addEventListener('pageshow',schedule,{signal})
+ motion.addEventListener('change',()=>{paintToggle();schedule()},{signal})
+ toggle.onclick=()=>{autoplayPaused=!autoplayPaused;paintToggle();schedule()}
+ box.querySelector('.slideNav').onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b||b===toggle)return
+  move(b.hasAttribute('data-step')?firstProject+Number(b.dataset.step):Number(b.dataset.page))
+ }
  box.onkeydown=e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
   const step={ArrowLeft:-1,ArrowRight:1}[e.key]
   if(!step)return
   e.preventDefault()
-  move(current+step)
+  keyboard=true
+  move(firstProject+step)
   if(rail.contains(e.target))cards[firstProject].querySelector('a').focus({preventScroll:true})
-  else if(pages.contains(e.target))pages.children[current].focus({preventScroll:true})
+  else if(pages.contains(e.target))pages.children[firstProject].focus({preventScroll:true})
  }
- // Touch and trackpads use native scrolling. Only capture the mouse after a horizontal drag.
+ // Native touch and trackpad scrolling, plus mouse dragging without opening the link.
  rail.ondragstart=e=>e.preventDefault()
  rail.onpointerdown=e=>{
-  if(e.pointerType==='mouse'&&e.button===0&&!e.ctrlKey&&!e.metaKey)drag={x:e.clientX,y:e.clientY,start:rail.scrollLeft,page:current}
+  if(moving)center(firstProject)
+  if(e.pointerType==='mouse'&&e.button===0&&!e.ctrlKey&&!e.metaKey)drag={x:e.clientX,y:e.clientY,start:rail.scrollLeft}
  }
  rail.onpointermove=e=>{
   if(!drag||e.pointerType!=='mouse')return
@@ -219,16 +269,19 @@ function setupShowcase(){
  }
  function release(e){
   if(!drag)return
-  const {x,page}=drag
+  const dx=drag.x-e.clientX
   drag=null
-  if(!rail.classList.contains('sliding'))return
+  if(!rail.classList.contains('sliding')){schedule();return}
   rail.classList.remove('sliding')
-  const dx=x-e.clientX
   const delta=e.type==='pointerup'&&Math.abs(dx)>Math.min(65,rail.clientWidth*.15)?Math.sign(dx):0
-  move(Math.max(0,Math.min(page+delta,pages.children.length-1)))
+  move(firstProject+delta)
  }
  rail.onpointerup=rail.onpointercancel=rail.onlostpointercapture=release
  rail.onpointerleave=e=>{if(!rail.hasPointerCapture(e.pointerId))release(e)}
+ disposeShowcase=()=>{
+  events.abort();size.disconnect();view.disconnect()
+  clearTimeout(timer);clearTimeout(settle)
+ }
 }
 function coreTechnologies(){
  const topics=[
@@ -385,7 +438,7 @@ function about(){
  return `<div class="wrap page about">
  <div class="pageHead"><span class="kicker">ABOUT ME</span><h1>${label('about')}</h1>
  <h2>${t('个人简介','Profile')}</h2>
- <p>${t('我是一名具身智能算法工程师，现于上海从事机器人算法研发。博士毕业于中国科学院大学，曾在复旦大学、香港科技大学从事博士后研究，并在香港理工大学等科研机构参与跨学科研究。','I’m an embodied AI engineer developing robotics algorithms in Shanghai. I earned my PhD at the University of Chinese Academy of Sciences, held postdoctoral positions at Fudan University and the Hong Kong University of Science and Technology (HKUST), and conducted interdisciplinary research at The Hong Kong Polytechnic University.')}</p>
+ <p>${t('我是一名具身智能算法工程师，现于上海从事机器人算法研发。博士毕业于中国科学院大学，曾在香港科技大学等高校从事博士后研究，并在香港理工大学等科研机构参与跨学科研究。','I’m an embodied AI engineer developing robotics algorithms in Shanghai. I earned my PhD at the University of Chinese Academy of Sciences, conducted postdoctoral research at the Hong Kong University of Science and Technology (HKUST) and other universities, and collaborated on interdisciplinary research at The Hong Kong Polytechnic University.')}</p>
  <p>${t('拥有计算机科学、经济学与地球物理学的交叉学科背景，以及 8 年以上机器学习科研与应用经验（含博士阶段）。目前主要聚焦具身智能基础模型、机器人视觉感知、运动控制及多模态智能系统，关注人工智能算法从模型评测、物理仿真到真实机器人部署的全过程。','My background spans computer science, economics and geophysics. I have over eight years of experience in machine learning research and applications, including my doctoral studies. I work on foundation models for embodied AI, robot vision, motion control and multimodal systems, from model evaluation and physics simulation to deployment on real robots.')}</p>
  </div>
  ${motto}
@@ -424,7 +477,8 @@ function theme(){
  $('meta[name="theme-color"]').content=dark?'#070e1a':'#ffffff'
 }
 function render(reset=false){
- showcaseSize?.disconnect()
+ disposeShowcase?.()
+ disposeShowcase=null
  if(reset)firstProject=0
  const route=location.hash.slice(1)||direct||'home'
  let [page,id]=route.split('/')
