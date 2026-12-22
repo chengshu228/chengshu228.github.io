@@ -49,7 +49,7 @@ function diagram(id){
  }
  return `<svg class="diagram" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${grid}" stroke="#8abfff" opacity=".09" fill="none"/>${items}</svg>`
 }
-const motto = '<div class="motto" lang="en">make it work, make it right, make it fast.</div>'
+const motto = '<div class="motto" lang="en">Make it work, make it right, make it fast.</div>'
 function hero(){return `<section class="hero">
  <picture><source media="(max-width:730px)" srcset="assets/hero-1000.webp"><source media="(max-width:1550px)" srcset="assets/hero-1680.webp"><img fetchpriority="high" alt="${t('银色人形机器人概念图','Concept render of a silver humanoid robot')}" src="assets/hero-2117.webp"></picture>
  <div class="wrap intro">
