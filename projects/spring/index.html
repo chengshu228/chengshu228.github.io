@@ -27,7 +27,22 @@
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>龙子祠泉流量预测｜三种模型的时序对比</h1>
 <p>代码归档 · 2022.07</p>
-<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span></div>
+<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span><span class="projectRole">论文第一作者 · 水文时序建模</span></div>
+<div class="careerSkills"><span>MLP</span><span>LSTM</span><span>SVR</span><span>滞后窗口分析</span></div>
+<p class="careerOutcome">用龙子祠泉 <strong>32 年降水与流量记录</strong>比较三种模型，MLP 和 LSTM 的归一化 RMSE 分别为 <strong>0.0318 和 0.0329</strong>，均低于 SVR。</p>
+<details lang="en"><summary>Read in English</summary>
+<h2>Longzici Spring discharge · Comparing three forecasting models</h2>
+<div class="affil projectByline"><span class="projectOrg" title="Personal project">Personal project</span><span class="projectRole">First author · Hydrological time series modeling</span></div>
+<div class="careerSkills"><span>MLP</span><span>LSTM</span><span>SVR</span><span>Lag window analysis</span></div>
+<p class="careerOutcome">Using <strong>32 years of Longzici Spring data</strong>, I compared three models and found lower normalized RMSE for <strong>MLP (0.0318) and LSTM (0.0329)</strong> than for SVR.</p>
+<p class="lead"><span class="projectContext">Background</span>Rainfall reaches a karst spring after a delay. I used 32 years of precipitation and discharge observations from Longzici Spring to compare models and the effects of different input windows.</p>
+<dl class="metrics"><div><dt>Years of observations</dt><dd>32</dd></div><div><dt>MLP normalized RMSE</dt><dd>0.0318</dd></div><div><dt>LSTM normalized RMSE</dt><dd>0.0329</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h3>My role</h3><p>I prepared the multivariate hydrological series, built and compared forecasting models, analysed errors across lag windows and wrote the first-author paper. I also archived the research code.</p></section>
+<section class="projectStep"><h3>Method · Consistent windows and error scales</h3><p>I compared a multilayer perceptron trained by backpropagation, an LSTM and support vector regression on the same observations. I varied the input window and measured root mean squared error (RMSE) on normalized data.</p></section>
+<section class="projectStep"><h3>Experimental results</h3><p>Normalized RMSE was 0.0318 for the MLP and 0.0329 for the LSTM. Both outperformed SVR, with the MLP ahead by 0.0011 RMSE in this experiment. The study appeared in Acta Geophysica, and I archived the code in July 2022.</p></section>
+</div>
+</details>
 <div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/Spring_LSTM" target="_blank" rel="noopener noreferrer">GitHub · 泉流量预测</a></div></div>
 <p class="lead"><span class="projectContext">项目背景</span>降水经过地下岩溶系统后才反映在泉流量上，响应存在滞后。研究利用龙子祠泉 32 年的降水和流量观测，比较不同模型和历史窗口对预测的影响。</p>
 <dl class="metrics"><div><dt>观测记录年数</dt><dd>32</dd></div><div><dt>MLP 归一化 RMSE</dt><dd>0.0318</dd></div><div><dt>LSTM 归一化 RMSE</dt><dd>0.0329</dd></div></dl>
@@ -38,5 +53,5 @@
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=68ac5a788a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=675db326ad"></script>
+<script src="entries.js?v=5a33e86a49"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9a57ce97ae"></script>
 </body></html>
