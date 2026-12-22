@@ -841,7 +841,18 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 @media(max-width:760px){
  .page:has(.timeline,.choices [data-filter=robot]) .search{width:min(65%,246px)}
 }
-/* Keep the header, content and footer on the same grid when the active page changes. */
+/* Keep desktop navigation independent of the active page and language. */
+@media(min-width:971px){
+ html{scrollbar-gutter:stable}
+ .wrap.bar{width:min(90%,1440px);display:grid;grid-template-columns:1fr clamp(516px,46vw,636px) 1fr}
+ .bar .brand{justify-self:start}
+ .bar .tools{justify-self:end}
+ #language{width:56px}
+ #nav{gap:0}
+ #nav a{flex:1 1 0}
+ #nav a[aria-current]:after{inset-inline:20%}
+}
+/* Page content and footer share the section width. */
 @media(min-width:1171px){
  body{--page-limit:1440px}
  body:has(#nav a[aria-current]:is([href$="#home"],[href$="#projects"])):not(:has(.page [data-filter=all][aria-pressed=true])){--page-limit:1536px}
