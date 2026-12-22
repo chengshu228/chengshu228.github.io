@@ -6,7 +6,7 @@ const studyDetails=studies.flatMap(study=>{
  return study.dissertation?[study.dissertation,detail]:[detail]
 })
 const studyIds=new Set(studyDetails.map(x=>x.id))
-const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide'].includes(x.id))
+const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide','spring'].includes(x.id))
 const pages={experience,projects,papers:research,articles}
 const records=[...projects,...experience,...research,...articles]
 const byId=Object.fromEntries([...records,...studyDetails].map(x=>[x.id,x]))
@@ -48,7 +48,7 @@ const projectHost={
  g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
  pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
  page:'personal',thesis:'phd',
- spectra:'personal',fault:'personal',spring:'personal',nlp:'personal'
+ spectra:'personal',fault:'personal',nlp:'personal'
 }
 const hostLabels={
  zhonglu:['中露科技','Zhonglu'],hkust:['香港科技大学','HKUST'],
@@ -415,11 +415,13 @@ function studyText(s){
 }
 function dissertationSummary(e,school){
  const [zh,eng,url]=e.links.find(link=>link[2].endsWith('/phd-thesis'))
+ const spring=e.links.find(link=>link[2].endsWith('/Spring_LSTM'))
+ const caseLinks=spring&&e.projectSections.some(section=>section[2]==='spring')?`<a href="${href(e)}/spring">${t('龙子祠泉研究','Longzici Spring study')}${icon('arrow',14)}</a>${linkOut(spring[2],t(spring[0],spring[1]))}`:''
  return `<div class="studyContext"><span class="studySchool">${esc(txt(school.title))}</span><span class="studyRole">${esc(txt(e.role))}</span><span class="studyType">${t('固体地球物理学','Solid Earth Geophysics')}</span></div>
   <h3 id="study-${e.id}" tabindex="-1">${esc(txt(e.title))}</h3>
   ${entryKeywords(e)}
   <dl>${studyPoints(e.points)}</dl>
-  <div class="studyLinks" style="margin-bottom:18px"><a href="${href(e)}">${t('论文详情与引用','Dissertation and citation')}${icon('arrow',14)}</a>${linkOut(url,t(zh,eng))}</div>`
+  <div class="studyLinks" style="margin-bottom:18px"><a href="${href(e)}">${t('论文详情与引用','Dissertation and citation')}${icon('arrow',14)}</a>${linkOut(url,t(zh,eng))}${caseLinks}</div>`
 }
 function studyPoints(points){
  return points.map(([name,copy])=>`<div><dt>${esc(txt(name))}</dt><dd>${studyText(txt(copy))}</dd></div>`).join('')
@@ -480,6 +482,10 @@ function researchPosition(){
   return ()=>studyStart($(heading))?.scrollIntoView({block:'start',behavior:'instant'})
  }
  const edge=$('body>header').getBoundingClientRect().bottom+34
+ const spring=$('.detail #spring')?.getBoundingClientRect()
+ if(spring&&spring.top<innerHeight&&spring.bottom>edge){
+  return ()=>$('#spring')?.scrollIntoView({block:'start',behavior:'instant'})
+ }
  const review=$('.detail #review')?.getBoundingClientRect()
  if(review&&review.top>=edge-34&&review.top<innerHeight){
   return ()=>requestAnimationFrame(()=>$('#review')?.scrollIntoView({block:'start',behavior:'instant'}))
@@ -1005,7 +1011,7 @@ function paperDetail(e){
  <section class="paperSection paperAbstract" data-research="abstract"><h3>${abstract}</h3><p>${esc(txt(e.abstract))}</p></section>
  ${(e.sections||[]).map(s=>`<section class="paperSection"><h3>${esc(txt(s.heading))}</h3><p>${esc(txt(s.text))}</p></section>`).join('')}
  ${paperCitation(e)}
- ${other.length?`<section class="related"><h3>${t('相关研究与项目','Related research and projects')}</h3>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
+ ${other.length?`<section class="related"><h3>${t('相关研究与项目','Related research and projects')}</h3>${other.map(x=>`<a href="${href(x)}${e.id==='karst'&&x.id==='thesis'?'/spring':''}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
  <button class="more projectReturn" data-collapse-project>${icon('up',16)}${t('收起详情','Collapse details')}</button>
  </article>`
 }
@@ -1231,7 +1237,7 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
+ g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
@@ -1253,7 +1259,8 @@ function projectStory(e,embedded){
   const graphic=i===1?methodGraphic(e.id,level):''
   const section=e.projectSections[i]
   const anchor=section[2]?` id="${esc(section[2])}" tabindex="-1"`:''
-  return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
+  const paper=section[2]==='spring'?`<a class="more" href="${href(byId.karst)}">${t('龙子祠泉研究论文与引用','Longzici Spring paper and citation')}${icon('next',16)}</a>`:''
+  return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p>${paper}</section>${graphic}`
  }).join('')}</div>`
 }
 function projectRepository(e){
@@ -1365,7 +1372,8 @@ function render(reset=false){
  if(reset)firstProject=0
  const route=location.hash.slice(1)||direct||'home'
  const reviewLink=route==='projects/leak'||(direct==='projects/pipes'&&route==='review')
- let [page,id,recordId]=(reviewLink?'projects/pipes':route).split('/')
+ const springLink=route==='projects/spring'||route==='papers/study/thesis/spring'||(direct==='projects/thesis'&&route==='spring')
+ let [page,id,recordId]=(springLink?'projects/thesis':reviewLink?'projects/pipes':route).split('/')
  // Keep published /projects/... pages, bookmarks and old hash links working.
  if(page==='projects'&&studyIds.has(id)){recordId=id;id='study';page='papers'}
  const study=page==='papers'&&studyIds.has(recordId)?byId[recordId]:null
@@ -1411,9 +1419,9 @@ function render(reset=false){
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
- if(reset&&reviewLink&&study){
+ if(reset&&(reviewLink||springLink)&&study){
   requestAnimationFrame(()=>{
-   const section=document.getElementById('review')
+   const section=document.getElementById(springLink?'spring':'review')
    section?.scrollIntoView({block:'start',behavior:'instant'})
    section?.focus({preventScroll:true})
   })
