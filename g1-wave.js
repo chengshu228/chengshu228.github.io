@@ -50,16 +50,16 @@ while True:
     time.sleep(0.05)`;
 
 function renderWaveGuide(entry){
- const title=entry[en?6:5];
+ const title=txt(entry.title);
  const code=sample=>`<pre><code>${sample.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</code></pre>`;
  const fold=(name,content)=>`<details><summary>${name}</summary>${content}</details>`;
  const section=(n,zh,eng)=>`<h2><span>${String(n).padStart(2,'0')}</span>${t(zh,eng)}</h2>`;
  const path=(heading,detail)=>`<div><strong>${heading}</strong><span>${detail}</span></div>`;
- const docs=(url,name)=>`<a ${links} href="${url}">${name}${icon('arrow',14)}</a>`;
+ const docs=(url,name)=>`<a ${ln} href="${url}">${name}${icon('arrow',14)}</a>`;
  return `<article class="wrap page tutorial waveGuide">
- <a href="#articles">← ${label('articles')}</a>
+ <a href="${go('articles')}">← ${label('articles')}</a>
  <div class="guideHead">
-  ${meta(entry,true)}
+  <div class="meta"><span>${label('articles')}</span><time>${span(entry)}</time></div>
   <h1>${en?title:title.replace('宇树 G1 挥手','<span>宇树 G1 挥手</span>')}</h1>
   <p>${t('服务器发出一次任务，宇树 G1 抬起右臂，连续挥手 50 次，最后放下。现场电脑退出后，谁来维持动作？如果网络中断，谁来决定停止？','A server sends one request. A Unitree G1 raises its arm, waves 50 times and lowers it once. What keeps the motion running when the setup laptop disconnects? Who stops it if the link fails?')}</p>
  </div>
@@ -73,7 +73,7 @@ function renderWaveGuide(entry){
 
  ${section(1,'先弄清楚哪台设备能主动连接','Check which device can initiate a connection')}
  <p>${t('把 G1 的开发网口接到路由器的 LAN 口或授权交换机。保留服务器现有的机房网络。先在机器人所在网段用现场电脑登录板载机，和设备资料、主机指纹交叉核对。电脑的地址、路由器的网关、机器人控制器和板载开发机可能是四个不同的地址。','Connect the development Ethernet port to a LAN port or an authorized switch. Keep the server on its existing network. Use a local laptop to identify the onboard computer and verify its SSH host fingerprint. The laptop, gateway, robot controller and onboard computer can have four different addresses.')}</p>
- <p>${t('先把示例中的大写变量设为自己的值。在板载机执行以下检查，确认实际出站网卡、源地址和到服务器的路由。首次登录可参考','Set the uppercase variables to your own values. Run these checks on the onboard computer to identify the outgoing interface, source address and route. For first-time access, see')} <a href="#ssh">${label('ssh')}</a>${t('。','.')}</p>
+ <p>${t('先把示例中的大写变量设为自己的值。在板载机执行以下检查，确认实际出站网卡、源地址和到服务器的路由。首次登录可参考','Set the uppercase variables to your own values. Run these checks on the onboard computer to identify the outgoing interface, source address and route. For first-time access, see')} <a href="${href(byId.ssh)}">${label('ssh')}</a>${t('。','.')}</p>
  ${code(`ip -br addr
 ip route
 ip route get "$SERVER_IP"

@@ -1,217 +1,313 @@
-const $=s=>document.querySelector(s);
-const symbols={
- play:'<path d="m7 4 12 8-12 8z" fill="currentColor" stroke="none"/>',
- layers:'<path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/>',
- chart:'<path d="M4 4v16h16m-12-4v-5m5 5V6m5 10V9"/>',
-
- globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
- moon:'<path d="M21 13.4A9 9 0 0 1 10.6 3 9.1 9.1 0 1 0 21 13.4Z"/>',
- sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
- menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',close:'<path d="m5 5 14 14M5 19 19 5"/>',
- github:'<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.1.8-.25.8-.55v-2.12c-3.22.7-3.89-1.36-3.89-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.76 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.12-3.06 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.14c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/>',
- next:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
- article:'<path d="M3 4h18v16H3zM3 9h18m-14 4 2 2-2 2m5 0h4"/>',
- arrow:'<path d="M5 19 19 5M6 5h13v13"/>',up:'<path d="M12 21V4m-7 7 7-7 7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',
- year:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/>',
- sort:'<path d="M4 5h10M4 10h7m-7 5h4m10-10v15m-4-4 4 4 4-4"/>',
- asc:'<path d="M4 5h4M4 10h7m-7 5h10m4 5V5m-4 4 4-4 4 4"/>',
- project:'<path d="m12 2 9 5v10l-9 5-9-5V7L12 2Zm-9 5 9 5 9-5M12 12v10M7.5 4.5l9 5"/>',
- experience:'<path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v8"/>',
- paper:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/>'
-};
-function icon(name,w=19){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+symbols[name]+'</svg>'}
-document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-let en=false,dark=true,filter='all',year='all',reverse=false;
+const {experience,projects,research,articles}=portfolio
+const pages={experience,projects,papers:research,articles}
+const records=[...projects,...experience,...research,...articles]
+const byId=Object.fromEntries(records.map(x=>[x.id,x]))
+const navKeys=['home','experience','projects','papers','articles','about']
+const englishMonths='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+const labels={
+  home:['首页','Home'],experience:['个人经历','Experience'],projects:['工程项目','Projects'],papers:['学术研究','Research'],articles:['技术文章','Articles'],about:['关于我','About'],
+  ssh:['通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'],all:['全部','All'],education:['教育','Education'],job:['工作与合作','Work & research'],
+  robot:['机器人','Robotics'],science:['科学智能','AI for science'],ml:['视觉与语言','Vision & NLP'],misc:['其他','Other'],
+  featured:['代表项目','Selected projects'],history:['时间轴','Timeline'],source:['有公开资料','Public resources']
+}
+let en=false,dark=true
 try{en=localStorage.getItem('shu-locale')==='en';dark=localStorage.getItem('shu-technical-theme')!=='light'}catch{}
-const t=(a,b)=>en?b:a;
-const tr={'几何计算':'Geometry','回放测试':'Replay testing','遥操作':'Teleoperation','概念设计':'Concept design','具身智能':'Embodied AI','强化学习':'RL','计算机视觉':'Vision','人机交互':'HRI','机器人仿真':'Simulation','算法工程师':'Algorithms','机器人':'Robotics','机器学习':'ML','文献综述':'Review','地球物理':'Geophysics','时间序列':'Time series','太阳活动':'Solar activity','神经网络':'Neural networks','水文时间序列':'Hydrology','计算传播':'Communication','地球物理学报':'Geophysics','博士':'PhD','中国科学院大学':'UCAS','统计物理':'Statistical physics','硕士':'Master’s','云南大学':'Yunnan University','学士':'Bachelor’s','青岛理工大学':'QUT','论文全文':'Full paper','论文 DOI':'DOI','成果目录':'Publications','博士论文':'Dissertation','GitHub 简介':'GitHub profile'};
-const translated=s=>en?(tr[s]||s):s;
-const articleEntries=archive.filter(e=>e[3]==='article');
-function label(key){
- const entry=articleEntries.find(e=>e[0]===key);
- if(entry)return entry[en?6:5];
- return {
-  home:t('首页','Home'),projects:t('工程项目','Projects'),articles:t('技术文章','Articles'),
-  papers:t('学术研究','Research'),about:t('关于我','About'),
-  all:t('全部','All'),project:t('工程项目','Projects'),article:t('技术文章','Articles'),
-  paper:t('学术研究','Research'),experience:t('工作与教育','Experience')
- }[key]
+const t=(a,b)=>en?b:a,txt=p=>Array.isArray(p)?p[+en]:p,label=k=>txt(labels[k]||[k,k])
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const ln='target="_blank" rel="noopener noreferrer"'
+const direct=document.body.dataset.route
+const github='https://github.com/chengshu228'
+const go=key=>(direct?'index.html':'')+'#'+key
+const href=e=>e.group+'/'+e.id+'/index.html'
+const onSite=x=>x.startsWith('#')?go(x.slice(1)):x
+const linkOut=(url,name)=>`<a ${ln} href="${esc(onSite(url))}">${esc(name)}${icon('arrow',15)}</a>`
+const social=[['GitHub',github],['LinkedIn','https://www.linkedin.com/in/shu-cheng-b7a490224/'],['ResearchGate','https://www.researchgate.net/profile/Shu-Cheng-18']]
+function date(d){
+ if(!d)return ''
+ if(d==='present')return t('至今','Present')
+ const [year,month]=d.split('-')
+ return month?t(year+'.'+month,englishMonths[+month-1]+' '+year):year
 }
-const routes=['projects','papers','about','articles',...articleEntries.map(e=>e[0])];
-const view=()=>routes.includes(location.hash.slice(1))?location.hash.slice(1):'home';
-const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-const month=m=>en?months[m-1]:m+' 月';
-const when=e=>'<time>'+e[1]+' · '+month(e[2])+'</time>';
-const links='target="_blank" rel="noopener noreferrer"';
-function hero(){
- const profiles=[
-  ['GitHub','https://github.com/chengshu228'],
-  ['LinkedIn','https://www.linkedin.com/in/shu-cheng-b7a490224/'],
-  ['ResearchGate','https://www.researchgate.net/profile/Shu-Cheng-18']
- ];
- return `<section class="hero">
-   <div class="landscape" role="img" aria-label="${t('银色人形机器人概念渲染图','Concept render of a silver humanoid robot')}"></div>
-   <div class="wrap intro">
-     <div class="eyebrow" lang="en">ROBOTICS &amp; EMBODIED AI</div>
-     <h1>${en?'Shu Cheng <small>程术</small>':'程术 <small>Shu Cheng</small>'}</h1>
-     <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Robotics Engineer <i></i> PhD from UCAS')}</h2>
-     <p>${t('专注于人形机器人运动控制、视觉感知与强化学习。','I build and evaluate humanoid motion policies and robotic vision systems.')}</p>
-     <div class="social">
-       <a class="primary" href="#projects">${icon('layers',19)}${t('查看项目','View projects')}</a>
-       <button class="demo" data-detail="g1" data-play aria-haspopup="dialog">${icon('play',19)}${t('G1 仿真演示','G1 simulation')}<span>${t('23 秒','23s')}</span></button>
-     </div>
-     <div class="profiles">${profiles.map(([name,url])=>`<a ${links} href="${url}">${name}${icon('arrow',14)}</a>`).join('')}</div>
-   </div>
- </section>`
+function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
+function tagList(tags,max=20){return `<div class="tags">${tags.slice(0,max).map(a=>`<span>${esc(en?tr[a]||a:a)}</span>`).join('')}</div>`}
+function cover(x,high=false){
+ const ratio=`<img width="506" height="335" src="assets/scene-${x.image}.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
+ if(x.id==='wsi'||x.id==='arm'||x.id==='leak')return diagram(x.id)
+ return ratio
 }
-function art(i){
- return `<div class="art ${i>=9?'research':''}" data-tile="${i}" aria-hidden="true"><div style="--x:${.75+49.25*(i%3)}%;--y:${.75+49.25*Math.floor(i%9/3)}%"></div></div>`
+function diagram(id){
+ let grid='',items=''
+ for(let x=0;x<600;x+=26)grid+=`M${x} 0v300`
+ for(let y=0;y<300;y+=26)grid+=`M0 ${y}h600`
+ if(id==='wsi'){
+  const cells=Array.from({length:310},(_,i)=>`<circle cx="${25+(i*151.7)%550}" cy="${26+((i*119.3)%(205+(i%30)))}" r="${2+i%5}" opacity="${.16+(i%5)/7}" fill="${i%4?'#9a8ae6':'#eca0e6'}"/>`).join('')
+  items=`${cells}<path d="M200 45h180v180H200z" stroke="#e9c5ff" stroke-width="2" fill="#997cf220"/><path d="M185 45h30m-15-15v30M365 225h30m-15-15v30" stroke="#fff" stroke-width="3"/>`
+ }else if(id==='arm'){
+  items=`<g stroke-width="2" stroke-linejoin="round" stroke="#76b8ff" fill="#204a72"><path d="M100 244h120l-16-24h-88zM140 212l-18-95 38-7 21 100zM145 94l172-49 8 32-176 53zM342 56l70 61-25 25-78-59zM390 134h28v28h-28z"/><circle cx="141" cy="111" r="26"/><circle cx="321" cy="64" r="22"/><circle cx="403" cy="127" r="18"/><path d="M372 194v-35h64v35" fill="none" stroke-width="7"/><path d="M382 210h41v35h-41z" fill="#edba78" stroke="#fdcc7c"/></g><path d="M405 211q43-84 122-2" fill="none" stroke="#7cdbef" stroke-dasharray="5 5" stroke-width="3"/>`
+ }else{
+  items=Array.from({length:5},(_,i)=>`<path d="${Array.from({length:560},(_,j)=>`${j?'L':'M'}${j+20} ${48+i*46+Math.sin(j/6+i)*Math.exp(-Math.pow((j-240-i*36)/67,2))*36+3*Math.cos(j/14)}`).join('')}" stroke="${i%2?'#96e5df':'#62b6ff'}" stroke-width="2" fill="none"/>`).join('')
+ }
+ return `<svg class="diagram" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${grid}" stroke="#8abfff" opacity=".09" fill="none"/>${items}</svg>`
 }
-const tags=e=>'<div class="tags">'+e[9].map(s=>'<span>'+translated(s)+'</span>').join('')+'</div>';
-const meta=(e,date)=>`<div class="meta"><span class="category">${icon(e[3],16)}${label(e[3])}</span>${date?when(e):''}</div>`;
-function relatedLinks(e){
- const sources=e[12].filter(([,,kind])=>kind==='source');
- return e[12].map(([name,url,kind,shortName])=>{
-  if(!kind)return '';
-  const title=kind==='resource'?t('查看资料','Resources'):sources.length===1?t('GitHub 源码','Source code'):(shortName||name);
-  return `<a class="source" ${links} href="${url}" aria-label="${title} · ${e[en?6:5]} (GitHub)">${icon('github',16)}${title}${icon('arrow',13)}</a>`
- }).join('')
+function hero(){return `<section class="hero">
+ <picture><source media="(max-width:730px)" srcset="assets/hero-1000.webp"><source media="(max-width:1550px)" srcset="assets/hero-1680.webp"><img fetchpriority="high" alt="${t('银色人形机器人概念图','Concept render of a silver humanoid robot')}" src="assets/hero-2117.webp"></picture>
+ <div class="wrap intro">
+ <div class="kicker">ROBOTICS &amp; EMBODIED AI</div>
+ <h1>${t('程术 <small>Shu Cheng</small>','Shu Cheng <small>程术</small>')}</h1>
+ <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Robotics Engineer <i></i> PhD from UCAS')}</h2>
+ <p>${t('我研究机器人如何感知环境、学习动作，并在不同场景中稳定执行。','I build robot vision systems and test how well learned motions transfer across environments.')}</p>
+ <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 仿真演示','G1 simulation')}<span>${t('23 秒','23s')}</span></button></div>
+ <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
+ </section>`}
+const featureCopy={
+ g1:[['宇树 G1 全身动作迁移','Unitree G1 motion transfer'],['把单目视频中的舞步映射到 29 个关节，在 Isaac Lab 和 MuJoCo 中交叉验证。','I retargeted dance video to 29 joints and evaluated the motion in Isaac Lab and MuJoCo.'],['运动控制','Motion control']],
+ robotwin:[['RoboTwin 双臂操作评测','RoboTwin policy evaluation'],['在包含 50 项操作任务的评测环境中测试 13 个模型，比较任务表现与 GPU 需求。','I tested 13 models against a 50-task suite and compared GPU requirements for deployment.'],['具身智能','Embodied AI']],
+ pipes:[['高层建筑供水管网泄漏检测','Leak detection in high-rises'],['用水力仿真数据预训练模型，再用少量现场样本微调，现场泄漏检测 F1 达到 0.94。','A model pretrained on hydraulic simulations and tuned on field samples reached an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']]
 }
-function card(e,grid){
- const isG1=e[0]==='g1',article=e[3]==='article',title=e[en?6:5];
- const artwork=e[0]==='g1-wave'?waveCover():e[0]==='ssh'?`<div class="terminal" aria-hidden="true"><div><b>$</b> ssh user@host<br><b>~</b> hostname<br>ubuntu<span></span></div></div>`:art(e[4]);
- const detail=article?`<a class="details" href="#${e[0]}" aria-label="${t('阅读全文','Read article')} · ${title}">${t('阅读全文','Read article')}${icon('next',16)}</a>`
- :`<button class="details" data-detail="${e[0]}" aria-label="${t('查看详情','View details')} · ${title}" aria-haspopup="dialog">${t('查看详情','View details')}${icon('next',16)}</button>`;
- return `<article class="card ${e[3]}">
-  <div class="visual">${artwork}${isG1?`<button class="play" data-detail="g1" data-play aria-haspopup="dialog" aria-label="${t('播放 G1 仿真对比','Play the G1 simulation')}">${icon('play',18)}<span>00:23</span></button>`:''}</div>
-  <div class="copy">${meta(e,grid)}<h3>${title}</h3><p>${e[en?8:7]}</p>${tags(e)}
-    <div class="actions">${detail}
-      ${isG1?`<button class="watch" data-detail="g1" data-play aria-haspopup="dialog">${icon('play',16)}${t('观看演示','Watch demo')}</button>`:''}
-      ${relatedLinks(e)}
-    </div>
-  </div>
+function tile(x,featured=false){
+ const [title,desc,kind]=featureCopy[x.id]&&featured?featureCopy[x.id]:[x.title,x.desc,x.kind]
+ return `<article class="tile">
+ <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:23</span>`:''}</div>
+ <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span><time>${span(x)}</time></div>
+ <h3>${esc(txt(title))}${icon('arrow',20)}</h3><p>${esc(txt(desc))}</p></div></a>
+ ${featured?'':`<div class="tileBottom">${tagList(x.tags,3)}${x.links.length?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):''}</div>`}
  </article>`
 }
-function renderList(){
- const page=view(),grid=page==='projects',home=page==='home';
- const sub=archive.filter(e=>filter==='all'||e[3]===filter);
- const years=Array.from(new Set(sub.map(e=>''+e[1])));
- if(!years.includes(year))year='all';
- const rows=sub.filter(e=>year==='all'||e[1]==year);
- if(reverse)rows.reverse();
- const sortLabel=reverse?t('切换到最新优先','Show newest first'):t('切换到最早优先','Show oldest first');
- const order=reverse?t('最早优先','Oldest first'):t('最新优先','Newest first');
- const short={all:label('all'),project:t('项目','Projects'),article:t('文章','Posts'),paper:t('研究','Research'),experience:t('经历','Bio')};
- const category=k=>`<button data-filter="${k}" class="${filter===k?'on':''}" aria-pressed="${filter===k}" aria-label="${label(k)}"><span>${label(k)}</span><span>${short[k]}</span></button>`;
- const tabs=home?`<div class="tabs" role="group" aria-label="${t('时间轴分类','Timeline filters')}">${['all','project','article','paper','experience'].map(category).join('')}</div>`:'';
- const count=grid?t('个项目','projects'):t('条研究记录','research entries');
- $('.titlebar').innerHTML=(home?`<h2>${t('时间轴','Timeline')}${en?'':'<span>TIMELINE</span>'}</h2>`:`<strong>${rows.length} ${count}</strong>`)+
- `<div class="filters">${tabs}<div class="options">
-   <label class="year">${icon('year',16)}${year==='all'?t('全部年份','All years'):year}${icon('down',15)}<select id="year" aria-label="${t('年份','Year')}">${['all',...years].map(n=>'<option value="'+n+'" '+(n===year?'selected':'')+'>'+(n==='all'?t('全部年份','All years'):n)+'</option>').join('')}</select></label>
-   <button class="sort" title="${sortLabel}" aria-label="${order} · ${sortLabel}">${icon(reverse?'asc':'sort',18)}${order}</button>
- </div></div>`;
- $('.items').innerHTML=rows.map((e,i)=>grid?card(e,true):`<div class="item"><div class="when ${rows[i-1]?.[1]===e[1]?'sameYear':''}"><b>${e[1]}</b><small>${month(e[2])}</small></div><div class="spine"></div>${card(e,false)}</div>`).join('');
+function sectionHead(key,enTitle,target=''){
+ return `<div class="sectionHead"><h2>${label(key)}${en?'':`<small>${enTitle}</small>`}</h2>${target?`<a class="more" href="${go(target)}">${t('全部项目','All projects')}${icon('next',17)}</a>`:''}</div>`
+}
+function home(){return hero()+`<section class="wrap featured">${sectionHead('featured','SELECTED WORK','projects')}
+ <div class="tiles">${['g1','robotwin','pipes'].map(k=>tile(byId[k],true)).join('')}</div></section>
+ <section class="wrap history" id="history">${sectionHead('history','TIMELINE')}${tools('home')}<div id="results"></div></section>`}
+function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1><p>${txt(copy)}</p></div>`}
+function listPage(k){
+ const descriptions={
+  projects:['从人形机器人动作迁移、端侧感知，到智能管网和科学计算。','Humanoid motion, on-device vision, infrastructure monitoring and scientific computing.'],
+  experience:['从计算机与经济学到地球物理，再到机器人研发。','From computer science and economics to geophysics and robotics.'],
+  papers:['期刊论文、会议报告、在审工作与专利申请。','Journal articles, conference presentations, manuscripts under review and a patent application.'],
+  articles:['记录工程实践中可以复用的步骤与排查方法。','Practical notes on building systems and diagnosing problems.']
+ }
+ return `<section class="wrap page">${titleBlock(k,descriptions[k])}${k==='articles'?'':tools(k)}<div id="results"></div></section>`
+}
+function articleListing(){
+ return articles.map(e=>{
+  const isWave=e.id==='g1-wave'
+  const artwork=isWave?waveCover():`<div class="terminal"><b>$</b> ssh user@host<br><b>~</b> hostname<br>ubuntu<span></span></div>`
+  return `<a href="${href(e)}" class="articleLink">${artwork}<div><div class="meta">${date(e.from)} · ${isWave?'Unitree G1 / DDS Router':'Ubuntu / SSH'}</div><h2>${txt(e.title)}</h2><p>${txt(e.desc)}</p><span class="more">${t('阅读全文','Read article')}${icon('next',17)}</span></div></a>`
+ }).join('')
+}
+let k='home',item=null,filter='all',year='all',q='',reverse=false,expanded=false
+function allFor(page){return page==='home'?records:pages[page]||[]}
+function categories(page){
+ if(page==='home')return ['all','experience','projects','papers','articles']
+ if(page==='experience')return ['all','job','education']
+ if(page==='projects')return ['all','robot','ml','science','misc','source']
+ return ['all','已发表','已录用','在审','会议','专利申请'].filter(c=>c==='all'||research.some(x=>x.kind[0]===c))
+}
+function groupName(name){
+ if(labels[name])return label(name)
+ return txt(research.find(x=>x.kind[0]===name)?.kind||[name,name])
+}
+function match(e,c){
+ if(c==='all')return true
+ if(k==='home')return c===e.group
+ if(k==='experience')return c==='education'?e.kind[0]==='教育':e.kind[0]!=='教育'
+ if(k==='projects')return c==='source'?e.links.length>0:e.area===c
+ return c===e.kind[0]
+}
+function years(e){
+ if(e.group!=='experience'&&!e.to)return [e.from.slice(0,4)]
+ const start=+e.from.slice(0,4),end=e.to==='present'?2026:+(e.to||e.from).slice(0,4)
+ return Array.from({length:end-start+1},(_,i)=>String(end-i))
+}
+function tools(page){
+ const list=allFor(page)
+ const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
+ if(!ys.includes(year))year='all'
+ const categoriesHtml=categories(page).map(c=>`<button data-filter="${c}" aria-pressed="${c===filter}">${groupName(c)}</button>`).join('')
+ return `<div class="controls"><div class="choices" role="group" aria-label="${t('分类','Category')}">${categoriesHtml}</div>
+ <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
+ <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
+ <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${t('搜索项目、机构或技术','Search records')}"></label></div>`
+}
+function timelineRow(e){
+ const kind=e.group==='experience'?txt(e.kind):e.group==='papers'?txt(e.kind):label(e.group)
+ return `<article class="timelineRow" data-type="${e.group}">
+ <time>${span(e)}</time>
+ <div class="track"><i></i></div>
+ <a href="${href(e)}" class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span><span class="subtitle">${esc(txt(e.sub))}</span></div>
+ <h3>${esc(txt(e.title))}</h3><p>${esc(txt(e.desc))}</p>${icon('arrow',19)}</a>
+ </article>`
+}
+function filtered(){
+ const terms=q.toLowerCase().trim().split(/\s+/)
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.tags,e.kind,e.body,e.desc,e.from,e.metrics].flat(2).join(' ').toLowerCase().includes(tok)))
+ chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
+ return chosen
+}
+function result(){
+ const out=$('#results')
+ if(!out)return
+ if(k==='articles'){out.innerHTML=articleListing();return}
+ let list=filtered()
+ const limit=k==='home'&&!expanded&&!q&&year==='all'&&filter==='all'?9:list.length
+ $('#count').textContent=t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
+ if(!list.length){out.innerHTML=`<div class="empty"><p>${t('没有匹配的记录。','No matching records.')}</p><button class="more" data-reset>${t('清除筛选条件','Clear filters')}</button></div>`;return}
+ out.innerHTML=k==='projects'?`<div class="tiles">${list.map(e=>tile(e)).join('')}</div>`:`<div class="timeline">${list.slice(0,limit).map(timelineRow).join('')}</div>`+(list.length>limit?`<button class="load" data-expand>${t('展开其余 '+(list.length-limit)+' 条记录','Show '+(list.length-limit)+' more')}${icon('down',16)}</button>`:'')
+}
+function setFilters(reset=false){
+ if(reset){year=filter='all';q='';reverse=false;expanded=false}
+ if(!$('#results'))return
+ const old=$('.controls')
+ if(old){$('.lookup').remove();old.outerHTML=tools(k)}
+ result()
+}
+function movie(auto=false){
+ return `<figure class="movie"><video ${auto?'autoplay muted':''} controls playsinline preload="none" poster="assets/whip.jpg" src="assets/whip.mp4" aria-label="${t('Whip 舞段，双仿真器对比','Whip motion in two simulators')}"></video>
+ <figcaption>${t('Whip 舞段仿真回放，左侧为 Isaac Lab，右侧为 MuJoCo。','Whip simulation. Isaac Lab on the left and MuJoCo on the right.')}</figcaption></figure>`
+}
+function openDemo(){
+ const d=$('#demo')
+ d.innerHTML=`<div class="demoTitle"><h2 id="demoHeading">${t('宇树 G1 · 双仿真对比','Unitree G1 · Simulation comparison')}</h2><button data-close aria-label="${t('关闭','Close')}">${icon('close')}</button></div>${movie(true)}<a class="more" href="${href(byId.g1)}">${t('查看实验条件与结果','See the experiment and results')}${icon('next',17)}</a>`
+ d.showModal()
+}
+function chart(){
+ return `<section class="experiment"><h2>${t('扰动下的稳定收尾次数','Stable finishes under perturbation')}</h2><p>${t('每组独立进行 64 次仿真，可切换扰动条件比较两套策略。','Each group ran 64 simulations. Choose a disturbance to compare the policies.')}</p>
+ <div class="conditions">${[['轻微起步扰动','Mild start'],['中途扰动','Mid-motion'],['三倍中途扰动','3× mid-motion']].map((pair,i)=>`<button data-trial="${i}">${txt(pair)}</button>`).join('')}</div>
+ <div id="chart" aria-live="polite"></div>
+ <details><summary>${t('如何判断稳定收尾？','How is a stable finish defined?')}</summary><p>${t('全程未倒，最后 0.5 秒内双脚同时承重的采样占比达到 90%，骨盆平均速率低于 0.15 米/秒，躯干最大倾角小于 15°。动作跟踪误差单独统计。','No fall throughout. During the final 0.5 seconds, both feet carry load for at least 90% of samples, mean pelvis speed is below 0.15 m/s and maximum torso tilt is below 15°. Motion tracking error is measured separately.')}</p></details></section>`
+}
+function plot(i){
+ document.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.trial===i))
+ $('#chart').innerHTML=trials[i].map((pair,j)=>`<section><strong>${j?'MuJoCo · ONNX':'Isaac Lab · PyTorch'}</strong>${pair.map((n,l)=>`<div class="barGraph"><span>${l?t('优化后','Updated'):t('原策略','Baseline')}</span><div><i style="width:${100*n/64}%"></i></div><b>${n} / 64</b></div>`).join('')}</section>`).join('')
+}
+const related={
+ g1:['robotwin','arm'],robotwin:['arm','vision','zhonglu'],arm:['robotwin','inspect'],vision:['inspect','zhonglu'],inspect:['vision','arm'],pipes:['hkust','iahr-br','fusion','transfer','patent','review'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','robotwin','arm','inspect'],hkust:['pipes','review','iahr-br'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
+}
+function detail(e){
+ if(e.id==='ssh')return sshPage()
+ if(e.id==='g1-wave')return renderWaveGuide(e)
+ const other=(related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
+ const isG=e.id==='g1',isProject=e.group==='projects',visual=isProject&&!isG
+ return `<article class="wrap page detail">
+ <div class="detailNav"><a class="more" href="${go(e.group)}">${icon('back',17)}${label(e.group)}</a><button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
+ <div class="detailIntro ${visual?'paired':''}">
+ <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time></div>
+ <h1>${esc(txt(e.title))}</h1><div class="affil">${esc(txt(e.sub))}</div><p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}</div>
+ ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
+ ${isG?movie():''}
+ ${e.metrics.length?`<dl class="metrics">${e.metrics.map(([v,zh,eng])=>`<div><dt>${esc(t(zh,eng))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
+ ${methodGraphic(e.id)}
+ <div class="prose">${e.body.map(v=>`<p>${esc(txt(v))}</p>`).join('')}</div>
+ ${isG?chart():''}
+ ${e.links.length?`<div class="resources">${e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
+ ${other.length?`<section class="related"><h2>${t('延伸阅读','Related work')}</h2>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
+ </article>`
 }
 function about(){
- const areas=[
-  ['g1','人形机器人运动控制','Humanoid motion control','从视频重建姿态，做关节重定向和强化学习训练，在两个物理引擎里检查同一策略。','From pose reconstruction and retargeting to reinforcement learning and cross-simulator evaluation.'],
-  ['vision','端侧感知与人机交互','On-device vision and interaction','用相机标定、地面投影与连续轨迹判断距离和停留，通过 ROS 2 发布结构化观测。','Calibrated projection and tracking for distance and dwell estimation, with structured ROS 2 output.'],
-  ['robotwin','机器人策略评测','Robot policy evaluation','对齐任务集、运行次数与环境条件，分开报告完整评测、局部测试和已有文献结果。','I compare policies on matched tasks and conditions and report partial runs separately.']
- ];
- return hero()+`<section class="wrap about"><h2>${t('关于我','About me')}</h2><p>${t('我在中国科学院大学攻读地球物理学博士期间，用时间序列模型研究太阳黑子、泉流量和地震活动。现在我把对动态系统的研究带到了机器人身上，关注它如何理解周围的变化，并做出稳定、合适的动作。','During my PhD in Geophysics at the University of Chinese Academy of Sciences, I used time series models to study sunspots, spring discharge and earthquakes. My work in robotics now focuses on interpreting change and generating stable movement.')}</p>
- <p>${t('我曾在香港科技大学、香港理工大学和复旦大学工作。','I have worked at the Hong Kong University of Science and Technology, the Hong Kong Polytechnic University and Fudan University.')}</p>
- <h2>${t('技术方向','Engineering focus')}</h2><div class="focusList">${areas.map(([id,zh,eng,detail,desc])=>`<div class="focusRow"><h3>${t(zh,eng)}</h3><p>${t(detail,desc)}</p><button class="textlink" data-detail="${id}">${t('查看案例','Case study')}</button></div>`).join('')}</div>
- <h2>${t('教育经历','Education')}</h2><ul>${archive.filter(e=>['phd','masters','bachelors'].includes(e[0])).map(e=>`<li><time>${e[1]}.0${e[2]}</time>${en?e[6]+' · '+({phd:'University of Chinese Academy of Sciences',masters:'Yunnan University',bachelors:'Qingdao University of Technology'})[e[0]]:e[5]}</li>`).join('')}</ul></section>`
+ const skills=[
+  ['机器人与仿真','Robotics & simulation','RoboTwin · MuJoCo · Isaac Lab · ROS 2 · VLA / WAM · π0.5','robotwin'],
+  ['视觉与多模态','Computer vision','OpenCV · ONNX · VLM · '+t('相机标定 · 目标与表情识别 · 传感器融合','Calibration · Detection · Sensor fusion'),'vision'],
+  ['自然语言处理','Natural language processing','Transformer · FinBERT · LLM · '+t('提示词设计 · 主题建模','Prompt design · Topic modeling'),'esg'],
+  ['科学机器学习','Scientific ML','CNN · LSTM · VAE · Sim-to-Real · '+t('迁移学习 · 物理约束建模','Transfer learning · Physics-informed learning'),'pipes'],
+  ['工程工具','Engineering tools','Python · PyTorch · NumPy · pandas · SQL · Linux · Git','arm']
+ ]
+ return `<div class="wrap page about">${titleBlock('about',['程术，具身智能算法工程师，中国科学院大学博士，专业为固体地球物理学。','Shu Cheng, robotics engineer with a PhD in solid Earth geophysics from the University of Chinese Academy of Sciences.'])}
+ <section><p>${t('我在上海做服务机器人研发，关注两个问题。机器人怎样判断一位访客是在路过，还是正停下来等它回应？从视频中学到的动作，换一个物理仿真器之后还能稳定完成吗？','I work on service robots in Shanghai. How can a robot tell a passerby from a visitor waiting for help? Can a motion learned from video still finish reliably in another simulator?')}</p>
+ <p>${t('过去八年多，我在科研和工程中使用机器学习。从博士期间的太阳活动、泉流量与地震序列，到复旦大学的病理图像、香港理工大学的金融文本，再到香港科技大学的智能管网，我一直在研究怎样从不完整的观测中提取有用的信号。','Over eight years in research and engineering, I have used machine learning to interpret incomplete observations, from geophysical time series during my PhD to pathology images at Fudan, financial text at PolyU and smart water systems at HKUST.')}</p>
+ <a class="more" href="${go('experience')}">${t('查看工作与教育时间轴','Explore my career and education')}${icon('next',17)}</a></section>
+ <section><h2>${t('技术方向','Technical focus')}</h2>${skills.map(([a,b,s,id])=>`<a class="skill" href="${href(byId[id])}"><strong>${t(a,b)}</strong><span>${s}</span>${icon('arrow',17)}</a>`).join('')}</section>
+ <section><h2>${t('语言与资格','Languages & qualifications')}</h2><p>${t('普通话为母语，英语可用于商务沟通，粤语可用于基础交流。','Native Mandarin, business English and conversational Cantonese at a basic level.')}</p><p>${t('大学英语六级 · 普通话二级甲等 · C2 驾驶证','CET-6 · Mandarin Level 2-A · C2 driving licence')}</p></section>
+ <section><h2>${t('联系我','Get in touch')}</h2><div class="resources">${linkOut('mailto:cheng.shu228@mail.com','cheng.shu228@mail.com')}${social.map(([name,url])=>linkOut(url,name)).join('')}</div></section></div>`
 }
 function theme(){
- const b=$('#theme');document.documentElement.toggleAttribute('data-dark',dark);b.innerHTML=icon(dark?'sun':'moon',20);b.ariaLabel=dark?t('浅色模式','Light mode'):t('深色模式','Dark mode');
+ const b=$('#theme')
+ document.documentElement.toggleAttribute('data-dark',dark)
+ b.innerHTML=icon(dark?'sun':'moon',20);b.setAttribute('aria-label',dark?t('浅色模式','Light mode'):t('深色模式','Dark mode'))
+ $('meta[name="theme-color"]').content=dark?'#070e1a':'#ffffff'
 }
-function render(){
- const page=view(),article=articleEntries.find(e=>e[0]===page);
- document.documentElement.lang=en?'en':'zh-CN';
- document.title='程术 Shu Cheng · '+label(page);
- document.querySelectorAll('#nav a').forEach(a=>{a.textContent=label(a.dataset.key);if(a.dataset.key===(article?'articles':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.querySelector('.brand').ariaLabel=t('程术 首页','Shu Cheng Home');$('#nav').ariaLabel=t('主导航','Main navigation');$('#langname').textContent=t('EN','中');$('#language').ariaLabel=t('English','简体中文');$('#menu').ariaLabel=t('导航菜单','Navigation menu');theme();
- $('#toplink').innerHTML=t('回到顶部','Back to top');
- if(page==='articles'){
-  $('main').innerHTML = `<section class="wrap page"><div class="pageHeading"><h1>${label('articles')}</h1></div>
-   <div class="items readingList">${articleEntries.map(e=>card(e,true)).join('')}</div></section>`;
-  return;
+function render(reset=false){
+ const route=location.hash.slice(1)||direct||'home'
+ let [page,id]=route.split('/')
+ if(articles.some(e=>e.id===page)){id=page;page='articles'}
+ if(direct&&page==='articles'&&typeof waveCover!=='function'){
+  location.replace(new URL(go(id||'articles'),document.baseURI))
+  return
  }
- if(page==='g1-wave'){ $('main').innerHTML=renderWaveGuide(article);return }
- if(page==='ssh'){
-  $('main').innerHTML = `<article class="wrap page tutorial"><a href="#articles">← ${label('articles')}</a><div class="pageHeading"><h1>${label('ssh')}</h1></div>
-  <h2>${t('1. 在 Ubuntu 上确认连接信息','1. Check the Ubuntu host')}</h2>
-  <p>${t('确保两台电脑接入可互通的局域网，或先连接可访问目标网段的 VPN。在目标 Ubuntu 电脑上运行以下命令，分别查看登录用户名、有线或无线网卡的 IP 地址，以及默认 SSH 端口的监听状态。','Use a reachable local network or a VPN that routes to the host. On Ubuntu, check the account name, the address of the active Ethernet or Wi-Fi interface, and whether the default SSH port is listening.')}</p>
-  <pre><code>whoami
-ip -br addr
-ss -ltn 'sport = :22'</code></pre>
-  <p>${t('检查输出中的 LISTEN 记录。仅绑定回环地址的服务只能接受本机连接。','Look for a LISTEN entry. A service bound only to a loopback address accepts local connections only.')}</p>
-  <h2>${t('2. 从另一台电脑连接','2. Connect from the other computer')}</h2>
-  <p>${t('打开 Windows PowerShell、macOS 或 Linux 终端。把 USER 和 HOST 分别替换成上一步得到的 Ubuntu 用户名和网卡地址。','Open Windows PowerShell or a macOS or Linux terminal. Replace USER and HOST with the Ubuntu account name and interface address from step 1.')}</p>
-  <pre><code>ssh USER@HOST</code></pre>
-  <p>${t('首次连接时，若提示确认 ED25519 指纹，在目标 Ubuntu 电脑上运行下面的命令。核对两边的 SHA256 指纹一致后输入 yes。若提示输入密码，使用远端账号密码并回车，输入时屏幕不会显示字符。','If the first connection asks you to verify an ED25519 fingerprint, run the command below on the Ubuntu host. Type yes only after the SHA256 fingerprints match. If prompted for a password, enter the remote account password and press Enter. The terminal hides the characters.')}</p>
-  <pre style="white-space:pre-wrap"><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code></pre>
-  <h2>${t('3. 确认登录并结束会话','3. Verify and end the session')}</h2>
-  <p>${t('运行 hostname 和 whoami 核对主机及账号。接下来输入的命令会在 Ubuntu 上执行，输入 exit 即可返回本机。','Run hostname and whoami to confirm the host and account. Subsequent commands run on Ubuntu. Type exit to return to your local terminal.')}</p>
-  <h2>${t('常见连接问题','Troubleshooting')}</h2>
-  <ul><li><strong>Connection timed out</strong> — ${t('确认目标电脑在线、地址仍有效，检查 VPN 路由与防火墙。','Check that the host is online and its address is current. Check the VPN route and firewall.')}</li>
-  <li><strong>Connection refused</strong> — ${t('确认 SSH 服务正在监听；如果使用自定义端口，运行 ssh -p PORT USER@HOST，将 PORT 替换为实际端口。','Check that SSH is listening. For a custom port, use ssh -p PORT USER@HOST with the actual port number.')}</li>
-  <li><strong>Permission denied</strong> — ${t('核对远端账号及认证方式。如果服务器要求密钥登录，请使用该账号已授权的密钥。','Check the remote account and authentication method. For key-based login, use a key authorized for that account.')}</li></ul></article>`;
-  return;
+ k=navKeys.includes(page)?page:'home'
+ item=pages[k]?.find(x=>x.id===id)
+ if(reset){filter=year='all';q='';reverse=false;expanded=false}
+ const chosen=item?txt(item.title):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
+ document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+chosen
+ document.documentElement.lang=t('zh-CN','en')
+ $('#nav').innerHTML=navKeys.map(v=>`<a ${v===k?'aria-current="page"':''} href="${go(v)}">${label(v)}</a>`).join('')
+ $('#nav').ariaLabel=t('主导航','Main navigation')
+ $('#language').innerHTML=icon('globe',17)+t('EN','中');$('#language').ariaLabel=t('English','简体中文')
+ $('#menu').ariaLabel=t('导航菜单','Navigation menu')
+ $('#octo').href=github;$('#octo').innerHTML=icon('github',21)
+ $('#toplink').innerHTML=t('回到顶部','Back to top')+icon('up',15)
+ theme();menu(false)
+ $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
+ if(!item)result()
+ if(item?.id==='g1')plot(0)
+}
+const menuButton=$('#menu'),nav=$('#nav')
+function menu(open,focus=false){
+ nav.classList.toggle('open',open)
+ menuButton.setAttribute('aria-expanded',open)
+ menuButton.innerHTML=icon(open?'close':'menu',21)
+ if(focus)(open?nav.querySelector('a'):menuButton).focus()
+}
+menuButton.onclick=event=>{event.stopPropagation();menu(!nav.classList.contains('open'),true)}
+document.addEventListener('keydown',ev=>{
+ if(!nav.classList.contains('open'))return
+ if(ev.key==='Escape'){ev.preventDefault();menu(false,true)}
+ if(ev.key==='Tab'){
+  const nodes=[...nav.querySelectorAll('a'),menuButton],i=nodes.indexOf(document.activeElement)
+  ev.preventDefault();nodes[(i+(ev.shiftKey?-1:1)+nodes.length)%nodes.length].focus()
  }
- if(page==='about'){$('main').innerHTML=about();return}
- const home=page==='home',grid=page==='projects';
- $('main').innerHTML=(home?hero():'')+`<section class="wrap ${home?'tline':'page'}">${home?'':'<div class="pageHeading"><h1>'+label(page)+'</h1><p>'+(grid?t('从机器人运动策略与端侧感知，到地球科学中的机器学习。','Motion control, on-device perception and machine learning for Earth science.'):t('时间序列、统计物理与地球科学方向的论文和预印本。','Papers and preprints on time series, statistical physics and Earth science.'))+'</p></div>'}<div class="titlebar"></div><div class="items ${grid?'grid':''}"></div></section>`;
- renderList()
+})
+matchMedia('(max-width: 970px)').addEventListener('change',()=>menu(false))
+$('#language').onclick=()=>{en=!en;try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}render()}
+$('#theme').onclick=()=>{dark=!dark;try{localStorage.setItem('shu-technical-theme',dark?'dark':'light')}catch{}theme()}
+$('#toplink').onclick=()=>{scrollTo(0,0);$('.brand').focus()}
+const demo=$('#demo')
+demo.addEventListener('close',()=>{demo.innerHTML=''})
+demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.close()}
+document.addEventListener('click',async ev=>{
+ const el=ev.target.closest('button,a')
+ if(nav.classList.contains('open')&&!ev.target.closest('#menu'))menu(false)
+ if(!el)return
+ if(el.hasAttribute('data-play'))openDemo()
+ if(el.dataset.filter){
+  filter=el.dataset.filter;year='all';expanded=false
+  setFilters();[...document.querySelectorAll('[data-filter]')].find(m=>m.dataset.filter===filter)?.focus({preventScroll:true})
+ }
+ if(el.id==='sort'){reverse=!reverse;setFilters();$('#sort').focus({preventScroll:true})}
+ if(el.hasAttribute('data-reset'))setFilters(true)
+ if(el.hasAttribute('data-expand')){expanded=true;result();document.querySelectorAll('.timelineInfo')[9]?.focus({preventScroll:true})}
+ if(el.dataset.trial!==undefined)plot(Number(el.dataset.trial))
+ if(el.hasAttribute('data-copy')){
+  try{await navigator.clipboard.writeText(location.href);el.innerHTML=icon('check',17)+t('已复制','Copied')}
+  catch{let field=document.createElement('input');field.className='linkField';field.readOnly=true;field.value=location.href;field.ariaLabel=t('项目地址','Project link');el.replaceWith(field);field.select()}
+ }
+ if(el.tagName==='A'&&el.href===location.href&&el.closest('header,footer')){ev.preventDefault();scrollTo(0,0)}
+})
+document.addEventListener('change',e=>{if(e.target.id==='year'){year=e.target.value;result()}})
+document.addEventListener('input',e=>{if(e.target.id==='search'){q=e.target.value;result()}})
+window.addEventListener('hashchange',()=>{if(demo.open)demo.close();render(true);scrollTo(0,0);$('main').focus({preventScroll:true})})
+window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
+render(true)
+function methodGraphic(id){
+ const flows={
+  vision:[['一次观测如何传到下游','Following a single observation'],[['视觉测试台','Vision bench'],['ROS 2 消息','ROS 2 message'],['下游接收端','Receiving service']],['逐项核对同一条观测，区分视觉识别误差与消息传递问题。','Comparing fields at each step separates recognition errors from transport issues.']],
+  robotwin:[['一轮完整评测','One complete run'],[['50 项操作任务','50 tasks'],['2 种场景','2 conditions'],['各 10 回合','10 episodes each']],['标准场景与随机化场景共 1,000 回合。部分任务的实测结果单独统计。','Standard and randomized settings total 1,000 episodes. Partial runs are reported separately.']],
+  pipes:[['关阀实验 · 传感器配置对比','Closed-valve test · sensor comparison'],[['仅压力 · 0.9851','Pressure · 0.9851'],['压力 + 流量 · 0.9924','Pressure + flow · 0.9924']],['增加流量信号后，F1 提高 0.0073。该对比用于评估额外传感器的部署价值。','Adding flow increased F1 by 0.0073. This comparison informed the decision on whether to install an extra sensor.']],
+  inspect:[['人工标注线段的三项检查','Three checks on annotated lines'],[['轴线夹角','Angle'],['交点区间','Intersection range'],['手柄距离','Handle distance']],['分别检查手柄轴线与卡口的几何关系。没有有效标注时返回“未知”。','The test uses annotated handle and holder geometry. Without valid annotations the result is unknown.']],
+  esg:[['从招聘文本到分类模型','From job descriptions to a classifier'],[['清洗原始文本','Clean text'],['模型标注与人工复核','Label and review'],['微调 FinBERT','Tune FinBERT']],['分类标签为环境、社会和非 ESG。','Labels cover environmental, social and non-ESG topics.']]
+ }
+ if(!flows[id])return ''
+ const [heading,nodes,desc]=flows[id]
+ const connector=id==='robotwin'?'<span aria-hidden="true">×</span>':icon('next',17)
+ return `<section class="pathway"><h2>${txt(heading)}</h2><div>${nodes.map(n=>`<strong>${txt(n)}</strong>`).join(connector)}</div><p>${txt(desc)}</p></section>`
 }
-function experiment(){
- return `<section class="experiment"><div class="expTitle"><h3>${icon('chart',19)}${t('稳定收尾次数','Stable finishes')}</h3><span>${t('每组 64 次仿真','64 simulations per group')}</span></div>
- <div class="conditions">${[t('起步扰动','At start'),t('中途扰动','Mid-motion'),t('三倍中途扰动','3× mid-motion')].map((name,i)=>`<button data-test="${i}">${name}</button>`).join('')}</div>
- <div id="chart" aria-live="polite"></div>
- <details><summary>${t('如何判断稳定收尾？','How is a stable finish defined?')}</summary>
- <p>${t('全程未倒，且在最后 0.5 秒内，双脚同时承重的采样占比达到 90%，骨盆平均速率低于 0.15 米/秒，躯干最大倾角小于 15°。动作跟踪误差另外统计。','No fall. During the last 0.5 s, both feet must bear weight for at least 90% of samples, mean pelvis speed must stay below 0.15 m/s and peak torso tilt below 15°. Tracking accuracy is measured separately.')}</p></details>
- </section>`
-}
-function drawChart(which){
- document.querySelectorAll('[data-test]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.test)===which));
- $('#chart').innerHTML=trials[which].map((row,p)=>`<div class="platform"><strong>${['Isaac Lab','MuJoCo'][p]}</strong>${row.map((v,k)=>`<div class="barRow"><span>${k?t('优化后','Updated'):t('原方案','Baseline')}</span><div class="track"><b style="width:${100*v/64}%"></b></div><output>${v} / 64</output></div>`).join('')}</div>`).join('')+`<p class="testNote">${[t('在不同起始姿态下加入轻微速度扰动。','Small initial velocity variations from each starting pose.'),t('在舞段开始 1 秒后施加一次水平速度和角速度扰动。','One horizontal and angular velocity change, one second into the dance.'),t('保持中途扰动的时刻与方向，将各速度分量的变化放大到三倍。','The same timing and direction as the mid-motion test, with three times the velocity change.')][which]}</p>`;
-}
-function openDetail(e,playNow=false){
- const dlg=$('#detail'),g1=e[0]==='g1';
- const paragraphs=e[en?11:10].split('|');
- const cover=g1?`<figure><video controls playsinline preload="none" muted poster="assets/whip.jpg" aria-label="${t('Whip 仿真对比录像','Whip simulation comparison')}" src="assets/whip.mp4"></video><figcaption>${t('Whip 舞段仿真回放 · 左侧为 Isaac Lab，右侧为 MuJoCo','Whip simulation replay · Isaac Lab on the left, MuJoCo on the right')}</figcaption></figure>`:`<div class="dialogArt">${art(e[4])}</div>`;
- dlg.className=e[3]+(g1?' report':'');
- dlg.innerHTML=`<div class="dialogTop">${meta(e,true)}<button class="close" aria-label="${t('关闭','Close')}">${icon('close',23)}</button></div>
- <div class="dialogBody"><h2 id="dialogTitle">${e[en?6:5]}</h2>${tags(e)}${cover}
- ${g1?experiment():''}
- ${g1?`<h3>${t('动作过渡与训练','Transition design and training')}</h3>`:''}
- ${paragraphs.map((p,i)=>`${g1&&i===1?'<h3>'+t('跨仿真验证','Cross-simulator tests')+'</h3>':''}<p>${p}</p>`).join('')}
- ${e[12].length?'<div class="dialogLinks">'+e[12].map(([s,url])=>'<a '+links+' href="'+url+'">'+(s.includes('GitHub')?icon('github',16):icon('paper',16))+translated(s)+'</a>').join('')+'</div>':''}
- </div>`;
- if(g1)drawChart(0);
- dlg.showModal();dlg.scrollTop=0;
- if(g1&&playNow)dlg.querySelector('video').play().catch(()=>{});
-}
-$('#detail').addEventListener('close',()=>{const video=$('#detail video');if(video)video.pause()});
-function toggleMenu(yes){$('#nav').classList.toggle('open',yes);$('#menu').setAttribute('aria-expanded',yes);$('#menu').innerHTML=icon(yes?'close':'menu')}
-function route(){if($('#detail').open)$('#detail').close();year='all';reverse=false;filter=({projects:'project',papers:'paper'})[view()]||'all';toggleMenu(false);render();window.scrollTo(0,0)}
-window.addEventListener('hashchange',route);
-$('#toplink').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};
-$('#menu').onclick=event=>{event.stopPropagation();toggleMenu(!$('#nav').classList.contains('open'))};
-$('#language').onclick=()=>{en=!en;try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}render()};
-$('#theme').onclick=()=>{dark=!dark;try{localStorage.setItem('shu-technical-theme',dark?'dark':'light')}catch{}theme()};
-document.addEventListener('click',e=>{
- const target=e.target.closest('button,a');
- if(target?.matches('nav a,.brand')){toggleMenu(false);if(target.hash===location.hash)route()}
- if(target?.dataset.detail)openDetail(archive.find(x=>x[0]===target.dataset.detail),target.hasAttribute('data-play'));
- if(target?.dataset.test!=null)drawChart(Number(target.dataset.test));
- if(!e.target.closest('nav,#menu') && $('#nav').classList.contains('open')) toggleMenu(false);
- if(target?.dataset.filter){filter=target.dataset.filter;year='all';renderList();document.querySelector('.tabs .on').focus({preventScroll:true})}
- if(target?.matches('.sort')){reverse=!reverse;renderList();$('.sort').focus({preventScroll:true})}
- if(target?.matches('.close')||e.target.id==='detail'&&e.target===document.elementFromPoint(e.clientX,e.clientY)&&!inside(e))$('#detail').close()
-});
-function inside(e){let a=$('#detail').getBoundingClientRect();return e.clientX>=a.left&&e.clientX<=a.right&&e.clientY>=a.top&&e.clientY<=a.bottom}
-document.addEventListener('change',e=>{if(e.target.id==='year'){year=e.target.value;renderList();$('#year').focus({preventScroll:true})}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
-route();
