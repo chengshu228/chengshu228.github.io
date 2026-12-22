@@ -630,8 +630,8 @@ const portfolio = {
     "Yangpu District, Shanghai"
    ],
    "desc": [
-    "我在中国科学院大学和复旦大学兼职授课，面向硕士、博士研究生讲授 Python 编程、数据分析与机器学习，负责课程设计和实践案例开发。",
-    "I taught Python programming, data analysis and machine learning to master’s and doctoral students at the University of Chinese Academy of Sciences and Fudan University. I designed the curriculum and developed the programming exercises."
+    "我在复旦大学做博士后期间为中国科学院大学和复旦大学进行在线兼职授课，面向硕士、博士研究生讲授 Python 编程、数据分析与机器学习，负责课程设计和实践案例开发。",
+    "During my postdoctoral fellowship at Fudan University, I taught part-time online courses in Python programming, data analysis and machine learning to master’s and doctoral students at the University of Chinese Academy of Sciences and Fudan University. I designed the curriculum and developed hands-on case studies."
    ],
    "body": [
     [
@@ -4015,6 +4015,109 @@ const portfolio = {
   }
  ],
  "articles": [
+  {
+   "id": "agent-loop",
+   "title": [
+    "Agent 如何做决策？从视觉模型评测到机器人抓取",
+    "How agents make decisions in vision testing and robot grasping"
+   ],
+   "desc": [
+    "用三组检测结果追查召回率下降的原因，拆解 Agent 的规划、记忆和工具调用，再用 Microsoft Agent Framework 接入一个只读 Python 工具。",
+    "Investigate a drop in recall with three detection runs, then connect a read-only Python tool to Microsoft Agent Framework and follow the same decision loop in a robot grasp."
+   ],
+   "sub": [
+    "智能体架构 · MAF 实践",
+    "Agent architecture · MAF"
+   ],
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "tags": [
+    "Agent",
+    "智能体",
+    "Microsoft Agent Framework",
+    "MAF",
+    "Python",
+    "LLM",
+    "Workflow",
+    "工作流",
+    "工具调用",
+    "记忆",
+    "规划",
+    "MCP",
+    "Multi-Agent",
+    "多智能体",
+    "ROS 2",
+    "机械臂",
+    "视觉评测",
+    "抓取",
+    "机器人",
+    "召回率",
+    "Precision",
+    "Recall",
+    "VLA",
+    "WAM",
+    "VLM",
+    "ReAct",
+    "目标检测"
+   ],
+   "body": [
+    [
+     "同一批图片，旧模型的召回率是 90%，新模型只有 82%。如果让你决定能否上线，第一步会去翻看那 18 个漏检目标，还是先核对两次评测的配置？",
+     "On the same images, the old detector has 90% recall and the new one has 82%. Before deciding whether to ship, would you inspect the 18 misses or compare the two evaluation settings?"
+    ],
+    [
+     "这里的 Agent（智能体）是一个围绕目标选择行动、读取结果并调整下一步的系统。大语言模型提出下一步要做的事，程序负责校验并执行。一次工具调用返回的新证据，可能改变整个排查顺序。",
+     "An agent pursues a goal by choosing actions, observing results and revising its next step. A language model proposes an action. Application code validates and executes it. The result of one tool call can change the whole investigation."
+    ],
+    [
+     "先把置信度阈值对齐，召回率差距从 8 个百分点缩小到 1 个百分点。这个例子说明了为什么值得让工具返回评测配置和指标，而不只返回一个分数。",
+     "At the same confidence threshold, the recall gap shrinks from eight percentage points to one. That is why an evaluation tool should return settings alongside scores."
+    ],
+    [
+     "在机器人抓取中，位姿估计失败会改变下一步操作。智能体可以请求新的观测，运动控制器仍需独立检查轨迹和安全条件。",
+     "In a grasping task, a failed pose estimate changes the next step. An agent can request another observation while the controller independently checks the trajectory and safety conditions."
+    ]
+   ],
+   "links": [
+    [
+     "MAF · GitHub 源码",
+     "MAF · GitHub repository",
+     "https://github.com/microsoft/agent-framework"
+    ],
+    [
+     "微软 · 框架概览",
+     "Microsoft · Framework overview",
+     "https://learn.microsoft.com/en-us/agent-framework/overview/"
+    ],
+    [
+     "微软 · 第一个 Agent",
+     "Microsoft · Your first agent",
+     "https://learn.microsoft.com/en-us/agent-framework/get-started/your-first-agent"
+    ],
+    [
+     "微软 · 添加工具",
+     "Microsoft · Add tools",
+     "https://learn.microsoft.com/en-us/agent-framework/get-started/add-tools"
+    ],
+    [
+     "微软 · 工具与审批",
+     "Microsoft · Tools and approval",
+     "https://learn.microsoft.com/en-us/agent-framework/agents/tools/"
+    ],
+    [
+     "Lilian Weng · LLM Powered Autonomous Agents",
+     "Lilian Weng · LLM Powered Autonomous Agents",
+     "https://lilianweng.github.io/posts/2023-06-23-agent/"
+    ]
+   ],
+   "metrics": [],
+   "from": "2026-12",
+   "group": "articles",
+   "image": 9,
+   "area": "agent"
+  },
   {
    "id": "robot-updates",
    "title": [
