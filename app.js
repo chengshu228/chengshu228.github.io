@@ -86,6 +86,11 @@ function projectPeriod(e){
  const label=e.group==='studies'?t('研究时间','Research period'):e.periodLabel?txt(e.periodLabel):t('研发时期','Development')
  return `<time class="projectPeriod">${esc(label)} · ${span(e)}</time>`
 }
+function entryKeywords(e){
+ if(!e.keywords?.length)return ''
+ const words=e.keywords.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')
+ return `<span class="entryKeywords"><small>${t('关键词','Keywords')}</small>${words}</span>`
+}
 function tagList(tags,max=20){return `<div class="tags">${tags.slice(0,max).map(a=>`<span>${esc(en?tr[a]||a:a)}</span>`).join('')}</div>`}
 function cover(x,high=false){
  if(x.id==='g1')return `<img width="1400" height="700" src="assets/g1-six-cover.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
@@ -412,6 +417,7 @@ function dissertationSummary(e,school){
  const [zh,eng,url]=e.links.find(link=>link[2].endsWith('/phd-thesis'))
  return `<div class="studyContext"><span class="studySchool">${esc(txt(school.title))}</span><span class="studyRole">${esc(txt(e.role))}</span><span class="studyType">${t('固体地球物理学','Solid Earth Geophysics')}</span></div>
   <h3 id="study-${e.id}" tabindex="-1">${esc(txt(e.title))}</h3>
+  ${entryKeywords(e)}
   <dl>${studyPoints(e.points)}</dl>
   <div class="studyLinks" style="margin-bottom:18px"><a href="${href(e)}">${t('论文详情与引用','Dissertation and citation')}${icon('arrow',14)}</a>${linkOut(url,t(zh,eng))}</div>`
 }
@@ -432,10 +438,11 @@ function studyEntry(study){
   ${study.dissertation?dissertationSummary(study.dissertation,school):''}
   <div class="studyContext"><span class="studySchool">${study.dissertation?span(project):esc(txt(school.title))}</span><span class="studyRole">${esc(txt(study.role))}</span><span class="studyType">${t('项目类别','Category')} · ${esc(txt(study.category))}</span></div>
   <h3 id="study-${project.id}" tabindex="-1">${esc(txt(study.title))}</h3>
+  ${entryKeywords(project)}
   <dl>${studyPoints(study.points)}</dl>
   <details class="studyEvidence">
    <summary>${icon('down',16)}${figure||visual?t('实验数据与技术图表','Results and figures'):t('研究数据与方法','Data and methods')}</summary>
-   ${metricsList(project)}${figure}${visual}${tagList(project.tags)}
+   ${metricsList(project)}${figure}${visual}
   </details>
   <div class="studyLinks">${links.map(([name,url])=>`<a href="${esc(url)}" ${url.startsWith('https:')?ln:''}>${esc(name)}${icon('arrow',14)}</a>`).join('')}</div>
  </div></article>`
@@ -759,6 +766,7 @@ function articleDetail(entry){
  <div class="meta"><time datetime="${entry.from}">${date(entry.from)}</time><span class="articleArea">${label(entry.area)}</span><span>${esc(txt(entry.sub))}</span>
  <button class="more" data-copy>${icon('link',16)}${t('复制链接','Copy link')}</button></div>
  <h2 id="projectTitle" tabindex="-1">${esc(txt(entry.title))}</h2>
+ ${entryKeywords(entry)}
  <label class="chapterPicker">${icon('article',16)}<select data-chapter aria-label="${t('跳转到文章章节','Jump to a section')}"><option value="">${t('跳转到章节','Sections')}</option></select>${icon('down',15)}</label>
  <div class="articleBody"><h3 class="guideBackground">${t('技术背景','Background')}</h3>${body(entry)}</div>
  <div class="articleEnd"><button class="more" data-reader-top>${icon('up',16)}${t('回到文章开头','Back to article start')}</button>
@@ -816,7 +824,7 @@ function tools(page){
  }).join('')
  const categoryLabel=writing?t('文章领域','Article fields'):t('分类','Category')
  const searchLabel=writing?t('搜索技术文章','Search articles'):t('搜索记录','Search records')
- const placeholder=writing?t('搜索文章或领域','Search articles'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索学术成果','Search publications'):page==='experience'?t('单位、岗位或算法','Employer, role or skill'):t('搜索项目或机构','Project or org')
+ const placeholder=writing?t('文章、领域或关键词','Article, field or keyword'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('学术成果或关键词','Publication or keyword'):page==='experience'?t('单位、岗位或算法','Employer, role or skill'):t('搜索项目或机构','Project or org')
  const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
  if(!ys.includes(year))year='all'
  return `<div class="controls${writing?' articleFilters':projectPage?' projectFilters':''}">${page==='home'?sectionHead('history','TIMELINE'):''}
@@ -949,7 +957,7 @@ function timelineChoice(e,active){
  <span class="railContent">
  <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):note&&note!==category?`<span>${esc(note)}</span>`:''}${projectOrg(e)}</span>
  <strong>${esc(txt(e.title))}</strong>
- ${experience?`${careerRole(e)}${experienceLocation(e)}`:type==='project'?projectRole(e,true):''}</span>
+ ${experience?`${careerRole(e)}${experienceLocation(e)}`:type==='project'?projectRole(e,true):entryKeywords(e)}</span>
  ${icon('next',16)}</button>`
 }
 function paperCitation(e){
@@ -979,12 +987,13 @@ function paperDetail(e){
  <div class="detailIntro"><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>
  <button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
  <h2 id="projectTitle">${esc(txt(e.title))}</h2>
+ ${entryKeywords(e)}
  ${titleLinks?`<div class="paperSources paperAccess" role="group" aria-label="${t('原文与代码','Paper and code')}"><div class="resources">${titleLinks}</div></div>`:''}
  ${e.citation&&!en&&e.title[0]!==e.title[1]?`<p class="paperOriginal" lang="en">${esc(e.title[1])}</p>`:''}
  <div class="affil">${e.applicationNumber?esc(txt(e.sub).split(' · ')[0])+' · <span data-value="application">'+esc(e.applicationNumber)+'</span>':esc(txt(e.sub))}</div>
  ${e.authors?`<p class="byline">${esc(txt(e.authors))}</p>`:''}
  ${e.doi?`<p class="byline">${e.id==='percolation'?t('预印本 DOI','Preprint DOI'):'DOI'} <a ${ln} data-value="doi" href="https://doi.org/${esc(e.doi)}">${esc(e.doi)}</a></p>`:''}
- <div class="paperBackground" data-research="background"><h3>${t('研究背景','Research background')}</h3><p>${esc(txt(e.background))} ${esc(txt(e.question))}</p></div>${tagList(e.tags)}</div>
+ <div class="paperBackground" data-research="background"><h3>${t('研究背景','Research background')}</h3><p>${esc(txt(e.background))} ${esc(txt(e.question))}</p></div></div>
  ${e.availability||sources?`<section class="paperSources" aria-label="${t('原文与资料','Paper and resources')}">
  ${e.availability?`<p>${esc(txt(e.availability))}</p>`:''}
  ${sources?`<div class="resources">${sources}</div>`:''}</section>`:''}
@@ -1084,7 +1093,7 @@ function timelineRow(e){
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
  <a href="${url}" data-record="${e.id}" class="timelineInfo">
- ${experience||project?`<div class="careerHeading">${heading}${info}</div>${careerSummary(e)}`:`${info}${heading}<p>${esc(txt(e.desc))}</p>`}${icon('arrow',19)}</a>
+ ${experience||project?`<div class="careerHeading">${heading}${info}</div>${careerSummary(e)}`:`${info}${heading}${entryKeywords(e)}<p>${esc(txt(e.desc))}</p>`}${icon('arrow',19)}</a>
  </article>`
 }
 function filtered(){
@@ -1094,7 +1103,7 @@ function filtered(){
  // Match an exact affiliation against the host, not incidental words in the description.
  const host=Object.keys(hostLabels).find(id=>[...hostLabels[id],...(byId[id]?.title||[])].some(name=>name.toLowerCase()===query))
  const terms=place||host?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>(!host||e.group!=='projects'||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.skills,e.outcome?.map(parts=>parts.join('')),projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>(!host||e.group!=='projects'||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.skills,e.outcome?.map(parts=>parts.join('')),projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.keywords,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  // Reverse the editorial order as well when articles share a publication month.
  if(k==='articles'&&reverse)chosen.reverse()
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
@@ -1275,9 +1284,9 @@ function detail(e,embedded=false){
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}
- ${section?careerSummary(e,true):`${isStudy?projectByline(e):isProject?careerSummary(e):`<div class="affil">${esc(txt(e.sub))}</div>`}
+ ${section?careerSummary(e,true):`${isStudy?projectByline(e)+entryKeywords(e):isProject?careerSummary(e):`<div class="affil">${esc(txt(e.sub))}</div>`}
  ${isProject?projectRepository(e):''}
- <p class="lead">${isProject?`<span class="projectContext">${isStudy?t('研究背景','Research background'):t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${e.group==='projects'?'':tagList(e.tags)}`}
+ <p class="lead">${isProject?`<span class="projectContext">${isStudy?t('研究背景','Research background'):t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${isProject?'':tagList(e.tags)}`}
  ${isSchool?schoolBadges(e):''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
