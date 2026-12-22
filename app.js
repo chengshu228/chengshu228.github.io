@@ -398,18 +398,23 @@ function studyEntry(study){
  </div></article>`
 }
 function researchPage(publications){
- const projectsTitle=t('科研经历','Research Projects'),papersTitle=t('学术成果','Publications')
- return `<section class="wrap page researchPage">${titleBlock('papers')}
+ const sections=[
+  ['researchProjects','papers','researchOverview',t('科研经历','Research Projects'),studies.length],
+  ['publications','papers/publications','academicOutputs',t('学术成果','Publications'),research.length]
+ ]
+ const heading=current=>`<div class="researchHeading" role="navigation" aria-label="${t('学术研究分类','Research sections')}">
+  ${sections.map(([id,route,target,name,count])=>{
+   const link=`<a href="${go(route)}" data-research-jump="${target}"${id===current?' aria-current="location"':''}>${name} <span>${count}</span></a>`
+   return id===current?`<h2 id="${id}" tabindex="-1">${link}</h2>`:link
+  }).join('')}
+ </div>`
+ return `<section id="researchOverview" class="wrap page researchPage">${titleBlock('papers')}
  <section aria-labelledby="researchProjects">
-  <div class="researchHeading"><h2 id="researchProjects">${projectsTitle} <span>${studies.length}</span></h2>
-   <a class="more" href="${go('papers/publications')}" data-research-jump="academicOutputs">${papersTitle} ${research.length}${icon('down',16)}</a>
-  </div>
+  ${heading('researchProjects')}
   <div class="studyTimeline">${studies.map(studyEntry).join('')}</div>
  </section>
  <section id="academicOutputs" aria-labelledby="publications">
-  <div class="researchHeading"><h2 id="publications" tabindex="-1">${papersTitle} <span>${research.length}</span></h2>
-   <a class="more" href="${go('papers')}" data-research-jump="researchProjects">${projectsTitle}${icon('up',16)}</a>
-  </div>
+  ${heading('publications')}
   ${publications}
  </section></section>`
 }
