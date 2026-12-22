@@ -505,6 +505,16 @@ function timelineChoice(e,active){
  ${experience?`<span class="degree">${esc(txt(e.sub))}</span>${experienceLocation(e)}`:''}</span>
  ${icon('next',16)}</button>`
 }
+function paperCitation(e){
+ if(!e.citation)return ''
+ const copy=(key,name)=>`<button type="button" class="more" data-reference="${key}" aria-live="polite">${icon('link',15)}${t('复制 ','Copy ')}${name}</button>`
+ return `<section class="paperSection paperCitation">
+ <h3>${t('引用格式','Cite this paper')}</h3>
+ <div class="referenceActions">${copy('apa','APA')}${copy('bib','BibTeX')}${copy('doi','DOI')}</div>
+ <p data-value="apa">${esc(e.citation.apa).replace(esc(e.citation.journal),j=>'<em>'+j+'</em>')}</p>
+ <details><summary>${t('查看 BibTeX','View BibTeX')}</summary><pre data-value="bib">${esc(e.citation.bib)}</pre></details>
+ </section>`
+}
 function paperDetail(e){
  const other=relatedEntries(e)
  const abstract=e.kind[0]==='会议'?t('会议摘要','Presentation summary'):e.kind[0]==='专利申请'?t('申请概要','Application summary'):t('论文摘要','Abstract')
@@ -513,15 +523,18 @@ function paperDetail(e){
  <div class="detailIntro"><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>
  <button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
  <h2 id="projectTitle">${esc(txt(e.title))}</h2>
+ ${e.citation&&!en?`<p class="paperOriginal" lang="en">${esc(e.title[1])}</p>`:''}
  <div class="affil">${esc(txt(e.sub))}</div>
  ${e.authors?`<p class="byline">${esc(txt(e.authors))}</p>`:''}
- ${e.doi?`<p class="byline">DOI ${esc(e.doi)}</p>`:''}
+ ${e.doi?`<p class="byline">DOI <span data-value="doi">${esc(e.doi)}</span></p>`:''}
  <p class="lead">${esc(txt(e.question))}</p>${tagList(e.tags)}</div>
  <section class="paperSources" aria-label="${t('原文与资料','Paper and resources')}">
  ${e.availability?`<p>${esc(txt(e.availability))}</p>`:''}
  ${sources?`<div class="resources">${sources}</div>`:''}</section>
- <section class="paperSection"><h3>${abstract}</h3><p>${esc(txt(e.abstract))}</p></section>
- <section class="paperSection"><h3>${t('研究成果','Findings')}</h3><p>${esc(txt(e.findings))}</p>${metricsList(e)}</section>
+ <section class="paperSection"><h3>${e.citation?t('研究范围与方法','Scope and methods'):abstract}</h3><p>${esc(txt(e.abstract))}</p>${e.sections?metricsList(e):''}</section>
+ <section class="paperSection"><h3>${e.sections?t('现场部署的三大难点','Three challenges in the field'):t('研究成果','Findings')}</h3><p>${esc(txt(e.findings))}</p>${e.sections?'':metricsList(e)}</section>
+ ${(e.sections||[]).map(s=>`<section class="paperSection"><h3>${esc(txt(s.heading))}</h3><p>${esc(txt(s.text))}</p></section>`).join('')}
+ ${paperCitation(e)}
  ${other.length?`<section class="related"><h3>${t('相关研究与项目','Related research and projects')}</h3>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
  <button class="more projectReturn" data-collapse-project>${icon('up',16)}${t('收起详情','Collapse details')}</button>
  </article>`
@@ -607,7 +620,7 @@ function filtered(){
  // Keep multiword place names like “Sha Tin” together in the search.
  const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
  const terms=place?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.doi,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -974,6 +987,28 @@ document.addEventListener('click',async ev=>{
  if(el.id==='sort'){reverse=!reverse;setFilters();$('#sort').focus({preventScroll:true})}
  if(el.hasAttribute('data-reset'))setFilters(true)
 
+ if(el.dataset.reference){
+  const source=el.closest('article').querySelector(`[data-value="${el.dataset.reference}"]`)
+  if(!source)return
+  const original=el.innerHTML
+  try{
+   await navigator.clipboard.writeText(source.textContent)
+   el.disabled=true
+   el.textContent=t('已复制','Copied')
+   setTimeout(()=>{el.innerHTML=original;el.disabled=false},1600)
+  }catch{
+   const details=source.closest('details')
+   if(details)details.open=true
+   const range=document.createRange()
+   range.selectNodeContents(source)
+   const selection=window.getSelection()
+   selection.removeAllRanges();selection.addRange(range)
+   source.scrollIntoView({block:'nearest'})
+   el.textContent=t('已选中，请复制','Selected, copy manually')
+   setTimeout(()=>{el.innerHTML=original},3000)
+  }
+  return
+ }
  if(el.hasAttribute('data-copy')){
   const shareURL=(k==='home'||hasReader())&&selectedRecord?new URL(href(byId[selectedRecord]),document.baseURI).href:location.href
   try{await navigator.clipboard.writeText(shareURL);el.innerHTML=icon('check',17)+t('已复制','Copied')}
