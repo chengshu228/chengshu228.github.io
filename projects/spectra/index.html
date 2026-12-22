@@ -27,7 +27,22 @@
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>从质谱推断分子结构</h1>
 <p>模型开发 · 2022.07</p>
-<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span></div>
+<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span><span class="projectRole">算法开发者 · 质谱序列建模</span></div>
+<div class="careerSkills"><span>Seq2Seq</span><span>Transformer</span><span>SMILES</span><span>序列解码</span></div>
+<p class="careerOutcome">将质谱与 SMILES 字符串配对，公开 <strong>Seq2Seq 和 Transformer 两套实现</strong>，涵盖从谱峰预处理到生成候选分子结构的全过程。</p>
+<details lang="en"><summary>Read in English</summary>
+<h2>From mass spectra to molecular structures</h2>
+<div class="affil projectByline"><span class="projectOrg" title="Personal project">Personal project</span><span class="projectRole">Algorithm developer · Mass spectral sequence modeling</span></div>
+<div class="careerSkills"><span>Seq2Seq</span><span>Transformer</span><span>SMILES</span><span>Sequence decoding</span></div>
+<p class="careerOutcome">I paired mass spectra with SMILES strings and released <strong>Seq2Seq and Transformer implementations</strong> covering peak preprocessing, training and generation of candidate molecular structures.</p>
+<p class="lead"><span class="projectContext">Background</span>A mass spectrum records peaks, while SMILES encodes a molecular structure as text. I explored how to pair these representations and generate candidate SMILES sequences from spectral inputs.</p>
+<dl class="metrics"><div><dt>Model branches</dt><dd>2</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h3>My role</h3><p>I prepared spectra and SMILES data, built vocabularies and wrote training and prediction scripts for separate Seq2Seq and Transformer branches.</p></section>
+<section class="projectStep"><h3>Method · Sequence prediction</h3><p>I paired spectra with molecular records and prepared the input peaks and target strings separately. The models read spectral sequences and predict SMILES tokens in order, framing structure inference as sequence generation.</p></section>
+<section class="projectStep"><h3>Experimental output</h3><p>I released preprocessing, training and inference code for both branches so that input representation and decoding can be inspected separately. The project demonstrates candidate generation. Experimental identification accuracy has yet to be established.</p></section>
+</div>
+</details>
 <div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/MassSpectra/tree/transformer" target="_blank" rel="noopener noreferrer">GitHub · Transformer 分支</a><a href="https://github.com/chengshu228/MassSpectra/tree/seq2seq" target="_blank" rel="noopener noreferrer">Seq2Seq 分支</a></div></div>
 <p class="lead"><span class="projectContext">项目背景</span>质谱记录一组谱峰，分子结构则可以用 SMILES 字符串表示。这个实验探索怎样把两种表示配成训练样本，从谱峰序列生成候选分子表示。</p>
 <dl class="metrics"><div><dt>模型实现分支</dt><dd>2</dd></div></dl>
@@ -38,5 +53,5 @@
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=68ac5a788a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=675db326ad"></script>
+<script src="entries.js?v=5a33e86a49"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9a57ce97ae"></script>
 </body></html>
