@@ -27,7 +27,22 @@
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>断层反演与地震序列建模</h1>
 <p>代码更新 · 2022.07 – 2022.10</p>
-<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span></div>
+<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span><span class="projectRole">独立开发 · 断层反演与地震时序分析</span></div>
+<div class="careerSkills"><span>CNN</span><span>LSTM</span><span>时空特征提取</span><span>回溯检验</span></div>
+<p class="careerOutcome">独立开发并公开<strong>两套研究代码</strong>，用 CNN 从测站位移反演断层参数，用 LSTM 分析南加州、日本和川滇地区的历史地震序列。</p>
+<details lang="en"><summary>Read in English</summary>
+<h2>Fault inversion and seismic catalogs</h2>
+<div class="affil projectByline"><span class="projectOrg" title="Personal project">Personal project</span><span class="projectRole">Independent developer · Fault inversion and seismic time series</span></div>
+<div class="careerSkills"><span>CNN</span><span>LSTM</span><span>Spatiotemporal features</span><span>Retrospective testing</span></div>
+<p class="careerOutcome">I released <strong>two codebases</strong> that use CNNs to infer fault parameters from station displacements and LSTMs to analyze earthquake records from Southern California, Japan and Sichuan–Yunnan.</p>
+<p class="lead"><span class="projectContext">Background</span>I used the spatial pattern of station displacements to infer fault parameters and historical earthquake catalogues to study how seismic activity changes over time.</p>
+<dl class="metrics"><div><dt>Public repositories</dt><dd>2</dd></div><div><dt>Catalogue regions</dt><dd>3</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h3>My role</h3><p>I wrote both codebases myself and maintained them in separate repositories. I converted station displacement data and earthquake catalogues into model inputs, generated features, trained the models and plotted the results.</p></section>
+<section class="projectStep"><h3>Method · Spatial inversion and sequence modelling</h3><p>For inversion, I used CNNs to relate the spatial pattern of station displacements to fault parameters. For time-series modelling, I filtered and merged regional catalogues, computed seismicity features and used LSTMs to examine temporal dependencies.</p></section>
+<section class="projectStep"><h3>Code and research findings</h3><p>I published two repositories covering catalogue analysis in Southern California, Japan and Sichuan–Yunnan. In a related collaborative Sichuan–Yunnan study, an 80/20 train–test split yielded an R score of 0.407 for retrospective tests of magnitude 6 or larger events from 2010 to 2019. This score applies to that historical evaluation.</p></section>
+</div>
+</details>
 <div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/Fault_Inverse_CNN" target="_blank" rel="noopener noreferrer">GitHub · 断层反演</a><a href="https://github.com/chengshu228/Earthquake_LSTM" target="_blank" rel="noopener noreferrer">地震序列建模</a></div></div>
 <p class="lead"><span class="projectContext">项目背景</span>测站位移反映地表的空间变形，地震目录记录地震发生的时间和位置。我用前者反演断层参数，用后者研究地震活动的时间依赖性。</p>
 <dl class="metrics"><div><dt>公开代码仓库</dt><dd>2</dd></div><div><dt>地震目录研究区域</dt><dd>3</dd></div></dl>
@@ -38,5 +53,5 @@
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=68ac5a788a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=675db326ad"></script>
+<script src="entries.js?v=5a33e86a49"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9a57ce97ae"></script>
 </body></html>
