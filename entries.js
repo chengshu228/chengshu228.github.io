@@ -2886,6 +2886,242 @@ const portfolio = {
    ]
   }
  ],
+ "researchProjects": [
+  {
+   "project": "pipes",
+   "title": [
+    "AI for Science 与多模态融合的智能泄漏检测",
+    "AI for Science and multimodal learning for leak detection"
+   ],
+   "category": [
+    "其他",
+    "Other"
+   ],
+   "role": [
+    "子课题负责人",
+    "Subproject lead"
+   ],
+   "points": [
+    [
+     [
+      "仿真到现场",
+      "Sim-to-real transfer"
+     ],
+     [
+      "在香港创新及科技基金（ITF）资助的智能管网项目中，我用水力学数值模拟构建数据集，预训练一维卷积神经网络（1D-CNN），再用少量现场标注数据微调。高层住宅现场测试中，泄漏检测 **F1 达到 0.94**。",
+      "For a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF), I built a dataset from hydraulic simulations, pretrained a 1D convolutional neural network (1D-CNN) and fine-tuned it on a small set of labeled field data. Leak detection achieved **an F1 score of 0.94** in a high-rise residential building."
+     ]
+    ],
+    [
+     [
+      "多模态融合",
+      "Sensor fusion"
+     ],
+     [
+      "我构建多模态卷积神经网络（MCNN），提取并融合压力、振动和流量信号的特征。通过比较不同传感器组合的检测性能和部署成本，评估增加传感器的价值。",
+      "I built a multimodal convolutional neural network (MCNN) to extract and fuse features from pressure, vibration and flow signals. I compared detection performance and deployment costs across sensor combinations to assess the value of additional sensors."
+     ]
+    ],
+    [
+     [
+      "物理信息深度学习",
+      "Physics-informed deep learning"
+     ],
+     [
+      "我研究如何把水力学约束引入深度神经网络，探索用混合模型检测管网异常、定位故障并量化泄漏程度。",
+      "I explored how to incorporate hydraulic constraints into deep neural networks to detect anomalies, locate faults and estimate leak severity."
+     ]
+    ]
+   ],
+   "sources": [
+    [
+     "迁移学习研究",
+     "Transfer learning",
+     "papers/transfer/"
+    ],
+    [
+     "多模态研究",
+     "Multimodal sensing",
+     "papers/fusion/"
+    ],
+    [
+     "物理约束研究",
+     "Physics-informed modeling",
+     "papers/iahr-br/"
+    ]
+   ]
+  },
+  {
+   "project": "esg",
+   "title": [
+    "基于大语言模型与 FinBERT 的招聘文本 ESG 信息识别与分类",
+    "Identifying and classifying ESG information in job postings with LLMs and FinBERT"
+   ],
+   "category": [
+    "其他",
+    "Other"
+   ],
+   "role": [
+    "参与人",
+    "Contributor"
+   ],
+   "points": [
+    [
+     [
+      "语料与标注",
+      "Corpus and annotation"
+     ],
+     [
+      "我参与清洗**约 3 TB** 的非结构化招聘文本，设计提示词，把大语言模型接入自动标注流程，再通过人工复核构建训练集。",
+      "I helped clean **about 3 TB** of unstructured job postings and designed prompts for large language models (LLMs) to label training examples automatically. We manually reviewed the labels to build the training set."
+     ]
+    ],
+    [
+     [
+      "文本分类",
+      "Text classification"
+     ],
+     [
+      "我微调金融领域预训练语言模型 FinBERT，自动将文本分为环境、社会和非 ESG 三类。",
+      "I fine-tuned FinBERT, a language model pretrained on financial text, to classify passages as environmental, social or non-ESG."
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "finance",
+   "title": [
+    "基于自然语言处理与深度学习的金融文本分析及多因子预测",
+    "Financial text analysis and multifactor forecasting with NLP and deep learning"
+   ],
+   "category": [
+    "独立研究项目",
+    "Independent research project"
+   ],
+   "role": [
+    "核心参与人",
+    "Core contributor"
+   ],
+   "points": [
+    [
+     [
+      "多源数据融合",
+      "Combining text and time series"
+     ],
+     [
+      "我用主题建模提取房地产市场新闻的语义特征，按时间与结构化金融数据对齐，将新闻主题和市场时间序列纳入同一模型。",
+      "I used topic modeling to extract semantic features from real estate news. I aligned these features with structured financial time series by date and modeled both sources together."
+     ]
+    ],
+    [
+     [
+      "多因子预测",
+      "Multifactor forecasting"
+     ],
+     [
+      "我构建、训练并评估基于长短期记忆网络（LSTM）的多因子预测模型，分析新闻主题变化与股价波动之间的动态关联。",
+      "I built, trained and evaluated a multifactor forecasting model using a long short-term memory network (LSTM) to study how changes in news topics tracked stock price movements over time."
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "wsi",
+   "title": [
+    "基于迁移学习的全视野病理切片（WSI）图像块分类",
+    "Transfer learning for classifying patches from whole-slide pathology images"
+   ],
+   "category": [
+    "国家级项目",
+    "National research project"
+   ],
+   "role": [
+    "参与人",
+    "Contributor"
+   ],
+   "points": [
+    [
+     [
+      "视觉特征与迁移学习",
+      "Visual features and transfer learning"
+     ],
+     [
+      "我负责全视野病理切片的图像预处理与视觉特征提取，使用迁移学习训练分类模型并评估性能。",
+      "I preprocessed whole-slide images (WSIs), extracted visual features, trained a classifier using transfer learning and evaluated its performance."
+     ]
+    ],
+    [
+     [
+      "图像块自动分级",
+      "Patch-level grading"
+     ],
+     [
+      "我以中性粒细胞密度为依据，将 **5 万余个病理图像块**分为三个等级，图像块三级分类准确率达到 **96%**。",
+      "I graded **more than 50,000 pathology image patches** into three levels based on neutrophil density. The model achieved **96% accuracy** on this three-class, patch-level task."
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "lattice",
+   "title": [
+    "基于生成式模型与深度学习的复杂物理系统研究",
+    "Studying complex physical systems with generative models and deep learning"
+   ],
+   "category": [
+    "其他",
+    "Other"
+   ],
+   "role": [
+    "核心参与人",
+    "Core contributor"
+   ],
+   "points": [
+    [
+     [
+      "空间结构表征",
+      "Spatial representations"
+     ],
+     [
+      "我参与蒙特卡洛模拟，构建二维渗流数据集，设计并比较 **4 种 CNN 架构**，研究如何从空间结构中提取特征、预测物理参数并识别临界状态。",
+      "I helped build a two-dimensional percolation dataset using Monte Carlo simulations. I designed and compared **four CNN architectures** for spatial feature extraction, physical parameter prediction and critical-state detection."
+     ]
+    ],
+    [
+     [
+      "生成式模型与鲁棒性",
+      "Generative models and robustness"
+     ],
+     [
+      "我构建变分自编码器（VAE）和卷积变分自编码器（cVAE），生成新的渗流结构和扰动样本，评估模型的抗噪性、泛化能力与外推性能。",
+      "I built a variational autoencoder (VAE) and a convolutional variational autoencoder (cVAE) to generate new percolation configurations and perturbed samples. I evaluated noise robustness, generalization and extrapolation."
+     ]
+    ],
+    [
+     [
+      "无监督学习",
+      "Unsupervised learning"
+     ],
+     [
+      "我结合主成分分析（PCA）与 K-means 聚类，研究如何在没有标签的情况下提取特征、识别相变临界点。相关论文《Machine Learning Percolation Model》于 2021 年以预印本形式在 arXiv 公开。",
+      "I used principal component analysis (PCA) and K-means clustering to explore whether unlabeled data could reveal useful features and the phase transition point. We posted “Machine Learning Percolation Model” as an arXiv preprint in 2021."
+     ]
+    ]
+   ],
+   "sources": [
+    [
+     "预印本",
+     "Preprint",
+     "https://arxiv.org/abs/2101.08928"
+    ],
+    [
+     "GitHub",
+     "GitHub",
+     "https://github.com/chengshu228/Percolation_Model_ML"
+    ]
+   ]
+  }
+ ],
  "research": [
   {
    "id": "review",
