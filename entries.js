@@ -237,8 +237,8 @@ const portfolio = {
     "Postdoctoral Researcher · Multimodal learning"
    ],
    "location": [
-    "香港",
-    "Hong Kong"
+    "香港西贡区",
+    "Sai Kung District, Hong Kong"
    ],
    "desc": [
     "作为香港创新及科技基金（ITF）智能管网项目的子课题负责人，我主导高层住宅供水管网泄漏检测与定位的算法研究，协调政府、企业与高校的实验需求。",
@@ -449,8 +449,8 @@ const portfolio = {
     "Research Assistant · Natural language processing"
    ],
    "location": [
-    "香港",
-    "Hong Kong"
+    "香港油尖旺区",
+    "Yau Tsim Mong District, Hong Kong"
    ],
    "desc": [
     "作为项目核心参与人，我研究房地产新闻的主题变化与股价波动之间的关联，负责将新闻文本转化为可与金融时间序列共同建模的特征。",
@@ -529,8 +529,8 @@ const portfolio = {
     "Postdoctoral Researcher · Computer vision"
    ],
    "location": [
-    "上海",
-    "Shanghai"
+    "上海市杨浦区",
+    "Yangpu District, Shanghai"
    ],
    "desc": [
     "我参与国家级医学影像研究项目，负责开发全视野病理切片（WSI）自动分析系统，依据中性粒细胞密度对局部图像块进行分级。",
@@ -716,8 +716,8 @@ const portfolio = {
     "PhD · Natural Sciences (Solid Earth Geophysics)"
    ],
    "location": [
-    "北京",
-    "Beijing"
+    "北京市石景山区",
+    "Shijingshan District, Beijing"
    ],
    "desc": [
     "在计算地球动力学重点实验室师从石耀霖院士，用机器学习研究复杂系统中的时空变化与多尺度预测。",
@@ -800,8 +800,8 @@ const portfolio = {
     "Data Analyst Intern · Weather time series"
    ],
    "location": [
-    "北京",
-    "Beijing"
+    "北京市朝阳区",
+    "Chaoyang District, Beijing"
    ],
    "desc": [
     "在中国科学院实习期间，我整理国内多个城市的气象观测记录，利用多年历史数据预测降雨和气温的变化趋势。",
