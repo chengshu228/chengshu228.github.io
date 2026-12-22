@@ -42,7 +42,7 @@ function date(d){
 function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
 // Project affiliations are explicit. A repository date alone does not identify a host.
 const projectHost={
- g1:'zhonglu',vision:'zhonglu',robotwin:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
+ g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
  pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
  guide:'personal',leak:'personal',page:'personal',thesis:'personal',
  spectra:'personal',fault:'personal',spring:'personal',nlp:'personal'
@@ -160,11 +160,11 @@ function hero(){return `<section class="hero">
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
 const featureCopy={
- robotwin:[['RoboTwin 2.0 双臂操作评测','RoboTwin 2.0 policy evaluation'],['搭建覆盖 50 项任务的评测环境，比较 19 个 VLA/WAM 模型的成功率、泛化能力与 GPU 需求。','I set up a 50-task benchmark and compared success rates, generalization and GPU needs across 19 VLA/WAM models.'],['具身智能','Embodied AI']],
  g1:[['迎宾机器人 · 舞蹈与平衡控制','Reception robot · Dance and balance'],['我为迎宾机器人编排舞蹈，测试转身换步时的重心转移。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I test how the robot shifts its weight between dance steps. In one MuJoCo experiment, a simulated Unitree G1 linked six dance sequences.'],['运动控制','Motion control']],
  arm:[['查房机器人 · 机械臂拾取与投放垃圾','Room inspection robot · Litter pickup with a robotic arm'],['我在 MuJoCo 中模拟机械臂抓取、移动和投放垃圾，接入 π0.5 和 GR00T 策略，并用两路相机画面核对动作。','In MuJoCo, I integrated π0.5 and GR00T and used two camera views to check how the arm grasps, moves and releases litter.'],['机械臂仿真','Arm simulation']],
  vision:[['迎宾机器人 · 视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
  inspect:[['查房机器人 · 客房物品视觉检查','Room inspection robot · Visual checks'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
+ guide:[['双臂遥操作 · 可调式引导臂设计','Adjustable leader arms for teleoperation'],['我从操作员臂长和机器人关节布局出发，设计可调式引导臂，让双臂动作更容易映射到机器人。','I designed adjustable leader arms around the operator’s reach and the robot’s joint layout to simplify mapping between the two.'],['双臂遥操作','Teleoperation']],
  fault:[['断层反演与地震序列建模','Fault inversion and earthquake sequences'],['我独立编写了两套代码，用卷积网络从测站位移反演断层参数，用 LSTM 分析南加州、日本和川滇地区的历史地震序列。','I wrote the code for both studies, using CNNs to infer fault parameters from station displacements and LSTMs to analyze earthquake sequences in three regions.'],['地球物理','Geophysics']]
 }
 // Keep example repositories separate from the full project and its demos.
@@ -646,7 +646,17 @@ function actionClock(){
  return guideDiagram(caption,124,commands+`<path d="M24 70H336" stroke="var(--quiet)"/>`+frames+
   `<text x="180" y="114" font-weight="400">${t('仿真时间 (ms)','Simulation time (ms)')}</text>`)
 }
-const guideFigures={'shower-geometry':holderDiagram,'robotwin-coverage':coverageDemo,'wsi-map':patchMap,'action-clock':actionClock}
+function benchmarkResults(entry){
+ const headers=t(['模型','标准','随机化','成功率'],['Model','Clean','Rand.','Overall'])
+ const rows=entry.results.map(([model,clean,random])=>
+  `<tr><th scope="row">${esc(model)}</th><td>${clean}</td><td>${random}</td><td><strong>${((clean+random)/10).toFixed(1)}%</strong></td></tr>`).join('')
+ return `<div class="benchmarkEvidence">${methodGraphic(entry.id,4)}</div>
+ <div style="overflow-x:auto" tabindex="0" role="region" aria-label="${t('RoboTwin 实测结果','RoboTwin results')}">
+ <table style="font-variant-numeric:tabular-nums">
+ <caption>${t('12 个模型的实测结果，每种场景各 500 回合','12 models, 500 episodes each in clean and randomized scenes')}</caption>
+ <thead><tr>${headers.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`
+}
+const guideFigures={robotwin:benchmarkResults,'shower-geometry':holderDiagram,'robotwin-coverage':coverageDemo,'wsi-map':patchMap,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
   const heading=i?guideHeading(i,...entry.headings[i]):''
@@ -656,12 +666,13 @@ function renderProjectGuide(entry){
   <pre${entry.area==='llm'?' class="promptText"':''}><code data-value="snippet-${i}">${esc(txt(sample))}</code></pre>`:''
   const rows=entry.examples?.[i]?.map(row=>row.map(value=>esc(txt(value))))
   const examples=rows?(entry.area==='llm'?guideQuestions(rows):guideChecks(rows)):''
-  const figure=entry.figureAt===i?guideFigures[entry.id]?.()||'':''
+  const figure=entry.figureAt===i?guideFigures[entry.id]?.(entry)||'':''
   return heading+text+code+figure+examples
  }).join('')
- const project=byId[entry.project]
- return sections+`<h3>${studyIds.has(project.id)?t('相关研究','Related research'):t('相关项目','Related project')}</h3>
- <div class="waveRefs"><a href="${href(project)}">${esc(txt(project.title))}${icon('next',16)}</a>
+ const reference=byId[entry.relatedArticle||entry.project]
+ const heading=reference.group==='articles'?t('相关文章','Related article'):studyIds.has(reference.id)?t('相关研究','Related research'):t('相关项目','Related project')
+ return sections+`<h3>${heading}</h3>
+ <div class="waveRefs"><a href="${href(reference)}">${esc(txt(reference.title))}${icon('next',16)}</a>
  ${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`
 }
 
@@ -778,7 +789,7 @@ function jobBody(e){
  const projects=relatedEntries(e)
  return `${metricsList(e)}
  ${e.workSections?workSummary(e):`<div class="jobBody">${e.body.map(pair=>`<p>${esc(txt(pair))}</p>`).join('')}</div>`}
- ${projects.length?`<section class="jobRelated"><h3>${t('相关项目与研究','Related projects and research')}</h3>
+ ${projects.length?`<section class="jobRelated"><h3>${projects.some(x=>x.group==='articles')?t('延伸阅读','Related reading'):t('相关项目与研究','Related projects and research')}</h3>
  ${projects.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',16)}</a>`).join('')}</section>`:''}`
 }
 function experiencePanel(entry){
@@ -842,7 +853,7 @@ let selectedRecord=null
 const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
 const allTimeline=()=>filter==='all'&&(k==='experience'||hasReader())
 function readerSummary(){
- if(k==='projects')return t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.')
+ if(k==='projects')return t('宇树 G1 机器人舞蹈与全身运动控制、机器人视觉、机械臂仿真和跨领域研究。','Unitree G1 dance and whole-body control, robot vision, arm simulation and applied research.')
  if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.')
  return t('程术在五所高校的科研经历，以及论文、会议报告和专利申请。','Shu Cheng’s research projects at five universities, publications, conference presentations and patent applications.')
 }
@@ -1134,21 +1145,12 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['vision','robotwin','arm'],robotwin:['arm','inspect','vision','zhonglu'],arm:['robotwin','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
+ g1:['vision','robotwin','arm'],arm:['robotwin','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
 }
 function projectEvidence(e){
- if(e.id==='robotwin'){
-  const scope=[
-   [t('完整评测','Full runs'),t('逐项比较同一任务在标准场景和随机化场景下的成功率。','I compare success rates for each task under standard and randomized conditions.')],
-   [t('部分任务实测','Partial runs'),t('按实际测试的任务数和回合数统计，结果只代表已测任务。','I report the actual task and episode counts. The results apply only to the tasks tested.')],
-   [t('论文报告','Published results'),t('单独列出论文中的数据，保留原文的实验条件。','I list published figures separately with the test conditions reported in each paper.')]
-  ]
-  return `<div class="benchmarkEvidence">${methodGraphic(e.id)}
-   <dl>${scope.map(([label,explanation])=>`<div><dt>${label}</dt><dd>${explanation}</dd></div>`).join('')}</dl></div>`
- }
  if(e.id==='g1')return `${danceResults()}
   ${(e.milestones||[]).slice(1).map(m=>`${danceMilestone(m)}
   <a class="more danceClip" href="${esc(m.video)}">${icon('play',15)}${t('观看','Watch')} ${esc(txt(m.title))}</a>`).join('')}
@@ -1162,7 +1164,7 @@ function projectEvidence(e){
 function projectStory(e,embedded){
  const level=embedded?3:2
  return `<div class="prose projectStory">${e.body.map((paragraph,i)=>{
-  const graphic=i===1&&e.id!=='robotwin'?methodGraphic(e.id):''
+  const graphic=i===1?methodGraphic(e.id):''
   return `<section class="projectStep"><h${level}>${esc(txt(e.projectSections[i]))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
  }).join('')}</div>`
 }
@@ -1228,7 +1230,7 @@ function about(){
  <p>${t('围绕视觉语言动作模型（VLA）、世界模型（World Model）及世界动作模型（WAM），开展机器人操作策略评测、模型选型与仿真验证。','I study vision-language-action (VLA) models, world models and world action models (WAMs), focusing on how to evaluate, select and validate robot manipulation policies in simulation.')}</p>
  <p>${t('独立搭建 RoboTwin 2.0 评测环境，围绕 50 项机器人操作任务，对 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM、Zero-WAM 等 19 个候选模型开展部署与评测，综合分析任务完成表现、场景适用性及 GPU 算力需求，为机器人操作模型选型提供实验依据。','I independently set up the RoboTwin 2.0 benchmark, which covers 50 manipulation tasks. I deployed and evaluated 19 candidate models, including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. To guide model selection, I compared task performance, suitability for different scenarios and GPU requirements.')}</p>
  <p>${t('基于 MuJoCo 搭建机械臂物理仿真环境，完成开关马桶、垃圾拾取与投放等典型操作场景的建模、物理交互及双相机渲染验证，并接入控制器与 π0.5、GROOT 等操作策略。','I built a MuJoCo simulation of a robotic arm opening and closing a toilet lid and picking up and disposing of trash. I verified the physical interactions and rendering from two cameras, then integrated a controller and manipulation policies including π0.5 and GROOT.')}</p>
- <div class="resources"><a class="more" href="${href(byId['robotwin'])}">${t('查看 RoboTwin 评测方法','Explore the RoboTwin benchmark')}${icon('next',17)}</a>${exampleLink(byId.robotwin)}</div></section>
+ <div class="resources"><a class="more" href="${href(byId['robotwin'])}">${t('阅读 RoboTwin 双臂操作模型评测','Read the RoboTwin evaluation')}${icon('next',17)}</a>${exampleLink(byId.robotwin)}</div></section>
  <section class="bioTopic"><h2><span class="bioNumber">02</span> ${t('人形机器人运动控制与强化学习','Humanoid motion control and reinforcement learning')}</h2>
  <p>${t('我正在为我们的迎宾机器人编排舞蹈，研究如何让它平稳起舞，在转身和换步时转移重心，并在收尾时重新站稳。','I’m preparing dance routines for our reception robot. I study how it can start dancing from a standing position, shift its weight as it turns and switches feet, and come to a stable stop.')}</p>
  <p>${t('宇树 G1 的六段连跳是其中一项仿真试验。我把单目视频中的人体动作映射到 G1 的 29 个关节，在 Isaac Lab 中用强化学习训练动作跟踪策略，优化舞步之间的过渡。随后将策略导出为 ONNX，在 MuJoCo 中进行 Sim-to-Sim 验证，评估动作跟踪精度和外部扰动下的稳定性。','One experiment was a simulated six-part dance on the Unitree G1. I mapped human motion from monocular video to the G1’s 29 joints and trained a motion-tracking policy with reinforcement learning in Isaac Lab. I refined the transitions between steps, exported the policy to ONNX and tested it in MuJoCo to evaluate tracking accuracy and stability under external disturbances.')}</p>
@@ -1278,6 +1280,7 @@ function render(reset=false){
  // Keep published /projects/... pages, bookmarks and old hash links working.
  if(page==='projects'&&studyIds.has(id)){recordId=id;id='study';page='papers'}
  const study=page==='papers'&&studyIds.has(recordId)?byId[recordId]:null
+ if(page==='projects'&&id==='robotwin'&&byId[id]?.group==='articles')page='articles'
  if(page==='experience'&&byId[id]?.kind[0]==='教育'){recordId=id;id='education'}
  if(articles.some(e=>e.id===page)){id=page;page='articles'}
 
