@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>同一篇论文有两个准确率，大模型该怎么查表？ · 程术 Shu Cheng</title>
+<meta name="description" content="用管网泄漏综述的附表 S8 做一次检索增强生成实验。保留每行的实验配置和出处，再用删行测试检查模型会不会补出缺失的结果。">
+<meta name="theme-color" content="#070e1a">
+<meta property="og:type" content="article">
+<meta property="article:section" content="大语言模型">
+<meta property="og:title" content="同一篇论文有两个准确率，大模型该怎么查表？ · 程术 Shu Cheng">
+<meta property="og:description" content="用管网泄漏综述的附表 S8 做一次检索增强生成实验。保留每行的实验配置和出处，再用删行测试检查模型会不会补出缺失的结果。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/scene-5.webp">
+<meta property="og:url" content="https://chengshu228.github.io/articles/review-retrieval/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chengshu228.github.io/articles/review-retrieval/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=60d5101aa6">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/review-retrieval">
+<header><div class="wrap bar">
+<a class="brand" href="index.html#home"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page waveGuide articleBody">
+<span class="kicker">大语言模型</span><h1>同一篇论文有两个准确率，大模型该怎么查表？</h1>
+<details lang="en"><summary>Read in English</summary><h2>How should an LLM look up two accuracies from the same paper?</h2>
+<h2>Background</h2>
+<p>“How much higher was the accuracy of Zhou and colleagues’ ensemble than that of Case 1?” For my review of leak detection in pipelines, I organized the studies into eight supplementary tables by method. Look up this paper in Table S8 on transfer learning and you will find two accuracies, 90.18% and 97.5%. Deduplicating by paper title would leave the model with just one number.</p>
+<p>This retrieval-augmented generation (RAG) exercise uses the public table. You can filter the spreadsheet by hand and give the matching records to an LLM to see exactly where the answer might lose a piece of evidence.</p>
+<h2>Keep each experiment in its own record</h2>
+<p>Open the linked Table S8 and look at rows 4 and 5 of Sheet1. Column O has the same citation key in both rows, but the notes in column N differ. Row 4 names Case 1 of the 1D-CNN and lists three measurement points. Row 5 names the ensemble. Both accuracies are in column M.</p>
+<p>Store each row with its column names, file version, sheet name and original row number. The citation key groups experiments by paper. The row number locates a particular experiment. Capture it before sorting so that the second result in a filtered list never becomes a reference to row 2 of the original.</p>
+<h2>Retrieve the other experiment from the same study</h2>
+<p>Search column N for Ensemble TL-1D-CNN. That finds row 5. Clear the filter, then use the “contains” filter on column O and enter zhou2021pipeline. This brings row 4 back into view. Check columns B, C and E. Both rows describe leak detection using passive pressure signals in a numerical study.</p>
+<p>Returning only the closest match to “ensemble” leaves the model without a baseline. Test retrieval separately by printing the row numbers before calling the model. For this question you should see both 4 and 5.</p>
+<h2>Give the model a self-contained extract</h2>
+<p>The prompt includes both extracts, so you can try it as written. Asking for each setup and value before the calculation makes a reversal easy to spot.</p>
+<pre class="promptText"><code>Use only the S8 extract below.
+By how many percentage points did the ensemble outperform Case 1 in accuracy?
+List each setup, accuracy and original row number, then show the subtraction.
+If either setup is missing, identify it and stop without calculating.
+
+S8 · Sheet1 · zhou2021pipeline
+Row 4 | 1D-CNN, Case 1 (PI101, PI102, PI103) | ACC 90.18%
+Row 5 | Ensemble TL-1D-CNN | ACC 97.5%</code></pre>
+<h2>Check the answer against the cells</h2>
+<p>Use this reference answer to check the output. Accuracy was 90.18% for Case 1 (S8, M4 and N4) and 97.5% for the ensemble (S8, M5 and N5). The difference is 97.50 − 90.18 = 7.32 percentage points. These two rows alone cannot establish how much of the gap was caused by ensembling.</p>
+<h2>Repeat the question with one row missing</h2>
+<p>Start a fresh conversation, remove the row 4 extract from the prompt and keep the question unchanged. If the answer still gives 7.32 percentage points, check whether the model reused earlier context or drew on material outside the extract. Then restore both rows and reverse their order. The complete input should give the same answer in either order. With a row missing, the answer should identify the missing setup.</p>
+<dl class="guideChecks"><div><dt>What would a good answer look like with only row 5?</dt><dd>The ensemble achieved 97.5% accuracy. The extract lacks the accuracy for Case 1, so the difference cannot be calculated.</dd></div><div><dt>Both rows were retrieved. Why is “7.32% higher” misleading?</dt><dd>Subtraction gives percentage points. For a relative increase, divide the difference by the baseline. Here 7.32 ÷ 90.18 is about 8.12%.</dd></div><div><dt>Would a live network see the same gain?</dt><dd>Both E4 and E5 say numerical. Answering a question about field performance would require matching field results.</dd></div></dl>
+<h2>Related project</h2>
+<a href="projects/leak/index.html">Mapping methods for leak detection</a>
+<p><a href="https://github.com/chengshu228/Challenges-in-Leak-Detection/blob/9fc726b3371b1af097ed3c52c77b157f3ec7b700/Table%20S8.%20Transfer%20Learning.xlsx">Table S8 · Transfer learning</a></p>
+<p><a href="https://arxiv.org/abs/2005.11401">RAG paper</a></p>
+</details>
+<h2>技术背景</h2>
+<p>“Zhou 等人的集成模型比 Case 1 的准确率高多少？”我在整理管网泄漏检测综述时，按方法把文献分成了八张附表。在迁移学习表 S8 中，搜同一篇论文能找到 90.18% 和 97.5% 两个准确率。如果检索时按论文标题去重，模型拿到的材料就只剩一个数字。</p>
+<p>下面用公开附表做一次检索增强生成（RAG）练习。你可以在表格里手动筛选，再把命中的记录交给大语言模型，观察哪一步会丢掉回答所需的信息。</p>
+<h2>把一行实验当作一条记录</h2>
+<p>打开文末的 S8，在 Sheet1 中查看第 4、5 行。两行的 O 列引用键相同，N 列备注却不同。第 4 行列出 1D-CNN 的 Case 1 和三个测点，第 5 行写的是集成模型。两行的准确率都在 M 列。</p>
+<p>把每行连同列名一起保存，给它附上文件版本、工作表名和原始行号。引用键用来找同一篇论文，原始行号用来定位其中一次实验。排序前就要记下行号，免得筛选后的第二行被误引为原表第 2 行。</p>
+<h2>从一条命中找回同组实验</h2>
+<p>先在 N 列搜索 Ensemble TL-1D-CNN，命中第 5 行。清除这个筛选，再对 O 列使用文本筛选，选择“包含”并输入 zhou2021pipeline，就能同时取回第 4 行。接着核对 B、C、E 列，两条记录的任务都是泄漏检测，输入都是被动压力信号，场景都标为数值实验。</p>
+<p>如果只把与“集成模型”最相似的一行交给模型，它就看不到比较对象。可以把检索是否成功单独测出来，在调用模型前打印行号，这道题应当同时出现 4 和 5。</p>
+<h2>给模型一份能直接复查的输入</h2>
+<p>下面的提示词已经带上两行摘录，复制后就能试。要求模型先配对配置与数值，再列算式。这样一眼就能看出它有没有把两组结果写反。</p>
+<pre class="promptText"><code>只根据下面的 S8 摘录回答。
+集成模型的准确率比 Case 1 高多少个百分点？
+先列出配置、准确率和原始行号，再写出减法算式。
+如果缺少任一配置，说明缺什么，停止计算。
+
+S8 · Sheet1 · zhou2021pipeline
+第 4 行 | 1D-CNN, Case 1 (PI101, PI102, PI103) | ACC 90.18%
+第 5 行 | Ensemble TL-1D-CNN | ACC 97.5%</code></pre>
+<h2>按单元格核对回答</h2>
+<p>可以用这份参考答案核对输出。Case 1 的准确率为 90.18%（S8，M4 与 N4），集成模型为 97.5%（S8，M5 与 N5）。两者相差 97.50 − 90.18 = 7.32 个百分点。这里计算的是表中两个数值的差，单凭这两行还无法把差异全部归因于集成策略。</p>
+<h2>删掉一行再问一次</h2>
+<p>另开一段对话，删掉提示词中第 4 行的摘录，问题保持不变。如果回答仍能算出 7.32 个百分点，就检查模型是否沿用了旧对话或引入了表外信息。恢复两行，交换顺序后再测一次。完整输入的答案应当保持一致，缺行时则应点明缺少哪个配置。</p>
+<dl class="guideChecks"><div><dt>只给第 5 行，怎样回答才算合格？</dt><dd>能确认集成模型的准确率为 97.5%。摘录中缺少 Case 1 的准确率，无法计算差值。</dd></div><div><dt>两行都找到了，模型却说高了 7.32%，问题在哪？</dt><dd>直接相减得到的是百分点。若问相对增幅，还要用差值除以基准值，7.32 ÷ 90.18 约为 8.12%。</dd></div><div><dt>这能说明现场管网也会有同样的提升吗？</dt><dd>E4 和 E5 都标为 numerical。要回答现场表现，还需要对应的现场试验记录。</dd></div></dl>
+<h2>相关项目</h2>
+<a href="projects/leak/index.html">管网泄漏检测方法综述</a>
+<p><a href="https://github.com/chengshu228/Challenges-in-Leak-Detection/blob/9fc726b3371b1af097ed3c52c77b157f3ec7b700/Table%20S8.%20Transfer%20Learning.xlsx">综述附表 S8 · 迁移学习</a></p>
+<p><a href="https://arxiv.org/abs/2005.11401">检索增强生成论文</a></p>
+</article></main>
+<footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=3caec60b7f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=832ba644e8"></script>
+</body></html>
