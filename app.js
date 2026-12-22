@@ -285,6 +285,9 @@ function setupShowcase(){
   mark(i,!automatic)
   if(step&&!motion.matches){
    moving=true
+   // A quick reversal or a drag already at the snap point may emit no scroll event.
+   clearTimeout(settle)
+   settle=setTimeout(finish,550)
    cards[i].inert=false
    rail.scrollTo({left:(1+step)*stride(),behavior:'smooth'})
   }else center(i)
@@ -292,8 +295,11 @@ function setupShowcase(){
  }
  function finish(){
   if(drag||!rail.isConnected)return
+  // Respect the requested slide even if the browser interrupted smooth scrolling.
+  // Only native swipes need to infer their destination from the scroll offset.
+  if(moving){center(firstProject);return}
   const i=wrap(base+Math.round(rail.scrollLeft/stride())-1)
-  if(!moving&&i===base)return
+  if(i===base)return
   const manual=i!==firstProject
   if(manual)mark(i,true)
   center(i)
