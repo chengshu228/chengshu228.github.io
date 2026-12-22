@@ -2844,8 +2844,8 @@ const portfolio = {
      "https://arxiv.org/abs/2101.08928"
     ],
     [
-     "代码",
-     "Code",
+     "GitHub",
+     "GitHub",
      "https://github.com/chengshu228/Percolation_Model_ML"
     ]
    ],
