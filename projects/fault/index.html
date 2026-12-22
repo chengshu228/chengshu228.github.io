@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/fault/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=c14b9ac264">
+<link rel="stylesheet" href="style.css?v=b07d93508a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,33 +25,35 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>断层反演与地震序列建模</h1>
+<main id="main" tabindex="-1"><div class="wrap page"><a class="more" href="index.html#papers/at/fault">科研经历</a><h1>断层反演与地震序列建模</h1>
 <p>代码更新 · 2022.07 – 2022.10</p>
-<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span><span class="projectRole">独立开发 · 断层反演与地震时序分析</span></div>
-<div class="careerSkills"><span>CNN</span><span>LSTM</span><span>时空特征提取</span><span>回溯检验</span></div>
+<div class="affil projectByline"><span class="projectOrg" title="中国科学院大学">中国科学院大学</span><span class="subtitle">博士研究生 · 固体地球物理学</span></div>
+<span class="entryKeywords"><small>关键词</small><span>断层反演</span><span>地震目录</span><span>CNN</span><span>LSTM</span><span>回溯检验</span></span>
 <p class="careerOutcome">独立开发并公开<strong>两套研究代码</strong>，用 CNN 从测站位移反演断层参数，用 LSTM 分析南加州、日本和川滇地区的历史地震序列。</p>
 <details lang="en"><summary>Read in English</summary>
-<h2>Fault inversion and seismic catalogs</h2>
-<div class="affil projectByline"><span class="projectOrg" title="Personal project">Personal project</span><span class="projectRole">Independent developer · Fault inversion and seismic time series</span></div>
-<div class="careerSkills"><span>CNN</span><span>LSTM</span><span>Spatiotemporal features</span><span>Retrospective testing</span></div>
+<a class="more" href="index.html#papers/at/fault">Doctoral research</a><h2>Fault inversion and earthquake sequence modeling</h2>
+<p>Code updates · Jul 2022 – Oct 2022</p>
+<div class="affil projectByline"><span class="projectOrg" title="University of Chinese Academy of Sciences">University of Chinese Academy of Sciences</span><span class="subtitle">PhD student · Solid Earth Geophysics</span></div>
+<span class="entryKeywords"><small>Keywords</small><span>Fault inversion</span><span>Earthquake catalogs</span><span>CNN</span><span>LSTM</span><span>Retrospective testing</span></span>
 <p class="careerOutcome">I released <strong>two codebases</strong> that use CNNs to infer fault parameters from station displacements and LSTMs to analyze earthquake records from Southern California, Japan and Sichuan–Yunnan.</p>
-<p class="lead"><span class="projectContext">Background</span>I used the spatial pattern of station displacements to infer fault parameters and historical earthquake catalogues to study how seismic activity changes over time.</p>
+<div class="resources"><a href="https://github.com/chengshu228/Fault_Inverse_CNN">Fault inversion code</a><a href="https://github.com/chengshu228/Earthquake_LSTM">Earthquake sequence code</a></div>
+<p class="lead"><span class="projectContext">Research background</span>I used the spatial pattern of station displacements to infer fault parameters and historical earthquake catalogues to study how seismic activity changes over time.</p>
 <dl class="metrics"><div><dt>Public repositories</dt><dd>2</dd></div><div><dt>Catalogue regions</dt><dd>3</dd></div></dl>
 <div class="prose projectStory">
-<section class="projectStep"><h3>My role</h3><p>I wrote both codebases myself and maintained them in separate repositories. I converted station displacement data and earthquake catalogues into model inputs, generated features, trained the models and plotted the results.</p></section>
+<section class="projectStep"><h3>My doctoral research</h3><p>During my PhD at the University of Chinese Academy of Sciences, I wrote two codebases for fault inversion and earthquake sequence analysis. I processed station displacements and historical earthquake catalogs, extracted features, trained the models and visualized the results.</p></section>
 <section class="projectStep"><h3>Method · Spatial inversion and sequence modelling</h3><p>For inversion, I used CNNs to relate the spatial pattern of station displacements to fault parameters. For time-series modelling, I filtered and merged regional catalogues, computed seismicity features and used LSTMs to examine temporal dependencies.</p></section>
 <section class="projectStep"><h3>Code and research findings</h3><p>I published two repositories covering catalogue analysis in Southern California, Japan and Sichuan–Yunnan. In a related collaborative Sichuan–Yunnan study, an 80/20 train–test split yielded an R score of 0.407 for retrospective tests of magnitude 6 or larger events from 2010 to 2019. This score applies to that historical evaluation.</p></section>
 </div>
 </details>
-<div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/Fault_Inverse_CNN" target="_blank" rel="noopener noreferrer">GitHub · 断层反演</a><a href="https://github.com/chengshu228/Earthquake_LSTM" target="_blank" rel="noopener noreferrer">地震序列建模</a></div></div>
-<p class="lead"><span class="projectContext">项目背景</span>测站位移反映地表的空间变形，地震目录记录地震发生的时间和位置。我用前者反演断层参数，用后者研究地震活动的时间依赖性。</p>
+<div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/Fault_Inverse_CNN" target="_blank" rel="noopener noreferrer">断层反演代码</a><a href="https://github.com/chengshu228/Earthquake_LSTM" target="_blank" rel="noopener noreferrer">地震序列建模代码</a></div></div>
+<p class="lead"><span class="projectContext">研究背景</span>测站位移反映地表的空间变形，地震目录记录地震发生的时间和位置。我用前者反演断层参数，用后者研究地震活动的时间依赖性。</p>
 <dl class="metrics"><div><dt>公开代码仓库</dt><dd>2</dd></div><div><dt>地震目录研究区域</dt><dd>3</dd></div></dl>
 <div class="prose projectStory">
-<section class="projectStep"><h2>个人职责</h2><p>我独立编写了断层反演和地震序列分析两套代码，并分别维护两个仓库。我将测站位移数据和地震目录整理成模型所需的格式，完成了特征生成、模型训练和结果可视化。</p></section>
+<section class="projectStep"><h2>博士期间的研究工作</h2><p>在中国科学院大学读博期间，我独立编写了断层反演和地震序列分析两套研究代码，分别处理测站位移数据和历史地震目录，完成特征提取、模型训练和结果可视化。</p></section>
 <section class="projectStep"><h2>技术方法 · 空间反演与时序建模</h2><p>在反演任务中，用卷积神经网络学习测站位移分布与断层参数的关系。在时序任务中，按区域筛选和合并历史目录，生成地震活动特征，再用 LSTM 分析其时间依赖。</p></section>
 <section class="projectStep"><h2>代码与研究结果</h2><p>公开两个代码仓库，目录处理覆盖南加州、日本和川滇三个区域。相关川滇合作研究中，按 80% 训练、20% 测试划分，2010 至 2019 年 6 级及以上地震的回溯检验 R 评分为 0.407。该结果限定于这项历史检验。</p></section>
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=5a33e86a49"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9a57ce97ae"></script>
+<script src="entries.js?v=20eb0f089a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=c59f55db10"></script>
 </body></html>
