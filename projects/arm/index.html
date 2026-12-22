@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>查房机器人｜单臂垃圾拾取与投放 · 程术 Shu Cheng</title>
-<meta name="description" content="查房机器人需要先从客房图像中识别并定位垃圾，再用一只机械臂把垃圾拾起并投放到指定位置。除了找对目标，还要确保夹爪能夹稳垃圾，移动时不会掉落。">
+<meta name="description" content="我用 RoboTwin 2.0 评测了 19 个 VLA/WAM 模型，提出选型和 GPU 配置建议。随后在 MuJoCo 中接入 π0.5 和 GR00T，用两路相机核对单臂抓取、移动和投放垃圾的过程。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="查房机器人｜单臂垃圾拾取与投放 · 程术 Shu Cheng">
-<meta property="og:description" content="查房机器人需要先从客房图像中识别并定位垃圾，再用一只机械臂把垃圾拾起并投放到指定位置。除了找对目标，还要确保夹爪能夹稳垃圾，移动时不会掉落。">
+<meta property="og:description" content="我用 RoboTwin 2.0 评测了 19 个 VLA/WAM 模型，提出选型和 GPU 配置建议。随后在 MuJoCo 中接入 π0.5 和 GR00T，用两路相机核对单臂抓取、移动和投放垃圾的过程。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-4.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/arm/">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,33 +27,38 @@
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>查房机器人｜单臂垃圾拾取与投放</h1>
 <p>研发时期 · 2026.10 – 至今</p>
-<div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="projectRole">算法工程师 · 垃圾识别、定位与单臂抓取</span></div>
-<div class="careerSkills"><span>MuJoCo</span><span>π0.5</span><span>GR00T</span><span>垃圾识别与定位</span><span>接触建模</span><span>双相机渲染</span></div>
-<p class="careerOutcome">我正在研究<strong>垃圾识别与定位</strong>，并在 MuJoCo 中接入 <strong>π0.5 和 GR00T</strong>，用两路相机核对单臂抓取、移动和投放的过程，交付了可复用的仿真场景和测试代码。</p>
+<div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="projectRole">算法工程师 · 垃圾识别与定位、模型选型及单臂抓取</span></div>
+<div class="careerSkills"><span>RoboTwin 2.0</span><span>VLA/WAM</span><span>MuJoCo</span><span>π0.5</span><span>GR00T</span><span>垃圾识别与定位</span><span>双相机验证</span></div>
+<p class="careerOutcome">我用 RoboTwin 2.0 评测了 <strong>19 个 VLA/WAM 模型</strong>，提出选型和 GPU 配置建议。随后在 MuJoCo 中接入 <strong>π0.5 和 GR00T</strong>，用两路相机核对单臂抓取、移动和投放垃圾的过程。</p>
 <details lang="en"><summary>Read in English</summary>
 <h2>Room inspection robot · Single-arm litter pickup and disposal</h2>
-<div class="affil projectByline"><span class="projectOrg" title="Shanghai Zhonglu Technology Group">Shanghai Zhonglu Technology Group</span><span class="projectRole">Algorithm Engineer · Litter detection, localization and single-arm grasping</span></div>
-<div class="careerSkills"><span>MuJoCo</span><span>π0.5</span><span>GR00T</span><span>Litter detection and localization</span><span>Contact modeling</span><span>Dual-camera rendering</span></div>
-<p class="careerOutcome">I am working on <strong>litter detection and localization</strong>. In MuJoCo, I integrated <strong>π0.5 and GR00T</strong>, checked each grasp, transfer and release using two camera views, and delivered reusable scenes and test code.</p>
-<p class="lead"><span class="projectContext">Background</span>The room inspection robot needs to identify and locate litter in guest-room images before using one arm to pick it up and place it in a designated spot. The challenge is to select the right object and keep it from slipping during transport.</p>
-<dl class="metrics"><div><dt>Integrated policies</dt><dd>2</dd></div><div><dt>Camera views</dt><dd>2</dd></div><div><dt>Stages checked · Grasp, carry, release</dt><dd>3</dd></div></dl>
+<div class="affil projectByline"><span class="projectOrg" title="Shanghai Zhonglu Technology Group">Shanghai Zhonglu Technology Group</span><span class="projectRole">Algorithm Engineer · Litter detection, localization, policy selection and single-arm grasping</span></div>
+<div class="careerSkills"><span>RoboTwin 2.0</span><span>VLA/WAM</span><span>MuJoCo</span><span>π0.5</span><span>GR00T</span><span>Litter detection and localization</span><span>Dual-camera validation</span></div>
+<p class="careerOutcome">I evaluated <strong>19 VLA and WAM models</strong> in RoboTwin 2.0 and recommended policies and GPU configurations. I then integrated <strong>π0.5 and GR00T</strong> in MuJoCo and checked each grasp, transfer and release from two camera views.</p>
+<p class="lead"><span class="projectContext">Background</span>The room inspection robot needs to identify and locate litter in a guest-room image, then use one arm to move it to a designated spot. I used RoboTwin to screen policies and a MuJoCo pickup scene to check whether the gripper held the object securely, whether it slipped in transit and where it landed after release.</p>
+<dl class="metrics"><div><dt>Models tested in RoboTwin</dt><dd>19</dd></div><div><dt>Models with comparable full runs</dt><dd>12</dd></div><div><dt>Policies integrated in MuJoCo</dt><dd>2</dd></div></dl>
 <div class="prose projectStory">
 <section class="projectStep"><h3>Perception · Litter detection and localization</h3><p>I split the visual task into identifying which items the cleanup instruction refers to and locating each one in the guest-room image. I am studying how a vision-language-action (VLA) model can combine these observations with the instruction to generate a grasp for a single arm.</p></section>
-<section class="projectStep"><h3>My role · Building the single-arm pickup scene</h3><p>I built a single-arm litter pickup and disposal scene in MuJoCo, configured contact between the gripper and the object, and set up two camera views. I connected a controller and both policies, π0.5 and GR00T, to the same scene for repeatable tests.</p></section>
-<section class="projectStep"><h3>Method · Grasp, carry and release</h3><p>I compared both camera feeds with the simulated object position. I checked when the gripper made contact, whether the object moved with it and when the object came free. This let me check the visual observations, controller commands and physical interactions separately.</p></section>
-<section class="projectStep"><h3>Simulation deliverables and hardware testing</h3><p>I verified gripper contact and rendering from both cameras, then delivered the simulation code, scene configuration and operating instructions. I am still testing how litter detection, localization and single-arm grasping work together in real rooms. Hardware pickup success rates have yet to be measured.</p></section>
+<section class="projectStep"><h3>RoboTwin 2.0 · Model evaluation and selection</h3><p>I set up RoboTwin 2.0 with 50 general manipulation tasks. For each of 19 VLA and WAM models, I recorded success rates, performance across scenes and GPU requirements on the tasks it supported. Twelve models completed the same 1,000 episodes, with 10 trials per task in each of two settings, standard and randomized. I reported partial runs separately and recommended policies and GPU configurations.</p></section>
+<section class="projectStep"><h3>MuJoCo · Simulating single-arm litter pickup and disposal</h3><p>To test policies on the cleanup task itself, I built a single-arm pickup and disposal scene in MuJoCo and configured gripper contact, the controller and two cameras so I could repeat tests from the same starting conditions.</p></section>
+<section class="projectStep"><h3>π0.5 and GR00T · Checking the grasp, transfer and release</h3><p>I integrated π0.5 and GR00T into the same simulation and compared both camera feeds with the simulated object position. I checked when the gripper made contact, whether the object slipped during transfer and where it landed after release.</p></section>
+<section class="projectStep"><h3>Deliverables and hardware testing</h3><p>I verified gripper contact and rendering from both cameras, then delivered the simulation code, scene configuration and operating instructions. I am still testing how litter detection, localization and single-arm grasping work together in real rooms. Hardware pickup success rates have yet to be measured.</p></section>
 </div>
+<section class="related"><h2>Related work</h2><a href="articles/robotwin/index.html">Using RoboTwin to shortlist policies for single-arm litter pickup</a><a href="articles/action-clock/index.html">How long should a VLA action chunk run in MuJoCo?</a></section>
 </details>
 <div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">项目代码链接待核实</span></div></div>
-<p class="lead"><span class="projectContext">项目背景</span>查房机器人需要先从客房图像中识别并定位垃圾，再用一只机械臂把垃圾拾起并投放到指定位置。除了找对目标，还要确保夹爪能夹稳垃圾，移动时不会掉落。</p>
-<dl class="metrics"><div><dt>接入的操作策略</dt><dd>2</dd></div><div><dt>相机视角</dt><dd>2</dd></div><div><dt>核对环节 · 抓取、移动、投放</dt><dd>3</dd></div></dl>
+<p class="lead"><span class="projectContext">项目背景</span>查房机器人需要从客房图像中识别并定位垃圾，再用一只机械臂把它送到指定位置。RoboTwin 评测帮助我筛选候选策略。夹爪能否夹稳垃圾、移动时是否掉落、松开后落在何处，则需要在 MuJoCo 的拾取场景中逐步检查。</p>
+<dl class="metrics"><div><dt>RoboTwin 实测模型</dt><dd>19</dd></div><div><dt>同条件完整评测的模型</dt><dd>12</dd></div><div><dt>MuJoCo 接入策略</dt><dd>2</dd></div></dl>
 <div class="prose projectStory">
 <section class="projectStep"><h2>视觉感知 · 垃圾识别与定位</h2><p>我把视觉任务分成两步。先根据清理指令判断客房图像中哪些物品需要拾取，再确定目标在画面中的位置。我正在研究如何让视觉语言动作模型（VLA）结合这些视觉信息和指令生成单臂抓取动作。</p></section>
-<section class="projectStep"><h2>个人职责 · 搭建单臂拾取场景</h2><p>我在 MuJoCo 中搭建单臂垃圾拾取与投放场景，配置夹爪与物体的接触关系，设置两路相机视角。我把控制器和 π0.5、GR00T 两种策略接入同一场景，以便在相同条件下复测。</p></section>
-<section class="projectStep"><h2>验证方法 · 抓取、移动与投放</h2><p>我把两路相机的回放与仿真中的物体位置逐步对照。抓取时看夹爪何时接触物体，移动时看物体能否跟随夹爪，投放时看物体何时脱离夹爪。这样可以分别检查视觉观测、控制指令和物理交互。</p></section>
-<section class="projectStep"><h2>仿真交付与真机验证进度</h2><p>我验证了夹爪与物体的接触以及双相机渲染，交付了仿真代码、场景配置和操作文档。在真实客房中，我仍在联调垃圾识别、定位与单臂抓取，尚未统计真机拾取成功率。</p></section>
-</div></div></main>
+<section class="projectStep"><h2>RoboTwin 2.0 · 模型评测与选型</h2><p>我独立搭建了覆盖 50 项通用操作任务的 RoboTwin 2.0 评测环境，按 19 个 VLA/WAM 模型各自支持的任务记录成功率、跨场景表现和 GPU 需求。其中 12 个模型在相同条件下各完成 1,000 回合，每项任务在标准和随机化场景下各跑 10 回合。我把部分任务的结果单列，整理出模型选型报告和 GPU 配置建议。</p></section>
+<section class="projectStep"><h2>MuJoCo · 搭建单臂拾取与投放场景</h2><p>为了把候选策略放到具体的清理任务中检验，我在 MuJoCo 中搭建了单臂拾取与投放场景，配置夹爪与物体的接触关系、控制器和两路相机，让不同策略可以在相同的初始条件下复测。</p></section>
+<section class="projectStep"><h2>π0.5 与 GR00T · 逐步验证抓取、移动和投放</h2><p>我把 π0.5 和 GR00T 接入同一个仿真场景，将两路相机的回放与物体的仿真位置逐步对照。抓取时检查夹爪何时接触垃圾，移动时观察物体是否滑落，投放时确认夹爪松开后物体的落点。</p></section>
+<section class="projectStep"><h2>交付成果与真机联调</h2><p>我验证了夹爪与物体的接触以及双相机渲染，交付了仿真代码、场景配置和操作文档。在真实客房中，我仍在联调垃圾识别、定位与单臂抓取，尚未统计真机拾取成功率。</p></section>
+</div>
+<section class="related"><h2>延伸阅读</h2><a href="articles/robotwin/index.html">如何用 RoboTwin 为单臂垃圾拾取筛选策略？</a><a href="articles/action-clock/index.html">在 MuJoCo 里，VLA 的一段动作该跑多久？</a></section>
+</div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=098cecada4"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=024400a909"></script>
+<script src="entries.js?v=9d677a2ba4"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=7edd64cf63"></script>
 </body></html>
