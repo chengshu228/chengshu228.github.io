@@ -35,6 +35,42 @@ function date(d){
  return month?t(year+'.'+month,englishMonths[+month-1]+' '+year):year
 }
 function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
+// Project affiliations are explicit. A repository date alone does not identify a host.
+const projectHost={
+ g1:'zhonglu',vision:'zhonglu',robotwin:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
+ pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
+ guide:'personal',leak:'personal',page:'personal',thesis:'personal',
+ spectra:'personal',fault:'personal',spring:'personal',nlp:'personal'
+}
+const hostLabels={
+ zhonglu:['中露科技','Zhonglu'],hkust:['香港科技大学','HKUST'],
+ sustech:['南方科技大学','SUSTech'],polyu:['香港理工大学','PolyU'],
+ fudan:['复旦大学','Fudan University'],phd:['中国科学院大学','UCAS'],
+ personal:['个人项目','Personal project']
+}
+const projectRoles={
+ g1:['算法工程师 · 动作重定向与全身控制 · 优化中','Algorithm Engineer · Motion retargeting and whole-body control · In progress'],
+ pipes:['博士后研究员 · 子课题负责人','Postdoctoral Researcher · Subproject lead'],
+ esg:['研究合作 · 参与人','Research collaborator'],
+ finance:['独立研究项目 · 核心参与人','Independent research project · Core contributor'],
+ wsi:['博士后研究员 · 国家级项目参与人','Postdoctoral Researcher · Contributor to a national research project'],
+ lattice:['核心参与人','Core contributor']
+}
+function projectOrg(e,full=false){
+ const id=projectHost[e.id]
+ if(!id||e.group!=='projects')return ''
+ const name=txt(byId[id]?.title||hostLabels[id])
+ return `<span class="projectOrg" title="${esc(name)}">${esc(full?name:txt(hostLabels[id]))}</span>`
+}
+function projectByline(e,full=false){
+ const role=projectHost[e.id]==='personal'?'':txt(projectRoles[e.id]||e.sub)
+ return projectOrg(e,full)+(role?`<span class="subtitle">${esc(role)}</span>`:'')
+}
+function projectSearchTerms(e){
+ if(e.group!=='projects')return []
+ const id=projectHost[e.id]
+ return [hostLabels[id],byId[id]?.title,projectRoles[e.id]]
+}
 function projectPeriod(e){
  const label=e.periodLabel?txt(e.periodLabel):t('研发时期','Development')
  return `<time class="projectPeriod">${esc(label)} · ${span(e)}</time>`
@@ -144,7 +180,7 @@ function tile(x,featured=false){
  const resource=example||(x.links.length&&!featured?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):'')
  return `<article class="tile">
  <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:41</span>`:''}</div>
- <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span>${projectPeriod(x)}</div>
+ <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span>${projectOrg(x)}${projectPeriod(x)}</div>
  <h3>${esc(txt(title))}${icon('arrow',20)}</h3><p>${esc(txt(desc))}</p></div></a>
  ${!featured||resource?`<div class="tileBottom">${featured?'':tagList(x.tags,3)}${resource}</div>`:''}
  </article>`
@@ -635,7 +671,7 @@ function tools(page){
  <div class="choices" role="group" aria-label="${t('分类','Category')}">${categoriesHtml}</div>
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
- <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):page==='experience'?t('搜索单位、地点或方向','Organization, place or field'):t('搜索项目、机构或技术','Search records')}"></label></div>`
+ <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):page==='experience'?t('搜索单位、地点或方向','Organization, place or field'):t('搜索项目或机构','Project or org')}"></label></div>`
 }
 const compactExperience=matchMedia('(max-width:760px)')
 const selectedExperience={education:null,job:null}
@@ -742,7 +778,7 @@ function timelineChoice(e,active){
  <span class="railDate"><time datetime="${e.from}">${date(e.from)}</time>${e.to?`<time>${date(e.to)}</time>`:''}</span>
  <span class="railTrack" aria-hidden="true"></span>
  <span class="railContent">
- <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):note&&note!==category?`<span>${esc(note)}</span>`:''}</span>
+ <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):note&&note!==category?`<span>${esc(note)}</span>`:''}${projectOrg(e)}</span>
  <strong>${esc(txt(e.title))}</strong>
  ${experience?`<span class="degree">${esc(txt(e.sub))}</span>${experienceLocation(e)}`:''}</span>
  ${icon('next',16)}</button>`
@@ -867,7 +903,7 @@ function timelineRow(e){
  return `<article class="timelineRow" data-type="${e.group}">
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
- <a href="${url}" data-record="${e.id}" class="timelineInfo"><div class="infoTop"><span class="badge">${icon(symbol,15)}${esc(kind)}</span>${context}<span class="subtitle">${esc(txt(e.sub))}</span></div>
+ <a href="${url}" data-record="${e.id}" class="timelineInfo"><div class="infoTop"><span class="badge">${icon(symbol,15)}${esc(kind)}</span>${context}${project?projectByline(e):`<span class="subtitle">${esc(txt(e.sub))}</span>`}</div>
  <h3>${esc(txt(e.title))}</h3><p>${esc(txt(e.desc))}</p>${icon('arrow',19)}</a>
  </article>`
 }
@@ -875,8 +911,10 @@ function filtered(){
  const query=q.toLowerCase().trim().replace(/\s+/g,' ').replace(/\bgroot\b/g,'gr00t')
  // Keep multiword place names like “Sha Tin” together in the search.
  const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
- const terms=place?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ // Match an exact affiliation against the host, not incidental words in the description.
+ const host=Object.keys(hostLabels).find(id=>[...hostLabels[id],...(byId[id]?.title||[])].some(name=>name.toLowerCase()===query))
+ const terms=place||host?[query]:query.split(' ')
+ const chosen=allFor(k).filter(e=>(!host||e.group!=='projects'||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -1059,7 +1097,7 @@ function detail(e,embedded=false){
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
- ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>
+ ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil${isProject?' projectByline':''}">${isProject?projectByline(e,true):esc(txt(e.sub))}</div>
  ${isProject?projectRepository(e):''}
  ${isSchool?schoolBadges(e):`<p class="lead">${isProject?`<span class="projectContext">${t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
