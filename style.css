@@ -177,7 +177,7 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 .badge{color:var(--brand);gap:5px;font-weight:580}
 [data-type="papers"] .badge{color:var(--violet)}
 [data-type="articles"] .badge{color:var(--mint)}
-[data-type="experience"] .badge,.timelineRow[data-type="projects"] .badge{color:var(--mint)}
+[data-type="experience"] .badge,.timelineRow .badge{color:var(--mint)}
 .empty{margin:32px auto 0;justify-content:center;gap:8px;display:grid;justify-items:center;padding:65px 0}
 .foot{min-height:var(--footer-height);border-top:1px solid var(--line);color:var(--quiet);gap:20px;font-size:13px}.foot .brand{font-size:17px;color:var(--ink)}.foot button{gap:4px;min-height:42px}
 .detail,.about,.tutorial{max-width:915px}
@@ -839,12 +839,12 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .projectByline .projectOrg{font-size:12px}
 }
 @media(max-width:760px){
- .page:has(.timelineRow[data-type=projects],.projectReader[data-section=projects],.choices [data-filter=robot]) .search{width:min(65%,246px)}
+ .page:has(.timeline,.choices [data-filter=robot]) .search{width:min(65%,246px)}
 }
 /* Keep the header, content and footer on the same grid when the active page changes. */
 @media(min-width:1171px){
  body{--page-limit:1440px}
- body:has(#nav a[aria-current]:is([href$="#home"],[href$="#projects"])){--page-limit:1536px}
+ body:has(#nav a[aria-current]:is([href$="#home"],[href$="#projects"])):not(:has(.page [data-filter=all][aria-pressed=true])){--page-limit:1536px}
  body:has(#nav a[aria-current][href$="#about"]){--page-limit:1000px}
  .wrap{width:min(90%,var(--page-limit))}
  .wrap.about{max-width:1000px}
