@@ -98,9 +98,10 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 .slidePages button:hover:before{background:var(--brand);opacity:1}
 .slideStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(min-width:1171px){
+ .showcase{--arrow-gap:clamp(6px,5vw - 53px,16px)}
  .slideArrow{position:absolute;top:calc((100% - 49px)/2);transform:translateY(-50%)}
- .slideArrow[data-step="-1"]{right:calc(100% + 16px)}
- .slideArrow[data-step="1"]{left:calc(100% + 16px)}
+ .slideArrow[data-step="-1"]{right:calc(100% + var(--arrow-gap))}
+ .slideArrow[data-step="1"]{left:calc(100% + var(--arrow-gap))}
  .featured{padding-bottom:22px}
 }
 @media(max-width:970px){.projectRail{--columns:2}}
@@ -283,7 +284,7 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .skill{display:grid;grid-template-columns:185px 1fr 24px;align-items:center}
 .skill span{font-size:14.5px;color:var(--text);font-weight:440}
 .tutorial h3{margin-top:32px;font-size:22px}.tutorial pre{padding:19px 22px;background:#0c1b2f;color:#ade3ff;border:1px solid #223857;border-radius:10px;overflow:auto;line-height:1.9;font-size:14px}
-@media(min-width:1640px){.hero picture img{object-position:64% 46%}.hero picture{max-width:1920px;margin-inline:auto;mask-image:linear-gradient(to right,transparent 0%,#000 32%,#000 calc(50% + 495px),transparent calc(50% + 812px))}}
+@media(min-width:1640px){.hero picture img{object-position:64% 36%}}
 @media(max-width:1170px){
  .wrap{width:90%}.tiles{gap:17px}.tileText{padding:17px}.tileBottom{padding:0 17px 17px}.intro p{max-width:53%}.choices button{padding-inline:11px}
  .brand{font-size:19px;gap:7px}html{--bar-height:68px}nav{gap:21px}nav a{font-size:14px}.tools{gap:3px}
@@ -839,4 +840,17 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 }
 @media(max-width:760px){
  .page:has(.timelineRow[data-type=projects],.projectReader[data-section=projects],.choices [data-filter=robot]) .search{width:min(65%,246px)}
+}
+/* Keep the header, content and footer on the same grid when the active page changes. */
+@media(min-width:1171px){
+ body{--page-limit:1440px}
+ body:has(#nav a[aria-current]:is([href$="#home"],[href$="#projects"])){--page-limit:1536px}
+ body:has(#nav a[aria-current][href$="#about"]){--page-limit:1000px}
+ .wrap{width:min(90%,var(--page-limit))}
+ .wrap.about{max-width:1000px}
+ .intro>p,.intro .backgroundNote{max-width:min(54%,740px)}
+ .projectReader,.experienceReader{grid-template-columns:min(35.5%,464px) minmax(0,1fr)}
+ .timelineInfo p,.about .pageHead p,.about .bioTopic p{max-width:54em}
+ :is(#projectPanel,#experiencePanel) p{max-width:52em}
+ html[lang=en] :is(.timelineInfo,.about .pageHead,.about .bioTopic,#projectPanel,#experiencePanel) p{max-width:80ch}
 }
