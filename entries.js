@@ -1356,8 +1356,8 @@ const portfolio = {
     "Motion control"
    ],
    "title": [
-    "宇树 G1 机器人舞蹈与全身运动控制",
-    "Robot dance and whole-body control on the Unitree G1"
+    "宇树 G1｜机器人舞蹈与全身运动控制",
+    "Unitree G1 · Robot dance and whole-body control"
    ],
    "sub": [
     "人形机器人 · 动作重定向与全身控制 · 优化中",
