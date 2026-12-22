@@ -1,7 +1,12 @@
-const {experience,projects,research,articles}=portfolio
+const {experience,research,articles}=portfolio
+// Research owns these records. Also recognize older cached catalogs that filed them under projects.
+const studies=portfolio.researchProjects||[]
+const studyIds=new Set(studies.map(x=>x.project))
+const projects=portfolio.projects.filter(x=>!studyIds.has(x.id))
+const studyDetails=studies.map(x=>x.detail||{...portfolio.projects.find(p=>p.id===x.project),group:'studies'})
 const pages={experience,projects,papers:research,articles}
 const records=[...projects,...experience,...research,...articles]
-const byId=Object.fromEntries(records.map(x=>[x.id,x]))
+const byId=Object.fromEntries([...records,...studyDetails].map(x=>[x.id,x]))
 const navKeys=['home','experience','projects','papers','articles','about']
 const englishMonths='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
 const articleAreas={
@@ -24,7 +29,7 @@ const direct=document.body.dataset.route
 const defaultPreview=document.querySelector('meta[property="og:image"]').content
 const github='https://github.com/chengshu228'
 const go=key=>(direct?'index.html':'')+'#'+key
-const href=e=>e.group==='experience'&&e.kind[0]==='教育'?go('experience/education/'+e.id):e.group+'/'+e.id+'/index.html'
+const href=e=>e.group==='studies'?go('papers/study/'+e.id):e.group==='experience'&&e.kind[0]==='教育'?go('experience/education/'+e.id):e.group+'/'+e.id+'/index.html'
 const onSite=x=>x.startsWith('#')?go(x.slice(1)):x
 const linkOut=(url,name)=>`<a ${ln} href="${esc(onSite(url))}">${esc(name)}${icon('arrow',15)}</a>`
 const social=[['GitHub',github],['LinkedIn','https://www.linkedin.com/in/shu-cheng-06986b335/']]
@@ -58,7 +63,7 @@ const projectRoles={
 }
 function projectOrg(e,full=false){
  const id=projectHost[e.id]
- if(!id||e.group!=='projects')return ''
+ if(!id||!['projects','studies'].includes(e.group))return ''
  const name=txt(byId[id]?.title||hostLabels[id])
  return `<span class="projectOrg" title="${esc(name)}">${esc(full?name:txt(hostLabels[id]))}</span>`
 }
@@ -72,7 +77,7 @@ function projectSearchTerms(e){
  return [hostLabels[id],byId[id]?.title,projectRoles[e.id]]
 }
 function projectPeriod(e){
- const label=e.periodLabel?txt(e.periodLabel):t('研发时期','Development')
+ const label=e.group==='studies'?t('研究时间','Research period'):e.periodLabel?txt(e.periodLabel):t('研发时期','Development')
  return `<time class="projectPeriod">${esc(label)} · ${span(e)}</time>`
 }
 function tagList(tags,max=20){return `<div class="tags">${tags.slice(0,max).map(a=>`<span>${esc(en?tr[a]||a:a)}</span>`).join('')}</div>`}
@@ -155,11 +160,11 @@ function hero(){return `<section class="hero">
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
 const featureCopy={
- vision:[['迎宾机器人 · 视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
+ robotwin:[['RoboTwin 2.0 双臂操作评测','RoboTwin 2.0 policy evaluation'],['搭建覆盖 50 项任务的评测环境，比较 19 个 VLA/WAM 模型的成功率、泛化能力与 GPU 需求。','I set up a 50-task benchmark and compared success rates, generalization and GPU needs across 19 VLA/WAM models.'],['具身智能','Embodied AI']],
  g1:[['迎宾机器人 · 舞蹈与平衡控制','Reception robot · Dance and balance'],['我为迎宾机器人编排舞蹈，测试转身换步时的重心转移。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I test how the robot shifts its weight between dance steps. In one MuJoCo experiment, a simulated Unitree G1 linked six dance sequences.'],['运动控制','Motion control']],
- inspect:[['查房机器人 · 客房物品视觉检查','Room inspection robot · Visual checks'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
  arm:[['查房机器人 · 机械臂拾取与投放垃圾','Room inspection robot · Litter pickup with a robotic arm'],['我在 MuJoCo 中模拟机械臂抓取、移动和投放垃圾，接入 π0.5 和 GR00T 策略，并用两路相机画面核对动作。','In MuJoCo, I integrated π0.5 and GR00T and used two camera views to check how the arm grasps, moves and releases litter.'],['机械臂仿真','Arm simulation']],
- pipes:[['高层住宅供水管网泄漏检测','Leak detection in high-rise buildings'],['在香港 ITF 智能管网项目中，我用水力仿真数据预训练模型，再用少量现场样本微调。高层住宅现场测试的 F1 达到 0.94。','For the ITF smart water network project, I trained a leak detector on hydraulic simulations and fine-tuned it on field data. It achieved an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']],
+ vision:[['迎宾机器人 · 视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
+ inspect:[['查房机器人 · 客房物品视觉检查','Room inspection robot · Visual checks'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
  fault:[['断层反演与地震序列建模','Fault inversion and earthquake sequences'],['我独立编写了两套代码，用卷积网络从测站位移反演断层参数，用 LSTM 分析南加州、日本和川滇地区的历史地震序列。','I wrote the code for both studies, using CNNs to infer fault parameters from station displacements and LSTMs to analyze earthquake sequences in three regions.'],['地球物理','Geophysics']]
 }
 // Keep example repositories separate from the full project and its demos.
@@ -374,19 +379,25 @@ function studyText(s){
 }
 function studyEntry(study){
  const project=byId[study.project],school=byId[projectHost[project.id]]
- const links=[[t('项目详情','Project details'),href(project)],...(study.sources||[]).map(([zh,eng,url])=>[t(zh,eng),url])]
+ const sources=[...(study.sources||[]),...project.links]
+ const links=[[t('研究详情','Research details'),href(project)],...sources.filter((x,i)=>sources.findIndex(y=>x[2]===y[2])===i).map(([zh,eng,url])=>[t(zh,eng),url])]
+ const figure=methodGraphic(project.id,4)
+ const visual=project.id==='wsi'?`<div class="art" role="img" aria-label="${t('切片局部取样示意图','Sampling a region of a pathology slide')}">${cover(project)}</div>`:''
  return `<article class="studyRow" data-study="${project.id}" aria-labelledby="study-${project.id}">
  <div class="studyPeriod"><time datetime="${project.from}">${date(project.from)}</time> – <time datetime="${project.to}">${date(project.to)}</time></div>
  <div class="track" aria-hidden="true"><i></i></div>
  <div class="studyBody">
   <div class="studyContext"><span class="studySchool">${esc(txt(school.title))}</span><span class="studyRole">${esc(txt(study.role))}</span><span class="studyType">${t('项目类别','Category')} · ${esc(txt(study.category))}</span></div>
-  <h3 id="study-${project.id}">${esc(txt(study.title))}</h3>
+  <h3 id="study-${project.id}" tabindex="-1">${esc(txt(study.title))}</h3>
   <dl>${study.points.map(([name,copy])=>`<div><dt>${esc(txt(name))}</dt><dd>${studyText(txt(copy))}</dd></div>`).join('')}</dl>
+  <details class="studyEvidence">
+   <summary>${icon('down',16)}${figure||visual?t('实验数据与技术图表','Results and figures'):t('研究数据与方法','Data and methods')}</summary>
+   ${metricsList(project)}${figure}${visual}${tagList(project.tags)}
+  </details>
   <div class="studyLinks">${links.map(([name,url])=>`<a href="${esc(url)}" ${url.startsWith('https:')?ln:''}>${esc(name)}${icon('arrow',14)}</a>`).join('')}</div>
  </div></article>`
 }
 function researchPage(publications){
- const studies=portfolio.researchProjects
  const projectsTitle=t('科研经历','Research Projects'),papersTitle=t('学术成果','Publications')
  return `<section class="wrap page researchPage">${titleBlock('papers')}
  <section aria-labelledby="researchProjects">
@@ -420,7 +431,7 @@ function researchPosition(){
 }
 function listPage(k){
  const body=tools(k)+'<div id="results"></div>'
- if(k==='papers'&&portfolio.researchProjects?.length)return researchPage(body)
+ if(k==='papers'&&studies.length)return researchPage(body)
  return `<section class="wrap page">${titleBlock(k)}${body}</section>`
 }
 function guideHeading(n,zh,en){
@@ -649,7 +660,7 @@ function renderProjectGuide(entry){
   return heading+text+code+figure+examples
  }).join('')
  const project=byId[entry.project]
- return sections+`<h3>${t('相关项目','Related project')}</h3>
+ return sections+`<h3>${studyIds.has(project.id)?t('相关研究','Related research'):t('相关项目','Related project')}</h3>
  <div class="waveRefs"><a href="${href(project)}">${esc(txt(project.title))}${icon('next',16)}</a>
  ${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`
 }
@@ -1171,19 +1182,21 @@ function projectRepository(e){
 function detail(e,embedded=false){
 
  const other=relatedEntries(e)
- const resources=e.group==='projects'?e.links.filter((link,i)=>link[3]!=='code'&&!(i===0&&exampleTitles[e.id])):e.links
+ const isStudy=e.group==='studies'
+ const isProject=isStudy||e.group==='projects'
+ const resources=isProject?e.links.filter((link,i)=>link[3]!=='code'&&!(i===0&&exampleTitles[e.id])):e.links
  const section=e.group==='experience'?experienceCategory(e):null
- const isSchool=!!e.headings,isG=e.id==='g1',isProject=e.group==='projects',visual=isProject&&!isG
+ const isSchool=!!e.headings,isG=e.id==='g1',visual=isProject&&!isG
  const copy=`<button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button>`
  const title=esc(txt(e.title))
  return `<article ${embedded?'id="projectPanel" class="detail" aria-labelledby="projectTitle"':'class="wrap page detail"'}>
- ${embedded?'':`<div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a>${copy}</div>`}
+ ${embedded?'':`<div class="detailNav"><a class="more" href="${go(isStudy?'papers/at/'+e.id:section?'experience/'+section:e.group)}">${icon('back',17)}${isStudy?t('科研经历','Research projects'):label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}
  ${section?careerSummary(e,true):`<div class="affil${isProject?' projectByline':''}">${isProject?projectByline(e,true):esc(txt(e.sub))}</div>
  ${isProject?projectRepository(e):''}
- <p class="lead">${isProject?`<span class="projectContext">${t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}
+ <p class="lead">${isProject?`<span class="projectContext">${isStudy?t('研究背景','Research background'):t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}
  ${isSchool?schoolBadges(e):''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
@@ -1262,11 +1275,14 @@ function render(reset=false){
  if(reset)firstProject=0
  const route=location.hash.slice(1)||direct||'home'
  let [page,id,recordId]=route.split('/')
+ // Keep published /projects/... pages, bookmarks and old hash links working.
+ if(page==='projects'&&studyIds.has(id)){recordId=id;id='study';page='papers'}
+ const study=page==='papers'&&studyIds.has(recordId)?byId[recordId]:null
  if(page==='experience'&&byId[id]?.kind[0]==='教育'){recordId=id;id='education'}
  if(articles.some(e=>e.id===page)){id=page;page='articles'}
 
  k=navKeys.includes(page)?page:'home'
- item=hasReader()?null:pages[k]?.find(x=>x.id===id)
+ item=study&&id==='study'?study:hasReader()?null:pages[k]?.find(x=>x.id===id)
  if(reset){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
   if(k==='home')selectedRecord=null
@@ -1287,7 +1303,8 @@ function render(reset=false){
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.')
  })[k]
  $('meta[property="og:title"]').content=document.title
- if(!hasReader())$('meta[property="og:image"]').content=defaultPreview
+ if(item?.group==='studies')$('meta[property="og:image"]').content=new URL('assets/scene-'+item.image+'.webp',document.baseURI).href
+ else if(!hasReader())$('meta[property="og:image"]').content=defaultPreview
  if(summary){
   $('meta[name="description"]').content=summary
   $('meta[property="og:description"]').content=summary
@@ -1302,13 +1319,19 @@ function render(reset=false){
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
- if(reset&&route==='papers/publications'){
+ if(reset&&study&&id==='at'){
+  requestAnimationFrame(()=>{
+   const target=document.getElementById('study-'+study.id)
+   target?.closest('.studyRow').scrollIntoView({block:'start',behavior:'instant'})
+   target?.focus({preventScroll:true})
+  })
+ }else if(reset&&route==='papers/publications'){
   requestAnimationFrame(()=>{
    const outputs=$('#academicOutputs')
    outputs?.scrollIntoView({block:'start',behavior:'instant'})
    $('#publications')?.focus({preventScroll:true})
   })
- }else if(reset&&((hasReader()&&id)||(k==='experience'&&filter!=='all'&&recordId))){
+ }else if(reset&&!item&&((hasReader()&&id)||(k==='experience'&&filter!=='all'&&recordId))){
   requestAnimationFrame(()=>{
    const target=compactExperience.matches?$('.projectChoices [aria-expanded=true],.experienceChoices [aria-expanded=true]'):$('#projectPanel,#experiencePanel')
    target?.scrollIntoView({block:'start',behavior:'instant'})
@@ -1454,7 +1477,7 @@ document.addEventListener('input',e=>{
 window.addEventListener('hashchange',()=>{if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
 window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
 render(true)
-function methodGraphic(id){
+function methodGraphic(id,level=2){
  const flows={
   vision:[['一次观测如何传到下游','Following a single observation'],[['视觉测试台','Vision bench'],['ROS 2 消息','ROS 2 message'],['下游接收端','Receiving service']],['逐项核对同一条观测，区分视觉识别误差与消息传递问题。','Comparing fields at each step separates recognition errors from transport issues.']],
   robotwin:[['一轮完整评测','One complete run'],[['50 项操作任务','50 tasks'],['2 种场景','2 conditions'],['各 10 回合','10 episodes each']],['每项任务在标准场景和随机化场景中各运行 10 回合，共 1,000 回合。','Ten episodes per task in each of two settings total 1,000 episodes.']],
@@ -1465,5 +1488,5 @@ function methodGraphic(id){
  if(!flows[id])return ''
  const [heading,nodes,desc]=flows[id]
  const connector=id==='robotwin'?'<span aria-hidden="true">×</span>':icon('next',17)
- return `<section class="pathway"><h2>${txt(heading)}</h2><div>${nodes.map(n=>`<strong>${txt(n)}</strong>`).join(connector)}</div><p>${txt(desc)}</p></section>`
+ return `<section class="pathway"><h${level}>${txt(heading)}</h${level}><div>${nodes.map(n=>`<strong>${txt(n)}</strong>`).join(connector)}</div><p>${txt(desc)}</p></section>`
 }
