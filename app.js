@@ -26,15 +26,19 @@ try{en=localStorage.getItem('shu-locale')==='en';dark=localStorage.getItem('shu-
 const t=(a,b)=>en?b:a;
 const tr={'几何计算':'Geometry','回放测试':'Replay testing','遥操作':'Teleoperation','概念设计':'Concept design','具身智能':'Embodied AI','强化学习':'RL','计算机视觉':'Vision','人机交互':'HRI','机器人仿真':'Simulation','算法工程师':'Algorithms','机器人':'Robotics','机器学习':'ML','文献综述':'Review','地球物理':'Geophysics','时间序列':'Time series','太阳活动':'Solar activity','神经网络':'Neural networks','水文时间序列':'Hydrology','计算传播':'Communication','地球物理学报':'Geophysics','博士':'PhD','中国科学院大学':'UCAS','统计物理':'Statistical physics','硕士':'Master’s','云南大学':'Yunnan University','学士':'Bachelor’s','青岛理工大学':'QUT','论文全文':'Full paper','论文 DOI':'DOI','成果目录':'Publications','博士论文':'Dissertation','GitHub 简介':'GitHub profile'};
 const translated=s=>en?(tr[s]||s):s;
+const articleEntries=archive.filter(e=>e[3]==='article');
 function label(key){
+ const entry=articleEntries.find(e=>e[0]===key);
+ if(entry)return entry[en?6:5];
  return {
   home:t('首页','Home'),projects:t('工程项目','Projects'),articles:t('技术文章','Articles'),
-  papers:t('学术研究','Research'),about:t('关于我','About'),ssh:t('通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'),
+  papers:t('学术研究','Research'),about:t('关于我','About'),
   all:t('全部','All'),project:t('工程项目','Projects'),article:t('技术文章','Articles'),
   paper:t('学术研究','Research'),experience:t('工作与教育','Experience')
  }[key]
 }
-const view=()=>['projects','papers','about','articles','ssh'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+const routes=['projects','papers','about','articles',...articleEntries.map(e=>e[0])];
+const view=()=>routes.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const month=m=>en?months[m-1]:m+' 月';
 const when=e=>'<time>'+e[1]+' · '+month(e[2])+'</time>';
@@ -75,7 +79,7 @@ function relatedLinks(e){
 }
 function card(e,grid){
  const isG1=e[0]==='g1',article=e[3]==='article',title=e[en?6:5];
- const artwork=e[0]==='ssh'?`<div class="terminal" aria-hidden="true"><div><b>$</b> ssh user@host<br><b>~</b> hostname<br>ubuntu<span></span></div></div>`:art(e[4]);
+ const artwork=e[0]==='g1-wave'?waveCover():e[0]==='ssh'?`<div class="terminal" aria-hidden="true"><div><b>$</b> ssh user@host<br><b>~</b> hostname<br>ubuntu<span></span></div></div>`:art(e[4]);
  const detail=article?`<a class="details" href="#${e[0]}" aria-label="${t('阅读全文','Read article')} · ${title}">${t('阅读全文','Read article')}${icon('next',16)}</a>`
  :`<button class="details" data-detail="${e[0]}" aria-label="${t('查看详情','View details')} · ${title}" aria-haspopup="dialog">${t('查看详情','View details')}${icon('next',16)}</button>`;
  return `<article class="card ${e[3]}">
@@ -123,17 +127,18 @@ function theme(){
  const b=$('#theme');document.documentElement.toggleAttribute('data-dark',dark);b.innerHTML=icon(dark?'sun':'moon',20);b.ariaLabel=dark?t('浅色模式','Light mode'):t('深色模式','Dark mode');
 }
 function render(){
- const page=view();
+ const page=view(),article=articleEntries.find(e=>e[0]===page);
  document.documentElement.lang=en?'en':'zh-CN';
  document.title='程术 Shu Cheng · '+label(page);
- document.querySelectorAll('#nav a').forEach(a=>{a.textContent=label(a.dataset.key);if(a.dataset.key===(page==='ssh'?'articles':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('#nav a').forEach(a=>{a.textContent=label(a.dataset.key);if(a.dataset.key===(article?'articles':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.querySelector('.brand').ariaLabel=t('程术 首页','Shu Cheng Home');$('#nav').ariaLabel=t('主导航','Main navigation');$('#langname').textContent=t('EN','中');$('#language').ariaLabel=t('English','简体中文');$('#menu').ariaLabel=t('导航菜单','Navigation menu');theme();
  $('#toplink').innerHTML=t('回到顶部','Back to top');
  if(page==='articles'){
   $('main').innerHTML = `<section class="wrap page"><div class="pageHeading"><h1>${label('articles')}</h1></div>
-   <div class="items readingList">${archive.filter(e=>e[3]==='article').map(e=>card(e,true)).join('')}</div></section>`;
+   <div class="items readingList">${articleEntries.map(e=>card(e,true)).join('')}</div></section>`;
   return;
  }
+ if(page==='g1-wave'){ $('main').innerHTML=renderWaveGuide(article);return }
  if(page==='ssh'){
   $('main').innerHTML = `<article class="wrap page tutorial"><a href="#articles">← ${label('articles')}</a><div class="pageHeading"><h1>${label('ssh')}</h1></div>
   <h2>${t('1. 在 Ubuntu 上确认连接信息','1. Check the Ubuntu host')}</h2>
