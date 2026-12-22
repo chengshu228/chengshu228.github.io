@@ -2,7 +2,7 @@ const {experience,research,articles}=portfolio
 // Research owns these records. Also recognize older cached catalogs that filed them under projects.
 const studies=portfolio.researchProjects||[]
 const studyIds=new Set(studies.map(x=>x.project))
-const projects=portfolio.projects.filter(x=>!studyIds.has(x.id))
+const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&x.id!=='leak')
 const studyDetails=studies.map(x=>x.detail||{...portfolio.projects.find(p=>p.id===x.project),group:'studies'})
 const pages={experience,projects,papers:research,articles}
 const records=[...projects,...experience,...research,...articles]
@@ -44,7 +44,7 @@ function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
 const projectHost={
  g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
  pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
- guide:'personal',leak:'personal',page:'personal',thesis:'personal',
+ guide:'personal',page:'personal',thesis:'personal',
  spectra:'personal',fault:'personal',spring:'personal',nlp:'personal'
 }
 const hostLabels={
@@ -85,7 +85,7 @@ function cover(x,high=false){
  if(x.id==='g1')return `<img width="1400" height="700" src="assets/g1-six-cover.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
  const ratio=`<img width="506" height="335" src="assets/scene-${x.image}.webp" loading="${high?'eager':'lazy'}" decoding="async" alt="">`
  if(high&&x.id==='arm')return armPreview()
- if(x.id==='wsi'||x.id==='arm'||x.id==='leak')return diagram(x.id)
+ if(x.id==='wsi'||x.id==='arm')return diagram(x.id)
  return ratio
 }
 function armPreview(){
@@ -415,6 +415,10 @@ function researchPage(publications){
 }
 function researchPosition(){
  const edge=$('body>header').getBoundingClientRect().bottom+34
+ const review=$('.detail #review')?.getBoundingClientRect()
+ if(review&&review.top>=edge-34&&review.top<innerHeight){
+  return ()=>requestAnimationFrame(()=>$('#review')?.scrollIntoView({block:'start',behavior:'instant'}))
+ }
  const outputTop=$('#academicOutputs')?.getBoundingClientRect().top
  if(location.hash==='#papers/publications'&&outputTop>=-10&&outputTop<innerHeight){
   return ()=>requestAnimationFrame(()=>$('#academicOutputs')?.scrollIntoView({block:'start',behavior:'instant'}))
@@ -669,7 +673,7 @@ function renderProjectGuide(entry){
   const figure=entry.figureAt===i?guideFigures[entry.id]?.(entry)||'':''
   return heading+text+code+figure+examples
  }).join('')
- const reference=byId[entry.relatedArticle||entry.project]
+ const reference=byId[entry.relatedArticle||(entry.project==='leak'?'pipes':entry.project)]
  const heading=reference.group==='articles'?t('相关文章','Related article'):studyIds.has(reference.id)?t('相关研究','Related research'):t('相关项目','Related project')
  return sections+`<h3>${heading}</h3>
  <div class="waveRefs"><a href="${href(reference)}">${esc(txt(reference.title))}${icon('next',16)}</a>
@@ -1145,7 +1149,7 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['vision','robotwin','arm'],arm:['robotwin','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
+ g1:['vision','robotwin','arm'],arm:['robotwin','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
@@ -1165,7 +1169,9 @@ function projectStory(e,embedded){
  const level=embedded?3:2
  return `<div class="prose projectStory">${e.body.map((paragraph,i)=>{
   const graphic=i===1?methodGraphic(e.id):''
-  return `<section class="projectStep"><h${level}>${esc(txt(e.projectSections[i]))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
+  const section=e.projectSections[i]
+  const anchor=section[2]?` id="${esc(section[2])}" tabindex="-1"`:''
+  return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
  }).join('')}</div>`
 }
 function projectRepository(e){
@@ -1276,7 +1282,8 @@ function render(reset=false){
  disposeShowcase=null
  if(reset)firstProject=0
  const route=location.hash.slice(1)||direct||'home'
- let [page,id,recordId]=route.split('/')
+ const reviewLink=route==='projects/leak'||(direct==='projects/pipes'&&route==='review')
+ let [page,id,recordId]=(reviewLink?'projects/pipes':route).split('/')
  // Keep published /projects/... pages, bookmarks and old hash links working.
  if(page==='projects'&&studyIds.has(id)){recordId=id;id='study';page='papers'}
  const study=page==='papers'&&studyIds.has(recordId)?byId[recordId]:null
@@ -1322,7 +1329,13 @@ function render(reset=false){
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
- if(reset&&study&&id==='at'){
+ if(reset&&reviewLink&&study){
+  requestAnimationFrame(()=>{
+   const section=document.getElementById('review')
+   section?.scrollIntoView({block:'start',behavior:'instant'})
+   section?.focus({preventScroll:true})
+  })
+ }else if(reset&&study&&id==='at'){
   requestAnimationFrame(()=>{
    const target=document.getElementById('study-'+study.id)
    target?.closest('.studyRow').scrollIntoView({block:'start',behavior:'instant'})
