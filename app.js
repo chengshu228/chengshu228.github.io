@@ -331,13 +331,9 @@ function coreTechnologies(){
 }
 function home(){return hero()+coreTechnologies()+selectedProjects()+`
  <section class="wrap history" id="history">${tools('home')}<div id="results"></div></section>`}
-function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1>${copy?`<p>${txt(copy)}</p>`:''}</div>`}
+function titleBlock(k){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1></div>`}
 function listPage(k){
- const descriptions={
-  projects:['从具身模型评测、运动控制和视觉部署，到管网检测与科学计算。','Embodied AI benchmarks, motion control, robot vision, infrastructure monitoring and scientific computing.'],
-  experience:['从计算机与经济学到地球物理，再到机器人研发。','From computer science and economics to geophysics and robotics.']
- }
- return `<section class="wrap page">${titleBlock(k,descriptions[k])}${tools(k)}<div id="results"></div></section>`
+ return `<section class="wrap page">${titleBlock(k)}${tools(k)}<div id="results"></div></section>`
 }
 function guideHeading(n,zh,en){
  return `<h3><span>${String(n).padStart(2,'0')}</span>${t(zh,en)}</h3>`
