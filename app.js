@@ -391,11 +391,14 @@ function tools(page){
  <div class="choices" role="group" aria-label="${t('分类','Category')}">${categoriesHtml}</div>
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
- <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):t('搜索项目、机构或技术','Search records')}"></label></div>`
+ <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):page==='experience'?t('搜索单位、地点或方向','Organization, place or field'):t('搜索项目、机构或技术','Search records')}"></label></div>`
 }
 const compactExperience=matchMedia('(max-width:760px)')
 const selectedExperience={education:null,job:null}
 const experienceCategory=e=>e.kind[0]==='教育'?'education':'job'
+function experienceLocation(e){
+ return e.location?`<span class="experienceLocation">${icon('pin',14)}${esc(txt(e.location))}</span>`:''
+}
 function schoolBadges(e){
  return e.distinctions?.length?`<span class="schoolBadges">${e.distinctions.map(pair=>`<span>${txt(pair)}</span>`).join('')}</span>`:''
 }
@@ -425,7 +428,7 @@ function experiencePanel(entry){
  if(!entry)return '<article id="experiencePanel" hidden></article>'
  const school=experienceCategory(entry)==='education'
  return `<article id="experiencePanel" aria-labelledby="experienceTitle">
- <div class="experienceTop"><time>${span(entry)}</time>${school?schoolBadges(entry):`<span class="jobKind">${txt(entry.kind)}</span>`}</div>
+ <div class="experienceTop"><time>${span(entry)}</time>${experienceLocation(entry)}${school?schoolBadges(entry):`<span class="jobKind">${txt(entry.kind)}</span>`}</div>
  <h2 id="experienceTitle">${esc(txt(entry.title))}</h2><div class="experienceRole">${esc(txt(entry.sub))}</div>
  ${school?`<div class="schoolBody">${schoolBody(entry)}</div>`:jobBody(entry)}
  ${!school||entry.links.length?`<div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}
@@ -496,7 +499,7 @@ function timelineChoice(e,active){
  <span class="railContent">
  <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):note&&note!==category?`<span>${esc(note)}</span>`:''}</span>
  <strong>${esc(txt(e.title))}</strong>
- ${experience?`<span class="degree">${esc(txt(e.sub))}</span>`:''}</span>
+ ${experience?`<span class="degree">${esc(txt(e.sub))}</span>${experienceLocation(e)}`:''}</span>
  ${icon('next',16)}</button>`
 }
 function paperDetail(e){
@@ -592,13 +595,16 @@ function timelineRow(e){
  return `<article class="timelineRow" data-type="${e.group}">
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
- <a href="${e.group==='experience'&&experienceCategory(e)==='job'?go('experience/job/'+e.id):href(e)}" ${k==='experience'?`data-record="${e.id}"`:''} class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span><span class="subtitle">${esc(txt(e.sub))}</span></div>
+ <a href="${e.group==='experience'&&experienceCategory(e)==='job'?go('experience/job/'+e.id):href(e)}" ${k==='experience'?`data-record="${e.id}"`:''} class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span>${experienceLocation(e)}<span class="subtitle">${esc(txt(e.sub))}</span></div>
  <h3>${esc(txt(e.title))}</h3><p>${esc(txt(e.desc))}</p>${icon('arrow',19)}</a>
  </article>`
 }
 function filtered(){
- const terms=q.toLowerCase().trim().split(/\s+/)
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const query=q.toLowerCase().trim().replace(/\s+/g,' ')
+ // Keep multiword place names like “Sha Tin” together in the search.
+ const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
+ const terms=place?[query]:query.split(' ')
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -753,7 +759,7 @@ function detail(e,embedded=false){
  return `<article ${embedded?'id="projectPanel" class="detail" aria-labelledby="projectTitle"':'class="wrap page detail"'}>
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
- <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>${embedded?copy:''}</div>
+ <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>${experienceLocation(e)}${embedded?copy:''}</div>
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
