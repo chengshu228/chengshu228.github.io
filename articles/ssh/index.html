@@ -29,5 +29,5 @@
 <main id="main" tabindex="-1"><div class="wrap page"><span class="kicker">工程实践</span><h1>通过 SSH 远程登录 Ubuntu</h1><p>从另一台电脑登录 Ubuntu，核对主机指纹，并用三组隔离测试区分网络、主机身份和账号认证问题。</p><h2>技术背景</h2><p>电脑能 ping 通 Ubuntu，SSH 却连不上。连接超时、主机指纹变化和账号被拒绝，分别该到哪里排查？</p><h2>实现原理</h2><p>客户端先连接 SSH 监听端口，再核对服务器主机密钥，最后由服务器验证远端账号的登录凭据。</p><h2>操作步骤</h2><p>在 Ubuntu 上确认账号、地址、监听端口及主机指纹。在客户端连接，核对指纹后认证，用 hostname 和 whoami 验证会话，最后输入 exit。</p><h2>实验结果</h2><p>本机隔离测试覆盖 3 种情形。主机指纹匹配且密钥已授权时登录成功，指纹不符和密钥未授权时均被拒绝。</p><h2>常见问题</h2><p>超时先查路由与访问规则，拒绝连接先查监听端口，认证失败先查远端用户名和授权方式。遇到指纹变化时暂停登录并独立核实。</p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=fc222bdf93"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=1f946f61b0"></script>
+<script src="entries.js?v=3caec60b7f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=832ba644e8"></script>
 </body></html>
