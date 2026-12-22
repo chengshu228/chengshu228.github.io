@@ -1644,8 +1644,8 @@ const portfolio = {
     "Perception and manipulation"
    ],
    "title": [
-    "查房机器人｜单臂垃圾拾取与投放",
-    "Room inspection robot · Single-arm litter pickup and disposal"
+    "查房机器人｜垃圾识别与定位、单臂拾取与投放",
+    "Room inspection robot · Litter detection and localization, single-arm pickup and disposal"
    ],
    "sub": [
     "算法工程师 · 垃圾识别与定位、模型选型及单臂抓取",
