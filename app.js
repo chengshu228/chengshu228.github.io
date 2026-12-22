@@ -97,15 +97,18 @@ function hero(){return `<section class="hero">
  <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Embodied AI Engineer <i></i> PhD from UCAS')}</h2>
  <p>${t('我在上海研发服务机器人，博士后经历覆盖香港科技大学、复旦大学等高校。从博士阶段至今，我积累了 8 年以上机器学习研究与工程实践经验。','I develop service robots in Shanghai. My postdoctoral research included work at the Hong Kong University of Science and Technology (HKUST) and Fudan University. Since starting my PhD, I’ve gained over eight years of experience in machine learning research and engineering.')}</p>
  <p>${t('现在专注具身智能，主要方向是 VLA、WAM 和世界模型。我独立搭建了一套覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并比较了 <span class="introMetric">19 个模型</span>的任务成功率、跨场景泛化能力和 GPU 需求。仿真方面，我用 MuJoCo 和 Isaac Lab 验证机械臂操作与人形机器人运动控制策略。落地方面，通过 ROS 2 把视觉算法部署到商用机器人上。','I focus on embodied AI, especially vision-language-action (VLA) models, world action models (WAMs) and world models. I independently set up a RoboTwin 2.0 benchmark covering 50 manipulation tasks. I deployed <span class="introMetric">19 models</span> and compared their task success rates, generalization across scenes and GPU requirements. I use MuJoCo and Isaac Lab to test robotic arm manipulation and humanoid motion control policies, and ROS 2 to deploy computer vision algorithms on commercial robots.')}</p>
+ <details class="backgroundNote">
+ <summary>${t('更多研究经历','More research experience')}</summary>
  <p>${t('此前在香港科技大学，我主导了香港创新及科技基金（ITF）资助的智能管网项目的算法研究，并对接政府部门和合作企业。核心思路是用水力仿真数据预训练、少量现场数据微调，在高层住宅现场测试中泄漏检测 <span class="introMetric">F1 达到 0.94</span>。这套仿真到真实的迁移思路，与机器人领域的 <span class="introMetric">Sim-to-Real</span> 是相通的。','At HKUST, I led algorithm research for a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF) and worked with government agencies and industry partners. I pretrained a leak detection model on hydraulic simulation data and fine-tuned it with a small amount of field data. It achieved an <span class="introMetric">F1 score of 0.94</span> in field tests at a high-rise residential building. The same principle underlies sim-to-real transfer in robotics.')}</p>
  <p>${t('我还做过时间序列分析、病理图像块分类、非结构化文本处理和大语言模型微调等项目。','My other projects include analyzing time series, classifying pathology image patches, processing unstructured text and fine-tuning large language models.')}</p>
+ </details>
  ${motto}
  <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 仿真演示','G1 simulation')}<span>${t('41 秒','41s')}</span></button></div>
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
 const featureCopy={
- g1:[['宇树 G1 全身动作迁移','Unitree G1 motion transfer'],['把单目视频中的舞步映射到 29 个关节，在 Isaac Lab 和 MuJoCo 中交叉验证。','I retargeted dance video to 29 joints and evaluated the motion in Isaac Lab and MuJoCo.'],['运动控制','Motion control']],
- robotwin:[['RoboTwin 双臂操作评测','RoboTwin policy evaluation'],['在包含 50 项操作任务的 RoboTwin 2.0 环境中，比较 19 个 VLA/WAM 模型的任务表现与 GPU 需求。','I compared the performance and GPU needs of 19 VLA/WAM models using RoboTwin 2.0’s 50-task suite.'],['具身智能','Embodied AI']],
+ g1:[['宇树 G1 全身动作迁移','Unitree G1 motion transfer'],['将舞步映射到 29 个关节，在两套仿真器中验证动作稳定性。真机测试连续完成 50 次挥手。','I tested a 29-joint dance in two simulators. In a separate hardware test, G1 completed 50 consecutive waves.'],['运动控制','Motion control']],
+ robotwin:[['RoboTwin 2.0 双臂操作评测','RoboTwin 2.0 policy evaluation'],['搭建覆盖 50 项任务的评测环境，比较 19 个 VLA/WAM 模型的成功率、泛化能力与 GPU 需求。','I set up a 50-task benchmark and compared success rates, generalization and GPU needs across 19 VLA/WAM models.'],['具身智能','Embodied AI']],
  pipes:[['高层建筑供水管网泄漏检测','Leak detection in high-rises'],['用水力仿真数据预训练模型，再用少量现场样本微调，现场泄漏检测 F1 达到 0.94。','A model pretrained on hydraulic simulations and tuned on field samples reached an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']],
  vision:[['迎宾机器人端侧视觉','On-device robot vision'],['结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。','I used camera calibration, body orientation and dwell time to distinguish passersby from waiting visitors.'],['机器人视觉','Robot vision']],
  arm:[['MuJoCo 机械臂操作仿真','Robot arms in MuJoCo'],['在开盖和拾取投放场景中接入 π0.5 策略，验证物理交互和双相机渲染。','I integrated π0.5 into lid-opening and pick-and-place simulations and tested both camera views.'],['操作仿真','Manipulation']],
@@ -123,7 +126,7 @@ function tile(x,featured=false){
 function sectionHead(key,enTitle,target=''){
  return `<div class="sectionHead"><h2>${label(key)}${en?'':`<small>${enTitle}</small>`}</h2>${target?`<a class="more" href="${go(target)}">${t('全部项目','All projects')}${icon('next',17)}</a>`:''}</div>`
 }
-const featuredIds=['g1','robotwin','pipes','vision','arm','fault']
+const featuredIds=['robotwin','g1','arm','vision','pipes','fault']
 function selectedProjects(){
  const arrow=(n,name,svg)=>`<button type="button" class="slideArrow" data-step="${n}" aria-label="${name}" aria-controls="projectRail">${icon(svg,21)}</button>`
  return `<section class="wrap featured" aria-label="${label('featured')}" aria-roledescription="${t('轮播','carousel')}">
@@ -284,20 +287,20 @@ function setupShowcase(){
   clearTimeout(timer);clearTimeout(settle)
  }
 }
-function coreTechnologies(){
- const topics=[
-  ['chip','具身智能基础模型','Foundation models for embodied AI',['VLA','WAM','World Model','VLM']],
-  ['network','机器人学习','Robot learning',['Reinforcement Learning','Imitation Learning','Motion Tracking']],
-  ['chart','模型评测与选型','Model evaluation & selection',['RoboTwin 2.0','Policy Evaluation','Generalization','GPU Profiling']],
-  ['arm','运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim']],
-  ['focus','机器人视觉感知','Robot vision',['Object Detection','Instance Segmentation','Pose Estimation','YOLO']],
-  ['layers','多模态感知与理解','Multimodal perception & understanding',['Qwen3-VL','SAM 2.1','Sensor Fusion']],
-  ['project','物理仿真与迁移学习','Physics simulation & transfer learning',['Isaac Lab','MuJoCo','Sim-to-Real','Transfer Learning']],
-  ['terminal','机器人系统与部署','Robotic systems & deployment',['ROS 2','DDS','ONNX','Linux']]
+const technologyTopics=[
+  ['chip','具身智能基础模型','Foundation models for embodied AI',['VLA','WAM','World Model','VLM'],'robotwin'],
+  ['network','机器人学习','Robot learning',['Reinforcement Learning','Imitation Learning','Motion Tracking'],'g1'],
+  ['chart','模型评测与选型','Model evaluation & selection',['RoboTwin 2.0','Policy Evaluation','Generalization','GPU Profiling'],'robotwin'],
+  ['arm','运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim'],'g1'],
+  ['focus','机器人视觉感知','Robot vision',['Object Detection','Instance Segmentation','Pose Estimation','YOLO'],'vision'],
+  ['layers','多模态感知与理解','Multimodal perception & understanding',['Qwen3-VL','SAM 2.1','Sensor Fusion'],'vision'],
+  ['project','物理仿真与迁移学习','Physics simulation & transfer learning',['Isaac Lab','MuJoCo','Sim-to-Real','Transfer Learning'],'pipes'],
+  ['terminal','机器人系统与部署','Robotic systems & deployment',['ROS 2','DDS','ONNX','Linux'],'g1-wave']
  ]
+function coreTechnologies(){
  return `<section id="expertise" class="wrap expertise">
  ${sectionHead('expertise','CORE TECHNOLOGIES')}
- <dl>${topics.map(([symbol,cn,english,terms])=>`<div><dt>${icon(symbol,20)}${t(cn,english)}</dt><dd lang="en">${tagList(terms)}</dd></div>`).join('')}</dl>
+ <dl>${technologyTopics.map(([symbol,cn,english,terms])=>`<div><dt>${icon(symbol,20)}${t(cn,english)}</dt><dd lang="en">${tagList(terms)}</dd></div>`).join('')}</dl>
  </section>`
 }
 function home(){return hero()+coreTechnologies()+selectedProjects()+`
@@ -305,7 +308,7 @@ function home(){return hero()+coreTechnologies()+selectedProjects()+`
 function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1><p>${txt(copy)}</p></div>`}
 function listPage(k){
  const descriptions={
-  projects:['从人形机器人动作迁移、端侧感知，到智能管网和科学计算。','Humanoid motion, on-device vision, infrastructure monitoring and scientific computing.'],
+  projects:['从具身模型评测、运动控制和视觉部署，到管网检测与科学计算。','Embodied AI benchmarks, motion control, robot vision, infrastructure monitoring and scientific computing.'],
   experience:['从计算机与经济学到地球物理，再到机器人研发。','From computer science and economics to geophysics and robotics.'],
   papers:['期刊论文、会议报告、在审工作与专利申请。','Journal articles, conference presentations, manuscripts under review and a patent application.'],
   articles:['记录工程实践中可以复用的步骤与排查方法。','Practical notes on building systems and diagnosing problems.']
@@ -416,6 +419,24 @@ function plot(i){
 const related={
  g1:['robotwin','arm'],robotwin:['arm','vision','zhonglu'],arm:['robotwin','inspect'],vision:['inspect','zhonglu'],inspect:['vision','arm'],pipes:['hkust','iahr-br','fusion','transfer','patent','review'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','robotwin','arm','inspect'],hkust:['pipes','review','iahr-br'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
 }
+function projectEvidence(e){
+ if(e.id==='robotwin'){
+  const scope=[
+   [t('完整评测','Full runs'),t('逐项比较同一任务在标准场景和随机化场景下的成功率。','I compare success rates for each task under standard and randomized conditions.')],
+   [t('部分任务实测','Partial runs'),t('按实际测试的任务数和回合数统计，结果只代表已测任务。','I report the actual task and episode counts. The results apply only to the tasks tested.')],
+   [t('论文报告','Published results'),t('单独列出论文中的数据，保留原文的实验条件。','I list published figures separately with the test conditions reported in each paper.')]
+  ]
+  return `<div class="benchmarkEvidence">${methodGraphic(e.id)}
+   <dl>${scope.map(([label,explanation])=>`<div><dt>${label}</dt><dd>${explanation}</dd></div>`).join('')}</dl></div>`
+ }
+ if(e.id==='g1')return `${chart()}
+  <section class="waveEvidence">
+   <h2>${t('真机实测 · 远程挥手','Hardware test · Remote waving')}</h2>
+   <p>${t('服务器发出一次指令，G1 在板端连续完成 <b>50 次</b>挥手。三轮计时中，从服务器发令到检测到右肘起动平均约需 <b>0.56 秒</b>，完整抬臂耗时 <b>3.5 秒</b>。','With one server command, the G1 completed <b>50 consecutive waves</b> under onboard control. Across three timing trials, the right elbow began moving about <b>0.56 s</b> after the command on average. The full arm lift took <b>3.5 s</b>.')}</p>
+   <a class="more" href="${href(byId['g1-wave'])}">${t('查看控制架构与计时记录','View the control architecture and timing results')}${icon('next',17)}</a>
+  </section>`
+ return ''
+}
 function detail(e){
  if(e.id==='ssh')return sshPage()
  if(e.id==='g1-wave')return renderWaveGuide(e)
@@ -429,22 +450,20 @@ function detail(e){
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?`${movie()}<h2 class="trialTitle">${t('Whip 舞段的跨仿真验证','Whip sequence across two simulators')}</h2>`:''}
  ${e.metrics.length?`<dl class="metrics">${e.metrics.map(([v,zh,eng])=>`<div><dt>${esc(t(zh,eng))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}
- ${methodGraphic(e.id)}
+ ${e.id==='robotwin'?'':methodGraphic(e.id)}
  <div class="prose">${e.body.map(v=>`<p>${esc(txt(v))}</p>`).join('')}</div>
- ${isG?chart():''}
+ ${projectEvidence(e)}
  ${e.links.length?`<div class="resources">${e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${other.length?`<section class="related"><h2>${t('延伸阅读','Related work')}</h2>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
  </article>`
 }
 function about(){
- const skills=[
-  ['机器人学习','Robot learning','VLA / WAM · '+t('世界模型','World models')+' · RoboTwin 2.0 · π0.5','robotwin'],
-  ['运动控制与仿真','Motion control','Isaac Lab · MuJoCo · ONNX · ROS 2 · '+t('强化学习 · 动作重定向','Reinforcement learning · Motion retargeting'),'g1'],
-  ['视觉与多模态','Multimodal vision','OpenCV · Qwen3-VL · SAM 2.1 · '+t('目标检测 · 实例分割 · 相机标定','Object detection · Instance segmentation · Calibration'),'vision'],
+ const supportingSkills=[
   ['自然语言处理','Natural language processing','Transformer · FinBERT · LLM · '+t('提示词设计 · 主题建模','Prompt design · Topic modeling'),'esg'],
-  ['科学机器学习','Scientific ML','CNN · LSTM · VAE · Sim-to-Real · '+t('迁移学习 · 物理约束建模','Transfer learning · Physics-informed learning'),'pipes'],
+  ['科学机器学习','Scientific machine learning','CNN · LSTM · VAE · '+t('时间序列 · 物理约束建模','Time series · Physics-informed learning'),'fault'],
   ['工程工具','Engineering tools','Python · PyTorch · NumPy · pandas · SQL · Linux · Git','arm']
  ]
+ const skillRow=(title,terms,id)=>`<a class="skill" href="${href(byId[id])}"><strong>${esc(title)}</strong><span>${esc(terms)}</span>${icon('arrow',17)}</a>`
  return `<div class="wrap page about">
  <div class="pageHead"><span class="kicker">ABOUT ME</span><h1>${label('about')}</h1>
  <h2>${t('个人简介','Profile')}</h2>
@@ -476,7 +495,10 @@ function about(){
  <p>${t('我希望探索如何让机器人从视觉、语言和物理交互中学习，理解环境的动态变化，预测不同动作可能产生的结果，并将这些能力转化为可靠的决策与运动行为。','I study how robots can learn from vision, language and physical interaction to understand changing environments, predict the consequences of different actions and use those predictions to make reliable decisions and move effectively.')}</p>
  <p>${t('长期关注具身智能模型的泛化能力、世界模型驱动的机器人学习、视觉与运动控制的协同，以及从仿真环境向真实世界的迁移。','My long-term interests include generalization in embodied AI, robot learning with world models, coordination between vision and motion control, and transfer from simulation to the real world.')}</p>
  <a class="more" href="${go('experience')}">${t('查看工作与教育时间轴','Explore my career and education')}${icon('next',17)}</a></section>
- <section><h2>${t('技术方向','Technical focus')}</h2>${skills.map(([a,b,s,id])=>`<a class="skill" href="${href(byId[id])}"><strong>${t(a,b)}</strong><span>${s}</span>${icon('arrow',17)}</a>`).join('')}</section>
+ <section class="skillDirectory"><h2>${label('expertise')}</h2>
+ ${technologyTopics.map(([,cn,eng,terms,id])=>skillRow(t(cn,eng),terms.join(' · '),id)).join('')}
+ <details class="additionalSkills"><summary>${t('跨领域研究与工程能力','Additional research and engineering skills')}</summary>
+ ${supportingSkills.map(([cn,eng,s,id])=>skillRow(t(cn,eng),s,id)).join('')}</details></section>
  <section><h2>${t('语言与资格','Languages & qualifications')}</h2><p>${t('普通话为母语，英语可用于商务沟通，粤语可用于基础交流。','Native Mandarin, business English and conversational Cantonese at a basic level.')}</p><p>${t('大学英语六级 · 普通话二级甲等 · C2 驾驶证','CET-6 · Mandarin Level 2-A · C2 driving licence')}</p></section>
  <section><h2>${t('联系我','Get in touch')}</h2><div class="resources">${linkOut('mailto:cheng.shu228@mail.com','cheng.shu228@mail.com')}${social.map(([name,url])=>linkOut(url,name)).join('')}</div></section></div>`
 }
@@ -503,6 +525,20 @@ function render(reset=false){
  const chosen=item?txt(item.title):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+chosen
  document.documentElement.lang=t('zh-CN','en')
+ const summary=item?txt(item.desc):({
+  home:t('程术，具身智能算法工程师，中国科学院大学博士。研究 VLA、WAM 和世界模型，在 RoboTwin 2.0 中比较 19 个模型，并将视觉算法部署到商用机器人。','Shu Cheng, embodied AI engineer and PhD from the University of Chinese Academy of Sciences. I evaluate VLA and world action models and deploy vision systems on service robots.'),
+  about:t('程术的研究与工程经历、八个核心技术方向及联系方式。','Research, engineering experience, eight core technology areas and contact details for Shu Cheng.'),
+  projects:t('RoboTwin 2.0 模型评测、宇树 G1 运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 motion control, robot vision and applied research.'),
+  experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.'),
+  articles:t('机器人部署、真机实测与远程开发技术记录。','Notes on robot deployment, hardware testing and remote development.'),
+  papers:t('程术的期刊论文、会议报告、在审工作与专利申请。','Shu Cheng’s journal articles, conference presentations, manuscripts under review and patent applications.')
+ })[k]
+ $('meta[property="og:title"]').content=document.title
+ if(summary){
+  $('meta[name="description"]').content=summary
+  $('meta[property="og:description"]').content=summary
+ }
+ $('meta[property="og:url"]').content=location.href
  $('#nav').innerHTML=navKeys.map(v=>`<a ${v===k?'aria-current="page"':''} href="${go(v)}">${label(v)}</a>`).join('')
  $('#nav').ariaLabel=t('主导航','Main navigation')
  $('#language').innerHTML=icon('globe',17)+t('EN','中');$('#language').ariaLabel=t('English','简体中文')
@@ -532,9 +568,13 @@ function keepTimelinePosition(){
 }
 $('#language').onclick=()=>{
  const restore=keepTimelinePosition()
+ const openNotes=[...document.querySelectorAll('main details')].map(d=>d.open)
+ const trial=$('[data-trial][aria-pressed=true]')?.dataset.trial
  en=!en
  try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}
  render()
+ document.querySelectorAll('main details').forEach((d,i)=>{d.open=!!openNotes[i]})
+ if(trial!==undefined&&item?.id==='g1')plot(Number(trial))
  restore?.()
 }
 $('#theme').onclick=()=>{dark=!dark;try{localStorage.setItem('shu-technical-theme',dark?'dark':'light')}catch{}theme()}
@@ -568,7 +608,7 @@ render(true)
 function methodGraphic(id){
  const flows={
   vision:[['一次观测如何传到下游','Following a single observation'],[['视觉测试台','Vision bench'],['ROS 2 消息','ROS 2 message'],['下游接收端','Receiving service']],['逐项核对同一条观测，区分视觉识别误差与消息传递问题。','Comparing fields at each step separates recognition errors from transport issues.']],
-  robotwin:[['一轮完整评测','One complete run'],[['50 项操作任务','50 tasks'],['2 种场景','2 conditions'],['各 10 回合','10 episodes each']],['标准场景与随机化场景共 1,000 回合。部分任务的实测结果单独统计。','Standard and randomized settings total 1,000 episodes. Partial runs are reported separately.']],
+  robotwin:[['一轮完整评测','One complete run'],[['50 项操作任务','50 tasks'],['2 种场景','2 conditions'],['各 10 回合','10 episodes each']],['每项任务在标准场景和随机化场景中各运行 10 回合，共 1,000 回合。','Ten episodes per task in each of two settings total 1,000 episodes.']],
   pipes:[['关阀实验 · 传感器配置对比','Closed-valve test · sensor comparison'],[['仅压力 · 0.9851','Pressure · 0.9851'],['压力 + 流量 · 0.9924','Pressure + flow · 0.9924']],['增加流量信号后，F1 提高 0.0073。该对比用于评估额外传感器的部署价值。','Adding flow increased F1 by 0.0073. This comparison informed the decision on whether to install an extra sensor.']],
   inspect:[['人工标注线段的三项检查','Three checks on annotated lines'],[['轴线夹角','Angle'],['交点区间','Intersection range'],['手柄距离','Handle distance']],['分别检查手柄轴线与卡口的几何关系。没有有效标注时返回“未知”。','The test uses annotated handle and holder geometry. Without valid annotations the result is unknown.']],
   esg:[['从招聘文本到分类模型','From job descriptions to a classifier'],[['清洗原始文本','Clean text'],['模型标注与人工复核','Label and review'],['微调 FinBERT','Tune FinBERT']],['分类标签为环境、社会和非 ESG。','Labels cover environmental, social and non-ESG topics.']]

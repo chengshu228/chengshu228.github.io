@@ -360,8 +360,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "我的博士论文《基于机器学习的时间序列分析：以太阳黑子、泉流量与地震预测为例》研究一个共同问题。要预测这三类变化，分别需要多长的观测历史？为此，我比较了 CNN、LSTM 和支持向量回归在不同时间窗口下的表现。",
-     "My dissertation, Machine Learning for Time Series Analysis of Sunspots, Spring Discharge and Earthquakes, asked how much observation history each problem needs. I compared CNNs, LSTMs and support vector regression across different time windows."
+     "我的博士论文《基于机器学习的时间序列分析：以太阳黑子、泉流量和地震预报为例》研究一个共同问题。要预测这三类变化，分别需要多长的观测历史？为此，我比较了 CNN、LSTM 和支持向量回归在不同时间窗口下的表现。",
+     "My dissertation, “Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction”, explored how much observation history each forecast requires. I compared CNNs, LSTMs and support vector regression across different time windows."
     ],
     [
      "我参与国家自然科学基金联合项目《基于数值模拟的确定性—概率性地震危险性分析》（U2039207）和《地震大数据与数值预测探索》（U1839207），承担数据集构建、震级分类与风险识别研究。",
@@ -1009,8 +1009,8 @@ const portfolio = {
     "Building my academic home on GitHub"
    ],
    "desc": [
-    "用 Academic Pages 整理个人简介、研究资料和代码入口。",
-    "A personal home for research, code and a short biography, built from Academic Pages."
+    "从 Academic Pages 学术主页到双语个人网站，按时间串联机器人项目、论文与开源代码。",
+    "I rebuilt my Academic Pages site as a bilingual portfolio linking robotics projects, publications and code."
    ],
    "sub": [
     "个人项目",
@@ -1022,24 +1022,31 @@ const portfolio = {
    ],
    "tags": [
     "GitHub Pages",
-    "Jekyll"
+    "JavaScript",
+    "HTML",
+    "CSS"
    ],
    "body": [
     [
-     "我从 Academic Pages 模板开始搭建个人主页，也在 GitHub 个人资料里整理了求学经历。现在把这些记录按时间串在一起，让一项研究背后的论文和代码更容易找到。",
-     "I started with the Academic Pages template and recorded my education in my GitHub profile. This timeline reconnects the publications and repositories behind that work."
+     "最初我使用 Academic Pages 模板整理研究资料。现在的网站用 HTML、CSS 和 JavaScript 实现，中英文页面共用同一份项目与经历数据。读者可以按年份和研究方向筛选，也可以从项目直接查看评测方法、视频或论文。",
+     "I started with the Academic Pages template. The current site uses HTML, CSS and JavaScript, with one set of project and career records for both languages. Readers can filter by year and topic, then open an evaluation, video or paper from the project page."
     ]
    ],
    "links": [
     [
-     "GitHub",
-     "GitHub",
-     "https://github.com/chengshu228/shucheng"
+     "当前网站源码",
+     "Current website source",
+     "https://github.com/chengshu228/chengshu228.github.io"
     ],
     [
-     "README",
-     "README",
+     "个人主页 README",
+     "Profile README",
      "https://github.com/chengshu228/chengshu228"
+    ],
+    [
+     "旧版学术主页源码",
+     "Original academic site source",
+     "https://github.com/chengshu228/shucheng"
     ]
    ],
    "metrics": [],

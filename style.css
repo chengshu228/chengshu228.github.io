@@ -428,3 +428,53 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 @media(max-width:730px){.articleLink{grid-template-columns:minmax(0,1fr)}}
 .wavePath i{display:inline-block;font-style:normal}
 @media(max-width:620px){.wavePath i{transform:rotate(90deg)}}
+/* Keep the full biography accessible without pushing the two project links below it. */
+.intro .backgroundNote{width:56%;margin-top:8px}
+.intro .backgroundNote summary{display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:4px 0;color:#95c6ff;font-size:14px;font-weight:550;list-style:none}
+.backgroundNote summary::-webkit-details-marker{display:none}
+.backgroundNote summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-4px}
+.backgroundNote[open] summary:after{transform:rotate(225deg);margin-top:4px}
+.intro .backgroundNote summary:hover{color:#fff}
+.intro .backgroundNote p{max-width:100%;text-wrap:pretty}
+.intro .backgroundNote p:first-of-type{margin-top:4px}
+.intro .backgroundNote+.motto{margin-top:10px}
+.about .skill:hover strong,.about .skill:focus-visible strong{color:var(--brand)}
+.about .skill strong{font-weight:600;line-height:1.45}
+.about .skill span{line-height:1.6}
+.about .additionalSkills{margin-top:22px}
+.about .additionalSkills summary{font-size:16px}
+.about .additionalSkills .skill:last-child{border-bottom:0}
+@media(min-width:731px){.about .skill{grid-template-columns:minmax(185px,30%) minmax(0,1fr) 22px}}
+@media(max-width:730px){
+ .intro .backgroundNote{width:100%;margin-top:4px}
+ .intro .backgroundNote summary{min-height:40px}
+ .intro .backgroundNote+.motto{margin-top:5px}
+ .about .skill{row-gap:4px}
+ .about .skill span{font-size:14px}
+}
+@media(min-width:731px){
+ html[lang=en] .intro .backgroundNote{width:min(660px,55%)}
+}
+html[lang=en] .intro .backgroundNote p{max-width:100%}
+.benchmarkEvidence{margin:28px 0;border:1px solid var(--line);border-radius:13px;background:var(--card);padding:22px 24px}
+.benchmarkEvidence .pathway{margin:0;padding:0 0 16px;border:0}
+.benchmarkEvidence dl>div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:6px 12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.benchmarkEvidence dl>div:last-child{padding-bottom:0}
+.benchmarkEvidence dt{font-weight:600}
+.benchmarkEvidence dd{color:var(--text)}
+.waveEvidence{padding-left:19px;border-left:3px solid var(--mint)}
+.waveEvidence h2{font-size:18px;margin-bottom:8px}
+.waveEvidence p{font-size:15px;line-height:1.8}
+.waveEvidence b{color:var(--ink);white-space:nowrap;font-weight:640;font-variant-numeric:tabular-nums}
+.waveEvidence .more{width:fit-content;margin-top:6px}
+@media(max-width:600px){
+ .benchmarkEvidence{padding:16px}
+ .benchmarkEvidence dl>div{grid-template-columns:1fr;gap:2px;font-size:13.5px}
+ .benchmarkEvidence .pathway>div{align-items:stretch}
+ .benchmarkEvidence .pathway>div>*{display:grid;align-content:center;min-width:0}
+ .benchmarkEvidence .pathway strong{padding-inline:3px}
+ .waveEvidence{padding-left:13px}
+ .waveEvidence h2{font-size:17px}
+ .waveEvidence p{font-size:14px}
+ .waveEvidence b{white-space:normal}
+}
