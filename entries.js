@@ -1254,11 +1254,6 @@ const portfolio = {
      "个人主页 README",
      "Profile README",
      "https://github.com/chengshu228/chengshu228"
-    ],
-    [
-     "旧版学术主页源码",
-     "Original academic site source",
-     "https://github.com/chengshu228/shucheng"
     ]
    ],
    "metrics": [],
