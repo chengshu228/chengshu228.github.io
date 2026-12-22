@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
-<title>公众评论分析｜主题建模与情感分析 · 程术 Shu Cheng</title>
-<meta name="description" content="面对大量中文评论，我希望提取人们集中讨论的话题，再比较不同话题下的情绪分布。单纯统计高频词很难同时回答这两个问题。">
+<title>用自然语言处理分析公众评论 · 程术 Shu Cheng</title>
+<meta name="description" content="公众在中文评论中集中讨论哪些话题？不同类别的评论呈现出怎样的情感分布？我结合主题建模和情感分析，分别研究这两个问题。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
-<meta property="og:title" content="公众评论分析｜主题建模与情感分析 · 程术 Shu Cheng">
-<meta property="og:description" content="面对大量中文评论，我希望提取人们集中讨论的话题，再比较不同话题下的情绪分布。单纯统计高频词很难同时回答这两个问题。">
+<meta property="og:title" content="用自然语言处理分析公众评论 · 程术 Shu Cheng">
+<meta property="og:description" content="公众在中文评论中集中讨论哪些话题？不同类别的评论呈现出怎样的情感分布？我结合主题建模和情感分析，分别研究这两个问题。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-13.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/nlp/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/nlp/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=c14b9ac264">
+<link rel="stylesheet" href="style.css?v=b07d93508a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,33 +25,33 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>公众评论分析｜主题建模与情感分析</h1>
+<main id="main" tabindex="-1"><div class="wrap page"><a class="more" href="index.html#papers/at/nlp">科研经历</a><h1>用自然语言处理分析公众评论</h1>
 <p>代码公开 · 2022.07</p>
-<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span><span class="projectRole">算法开发者 · 主题建模与情感分析</span></div>
-<div class="careerSkills"><span>Jieba</span><span>LDA</span><span>Gensim</span><span>SnowNLP</span></div>
-<p class="careerOutcome">用留出的 20% 语料比较 <strong>1 至 9 个主题</strong>的 LDA 模型困惑度，并公开关键词、词云和<strong>分组情感分布</strong>的分析与展示代码。</p>
+<div class="affil projectByline"><span class="projectOrg" title="中国科学院大学">中国科学院大学</span><span class="subtitle">博士研究生 · 主题建模与情感分析</span></div>
+<span class="entryKeywords"><small>关键词</small><span>自然语言处理</span><span>主题建模</span><span>情感分析</span><span>Jieba</span><span>LDA</span><span>Gensim</span><span>SnowNLP</span></span>
 <details lang="en"><summary>Read in English</summary>
-<h2>Public comments · Topic modelling and sentiment analysis</h2>
-<div class="affil projectByline"><span class="projectOrg" title="Personal project">Personal project</span><span class="projectRole">Algorithm developer · Topic modeling and sentiment analysis</span></div>
-<div class="careerSkills"><span>Jieba</span><span>LDA</span><span>Gensim</span><span>SnowNLP</span></div>
-<p class="careerOutcome">I compared LDA models with <strong>one to nine topics</strong> using perplexity on a 20% holdout and published code for keywords, word clouds and <strong>sentiment distributions by group</strong>.</p>
-<p class="lead"><span class="projectContext">Background</span>Word counts alone tell us little about what people discuss or how sentiment differs across topics. I explored both questions in a collection of Chinese-language comments.</p>
+<a class="more" href="index.html#papers/at/nlp">Research projects</a><h2>Analyzing public comments with natural language processing</h2>
+<p>Code released · Jul 2022</p>
+<div class="affil projectByline"><span class="projectOrg" title="University of Chinese Academy of Sciences">University of Chinese Academy of Sciences</span><span class="subtitle">PhD student · Topic modeling and sentiment analysis</span></div>
+<span class="entryKeywords"><small>Keywords</small><span>Natural language processing</span><span>Topic modeling</span><span>Sentiment analysis</span><span>Jieba</span><span>LDA</span><span>Gensim</span><span>SnowNLP</span></span>
+<div class="resources"><a href="https://github.com/chengshu228/Computational_Communication_NLP">Comment analysis code</a></div>
+<p class="lead"><span class="projectContext">Research background</span>Which topics recur in Chinese public comments, and how does sentiment vary across categories? I used topic modeling and sentiment analysis to examine these questions.</p>
 <dl class="metrics"><div><dt>Topic counts tested</dt><dd>1–9</dd></div><div><dt>Train/test split for perplexity</dt><dd>80/20</dd></div></dl>
 <div class="prose projectStory">
-<section class="projectStep"><h3>My role</h3><p>I assembled scripts for merging comments, Chinese word segmentation, topic modelling, sentiment scoring and visualization. The workflow supports both corpus-wide and category-level analysis.</p></section>
-<section class="projectStep"><h3>Method · Topic selection and sentiment scoring</h3><p>I tokenized the text with Jieba, built word-count representations and fitted latent Dirichlet allocation (LDA) models. The perplexity experiment trains on the first 80% of the corpus and evaluates one to nine topics on the remaining 20%. I used SnowNLP to score sentiment separately.</p></section>
-<section class="projectStep"><h3>Analysis outputs</h3><p>I published code for comparing topic counts, visualizing keywords and word clouds, and examining sentiment distributions overall and by group. Perplexity measures topic-model fit, while sentiment distributions describe the comments.</p></section>
+<section class="projectStep"><h3>My doctoral research</h3><p>During my PhD at the University of Chinese Academy of Sciences, I compiled Chinese public comments and wrote scripts for merging data, segmenting text, modeling topics, scoring sentiment and visualizing results. I analyzed the full collection and compared categories.</p></section>
+<section class="projectStep"><h3>Method · Topic selection and sentiment scoring</h3><p>I segmented comments with Jieba, converted them into word-count vectors and fitted latent Dirichlet allocation (LDA) models with one to nine topics. I trained on the first 80% of the corpus and compared perplexity on the remaining 20%. I used SnowNLP separately to score each comment’s sentiment.</p></section>
+<section class="projectStep"><h3>Analysis outputs</h3><p>I released code for comparing topic counts, extracting keywords, generating word clouds and plotting overall and group-level sentiment distributions. Perplexity evaluates topic models on held-out text. The sentiment scores describe how the comments vary across categories.</p></section>
 </div>
 </details>
-<div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/Computational_Communication_NLP" target="_blank" rel="noopener noreferrer">GitHub · 评论分析</a></div></div>
-<p class="lead"><span class="projectContext">项目背景</span>面对大量中文评论，我希望提取人们集中讨论的话题，再比较不同话题下的情绪分布。单纯统计高频词很难同时回答这两个问题。</p>
+<div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/Computational_Communication_NLP" target="_blank" rel="noopener noreferrer">评论分析代码</a></div></div>
+<p class="lead"><span class="projectContext">研究背景</span>公众在中文评论中集中讨论哪些话题？不同类别的评论呈现出怎样的情感分布？我结合主题建模和情感分析，分别研究这两个问题。</p>
 <dl class="metrics"><div><dt>候选主题数</dt><dd>1–9</dd></div><div><dt>困惑度实验的数据划分</dt><dd>80/20</dd></div></dl>
 <div class="prose projectStory">
-<section class="projectStep"><h2>个人职责</h2><p>我整理评论合并、中文分词、主题建模、情感打分和可视化脚本，将整体语料分析和分类别统计放在同一套流程中。</p></section>
-<section class="projectStep"><h2>技术方法 · 主题数选择与情感统计</h2><p>使用 Jieba 分词和词频表示构建语料，用潜在狄利克雷分配（LDA）提取讨论主题。困惑度实验用前 80% 语料训练，在剩余 20% 上比较 1 至 9 个主题的配置。另用 SnowNLP 对评论进行情感打分。</p></section>
-<section class="projectStep"><h2>分析成果</h2><p>公开主题数对比、关键词和词云展示、整体及分组情感分布的分析代码。困惑度用于比较主题模型，情感分布用于描述语料，两种结果分别解读。</p></section>
+<section class="projectStep"><h2>博士期间的研究工作</h2><p>在中国科学院大学读博期间，我整理了中文公众评论，编写了合并数据、中文分词、主题建模、情感打分和结果可视化的脚本，既可分析全部语料，也可按类别比较。</p></section>
+<section class="projectStep"><h2>技术方法 · 主题数选择与情感统计</h2><p>我用 Jieba 分词，将每条评论转换为词频向量，再用潜在狄利克雷分配（LDA）提取主题。我用前 80% 的语料训练模型，在余下 20% 上比较 1 至 9 个主题的模型困惑度。另用 SnowNLP 对每条评论进行情感打分。</p></section>
+<section class="projectStep"><h2>分析成果</h2><p>我公开了比较主题数、提取关键词、绘制词云和展示整体及分组情感分布的代码。困惑度用于比较不同主题模型在留出语料上的表现，情感得分分布则描述不同类别评论的情感倾向。</p></section>
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=f64128bdee"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=6d65edbe92"></script>
+<script src="entries.js?v=47a7e9abfd"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=b33fb60a23"></script>
 </body></html>
