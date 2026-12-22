@@ -25,8 +25,8 @@ try{en=localStorage.getItem('shu-locale')==='en';dark=localStorage.getItem('shu-
 const t=(a,b)=>en?b:a;
 const tr={'几何计算':'Geometry','回放测试':'Replay testing','遥操作':'Teleoperation','概念设计':'Concept design','具身智能':'Embodied AI','强化学习':'RL','计算机视觉':'Vision','人机交互':'HRI','机器人仿真':'Simulation','算法工程师':'Algorithms','机器人':'Robotics','机器学习':'ML','文献综述':'Review','地球物理':'Geophysics','时间序列':'Time series','太阳活动':'Solar activity','神经网络':'Neural networks','水文时间序列':'Hydrology','计算传播':'Communication','地球物理学报':'Geophysics','博士':'PhD','中国科学院大学':'UCAS','统计物理':'Statistical physics','硕士':'Master’s','云南大学':'Yunnan University','学士':'Bachelor’s','青岛理工大学':'QUT','论文全文':'Full paper','论文 DOI':'DOI','成果目录':'Publications','博士论文':'Dissertation','GitHub 简介':'GitHub profile'};
 const translated=s=>en?(tr[s]||s):s;
-function label(key){return {home:t('首页','Home'),projects:t('项目','Projects'),papers:t('论文','Papers'),about:t('关于我','About'),all:t('全部','All'),project:t('项目','Projects'),paper:t('论文','Papers'),experience:t('经历','Milestones')}[key]}
-const view=()=>['projects','papers','about'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+function label(key){return {home:t('首页','Home'),projects:t('项目','Projects'),papers:t('论文','Papers'),articles:t('技术文章','Technical articles'),ssh:t('通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'),about:t('关于我','About'),all:t('全部','All'),project:t('项目','Projects'),paper:t('论文','Papers'),experience:t('经历','Milestones')}[key]}
+const view=()=>['projects','papers','about','articles','ssh'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
 const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const month=m=>en?months[m-1]:m+' 月';
 const when=e=>'<time>'+e[1]+' · '+month(e[2])+'</time>';
@@ -89,9 +89,34 @@ function render(){
  const page=view();
  document.documentElement.lang=en?'en':'zh-CN';
  document.title='程术 Shu Cheng · '+label(page);
- document.querySelectorAll('#nav a').forEach(a=>{a.textContent=label(a.dataset.key);if(a.dataset.key===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('#nav a').forEach(a=>{a.textContent=label(a.dataset.key);if(a.dataset.key===(page==='ssh'?'articles':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.querySelector('.brand').ariaLabel=t('程术 首页','Shu Cheng Home');$('#nav').ariaLabel=t('主导航','Main navigation');$('#langname').textContent=t('EN','中');$('#language').ariaLabel=t('English','简体中文');$('#menu').ariaLabel=t('导航菜单','Navigation menu');theme();
  $('#toplink').innerHTML=t('回到顶部','Back to top');
+ if(page==='articles'){
+  $('main').innerHTML = `<section class="wrap page"><div class="pageHeading"><h1>${label('articles')}</h1></div><h2><a href="#ssh">${label('ssh')} →</a></h2><p>${t('从 Windows、macOS 或 Linux 终端连接 Ubuntu，核对主机身份并排查常见连接问题。','Connect from Windows, macOS or Linux, verify the host identity and troubleshoot common errors.')}</p></section>`;
+  return;
+ }
+ if(page==='ssh'){
+  $('main').innerHTML = `<article class="wrap page" style="max-width:52rem;line-height:1.8"><a href="#articles">← ${label('articles')}</a><div class="pageHeading"><h1>${label('ssh')}</h1></div>
+  <h2>${t('1. 在 Ubuntu 上确认连接信息','1. Check the Ubuntu host')}</h2>
+  <p>${t('确保两台电脑接入可互通的局域网，或先连接可访问目标网段的 VPN。在目标 Ubuntu 电脑上运行以下命令，分别查看登录用户名、有线或无线网卡的 IP 地址，以及默认 SSH 端口的监听状态。','Use a reachable local network or a VPN that routes to the host. On Ubuntu, check the account name, the address of the active Ethernet or Wi-Fi interface, and whether the default SSH port is listening.')}</p>
+  <pre><code>whoami
+ip -br addr
+ss -ltn 'sport = :22'</code></pre>
+  <p>${t('检查输出中的 LISTEN 记录。仅绑定回环地址的服务只能接受本机连接。','Look for a LISTEN entry. A service bound only to a loopback address accepts local connections only.')}</p>
+  <h2>${t('2. 从另一台电脑连接','2. Connect from the other computer')}</h2>
+  <p>${t('打开 Windows PowerShell、macOS 或 Linux 终端。把 USER 和 HOST 分别替换成上一步得到的 Ubuntu 用户名和网卡地址。','Open Windows PowerShell or a macOS or Linux terminal. Replace USER and HOST with the Ubuntu account name and interface address from step 1.')}</p>
+  <pre><code>ssh USER@HOST</code></pre>
+  <p>${t('首次连接时，若提示确认 ED25519 指纹，在目标 Ubuntu 电脑上运行下面的命令。核对两边的 SHA256 指纹一致后输入 yes。若提示输入密码，使用远端账号密码并回车，输入时屏幕不会显示字符。','If the first connection asks you to verify an ED25519 fingerprint, run the command below on the Ubuntu host. Type yes only after the SHA256 fingerprints match. If prompted for a password, enter the remote account password and press Enter. The terminal hides the characters.')}</p>
+  <pre style="white-space:pre-wrap"><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code></pre>
+  <h2>${t('3. 确认登录并结束会话','3. Verify and end the session')}</h2>
+  <p>${t('运行 hostname 和 whoami 核对主机及账号。接下来输入的命令会在 Ubuntu 上执行，输入 exit 即可返回本机。','Run hostname and whoami to confirm the host and account. Subsequent commands run on Ubuntu. Type exit to return to your local terminal.')}</p>
+  <h2>${t('常见连接问题','Troubleshooting')}</h2>
+  <ul><li><strong>Connection timed out</strong> — ${t('确认目标电脑在线、地址仍有效，检查 VPN 路由与防火墙。','Check that the host is online and its address is current. Check the VPN route and firewall.')}</li>
+  <li><strong>Connection refused</strong> — ${t('确认 SSH 服务正在监听；如果使用自定义端口，运行 ssh -p PORT USER@HOST，将 PORT 替换为实际端口。','Check that SSH is listening. For a custom port, use ssh -p PORT USER@HOST with the actual port number.')}</li>
+  <li><strong>Permission denied</strong> — ${t('核对远端账号及认证方式。如果服务器要求密钥登录，请使用该账号已授权的密钥。','Check the remote account and authentication method. For key-based login, use a key authorized for that account.')}</li></ul></article>`;
+  return;
+ }
  if(page==='about'){$('main').innerHTML=about();return}
  const home=page==='home',grid=page==='projects';
  $('main').innerHTML=(home?hero():'')+`<section class="wrap ${home?'tline':'page'}">${home?'':'<div class="pageHeading"><h1>'+label(page)+'</h1><p>'+(grid?t('从机器人运动策略与端侧感知，到地球科学中的机器学习。','Motion control, on-device perception and machine learning for Earth science.'):t('时间序列、统计物理与地球科学方向的论文和预印本。','Papers and preprints on time series, statistical physics and Earth science.'))+'</p></div>'}<div class="titlebar"></div><div class="items ${grid?'grid':''}"></div></section>`;
