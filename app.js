@@ -368,8 +368,60 @@ function coreTechnologies(){
 function home(){return hero()+coreTechnologies()+selectedProjects()+`
  <section class="wrap history" id="history">${tools('home')}<div id="results"></div></section>`}
 function titleBlock(k){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1></div>`}
+// Keep research projects separate from the publication index and its filters.
+function studyText(s){
+ return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+}
+function studyEntry(study){
+ const project=byId[study.project],school=byId[projectHost[project.id]]
+ const links=[[t('项目详情','Project details'),href(project)],...(study.sources||[]).map(([zh,eng,url])=>[t(zh,eng),url])]
+ return `<article class="studyRow" data-study="${project.id}" aria-labelledby="study-${project.id}">
+ <div class="studyPeriod"><time datetime="${project.from}">${date(project.from)}</time> – <time datetime="${project.to}">${date(project.to)}</time></div>
+ <div class="track" aria-hidden="true"><i></i></div>
+ <div class="studyBody">
+  <div class="studyContext"><span class="studySchool">${esc(txt(school.title))}</span><span class="studyRole">${esc(txt(study.role))}</span><span class="studyType">${t('项目类别','Category')} · ${esc(txt(study.category))}</span></div>
+  <h3 id="study-${project.id}">${esc(txt(study.title))}</h3>
+  <dl>${study.points.map(([name,copy])=>`<div><dt>${esc(txt(name))}</dt><dd>${studyText(txt(copy))}</dd></div>`).join('')}</dl>
+  <div class="studyLinks">${links.map(([name,url])=>`<a href="${esc(url)}" ${url.startsWith('https:')?ln:''}>${esc(name)}${icon('arrow',14)}</a>`).join('')}</div>
+ </div></article>`
+}
+function researchPage(publications){
+ const studies=portfolio.researchProjects
+ const projectsTitle=t('科研经历','Research Projects'),papersTitle=t('学术成果','Publications')
+ return `<section class="wrap page researchPage">${titleBlock('papers')}
+ <section aria-labelledby="researchProjects">
+  <div class="researchHeading"><h2 id="researchProjects">${projectsTitle} <span>${studies.length}</span></h2>
+   <a class="more" href="${go('papers/publications')}" data-research-jump="academicOutputs">${papersTitle} ${research.length}${icon('down',16)}</a>
+  </div>
+  <div class="studyTimeline">${studies.map(studyEntry).join('')}</div>
+ </section>
+ <section id="academicOutputs" aria-labelledby="publications">
+  <div class="researchHeading"><h2 id="publications" tabindex="-1">${papersTitle} <span>${research.length}</span></h2>
+   <a class="more" href="${go('papers')}" data-research-jump="researchProjects">${projectsTitle}${icon('up',16)}</a>
+  </div>
+  ${publications}
+ </section></section>`
+}
+function researchPosition(){
+ const edge=$('body>header').getBoundingClientRect().bottom+34
+ const outputTop=$('#academicOutputs')?.getBoundingClientRect().top
+ if(location.hash==='#papers/publications'&&outputTop>=-10&&outputTop<innerHeight){
+  return ()=>requestAnimationFrame(()=>$('#academicOutputs')?.scrollIntoView({block:'start',behavior:'instant'}))
+ }
+ const selector='.studyRow,.studyBody dl>div,#academicOutputs,#academicOutputs .timelineRow,#academicOutputs #projectPanel'
+ const blocks=[...document.querySelectorAll(selector)]
+ const index=blocks.findLastIndex(el=>el.getBoundingClientRect().top<=edge)
+ if(index<0)return
+ const before=blocks[index].getBoundingClientRect().top
+ return ()=>{
+  const next=document.querySelectorAll(selector)[index]
+  if(next)scrollBy(0,next.getBoundingClientRect().top-before)
+ }
+}
 function listPage(k){
- return `<section class="wrap page">${titleBlock(k)}${tools(k)}<div id="results"></div></section>`
+ const body=tools(k)+'<div id="results"></div>'
+ if(k==='papers'&&portfolio.researchProjects?.length)return researchPage(body)
+ return `<section class="wrap page">${titleBlock(k)}${body}</section>`
 }
 function guideHeading(n,zh,en){
  return `<h3><span>${String(n).padStart(2,'0')}</span>${t(zh,en)}</h3>`
@@ -665,7 +717,7 @@ function tools(page){
  const writing=page==='articles'
  const categoryLabel=writing?t('文章领域','Article fields'):t('分类','Category')
  const searchLabel=writing?t('搜索技术文章','Search articles'):t('搜索记录','Search records')
- const placeholder=writing?t('搜索文章或领域','Search articles'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):page==='experience'?t('单位、岗位或算法','Employer, role or skill'):t('搜索项目或机构','Project or org')
+ const placeholder=writing?t('搜索文章或领域','Search articles'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索学术成果','Search publications'):page==='experience'?t('单位、岗位或算法','Employer, role or skill'):t('搜索项目或机构','Project or org')
  const list=allFor(page)
  const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
  if(!ys.includes(year))year='all'
@@ -781,7 +833,7 @@ const allTimeline=()=>filter==='all'&&(k==='experience'||hasReader())
 function readerSummary(){
  if(k==='projects')return t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.')
  if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.')
- return t('程术的学术研究。','Research by Shu Cheng.')
+ return t('程术在五所高校的科研经历，以及论文、会议报告和专利申请。','Shu Cheng’s research projects at five universities, publications, conference presentations and patent applications.')
 }
 function timelineChoice(e,active){
  const experience=e.group==='experience',school=experience&&experienceCategory(e)==='education'
@@ -907,8 +959,9 @@ function chooseRecord(id){
 }
 function syncRecordLink(){
  const chosen=byId[selectedRecord]
- const next=chosen?k+'/'+chosen.id:k
  const route=location.hash.slice(1)||direct
+ const atOutputs=k==='papers'&&route==='papers/publications'&&filter==='all'&&!q&&year==='all'&&(!chosen||chosen===research[0])
+ const next=atOutputs?route:chosen?k+'/'+chosen.id:k
  if(route!==next)history.replaceState(null,'',go(next))
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(chosen?txt(chosen.title):label(k))
  $('meta[property="og:title"]').content=document.title
@@ -1249,7 +1302,13 @@ function render(reset=false){
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
- if(reset&&((hasReader()&&id)||(k==='experience'&&filter!=='all'&&recordId))){
+ if(reset&&route==='papers/publications'){
+  requestAnimationFrame(()=>{
+   const outputs=$('#academicOutputs')
+   outputs?.scrollIntoView({block:'start',behavior:'instant'})
+   $('#publications')?.focus({preventScroll:true})
+  })
+ }else if(reset&&((hasReader()&&id)||(k==='experience'&&filter!=='all'&&recordId))){
   requestAnimationFrame(()=>{
    const target=compactExperience.matches?$('.projectChoices [aria-expanded=true],.experienceChoices [aria-expanded=true]'):$('#projectPanel,#experiencePanel')
    target?.scrollIntoView({block:'start',behavior:'instant'})
@@ -1290,7 +1349,7 @@ function keepTimelinePosition(){
  }
 }
 $('#language').onclick=()=>{
- const restore=keepTimelinePosition()
+ const restore=k==='papers'?researchPosition():keepTimelinePosition()
  const openNotes=[...document.querySelectorAll('main details')].map(d=>d.open)
  en=!en
  try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}
@@ -1306,6 +1365,11 @@ demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.cl
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button,a')
  if(!el)return
+ if(el.dataset.researchJump&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey&&el.hash===location.hash){
+  ev.preventDefault()
+  document.getElementById(el.dataset.researchJump)?.scrollIntoView({block:'start',behavior:'instant'})
+  return
+ }
  if(el.hasAttribute('data-reader-top')){
   const mobile=compactExperience.matches
   const title=mobile?$('.dateRail [aria-expanded=true]'):$('#projectTitle')
