@@ -33,7 +33,10 @@ html[lang=en] .intro h1{font-size:clamp(54px,4.9vw,73px);letter-spacing:-.046em}
 html[lang=en] .intro h1 small{font-size:.58em;letter-spacing:.02em}
 html[lang=en] .intro h2{letter-spacing:-.025em}
 html[lang=en] .intro p{max-width:min(510px,51%)}
-.actions{gap:13px;margin-top:27px}
+.motto{font:italic clamp(17px,1.25vw,20px)/1.45 Georgia,"Times New Roman",serif;letter-spacing:.01em;border-left:2px solid var(--brand);padding-left:12px;color:var(--hi);text-wrap:balance}
+.intro .motto{color:#d0e3ff;border-color:#72b8ff;margin-top:16px;max-width:55%}
+.about .motto{margin-top:-12px}
+.actions{gap:13px;margin-top:22px}
 .btn{gap:9px;padding:0 19px;justify-content:center;min-height:45px;font-size:15px;font-weight:595;letter-spacing:.015em;border:1px solid #506887;border-radius:9px;background:#0e192cd6;color:white}
 .btn:hover{background:#19345b;color:white;border-color:#83b6ff}
 .btn.primary{background:#2467ec;border-color:#497ffb;box-shadow:0 5px 20px #1f5cde2b}.primary:hover{background:#357bff}
@@ -178,6 +181,8 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .intro h2{max-width:100%;font-size:17px;line-height:1.65;margin-top:20px;text-shadow:0 1px 7px #000}
  .intro p,html[lang=en] .intro p{max-width:420px;margin-top:7px;font-size:14.5px;color:#cad8ef;line-height:1.72}
  html[lang=en] .intro h1{font-size:40px}html[lang=en] .intro h1 small{font-size:26px}html[lang=en] .intro h2{font-size:16px}
+ .motto{font-size:clamp(15px,4.2vw,17px);padding-left:10px}
+ .intro .motto{max-width:100%;margin-top:13px}
  .actions{margin-top:20px;gap:10px}.btn{padding:0 15px;font-size:14px;gap:7px;min-height:44px}.btn span{padding-left:7px}
  .social{gap:18px;font-size:13px;margin-top:6px}
  .featured{padding:26px 0 30px}.sectionHead{margin-bottom:17px}.sectionHead h2{font-size:22px;gap:10px}.sectionHead small{font-size:10px;letter-spacing:.12em}.more{font-size:13px}

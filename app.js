@@ -49,6 +49,7 @@ function diagram(id){
  }
  return `<svg class="diagram" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${grid}" stroke="#8abfff" opacity=".09" fill="none"/>${items}</svg>`
 }
+const motto = '<div class="motto" lang="en">make it work, make it right, make it fast.</div>'
 function hero(){return `<section class="hero">
  <picture><source media="(max-width:730px)" srcset="assets/hero-1000.webp"><source media="(max-width:1550px)" srcset="assets/hero-1680.webp"><img fetchpriority="high" alt="${t('银色人形机器人概念图','Concept render of a silver humanoid robot')}" src="assets/hero-2117.webp"></picture>
  <div class="wrap intro">
@@ -56,6 +57,7 @@ function hero(){return `<section class="hero">
  <h1>${t('程术 <small>Shu Cheng</small>','Shu Cheng <small>程术</small>')}</h1>
  <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Robotics Engineer <i></i> PhD from UCAS')}</h2>
  <p>${t('我研究机器人如何感知环境、学习动作，并在不同场景中稳定执行。','I build robot vision systems and test how well learned motions transfer across environments.')}</p>
+ ${motto}
  <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 仿真演示','G1 simulation')}<span>${t('23 秒','23s')}</span></button></div>
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
  </section>`}
@@ -213,6 +215,7 @@ function about(){
   ['工程工具','Engineering tools','Python · PyTorch · NumPy · pandas · SQL · Linux · Git','arm']
  ]
  return `<div class="wrap page about">${titleBlock('about',['程术，具身智能算法工程师，中国科学院大学博士，专业为固体地球物理学。','Shu Cheng, robotics engineer with a PhD in solid Earth geophysics from the University of Chinese Academy of Sciences.'])}
+ ${motto}
  <section><p>${t('我在上海做服务机器人研发，关注两个问题。机器人怎样判断一位访客是在路过，还是正停下来等它回应？从视频中学到的动作，换一个物理仿真器之后还能稳定完成吗？','I work on service robots in Shanghai. How can a robot tell a passerby from a visitor waiting for help? Can a motion learned from video still finish reliably in another simulator?')}</p>
  <p>${t('过去八年多，我在科研和工程中使用机器学习。从博士期间的太阳活动、泉流量与地震序列，到复旦大学的病理图像、香港理工大学的金融文本，再到香港科技大学的智能管网，我一直在研究怎样从不完整的观测中提取有用的信号。','Over eight years in research and engineering, I have used machine learning to interpret incomplete observations, from geophysical time series during my PhD to pathology images at Fudan, financial text at PolyU and smart water systems at HKUST.')}</p>
  <a class="more" href="${go('experience')}">${t('查看工作与教育时间轴','Explore my career and education')}${icon('next',17)}</a></section>
