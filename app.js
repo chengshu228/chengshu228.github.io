@@ -300,7 +300,7 @@ function coreTechnologies(){
  </section>`
 }
 function home(){return hero()+coreTechnologies()+selectedProjects()+`
- <section class="wrap history" id="history">${sectionHead('history','TIMELINE')}${tools('home')}<div id="results"></div></section>`}
+ <section class="wrap history" id="history">${tools('home')}<div id="results"></div></section>`}
 function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1><p>${txt(copy)}</p></div>`}
 function listPage(k){
  const descriptions={
@@ -347,7 +347,8 @@ function tools(page){
  const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
  if(!ys.includes(year))year='all'
  const categoriesHtml=categories(page).map(c=>`<button data-filter="${c}" aria-pressed="${c===filter}">${groupName(c)}</button>`).join('')
- return `<div class="controls"><div class="choices" role="group" aria-label="${t('分类','Category')}">${categoriesHtml}</div>
+ return `<div class="controls">${page==='home'?sectionHead('history','TIMELINE'):''}
+ <div class="choices" role="group" aria-label="${t('分类','Category')}">${categoriesHtml}</div>
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
  <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${t('搜索项目、机构或技术','Search records')}"></label></div>`
@@ -383,6 +384,14 @@ function setFilters(reset=false){
  const old=$('.controls')
  if(old){$('.lookup').remove();old.outerHTML=tools(k)}
  result()
+ revealTimelineStart()
+}
+// A change made halfway down the sticky timeline should show the first matching record.
+function revealTimelineStart(){
+ const panel=$('.history .controls'),lookup=$('.history .lookup')
+ if(panel&&lookup.getBoundingClientRect().top<panel.getBoundingClientRect().bottom){
+  lookup.scrollIntoView({block:'start',behavior:'instant'})
+ }
 }
 function movie(auto=false){
  return `<figure class="movie"><video ${auto?'autoplay muted':''} controls playsinline preload="none" poster="assets/whip.jpg" src="assets/whip.mp4" aria-label="${t('Whip 舞段，双仿真器对比','Whip motion in two simulators')}"></video>
@@ -505,7 +514,28 @@ function render(reset=false){
  if(item?.id==='g1')plot(0)
  if(route==='expertise')$('#expertise').scrollIntoView({block:'start'})
 }
-$('#language').onclick=()=>{en=!en;try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}render()}
+// A translation can change the height of the introduction and every timeline entry.
+function keepTimelinePosition(){
+ const panel=$('.history .controls')?.getBoundingClientRect()
+ if(!panel||panel.top>$('body>header').getBoundingClientRect().bottom+1)return
+ const selector='.history .lookup,.history .timelineRow,.history .empty,.history .load'
+ const rows=[...document.querySelectorAll(selector)]
+ const index=rows.findIndex(row=>row.getBoundingClientRect().bottom>panel.bottom)
+ if(index<0)return
+ const rect=rows[index].getBoundingClientRect()
+ const fraction=Math.max(0,(panel.bottom-rect.top)/rect.height)
+ return ()=>{
+  const row=document.querySelectorAll(selector)[index]?.getBoundingClientRect()
+  if(row)scrollBy(0,row.top+row.height*fraction-panel.bottom)
+ }
+}
+$('#language').onclick=()=>{
+ const restore=keepTimelinePosition()
+ en=!en
+ try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}
+ render()
+ restore?.()
+}
 $('#theme').onclick=()=>{dark=!dark;try{localStorage.setItem('shu-technical-theme',dark?'dark':'light')}catch{}theme()}
 $('#toplink').onclick=()=>{scrollTo(0,0);$('.brand').focus()}
 const demo=$('#demo')
@@ -529,7 +559,7 @@ document.addEventListener('click',async ev=>{
  }
  if(el.tagName==='A'&&el.href===location.href&&el.closest('header,footer')){ev.preventDefault();scrollTo(0,0)}
 })
-document.addEventListener('change',e=>{if(e.target.id==='year'){year=e.target.value;result()}})
+document.addEventListener('change',e=>{if(e.target.id==='year'){year=e.target.value;result();revealTimelineStart()}})
 document.addEventListener('input',e=>{if(e.target.id==='search'){q=e.target.value;result()}})
 window.addEventListener('hashchange',()=>{if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
 window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
