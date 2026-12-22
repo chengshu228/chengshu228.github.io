@@ -13,8 +13,12 @@ const portfolio = {
     "Shanghai Zhonglu Technology Group"
    ],
    "sub": [
-    "算法工程师 · 上海市杨浦区",
-    "Algorithm Engineer · Yangpu, Shanghai"
+    "算法工程师 · 具身智能与机器人视觉",
+    "Algorithm Engineer · Embodied AI & robot vision"
+   ],
+   "location": [
+    "上海市杨浦区",
+    "Yangpu District, Shanghai"
    ],
    "desc": [
     "我在中露研发酒店服务机器人的视觉感知与操作算法。围绕大厅迎宾和客房巡检，我负责具身智能模型选型、机械臂仿真和 ROS 2 系统联调，并将视觉识别结果用于访客行为判断和客房物品检查。",
@@ -149,24 +153,29 @@ const portfolio = {
     "HYELE Limited"
    ],
    "sub": [
-    "兼职数据科学家 · 工业故障诊断",
-    "Part-time Data Scientist · Industrial fault diagnosis"
+    "数据科学家（兼职）",
+    "Data Scientist (part-time)"
+   ],
+   "location": [
+    "香港沙田区",
+    "Sha Tin District, Hong Kong"
    ],
    "desc": [
-    "从供水管网的运行数据中提取故障特征，比较异常检测与分类方法。",
-    "I extracted fault signatures from water network data and evaluated methods for detecting and classifying anomalies."
+    "我在 HYELE 负责工业故障诊断与异常检测算法研究，重点分析供水管网的运行数据。",
+    "At HYELE, I researched algorithms for industrial fault diagnosis and anomaly detection, focusing on data from water distribution networks."
    ],
    "body": [
     [
-     "我在香港参与工业智能监测方案评审，从供水管网的运行记录中分析故障信号，评估机器学习方法对不同异常类型的区分能力。",
-     "In Hong Kong, I reviewed industrial monitoring designs, analyzed fault signals from operating water networks and assessed how well different machine learning methods distinguished types of anomalies."
+     "从管网运行记录中提取故障特征，评估不同机器学习方法识别异常、区分故障类型的能力。",
+     "I extracted fault signatures from operating data and evaluated how well different machine learning methods detected anomalies and distinguished between fault types."
     ],
     [
-     "这些分析用于改进异常数据分类算法，并为故障识别方案提供技术建议。",
-     "The analysis informed refinements to the classifier and recommendations for fault detection."
+     "参与工业智能监测技术方案评审，优化工业异常数据的分类算法，并就故障识别和智能监测提出技术建议。",
+     "I helped review proposals for intelligent industrial monitoring, refined algorithms for classifying anomalies and advised on fault identification and monitoring."
     ]
    ],
    "tags": [
+    "Fault diagnosis",
     "Anomaly detection",
     "Machine learning"
    ],
@@ -191,6 +200,10 @@ const portfolio = {
    "sub": [
     "博士后 · 多模态算法",
     "Postdoctoral Researcher · Multimodal learning"
+   ],
+   "location": [
+    "香港",
+    "Hong Kong"
    ],
    "desc": [
     "主导香港创新及科技基金智能管道项目的算法研究，协调政府、企业与高校的实验需求。",
@@ -248,6 +261,10 @@ const portfolio = {
     "研究参与人 · 招聘文本 ESG 分类",
     "Research Collaborator · ESG text classification"
    ],
+   "location": [
+    "深圳",
+    "Shenzhen"
+   ],
    "desc": [
     "参与约 3 TB 招聘文本的清洗、自动标注与 FinBERT 微调。",
     "I contributed to data cleaning, assisted labeling and FinBERT fine-tuning on roughly 3 TB of job postings."
@@ -296,6 +313,10 @@ const portfolio = {
     "助理研究员 · 自然语言处理",
     "Research Assistant · Natural language processing"
    ],
+   "location": [
+    "香港",
+    "Hong Kong"
+   ],
    "desc": [
     "将房地产新闻中的主题变化与金融时间序列结合，研究新闻与股价波动之间的关系。",
     "I modeled how shifts in real estate news topics relate to stock price movements."
@@ -332,6 +353,10 @@ const portfolio = {
    "sub": [
     "博士后 · 计算机视觉",
     "Postdoctoral Researcher · Computer vision"
+   ],
+   "location": [
+    "上海",
+    "Shanghai"
    ],
    "desc": [
     "开发全视野病理切片分析系统，按中性粒细胞密度对 5 万余个图像块进行三级分类。",
@@ -385,6 +410,10 @@ const portfolio = {
     "兼职讲师 · Python 与机器学习",
     "Part-time Lecturer · Python & machine learning"
    ],
+   "location": [
+    "上海",
+    "Shanghai"
+   ],
    "desc": [
     "面向 80 余名硕博研究生讲授 Python 编程、数据分析和机器学习。",
     "I taught Python programming, data analysis and machine learning to over 80 graduate students."
@@ -427,6 +456,10 @@ const portfolio = {
    "sub": [
     "博士 · 自然科学（固体地球物理学）",
     "PhD · Natural Sciences (Solid Earth Geophysics)"
+   ],
+   "location": [
+    "北京",
+    "Beijing"
    ],
    "desc": [
     "在计算地球动力学重点实验室师从石耀霖院士，用机器学习研究复杂系统中的时空变化与多尺度预测。",
@@ -508,6 +541,10 @@ const portfolio = {
     "数据分析实习生 · 气象时间序列",
     "Data Analyst Intern · Weather time series"
    ],
+   "location": [
+    "北京",
+    "Beijing"
+   ],
    "desc": [
     "整合多个城市十年的气象记录，分析降雨和气温的变化趋势。",
     "I combined ten years of weather observations from several Chinese cities to study rainfall and temperature trends."
@@ -543,6 +580,10 @@ const portfolio = {
    "sub": [
     "硕士 · 劳动经济学",
     "Master’s degree · Labor Economics"
+   ],
+   "location": [
+    "昆明",
+    "Kunming"
    ],
    "desc": [
     "从计算机科学转入劳动经济学，学习用统计模型分析经济数据中多种因素的共同影响。",
@@ -604,6 +645,10 @@ const portfolio = {
    "sub": [
     "本科 · 计算机科学（网络工程）",
     "Bachelor’s degree · Computer Science (Network Engineering)"
+   ],
+   "location": [
+    "青岛",
+    "Qingdao"
    ],
    "desc": [
     "从编程与数据结构起步，系统学习计算机网络、数据库原理和数字信号处理。",
