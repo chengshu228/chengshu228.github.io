@@ -2938,12 +2938,14 @@ const portfolio = {
     [
      "预印本",
      "Preprint",
-     "https://arxiv.org/abs/2101.08928"
+     "https://arxiv.org/abs/2101.08928",
+     "title"
     ],
     [
      "GitHub",
      "GitHub",
-     "https://github.com/chengshu228/Percolation_Model_ML"
+     "https://github.com/chengshu228/Percolation_Model_ML",
+     "title"
     ]
    ],
    "group": "papers",
@@ -3212,9 +3214,16 @@ const portfolio = {
    ],
    "links": [
     [
-     "论文全文",
-     "Full text",
-     "https://html.rhhz.net/ZGKXYDXXB/1689212769576-766955186.htm"
+     "论文原文",
+     "Article",
+     "https://html.rhhz.net/ZGKXYDXXB/1689212769576-766955186.htm",
+     "title"
+    ],
+    [
+     "GitHub · 相关代码",
+     "GitHub · Related code",
+     "https://github.com/chengshu228/Earthquake_LSTM/tree/main/California_V2",
+     "title"
     ]
    ],
    "group": "papers",
@@ -3302,14 +3311,16 @@ const portfolio = {
    ],
    "links": [
     [
-     "论文全文",
-     "Full text",
-     "https://html.rhhz.net/ZGKXYDXXB/1635324143468-546264003.htm"
+     "论文原文",
+     "Article",
+     "https://html.rhhz.net/ZGKXYDXXB/1635324143468-546264003.htm",
+     "title"
     ],
     [
-     "代码",
-     "Code",
-     "https://github.com/chengshu228/Sunspot_ANN"
+     "GitHub",
+     "GitHub",
+     "https://github.com/chengshu228/Sunspot_ANN",
+     "title"
     ]
    ],
    "group": "papers",
@@ -3395,11 +3406,19 @@ const portfolio = {
      "R score, 2010–2019 (M ≥ 6)"
     ]
    ],
+   "doi": "10.6038/cjg2022P0086",
    "links": [
     [
-     "论文原文（DOI）",
-     "Article via DOI",
-     "https://doi.org/10.6038/cjg2022P0086"
+     "论文原文",
+     "Author copy",
+     "https://www.researchgate.net/publication/359106562_2022_zhangduanshijiyishenjingwangluozaizhongqidezhenyubaozhongdetansuo--yichuandiandequweili",
+     "title"
+    ],
+    [
+     "GitHub · 相关代码",
+     "GitHub · Related code",
+     "https://github.com/chengshu228/Earthquake_LSTM/tree/main/chuandian",
+     "title"
     ],
     [
      "作者成果目录",
@@ -3491,9 +3510,16 @@ const portfolio = {
    ],
    "links": [
     [
-     "论文全文",
-     "Full text",
-     "https://html.rhhz.net/ZGKXYDXXB/1634086078925-441599902.htm"
+     "论文原文",
+     "Article",
+     "https://html.rhhz.net/ZGKXYDXXB/1634086078925-441599902.htm",
+     "title"
+    ],
+    [
+     "GitHub · 相关代码",
+     "GitHub · Related code",
+     "https://github.com/chengshu228/Earthquake_LSTM/tree/main/chuandian",
+     "title"
     ]
    ],
    "group": "papers",
@@ -3581,14 +3607,16 @@ const portfolio = {
    ],
    "links": [
     [
-     "期刊原文",
-     "Publisher page",
-     "https://link.springer.com/article/10.1007/s11600-020-00522-0"
+     "论文原文",
+     "Article",
+     "https://link.springer.com/article/10.1007/s11600-020-00522-0",
+     "title"
     ],
     [
-     "代码",
-     "Code",
-     "https://github.com/chengshu228/Spring_LSTM"
+     "GitHub",
+     "GitHub",
+     "https://github.com/chengshu228/Spring_LSTM",
+     "title"
     ]
    ],
    "group": "papers",
