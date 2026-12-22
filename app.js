@@ -403,8 +403,111 @@ ssh -p PORT -o IdentitiesOnly=yes -i "KEY_FILE" USER@HOST`)}
  </div>`
 }
 
+function renderAgentGuide(entry){
+ const intro=i=>esc(txt(entry.body[i]))
+ const map=(left,leftText,outbound,middle,inbound,right,rightText)=>`<figure class="waveMap">
+  <div><strong>${left}</strong><span>${leftText}</span></div>
+  <div class="wavePath"><span>${outbound} <i aria-hidden="true">→</i></span><b>${middle}</b><span><i aria-hidden="true">←</i> ${inbound}</span></div>
+  <div><strong>${right}</strong><span>${rightText}</span></div>
+ </figure>`
+ const sample=`import asyncio
+import os
+from agent_framework import Agent
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+# (confidence threshold, TP, FP, FN)
+runs = {
+    "A": (0.30, 90, 10, 10),
+    "B": (0.50, 82, 8, 18),
+    "B30": (0.30, 89, 12, 11),
+}
+
+def read_run(run_id: str) -> str:
+    """Read a recorded evaluation by ID: A, B or B30."""
+    if run_id not in runs:
+        return "Unknown run ID"
+    threshold, tp, fp, fn = runs[run_id]
+    return (f"{run_id}: threshold={threshold:.2f}, "
+            f"precision={tp / (tp + fp):.1%}, "
+            f"recall={tp / (tp + fn):.1%}")
+
+async def main():
+    client = FoundryChatClient(
+        project_endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],
+        model=os.environ["FOUNDRY_MODEL"],
+        credential=AzureCliCredential(),
+    )
+    agent = Agent(
+        client=client,
+        instructions=(
+            "Use read_run for all figures. Compare A and B. "
+            "If thresholds differ, check B30 against A. "
+            "Separate observations from hypotheses."
+        ),
+        tools=[read_run],
+    )
+    print(await agent.run("为什么 B 的召回率降低了？请用中文回答。"))
+
+if __name__ == "__main__":
+    asyncio.run(main())`
+ const example=en?sample.replace('为什么 B 的召回率降低了？请用中文回答。','Why did recall drop in run B?'):sample
+ const image='articles/agent-loop/architecture.svg'
+ return `<div class="guideHead"><p>${intro(0)}</p><p>${intro(1)}</p>
+ <p class="waveNote">${t('下文使用构造的检测数据和假想的抓取场景，演示如何验证一个判断。','The detection counts and robot scenario below are illustrative. They show how to test a claim.')}</p></div>
+ ${guideHeading(1,'从架构图读懂一次决策','What goes into a decision?')}
+ <figure>
+  <a ${ln} href="${image}"><img src="${image}" width="869" height="341" style="width:100%;height:auto;border-radius:10px" alt="${t('智能体连接规划、记忆、工具和行动。记忆分为短期和长期，规划包括任务分解与反思。','An agent connects planning, memory, tools and action. Memory spans short and long time horizons. Planning includes decomposition and reflection.')}"></a>
+  <figcaption class="waveNote">${t('图 1　Agent 的核心架构。点击可放大。架构出处见','Fig. 1　Agent architecture. Open the image to enlarge. See')} ${linkOut(entry.links[5][2],'Lilian Weng · Fig. 1')}</figcaption>
+ </figure>
+ <p>${t('图中的四个部分可以简记为「大语言模型 + 规划 + 记忆 + 工具」。从中心的 Agent 出发，沿着一次实际的排查过程来读这张图。','Read the diagram from the center. A language model, planning, memory and tools each play a distinct role in the investigation.')}</p>
+ ${guideChecks([
+  [t('模型与目标','Model and goal'),t('用户问“新模型变差了吗？”模型把问题转成可检查的条件。两次评测是否使用同一批标注、相同的匹配规则和相同的阈值？','The user asks whether the new model got worse. The model identifies what must match across runs, including labels, matching rules and thresholds.')],
+  [t('规划与反思','Planning'),t('把任务拆成核对配置、比较指标和检查样本。发现阈值不一致时，先补一组可比结果，再评估原来的判断。','Check settings, compare metrics and inspect samples. When the thresholds differ, obtain a comparable run before revisiting the initial claim.')],
+  [t('短期与长期记忆','Memory'),t('当前任务要记住已经读过哪些记录，避免重复调用。跨任务复用的基线则要显式保存数据版本、模型标识和评测配置，读取时还要核对它们是否仍然适用。','Track which runs have already been read in this session. To reuse a baseline later, persist its dataset version, model ID and configuration, then check that they still apply.')],
+  [t('工具与行动','Tools and actions'),t('模型提出调用 <code>read_run("B")</code>。程序校验参数、读取记录并返回数据。工具调用失败时，系统应保留错误信息，不能把缺失值当作零。','The model requests <code>read_run("B")</code>. Code checks the ID and reads the record. A failed tool call must preserve the error. A missing measurement cannot be treated as zero.')]
+ ])}
+ ${guideHeading(2,'一次评测为什么要查三条记录','Why compare three runs?')}
+ <p>${t('假设测试集内有 100 个标注目标，类别、交并比（IoU）匹配规则和去重方式保持一致。A 是旧模型，B 是新模型。B30 使用 B 的同一批原始预测，把置信度阈值从 0.50 调回 0.30 后重新计分。','Assume 100 labeled objects, with fixed class, intersection-over-union (IoU) matching and duplicate handling rules. A is the old detector. B is the new one. B30 rescores the same raw predictions as B at a confidence threshold of 0.30 instead of 0.50.')}</p>
+ <table><thead><tr>${t(['记录','阈值','检出 / 误检 / 漏检','精确率','召回率'],['Run','Cutoff','TP / FP / FN','Precision','Recall']).map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead>
+ <tbody>${[['A','0.30','90 / 10 / 10','90.0%','90%'],['B','0.50','82 / 8 / 18','91.1%','82%'],['B30','0.30','89 / 12 / 11','88.1%','89%']].map(([id,...values])=>`<tr><th scope="row">${id}</th>${values.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <p>${t('精确率回答“报出来的目标里有多少是真的”，召回率回答“标注的目标里找到了多少”。以 B 为例，精确率是 82 ÷ (82 + 8) ≈ 91.1%，召回率是 82 ÷ (82 + 18) = 82%。','Precision measures the share of reported detections that are correct. Recall measures the share of labeled objects found. For B, precision is 82 ÷ (82 + 8) ≈ 91.1% and recall is 82 ÷ (82 + 18) = 82%.')}</p>
+ ${map(t('智能体','Agent'),t('比较 A 和 B','Compare A with B'),t('读取记录','Read runs'),t('发现阈值不同','Threshold mismatch'),t('补查 B30','Check B30'),t('评测工具','Evaluation tool'),t('返回配置与计数','Return settings and counts'))}
+ <p>${t('这就是一次 Agent 循环（Agent Loop）。读取 A 和 B 后，系统发现比较条件不同，于是改为查询 B30。拿到同阈值结果后，这一轮比较才可以结束。','This is an agent loop. Reading A and B reveals that their settings differ. That observation triggers a lookup of B30. Only then can the comparison at a shared threshold finish.')}</p>
+ <p><strong>${intro(2)}</strong></p>
+ <p>${t('把 B 和 B30 放在一起看，降低阈值多检出了 7 个目标，也多报了 4 个误检。再比较 A 和 B30，新模型少检出 1 个目标，多报 2 个误检。仅凭总数，无法断定新模型只额外漏掉了某一个目标。两者漏掉的目标可能完全不同。','Lowering B’s threshold recovers seven true positives and adds four false positives. Against A, B30 finds one fewer object and reports two more false positives. The counts do not prove that just one extra object was missed. The two sets of misses could be disjoint.')}</p>
+ <aside><strong>${t('下一步该调用什么工具？','Which tool should run next?')}</strong>${t('按图片 ID 和标注 ID 比较两版漏检集合，分别查看新增漏检和已恢复的目标，再按尺寸、遮挡情况分组。若只保留了 B 在 0.50 以上的预测，就无法还原 B30，需要重新推理。','Compare missed objects by image and annotation ID. Separate new misses from recovered objects and group them by size and occlusion. If only scores above 0.50 were saved for B, rerun inference to obtain B30.')}</aside>
+ ${guideHeading(3,'用 Microsoft Agent Framework 接入 Python 工具','Add a Python tool with Microsoft Agent Framework')}
+ <p>${t('微软的开源框架 Microsoft Agent Framework（MAF）提供模型客户端、工具调用、会话状态和工作流编排。这个例子只接入一个只读函数。模型选择要查询的记录，Python 负责计算指标。','Microsoft Agent Framework (MAF) is an open-source framework for model access, tools, sessions and workflows. Here the agent selects a record and a read-only Python function computes its metrics.')}</p>
+ ${map(t('应用层','Application'),t('目标与权限','Goal and permissions'),t('任务','Request'),'MAF · Agent',t('结论与证据','Answer and evidence'),t('模型与工具','Model and tools'),'Foundry · read_run()')}
+ <p>${t('以下示例使用支持工具调用的 Microsoft Foundry 模型部署。安装依赖后，通过 Azure CLI 执行 <code>az login</code>，将项目终结点和模型部署名分别写入环境变量 <code>FOUNDRY_PROJECT_ENDPOINT</code> 和 <code>FOUNDRY_MODEL</code>。模型调用可能产生费用。','Use a Microsoft Foundry deployment that supports tool calls. Install the packages, sign in with <code>az login</code> through the Azure CLI and set <code>FOUNDRY_PROJECT_ENDPOINT</code> and <code>FOUNDRY_MODEL</code> to your project endpoint and deployment name. Model calls may incur charges.')}</p>
+ <pre><code>python -m pip install agent-framework-foundry azure-identity</code></pre>
+ <pre><code>${esc(example)}</code></pre>
+ <p>${t('将代码保存为 <code>vision_agent.py</code>，运行 <code>python vision_agent.py</code>。可先单独调用 <code>read_run("B30")</code> 核对下面的返回值。三组计数已写在示例中，函数不会启动模型训练或重新执行视觉推理。','Save this as <code>vision_agent.py</code> and run <code>python vision_agent.py</code>. To check the arithmetic separately, call <code>read_run("B30")</code> and compare it with the line below. The three records are embedded in the example. The tool does not train a model or run a detector.')}</p>
+ <pre><code>B30: threshold=0.30, precision=88.1%, recall=89.0%</code></pre>
+ <p class="waveNote">${t('本地验证使用 agent-framework-core 1.29.0 和 agent-framework-foundry 2.1.0。已检查 Agent 初始化、工具注册、三组记录和未知编号的返回值，未调用云端模型。','Local checks used agent-framework-core 1.29.0 and agent-framework-foundry 2.1.0. They covered agent initialization, tool registration, the three records and an unknown ID. No cloud inference was run.')}</p>
+ <p>${t('验收时要看调用记录。Agent 是否读取了 A 和 B？是否在发现阈值不同后查询了 B30？如果把 B30 移除，它应说明缺少同阈值结果，暂停对模型优劣的判断。','Inspect the tool trace. Did the agent read A and B and request B30 after finding the mismatch? Remove B30 as a negative test. The agent should report the missing comparison and withhold its verdict.')}</p>
+ ${guideHeading(4,'哪些步骤交给工作流，哪些交给 Agent？','Where should a workflow end and an agent take over?')}
+ <p>${t('加载数据、匹配检测框、计算指标都有明确规则，适合写成固定函数或工作流（Workflow）。发现异常后，下一步可能是补算阈值、检查标注，也可能是回放失败样本。这里可以让 Agent 依据返回值选择调查方向。','Loading data, matching boxes and computing metrics follow explicit rules. Put these steps in functions or a workflow. When a result looks wrong, an agent can choose between rescoring, checking annotations and replaying failures based on the evidence.')}</p>
+ ${map(t('协调智能体','Coordinator'),t('分配任务、汇总证据','Assign and review'),t('分派','Delegate'),t('并行或交接','Parallel work or handoff'),t('返回记录','Return records'),t('专业智能体','Specialists'),t('视觉、规划、测试','Vision, planning, testing'))}
+ <p>${t('只有当职责、权限或上下文需要分开时，才值得引入多个 Agent。例如，视觉智能体可读取图片，测试智能体只访问匿名统计，协调者根据样本编号汇总证据。MAF 支持顺序、并发、任务交接和群组协作，也能在关键操作前加入人工审批。','Separate agents become useful when roles, permissions or context differ. A vision agent might inspect images while a testing agent sees only anonymized counts. A coordinator joins their findings by sample ID. MAF supports sequential and concurrent workflows, handoffs, group collaboration and human approval.')}</p>
+ ${guideHeading(5,'从模型评测到机器人抓取','From model evaluation to robot grasping')}
+ <p>${t('把目标换成“拿起桌上的红杯子”。相机看到了杯子，但反光导致深度数据缺失。检测框只说明杯子在图像中的位置，此时直接把像素坐标交给机械臂会缺少空间信息。','Now ask a robot to pick up a red cup. The camera detects it, but reflections leave gaps in the depth map. A bounding box gives a position in the image. The arm still needs a target in physical space.')}</p>
+ ${map(t('任务层','Task layer'),'Agent · LLM',t('请求动作','Request action'),t('感知与策略','Perception and policy'),t('返回观测','Return observations'),'ROS 2 · '+t('控制器','Controller'),t('执行与验证','Execute and verify'))}
+ ${guideChecks([
+  [t('感知','Perception'),t('计算机视觉（CV）定位杯子，视觉语言模型（VLM）可帮助区分“红杯子”和旁边的其他物体。位姿工具需要同时报告估计是否可靠。','Computer vision (CV) localizes the cup. A vision-language model (VLM) can help distinguish the red cup from nearby objects. The pose tool must also report uncertainty.')],
+  [t('决策','Decision'),t('若位姿不可靠，Agent 可请求另一个已批准视角的观测。若仍失败或达到重试上限，就停下并报告缺失的证据。','If pose quality is poor, the agent can request another observation from an approved viewpoint. Stop and report the missing evidence when the retry limit is reached.')],
+  [t('动作与预测','Action and prediction'),t('视觉语言动作模型（VLA）可以根据图像和指令生成候选动作。部分世界动作模型（WAM）还会联合预测动作和未来观测，辅助比较方案。简单场景也可以直接使用几何规划器。','A vision-language-action model (VLA) can propose actions from images and instructions. Some world action models (WAMs) jointly predict actions and future observations. A geometric planner may suffice for a simple scene.')],
+  [t('执行与验证','Execution'),t('通过 ROS 2 接口提交经过校验的任务。独立控制器负责限位、碰撞检查和急停。执行完成后，再用夹爪反馈与相机确认杯子是否真的离开桌面。','Submit a validated task over ROS 2. Independent control and safety systems enforce limits, collision checks and emergency stops. Confirm with the gripper and camera that the cup actually left the table.')]
+ ])}
+ <p>${t('“调用成功”只说明接口完成了一次请求。评测里要确认比较条件一致，抓取时要确认杯子真的被拿起。设计 Agent 时，先写清楚什么证据足以结束任务，再决定它需要哪些工具，以及证据不足时该在哪里停下。','A successful call only confirms that a request completed. An evaluation needs comparable settings. A grasp needs evidence that the cup was lifted. Define completion evidence first, then select tools and decide when to stop if the evidence is missing.')}</p>
+ <h3>${t('参考资料与源码','References and source code')}</h3>
+ <div class="waveRefs">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`
+}
+
 function articleDetail(entry){
  const guides={
+  'agent-loop':['waveGuide agentGuide',renderAgentGuide],
   'robot-updates':['waveGuide releaseGuide',renderReleaseGuide],
   'g1-wave':['waveGuide',renderWaveGuide],
   ssh:['waveGuide sshGuide',renderSshGuide]
@@ -986,7 +1089,7 @@ function render(reset=false){
   about:t('程术的研究与工程经历、八个核心技术方向及联系方式。','Research, engineering experience, eight core technology areas and contact details for Shu Cheng.'),
   projects:t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.'),
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.'),
-  articles:t('机器人部署、真机实测与远程开发技术记录。','Notes on robot deployment, hardware testing and remote development.'),
+  articles:t('Agent 架构、机器人部署、真机实测与远程开发技术记录。','Notes on agent architecture, robot deployment, hardware testing and remote development.'),
   papers:t('程术的学术研究。','Research by Shu Cheng.')
  })[k]
  $('meta[property="og:title"]').content=document.title
