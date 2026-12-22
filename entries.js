@@ -2305,6 +2305,45 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "robot-updates",
+   "title": [
+    "机器人代码库的两种更新方式",
+    "Two ways to update robot software"
+   ],
+   "desc": [
+    "以迎宾机器人为例，从开发目录中的源码联调，到设备上的整套版本切换、单模块更新与回退。",
+    "Follow a reception robot from source changes and integration tests to a full release, a single-module update and rollback."
+   ],
+   "sub": [
+    "机器人部署 · 版本管理",
+    "Robot deployment · Version management"
+   ],
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "tags": [
+    "ROS 2",
+    "Linux",
+    "colcon",
+    "systemd",
+    "face_tracker",
+    "代码库",
+    "工作空间",
+    "软链接",
+    "版本回滚",
+    "deployment",
+    "rollback"
+   ],
+   "body": [],
+   "links": [],
+   "metrics": [],
+   "from": "2026-12",
+   "group": "articles",
+   "image": 1,
+   "area": "robot"
+  },
+  {
    "id": "g1-wave",
    "title": [
     "用 GPU 服务器远程控制宇树 G1 挥手",
