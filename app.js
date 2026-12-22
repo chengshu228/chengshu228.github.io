@@ -3,7 +3,7 @@ const {experience,research,articles}=portfolio
 const studies=portfolio.researchProjects||[]
 const studyDetails=studies.flatMap(study=>{
  const detail=study.detail||{...portfolio.projects.find(p=>p.id===study.project),group:'studies'}
- return study.dissertation?[study.dissertation,detail]:[detail]
+ return [...(study.dissertation?[study.dissertation]:[]),...(study.doctoralStudies||[]),detail]
 })
 const studyIds=new Set(studyDetails.map(x=>x.id))
 const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide','spring'].includes(x.id))
@@ -48,7 +48,7 @@ const projectHost={
  g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
  pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
  page:'personal',thesis:'phd',
- spectra:'personal',fault:'personal',nlp:'personal'
+ spectra:'personal',fault:'phd',nlp:'personal'
 }
 const hostLabels={
  zhonglu:['中露科技','Zhonglu'],hkust:['香港科技大学','HKUST'],
@@ -83,7 +83,7 @@ function projectSearchTerms(e){
  return [hostLabels[id],byId[id]?.title,e.role]
 }
 function projectPeriod(e){
- const label=e.group==='studies'?t('研究时间','Research period'):e.periodLabel?txt(e.periodLabel):t('研发时期','Development')
+ const label=e.periodLabel?txt(e.periodLabel):e.group==='studies'?t('研究时间','Research period'):t('研发时期','Development')
  return `<time class="projectPeriod">${esc(label)} · ${span(e)}</time>`
 }
 function entryKeywords(e){
@@ -426,6 +426,14 @@ function dissertationSummary(e,school){
 function studyPoints(points){
  return points.map(([name,copy])=>`<div><dt>${esc(txt(name))}</dt><dd>${studyText(txt(copy))}</dd></div>`).join('')
 }
+function doctoralStudy(e){
+ const links=e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
+ return `<div class="studyContext"><span class="studySchool">${t('博士期间研究','Doctoral research')}</span><span class="studyType">${esc(txt(e.periodLabel))} · ${span(e)}</span></div>
+  <h3 id="study-${e.id}" tabindex="-1">${esc(txt(e.title))}</h3>
+  ${entryKeywords(e)}
+  <dl>${studyPoints(e.points)}</dl>
+  <div class="studyLinks" style="margin-bottom:18px"><a href="${href(e)}">${t('研究详情','Research details')}${icon('arrow',14)}</a>${links}</div>`
+}
 function studyEntry(study){
  const project=byId[study.project],school=byId[projectHost[project.id]]
  const period=study.dissertation||project
@@ -438,6 +446,7 @@ function studyEntry(study){
  <div class="track" aria-hidden="true"><i></i></div>
  <div class="studyBody">
   ${study.dissertation?dissertationSummary(study.dissertation,school):''}
+  ${(study.doctoralStudies||[]).map(doctoralStudy).join('')}
   <div class="studyContext"><span class="studySchool">${study.dissertation?span(project):esc(txt(school.title))}</span><span class="studyRole">${esc(txt(study.role))}</span><span class="studyType">${t('项目类别','Category')} · ${esc(txt(study.category))}</span></div>
   <h3 id="study-${project.id}" tabindex="-1">${esc(txt(study.title))}</h3>
   ${entryKeywords(project)}
@@ -475,7 +484,7 @@ function studyStart(target){
  return row?.getAttribute('aria-labelledby')===target?.id?row:target?.previousElementSibling
 }
 function researchPosition(){
- const anchor=location.hash.match(/^#papers\/at\/(thesis|lattice)$/)?.[1]
+ const anchor=location.hash.match(/^#papers\/at\/(thesis|fault|lattice)$/)?.[1]
  const heading=anchor&&'#study-'+anchor
  const row=heading&&$(heading)?.closest('.studyRow')?.getBoundingClientRect()
  if(row&&row.top<innerHeight&&row.bottom>0){
@@ -1246,7 +1255,7 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
+ g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','fault','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
