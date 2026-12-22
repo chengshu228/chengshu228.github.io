@@ -115,13 +115,27 @@ const featureCopy={
  arm:[['MuJoCo 机械臂操作仿真','Robot arms in MuJoCo'],['在开盖和拾取投放场景中接入 π0.5 策略，验证物理交互和双相机渲染。','I integrated π0.5 into lid-opening and pick-and-place simulations and tested both camera views.'],['操作仿真','Manipulation']],
  fault:[['断层反演与地震序列建模','Faults and seismicity'],['用卷积网络研究测站位移与断层参数的关系，用 LSTM 分析三个地区的地震序列。','I used CNNs to study fault parameters and LSTMs to model earthquake sequences in three regions.'],['科学计算','Scientific computing']]
 }
+// Keep example repositories separate from the full project and its demos.
+const exampleTitles={
+ robotwin:['GitHub · 评测示例','GitHub · Evaluation example'],
+ g1:['GitHub · 运动分析示例','GitHub · Motion analysis example']
+}
+function exampleLink(e,compact=false){
+ const title=exampleTitles[e.id]
+ if(!title||!e.links.length)return ''
+ const [zh,eng,url]=e.links[0],description=t(zh,eng)
+ const text=compact?txt(title):description
+ return `<a ${ln} href="${esc(url)}" aria-label="${esc(text+' · '+url.split('/').pop())}" title="${esc(description)}">${icon('github',17)}<span>${esc(text)}</span>${icon('arrow',15)}</a>`
+}
 function tile(x,featured=false){
  const [title,desc,kind]=featureCopy[x.id]&&featured?featureCopy[x.id]:[x.title,x.desc,x.kind]
+ const example=exampleLink(x,true)
+ const resource=example||(x.links.length&&!featured?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):'')
  return `<article class="tile">
  <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:41</span>`:''}</div>
  <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span><time>${span(x)}</time></div>
  <h3>${esc(txt(title))}${icon('arrow',20)}</h3><p>${esc(txt(desc))}</p></div></a>
- ${featured?'':`<div class="tileBottom">${tagList(x.tags,3)}${x.links.length?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):''}</div>`}
+ ${!featured||resource?`<div class="tileBottom">${featured?'':tagList(x.tags,3)}${resource}</div>`:''}
  </article>`
 }
 function sectionHead(key,enTitle,target=''){
@@ -631,6 +645,8 @@ function detail(e,embedded=false){
  if(e.id==='ssh')return sshPage()
  if(e.id==='g1-wave')return renderWaveGuide(e)
  const other=relatedEntries(e)
+ const example=exampleLink(e)
+ const resources=example?e.links.slice(1):e.links
  const section=e.group==='experience'?experienceCategory(e):null
  const isSchool=!!e.headings,isG=e.id==='g1',isProject=e.group==='projects',visual=isProject&&!isG
  const copy=`<button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button>`
@@ -639,7 +655,7 @@ function detail(e,embedded=false){
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>${embedded?copy:''}</div>
- ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}</div>
+ ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
  ${metricsList(e)}
@@ -649,7 +665,7 @@ function detail(e,embedded=false){
   return (title?`<h2 class="trialTitle">${title}</h2>`:'')+`<p>${esc(txt(v))}</p>`
  }).join('')}</div>`}
  ${projectEvidence(e)}
- ${e.links.length?`<div class="resources">${e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
+ ${resources.length?`<div class="resources">${resources.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${other.length?`<section class="related"><h2>${t('延伸阅读','Related work')}</h2>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
  ${embedded?`<button class="more projectReturn" data-collapse-project>${icon('up',16)}${t('收起项目','Collapse project')}</button>`:''}
  </article>`
@@ -672,12 +688,12 @@ function about(){
  <p>${t('围绕视觉语言动作模型（VLA）、世界模型（World Model）及世界动作模型（WAM），开展机器人操作策略评测、模型选型与仿真验证。','I study vision-language-action (VLA) models, world models and world action models (WAMs), focusing on how to evaluate, select and validate robot manipulation policies in simulation.')}</p>
  <p>${t('独立搭建 RoboTwin 2.0 评测环境，围绕 50 项机器人操作任务，对 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM、Zero-WAM 等 19 个候选模型开展部署与评测，综合分析任务完成表现、场景适用性及 GPU 算力需求，为机器人操作模型选型提供实验依据。','I independently set up the RoboTwin 2.0 benchmark, which covers 50 manipulation tasks. I deployed and evaluated 19 candidate models, including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. To guide model selection, I compared task performance, suitability for different scenarios and GPU requirements.')}</p>
  <p>${t('基于 MuJoCo 搭建机械臂物理仿真环境，完成开盖、物品拾取与投放等典型操作场景的建模、物理交互及双相机渲染验证，并接入控制器与 π0.5 操作策略。','I built a robot arm simulation in MuJoCo for tasks such as opening lids and picking up and placing objects. I verified the physical interactions and dual-camera rendering, then integrated a controller and the π0.5 manipulation policy.')}</p>
- <a class="more" href="${href(byId['robotwin'])}">${t('查看 RoboTwin 评测方法','Explore the RoboTwin benchmark')}${icon('next',17)}</a></section>
+ <div class="resources"><a class="more" href="${href(byId['robotwin'])}">${t('查看 RoboTwin 评测方法','Explore the RoboTwin benchmark')}${icon('next',17)}</a>${exampleLink(byId.robotwin)}</div></section>
  <section class="bioTopic"><h2><span class="bioNumber">02</span> ${t('人形机器人运动控制与强化学习','Humanoid motion control and reinforcement learning')}</h2>
  <p>${t('面向人形机器人全身运动控制，开展动作重定向、强化学习、运动跟踪及跨仿真迁移研究。','My research on whole-body control for humanoids covers motion retargeting, reinforcement learning, motion tracking and transfer between simulators.')}</p>
  <p>${t('基于宇树 G1 人形机器人，将单目视频中的人体动作映射到机器人的 29 个关节，结合 Isaac Lab、MuJoCo 与 ONNX 开展运动策略训练、动作过渡优化和 Sim-to-Sim 验证，重点研究动作跟踪精度、起步与收尾稳定性以及外部扰动下的鲁棒性。','I mapped human motion from monocular video to the 29 joints of a Unitree G1. Using Isaac Lab, MuJoCo and ONNX, I trained control policies, refined transitions and validated the policies across simulators. I measured tracking accuracy, stability at the start and end of each motion, and robustness to external disturbances.')}</p>
  <p>${t('完成 GPU 服务器与 G1 板载计算平台之间的跨网段通信及任务调度，实现远程动作下发、实时状态反馈、连续挥手与异常保护。经过执行流程优化，三轮真机测试的平均抬手起动响应时间缩短至约 0.56 秒。','I connected a GPU server to the G1’s onboard computer across subnets and implemented task scheduling, remote commands, real-time state feedback, continuous waving and safety checks. After optimizing the execution sequence, the time from issuing a command to receiving feedback that the arm had started moving averaged 0.56 seconds over three trials on the robot.')}</p>
- <a class="more" href="${href(byId['g1-wave'])}">${t('阅读 G1 远程挥手实测记录','Read the G1 remote control case study')}${icon('next',17)}</a></section>
+ <div class="resources"><a class="more" href="${href(byId['g1-wave'])}">${t('阅读 G1 远程挥手实测记录','Read the G1 remote control case study')}${icon('next',17)}</a>${exampleLink(byId.g1)}</div></section>
  <section class="bioTopic"><h2><span class="bioNumber">03</span> ${t('机器人视觉感知与多模态理解','Robot vision and multimodal understanding')}</h2>
  <p>${t('负责商用服务机器人视觉感知算法研发，面向酒店迎宾、客房巡检和人机交互等真实应用场景，开展多类别目标检测、物品识别、实例分割、人体姿态分析、人物属性识别及行为判断。','I develop perception algorithms for commercial service robots that greet hotel guests, inspect rooms and interact with people. My work covers multi-class object detection, object recognition, instance segmentation, human pose analysis, attribute recognition and behavior assessment.')}</p>
  <p>${t('结合传统计算机视觉、深度学习与视觉语言模型（VLM），构建融合目标类别、空间位置、物体轮廓及场景语义的视觉感知流程。基于 Qwen3-VL 与 SAM 2.1 开展图像和视频中的目标定位、物品实例分割及逐帧轮廓提取。','I combine classical computer vision, deep learning and vision-language models (VLMs) to interpret object categories, spatial locations, contours and scene semantics. In offline image and video analysis, I use Qwen3-VL and SAM 2.1 to locate objects, segment individual instances and extract contours frame by frame.')}</p>
