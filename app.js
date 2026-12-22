@@ -727,6 +727,8 @@ compactExperience.addEventListener('change',()=>{
 })
 let selectedRecord=null
 const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
+const projectTimeline=()=>k==='projects'&&filter==='all'
+const projectsSummary=()=>t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.')
 function timelineChoice(e,active){
  const experience=e.group==='experience',school=experience&&experienceCategory(e)==='education'
  const home=k==='home'
@@ -829,7 +831,10 @@ function chooseRecord(id){
   return
  }
  selectedRecord=mobile&&same?'':id
- result()
+ if(projectTimeline()){
+  filter=byId[id].area
+  setFilters()
+ }else result()
  const button=$(`.dateRail button[${home?'data-history':'data-project'}="${id}"]`)
  if(!button)return
  button.focus({preventScroll:true})
@@ -843,22 +848,26 @@ function syncRecordLink(){
  const chosen=byId[selectedRecord]
  const next=chosen?k+'/'+chosen.id:k
  const route=location.hash.slice(1)||direct
- if(route!==next&&!(route===k&&chosen===pages[k][0]))history.replaceState(null,'',go(next))
+ if(route!==next&&!(k!=='projects'&&route===k&&chosen===pages[k][0]))history.replaceState(null,'',go(next))
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(chosen?txt(chosen.title):label(k))
  $('meta[property="og:title"]').content=document.title
  $('meta[property="og:url"]').content=location.href
- const summary=chosen?txt(chosen.desc):t('具身智能、机器人视觉、运动控制与跨领域研究。','Embodied AI, robot vision, motion control and interdisciplinary research.')
+ const summary=chosen?txt(chosen.desc):k==='projects'?projectsSummary():t('具身智能、机器人视觉、运动控制与跨领域研究。','Embodied AI, robot vision, motion control and interdisciplinary research.')
  $('meta[name="description"]').content=summary
  $('meta[property="og:description"]').content=summary
  $('meta[property="og:image"]').content=new URL('assets/'+(chosen?(chosen.id==='g1'?'g1-six-cover':'scene-'+chosen.image):'hero-1680')+'.webp',document.baseURI).href
 }
 
 function timelineRow(e){
- const kind=e.group==='experience'?txt(e.kind):e.group==='papers'?txt(e.kind):label(e.group)
+ const project=e.group==='projects'
+ const kind=txt(project&&e.periodLabel?e.periodLabel:e.kind)
+ const symbol=project?'project':experienceCategory(e)==='education'?'experience':'work'
+ const context=project&&kind!==label(e.area)?`<span class="experienceLocation">${icon('layers',14)}${esc(label(e.area))}</span>`:experienceLocation(e)
+ const url=!project&&experienceCategory(e)==='job'?go('experience/job/'+e.id):href(e)
  return `<article class="timelineRow" data-type="${e.group}">
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
- <a href="${e.group==='experience'&&experienceCategory(e)==='job'?go('experience/job/'+e.id):href(e)}" ${k==='experience'?`data-record="${e.id}"`:''} class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span>${experienceLocation(e)}<span class="subtitle">${esc(txt(e.sub))}</span></div>
+ <a href="${url}" data-record="${e.id}" class="timelineInfo"><div class="infoTop"><span class="badge">${icon(symbol,15)}${esc(kind)}</span>${context}<span class="subtitle">${esc(txt(e.sub))}</span></div>
  <h3>${esc(txt(e.title))}</h3><p>${esc(txt(e.desc))}</p>${icon('arrow',19)}</a>
  </article>`
 }
@@ -883,13 +892,13 @@ function result(){
   const emptyArea=k==='articles'&&filter!=='all'&&!articles.some(e=>match(e,filter))
   const message=emptyArea?t(`「${label(filter)}」领域暂无文章。`,`No articles in ${label(filter)} yet.`):k==='articles'?t('没有匹配的文章。','No matching articles.'):t('没有匹配的记录。','No matching records.')
   out.innerHTML=`<div class="empty"><p>${message}</p><button class="more" data-reset>${emptyArea?t('查看全部文章','View all articles'):t('清除筛选条件','Clear filters')}</button></div>`;return}
- if(k==='experience'&&filter!=='all'){showReader(out,list,true);return}
- if(k==='home'||hasReader()){
-  showReader(out,list)
-  if(hasReader())syncRecordLink()
+ if(projectTimeline()||(k==='experience'&&filter==='all')){
+  if(k==='projects'&&selectedRecord!==null){selectedRecord=null;syncRecordLink()}
+  out.innerHTML=`<div class="timeline">${list.map(timelineRow).join('')}</div>`
   return
  }
- out.innerHTML=`<div class="timeline">${list.map(timelineRow).join('')}</div>`
+ showReader(out,list,k==='experience')
+ if(hasReader())syncRecordLink()
 }
 function setFilters(reset=false){
  if(k==='home')selectedRecord=null
@@ -1139,6 +1148,7 @@ function render(reset=false){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
   if(k==='home')selectedRecord=null
   else if(hasReader())selectedRecord=byId[id]?.group===k?id:null
+  if(k==='projects'&&selectedRecord)filter=byId[selectedRecord].area
   if(k==='experience'&&filter!=='all'){
    const entry=byId[recordId]
    selectedExperience[filter]=entry?.group==='experience'&&experienceCategory(entry)===filter?recordId:null
@@ -1151,7 +1161,7 @@ function render(reset=false){
  const summary=item?txt(item.desc):({
   home:t('程术，具身智能算法工程师，中国科学院大学博士，曾在香港科技大学、香港理工大学和复旦大学从事科学研究。现于上海研发机器人算法，为迎宾机器人编排舞蹈。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','Shu Cheng, embodied AI engineer in Shanghai and PhD from the University of Chinese Academy of Sciences. I develop dance routines for our reception robot. One experiment simulates a six-part dance on the Unitree G1 in MuJoCo.'),
   about:t('程术的研究与工程经历、八个核心技术方向及联系方式。','Research, engineering experience, eight core technology areas and contact details for Shu Cheng.'),
-  projects:t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.'),
+  projects:projectsSummary(),
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.'),
   articles:t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.'),
   papers:t('程术的学术研究。','Research by Shu Cheng.')
@@ -1247,7 +1257,10 @@ document.addEventListener('click',async ev=>{
  if(el.dataset.project){chooseRecord(el.dataset.project);return}
  if(el.dataset.record){
   if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return
-  ev.preventDefault();chooseExperience(el.dataset.record);return
+  ev.preventDefault()
+  if(k==='projects')chooseRecord(el.dataset.record)
+  else chooseExperience(el.dataset.record)
+  return
  }
  if(el.hasAttribute('data-play'))openDemo()
  if(el.dataset.filter){
