@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/papers/percolation/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=f4bc2c0b95">
+<link rel="stylesheet" href="style.css?v=c47ec4963c">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,12 +25,12 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>Machine Learning Percolation Model</h1><p>共同第一作者 · 2021 年公开预印本</p><h2>研究背景</h2><p>二维格点上，局部簇会随占据概率增加而逐渐连成贯穿系统的结构。仅仅估计有多少格点被占据，还不足以判断这些格点是否整体连通。 神经网络能否仅凭二维格点图像识别局部连通转变为整体贯通的临界点？</p><dl class="metrics"><div><dt>CNN 架构</dt><dd>4</dd></div><div><dt>变分自编码器类型</dt><dd>2</dd></div></dl>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>Machine Learning Percolation Model</h1><div class="paperSources paperAccess" role="group" aria-label="原文与代码"><div class="resources"><a href="https://arxiv.org/abs/2101.08928">预印本</a><a href="https://github.com/chengshu228/Percolation_Model_ML">GitHub</a></div></div><p>共同第一作者 · 2021 年公开预印本</p><h2>研究背景</h2><p>二维格点上，局部簇会随占据概率增加而逐渐连成贯穿系统的结构。仅仅估计有多少格点被占据，还不足以判断这些格点是否整体连通。 神经网络能否仅凭二维格点图像识别局部连通转变为整体贯通的临界点？</p><dl class="metrics"><div><dt>CNN 架构</dt><dd>4</dd></div><div><dt>变分自编码器类型</dt><dd>2</dd></div></dl>
 <h2>个人贡献</h2><p>作为共同第一作者，我参与构建蒙特卡洛模拟数据集，比较 4 种卷积网络，利用两种变分自编码器生成扰动样本，并分析模型在有无标签时能识别哪些物理量。</p>
 <h2>技术方法</h2><p>用卷积网络回归物理量并进行阈值分类，用 VAE 和卷积 VAE 生成新构型以检验抗噪与外推能力。无标签实验则使用主成分分析（PCA）和 K-means 探索格点结构。</p>
 <h2>创新点</h2><p>通过改变分类阈值，检验网络是否在临界区附近学到了连通结构。再把结果与无监督表示对照，区分恢复整体占据水平与识别相变这两种能力。</p>
-<h2>论文摘要</h2><p>用蒙特卡洛模拟生成二维渗流样本，比较 4 种卷积网络对物理参数和临界状态的识别能力。通过变分自编码器构造扰动样本，检查外推和抗噪表现，并用主成分分析探索无监督识别。</p><h2>研究成果</h2><p>前三种卷积网络能够估计论文考察的物理量，第四种网络通过阈值分类定位临界区间。PCA 提取了与渗透率相关的信息，但未能恢复序参量。预印本与代码分别于 2021 年和 2022 年公开。</p><p>下方为 2021 年公开的预印本和研究代码。2026 年的稿件仍在审。</p><div class="resources"><a href="https://arxiv.org/abs/2101.08928">预印本</a><a href="https://github.com/chengshu228/Percolation_Model_ML">GitHub</a></div></div></main>
+<h2>论文摘要</h2><p>用蒙特卡洛模拟生成二维渗流样本，比较 4 种卷积网络对物理参数和临界状态的识别能力。通过变分自编码器构造扰动样本，检查外推和抗噪表现，并用主成分分析探索无监督识别。</p><h2>研究成果</h2><p>前三种卷积网络能够估计论文考察的物理量，第四种网络通过阈值分类定位临界区间。PCA 提取了与渗透率相关的信息，但未能恢复序参量。预印本与代码分别于 2021 年和 2022 年公开。</p><p>下方为 2021 年公开的预印本和研究代码。2026 年的稿件仍在审。</p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=d00d5f69f9"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=294df5bcfd"></script>
+<script src="entries.js?v=810a55b85e"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=3f7eed9fe8"></script>
 </body></html>
