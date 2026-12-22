@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/robotwin/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=45564eebfe">
+<link rel="stylesheet" href="style.css?v=60d5101aa6">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -28,15 +28,15 @@
 <main id="main" tabindex="-1"><div class="wrap page"><h1>查房机器人｜RoboTwin 双臂操作模型评测</h1>
 <p>研发时期 · 2026.10 – 至今</p>
 <p>算法工程师 · 具身智能模型选型与算力评估</p>
+<div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/robotwin-eval-kit" target="_blank" rel="noopener noreferrer">GitHub · 评测示例</a><a href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">完整项目代码待核实</span></div></div>
 <p class="lead"><span class="projectContext">项目背景</span>为查房机器人选择操作策略时，需要同时考虑任务适用性、GPU 资源和真机试验成本。我用统一的双臂操作任务集比较候选模型，并记录每个结果实际覆盖的任务。</p>
 <dl class="metrics"><div><dt>实测候选模型</dt><dd>19</dd></div><div><dt>任务集规模</dt><dd>50</dd></div><div><dt>每轮完整评测回合数</dt><dd>1,000</dd></div></dl>
 <div class="prose projectStory">
 <section class="projectStep"><h2>个人职责 · 部署与实测</h2><p>我独立搭建 RoboTwin 2.0 评测环境，部署并实测 19 个视觉语言动作模型（VLA）和世界动作模型（WAM），包括 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM 和 Zero-WAM，负责运行任务、分析成功率及评估 GPU 需求。</p></section>
 <section class="projectStep"><h2>技术方法 · 统一评测条件</h2><p>任务集包含 50 项操作任务。完整评测在标准和随机化两种场景下逐项运行，每种场景各 10 回合，共 1,000 回合。部分模型只公开了少数任务的权重，我按实际覆盖的任务和回合数单独统计。</p></section>
 <section class="projectStep"><h2>评测结果 · 模型选型与资源配置</h2><p>我交付了模型评测报告及 GPU 算力需求分析表，按任务对照成功率、场景变化下的表现和资源需求。完整实测、部分任务实测和论文报告值分开列示，便于根据目标任务筛选候选策略，再决定哪些值得进入机械臂仿真验证。</p></section>
-</div>
-<p><a href="https://github.com/chengshu228/robotwin-eval-kit" target="_blank" rel="noopener noreferrer">GitHub · 用合成数据比较评测成功率</a></p></div></main>
+</div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=f06321963c"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=a5c2c853f4"></script>
+<script src="entries.js?v=0a1723a1e5"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=913e7a8de8"></script>
 </body></html>

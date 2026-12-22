@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/g1/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=45564eebfe">
+<link rel="stylesheet" href="style.css?v=60d5101aa6">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -28,6 +28,7 @@
 <main id="main" tabindex="-1"><div class="wrap page"><h1>宇树 G1 机器人舞蹈与全身运动控制</h1>
 <p>研发时期 · 2026.12 – 至今</p>
 <p>人形机器人 · 动作重定向与全身控制 · 优化中</p>
+<div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/g1-motion-lab" target="_blank" rel="noopener noreferrer">GitHub · 运动分析示例</a><a href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">完整项目代码待核实</span></div></div>
 <p class="lead"><span class="projectContext">项目背景</span>我正在为迎宾机器人编排舞蹈。转身换步时，机器人要把重心从一只脚移到另一只脚，才能平稳衔接动作。我用宇树 G1 测试这些过渡，六段连跳是其中一项 MuJoCo 仿真试验。</p>
 <p><a href="assets/g1-six.mp4">观看宇树 G1 六段连跳 · MuJoCo 仿真回放（41 秒）</a></p>
 <dl class="metrics"><div><dt>主测试全程跟踪</dt><dd>1,152 / 1,152</dd></div><div><dt>独立补测全程跟踪</dt><dd>108 / 108</dd></div><div><dt>骨盆水平位置误差</dt><dd>8.53 cm</dd></div><div><dt>关节角平均绝对误差</dt><dd>7.20°</dd></div></dl>
@@ -38,9 +39,8 @@
 <section class="projectStep"><h2>结果边界 · 仍需优化的动作</h2><p>在主测试中，出现关节越界、腕部空间不足或自碰撞的回合从 482 个降至 207 个。其中发生自碰撞的回合从 25 个增至 30 个，改进策略还在 835 个回合中出现过力矩饱和。全程跟踪只说明动作没有中断。六段舞蹈尚未在真机上验证，文末的真机结果来自独立挥手测试。</p></section>
 </div>
 <h2>Whip 舞段 · 跨仿真验证</h2><p>我根据支撑脚设计起步与收尾的过渡动作。在三倍中途扰动下，优化后的策略在 Isaac Lab 中有 62 次稳定收尾，在 MuJoCo 中有 56 次。两组各测试 64 次，单独统计 Whip 舞段的表现。</p>
-<p><a href="assets/whip.mp4">观看 Whip 跨仿真对比</a></p>
-<p><a href="https://github.com/chengshu228/g1-motion-lab" target="_blank" rel="noopener noreferrer">GitHub · 用合成轨迹分析跟踪误差与收尾波动</a></p></div></main>
+<p><a href="assets/whip.mp4">观看 Whip 跨仿真对比</a></p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=f4ae84c2e2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=d43e600f27"></script>
+<script src="entries.js?v=0a1723a1e5"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=913e7a8de8"></script>
 </body></html>

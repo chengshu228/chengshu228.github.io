@@ -610,7 +610,7 @@ function match(e,c){
  if(c==='all')return true
  if(k==='home')return c===e.group
  if(k==='experience')return experienceCategory(e)===c
- if(k==='projects')return c==='source'?e.links.length>0:e.area===c
+ if(k==='projects')return c==='source'?Boolean(e.links.length||e.repositoryUrl):e.area===c
  if(k==='articles')return e.area===c
  return c===e.kind[0]
 }
@@ -1026,19 +1026,22 @@ function projectStory(e,embedded){
  }).join('')}</div>`
 }
 function projectRepository(e){
- if(e.repositoryUrl===undefined)return ''
- const url=e.repositoryUrl||github+'?tab=repositories'
- const text=e.repositoryUrl?t('GitHub 代码库','GitHub repository'):t('GitHub 仓库列表','GitHub repositories')
- const note=e.repositoryUrl?'':`<span class="affil">${t('项目代码链接待核实','Project link pending verification')}</span>`
- return `<div class="paperSources paperAccess"><div class="resources">
-  <a ${ln} href="${esc(url)}">${icon('github',16)}${text}${icon('arrow',15)}</a>${note}
- </div></div>`
+ const anchors=(e.links||[]).filter(link=>link[3]==='code')
+ const example=exampleLink(e,true)
+ const code=(url,name)=>`<a ${ln} href="${esc(url)}">${icon('github',16)}${esc(name)}${icon('arrow',15)}</a>`
+ const links=anchors.map(([zh,eng,url])=>code(url,t(zh,eng)))
+ if(example)links.push(example)
+ if(e.repositoryUrl)links.push(code(e.repositoryUrl,t('GitHub 代码库','GitHub repository')))
+ if(e.repositoryUrl===null){
+  const note=example?t('完整项目代码待核实','Full project link pending verification'):t('项目代码链接待核实','Project link pending verification')
+  links.push(code(github+'?tab=repositories',t('GitHub 仓库列表','GitHub repositories')),`<span class="affil">${note}</span>`)
+ }
+ return links.length?`<div class="paperSources paperAccess projectAccess"><div class="resources">${links.join('')}</div></div>`:''
 }
 function detail(e,embedded=false){
 
  const other=relatedEntries(e)
- const example=exampleLink(e)
- const resources=example?e.links.slice(1):e.links
+ const resources=e.group==='projects'?e.links.filter((link,i)=>link[3]!=='code'&&!(i===0&&exampleTitles[e.id])):e.links
  const section=e.group==='experience'?experienceCategory(e):null
  const isSchool=!!e.headings,isG=e.id==='g1',isProject=e.group==='projects',visual=isProject&&!isG
  const copy=`<button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button>`
@@ -1049,7 +1052,7 @@ function detail(e,embedded=false){
  <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>
  ${isProject?projectRepository(e):''}
- ${isSchool?schoolBadges(e):`<p class="lead">${isProject?`<span class="projectContext">${t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
+ ${isSchool?schoolBadges(e):`<p class="lead">${isProject?`<span class="projectContext">${t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
  ${metricsList(e)}

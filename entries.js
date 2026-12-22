@@ -1072,6 +1072,7 @@ const portfolio = {
      "Mean absolute joint error"
     ]
    ],
+   "repositoryUrl": null,
    "links": [
     [
      "GitHub · 用合成轨迹分析跟踪误差与收尾波动",
@@ -1188,6 +1189,7 @@ const portfolio = {
      "Data checkpoints"
     ]
    ],
+   "repositoryUrl": null,
    "links": [],
    "group": "projects",
    "image": 1,
@@ -1268,6 +1270,7 @@ const portfolio = {
      "Episodes per full run"
     ]
    ],
+   "repositoryUrl": null,
    "links": [
     [
      "GitHub · 用合成数据比较评测成功率",
@@ -1350,6 +1353,7 @@ const portfolio = {
      "Integrated policies"
     ]
    ],
+   "repositoryUrl": null,
    "links": [],
    "group": "projects",
    "image": 4,
@@ -1435,6 +1439,7 @@ const portfolio = {
      "Toiletry boxes audited"
     ]
    ],
+   "repositoryUrl": null,
    "links": [],
    "group": "projects",
    "image": 2,
@@ -1498,6 +1503,7 @@ const portfolio = {
      "I documented the paired-arm layout, height adjustment and selection criteria for both end-effector options. Mapping error and control latency remain to be measured on a prototype."
     ]
    ],
+   "repositoryUrl": null,
    "links": [],
    "metrics": [
     [
@@ -1570,10 +1576,11 @@ const portfolio = {
      "I released eight spreadsheets, S1 through S8, for tracing methods back to their studies. Readers can compare results in their original settings without combining scores from different datasets into one ranking."
     ]
    ],
+   "repositoryUrl": null,
    "links": [
     [
-     "GitHub",
-     "GitHub",
+     "综述附表 S1–S8",
+     "Review tables S1–S8",
      "https://github.com/chengshu228/Challenges-in-Leak-Detection"
     ]
    ],
@@ -1817,9 +1824,10 @@ const portfolio = {
    ],
    "links": [
     [
-     "当前网站源码",
-     "Current website source",
-     "https://github.com/chengshu228/chengshu228.github.io"
+     "GitHub · 网站源码",
+     "GitHub · Website source",
+     "https://github.com/chengshu228/chengshu228.github.io",
+     "code"
     ],
     [
      "个人主页 README",
@@ -1897,9 +1905,28 @@ const portfolio = {
    ],
    "links": [
     [
-     "GitHub",
-     "GitHub",
-     "https://github.com/chengshu228/phd-thesis"
+     "GitHub · 论文 LaTeX 源码",
+     "GitHub · Thesis LaTeX source",
+     "https://github.com/chengshu228/phd-thesis",
+     "code"
+    ],
+    [
+     "太阳黑子预测",
+     "Sunspots",
+     "https://github.com/chengshu228/Sunspot_ANN",
+     "code"
+    ],
+    [
+     "泉流量预测",
+     "Spring discharge",
+     "https://github.com/chengshu228/Spring_LSTM",
+     "code"
+    ],
+    [
+     "地震预测",
+     "Earthquakes",
+     "https://github.com/chengshu228/Earthquake_LSTM",
+     "code"
     ],
     [
      "Google 学术检索",
@@ -2060,14 +2087,16 @@ const portfolio = {
    ],
    "links": [
     [
-     "Transformer",
-     "Transformer",
-     "https://github.com/chengshu228/MassSpectra/tree/transformer"
+     "GitHub · Transformer 分支",
+     "GitHub · Transformer branch",
+     "https://github.com/chengshu228/MassSpectra/tree/transformer",
+     "code"
     ],
     [
-     "Seq2Seq",
-     "Seq2Seq",
-     "https://github.com/chengshu228/MassSpectra/tree/seq2seq"
+     "Seq2Seq 分支",
+     "Seq2Seq branch",
+     "https://github.com/chengshu228/MassSpectra/tree/seq2seq",
+     "code"
     ]
    ],
    "metrics": [
@@ -2139,14 +2168,16 @@ const portfolio = {
    ],
    "links": [
     [
-     "Fault_Inverse_CNN",
-     "Fault_Inverse_CNN",
-     "https://github.com/chengshu228/Fault_Inverse_CNN"
+     "GitHub · 断层反演",
+     "GitHub · Fault inversion",
+     "https://github.com/chengshu228/Fault_Inverse_CNN",
+     "code"
     ],
     [
-     "Earthquake_LSTM",
-     "Earthquake_LSTM",
-     "https://github.com/chengshu228/Earthquake_LSTM"
+     "地震序列建模",
+     "Earthquake modelling",
+     "https://github.com/chengshu228/Earthquake_LSTM",
+     "code"
     ]
    ],
    "metrics": [
@@ -2225,9 +2256,10 @@ const portfolio = {
    ],
    "links": [
     [
-     "GitHub",
-     "GitHub",
-     "https://github.com/chengshu228/Spring_LSTM"
+     "GitHub · 泉流量预测",
+     "GitHub · Spring discharge",
+     "https://github.com/chengshu228/Spring_LSTM",
+     "code"
     ]
    ],
    "metrics": [
@@ -2310,9 +2342,10 @@ const portfolio = {
    ],
    "links": [
     [
-     "GitHub",
-     "GitHub",
-     "https://github.com/chengshu228/Computational_Communication_NLP"
+     "GitHub · 评论分析",
+     "GitHub · Comment analysis",
+     "https://github.com/chengshu228/Computational_Communication_NLP",
+     "code"
     ]
    ],
    "metrics": [
@@ -2467,14 +2500,15 @@ const portfolio = {
    ],
    "links": [
     [
+     "GitHub · 渗流模型",
+     "GitHub · Percolation models",
+     "https://github.com/chengshu228/Percolation_Model_ML",
+     "code"
+    ],
+    [
      "预印本",
      "Preprint",
      "https://arxiv.org/abs/2101.08928"
-    ],
-    [
-     "GitHub",
-     "GitHub",
-     "https://github.com/chengshu228/Percolation_Model_ML"
     ]
    ],
    "metrics": [
