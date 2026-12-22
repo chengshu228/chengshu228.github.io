@@ -307,7 +307,7 @@ const technologyTopics=[
   ['network','机器人学习','Robot learning',['Reinforcement Learning','Imitation Learning','Motion Tracking'],'g1'],
   ['chart','模型评测与选型','Model evaluation & selection',['RoboTwin 2.0','Policy Evaluation','Generalization','GPU Profiling'],'robotwin'],
   ['arm','运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim'],'g1'],
-  ['focus','机器人视觉感知','Robot vision',['Object Detection','Instance Segmentation','Pose Estimation','YOLO'],'vision'],
+  ['focus','机器人视觉感知','Robot vision',['Object Detection','YOLO','Instance Segmentation','Pose Estimation'],'vision'],
   ['layers','多模态感知与理解','Multimodal perception & understanding',['Qwen3-VL','SAM 2.1','Sensor Fusion'],'vision'],
   ['project','物理仿真与迁移学习','Physics simulation & transfer learning',['Isaac Lab','MuJoCo','Sim-to-Real','Transfer Learning'],'pipes'],
   ['terminal','机器人系统与部署','Robotic systems & deployment',['ROS 2','DDS','ONNX','Linux'],'g1-wave']
