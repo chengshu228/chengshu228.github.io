@@ -793,11 +793,18 @@ function paperCitation(e){
  <details><summary>${t('查看 BibTeX','View BibTeX')}</summary><pre data-value="bib">${esc(e.citation.bib)}</pre></details>
  </section>`
 }
+function paperRepository(e){
+ if(e.repositoryUrl===undefined)return ''
+ const url=e.repositoryUrl||github+'?tab=repositories'
+ const label=e.repositoryUrl?(txt(e.repositoryLabel)||t('GitHub · 相关代码','GitHub · Related code')):t('GitHub 仓库列表','GitHub repositories')
+ const note=e.repositoryUrl?'':`<span class="affil">${t('研究代码链接待核实','Research code link pending verification')}</span>`
+ return `<a class="paperRepository" ${ln} href="${esc(url)}">${icon('github',16)}${esc(label)}${icon('arrow',15)}</a>${note}`
+}
 function paperDetail(e){
  const other=relatedEntries(e)
  const abstract=e.kind[0]==='会议'?t('会议摘要','Presentation summary'):e.kind[0]==='专利申请'?t('申请概要','Application summary'):t('论文摘要','Abstract')
  const renderLinks=links=>links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
- const titleLinks=renderLinks(e.links.filter(link=>link[3]==='title'))
+ const titleLinks=renderLinks(e.links.filter(link=>link[3]==='title'))+paperRepository(e)
  const sources=renderLinks(e.links.filter(link=>link[3]!=='title'))
  return `<article id="projectPanel" class="detail paperDetail" aria-labelledby="projectTitle">
  <div class="detailIntro"><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>

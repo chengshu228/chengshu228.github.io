@@ -2597,11 +2597,13 @@ const portfolio = {
      "From citation tracking"
     ]
    ],
+   "repositoryUrl": null,
    "links": [
     [
-     "8 张文献补充表",
-     "8 supplementary tables",
-     "https://github.com/chengshu228/Challenges-in-Leak-Detection"
+     "综述附表 S1–S8",
+     "Review tables S1–S8",
+     "https://github.com/chengshu228/Challenges-in-Leak-Detection",
+     "title"
     ],
     [
      "Google 学术检索",
@@ -2743,6 +2745,7 @@ const portfolio = {
      "Field F1 in both settings"
     ]
    ],
+   "repositoryUrl": null,
    "links": [
     [
      "Google 学术检索",
@@ -2858,6 +2861,7 @@ const portfolio = {
      "Absolute F1 gain"
     ]
    ],
+   "repositoryUrl": null,
    "links": [
     [
      "Google 学术检索",
@@ -3088,17 +3092,16 @@ const portfolio = {
      "VAE variants"
     ]
    ],
+   "repositoryUrl": "https://github.com/chengshu228/Percolation_Model_ML",
+   "repositoryLabel": [
+    "GitHub · 渗流模型",
+    "GitHub · Percolation models"
+   ],
    "links": [
     [
      "预印本",
      "Preprint",
      "https://arxiv.org/abs/2101.08928",
-     "title"
-    ],
-    [
-     "GitHub",
-     "GitHub",
-     "https://github.com/chengshu228/Percolation_Model_ML",
      "title"
     ],
     [
@@ -3220,6 +3223,7 @@ const portfolio = {
      "Joint accuracy in noise-free simulation"
     ]
    ],
+   "repositoryUrl": null,
    "links": [
     [
      "Google 学术检索",
@@ -3335,11 +3339,13 @@ const portfolio = {
      "Diagnostic tasks"
     ]
    ],
+   "repositoryUrl": null,
    "links": [
     [
      "会议论文 PDF",
      "Conference paper (PDF)",
-     "https://files.abrhidro.org.br/Eventos/Trabalhos/277/IAHR0003-1-20260115-223118.pdf"
+     "https://files.abrhidro.org.br/Eventos/Trabalhos/277/IAHR0003-1-20260115-223118.pdf",
+     "title"
     ],
     [
      "会议记录",
@@ -3465,17 +3471,16 @@ const portfolio = {
      "Test R score, model 2 (M ≥ 6)"
     ]
    ],
+   "repositoryUrl": "https://github.com/chengshu228/Earthquake_LSTM/tree/main/California_V2",
+   "repositoryLabel": [
+    "GitHub · 南加州相关代码",
+    "GitHub · Southern California code"
+   ],
    "links": [
     [
      "论文原文",
      "Article",
      "https://html.rhhz.net/ZGKXYDXXB/1689212769576-766955186.htm",
-     "title"
-    ],
-    [
-     "GitHub · 相关代码",
-     "GitHub · Related code",
-     "https://github.com/chengshu228/Earthquake_LSTM/tree/main/California_V2",
      "title"
     ],
     [
@@ -3590,17 +3595,16 @@ const portfolio = {
      "Forecast annual peak, cycle 25"
     ]
    ],
+   "repositoryUrl": "https://github.com/chengshu228/Sunspot_ANN",
+   "repositoryLabel": [
+    "GitHub · 太阳黑子预测",
+    "GitHub · Sunspot prediction"
+   ],
    "links": [
     [
      "论文原文",
      "Article",
      "https://html.rhhz.net/ZGKXYDXXB/1635324143468-546264003.htm",
-     "title"
-    ],
-    [
-     "GitHub",
-     "GitHub",
-     "https://github.com/chengshu228/Sunspot_ANN",
      "title"
     ],
     [
@@ -3715,17 +3719,16 @@ const portfolio = {
     ]
    ],
    "doi": "10.6038/cjg2022P0086",
+   "repositoryUrl": "https://github.com/chengshu228/Earthquake_LSTM/tree/main/chuandian",
+   "repositoryLabel": [
+    "GitHub · 川滇相关代码",
+    "GitHub · Sichuan–Yunnan code"
+   ],
    "links": [
     [
      "论文原文",
      "Author copy",
      "https://www.researchgate.net/publication/359106562_2022_zhangduanshijiyishenjingwangluozaizhongqidezhenyubaozhongdetansuo--yichuandiandequweili",
-     "title"
-    ],
-    [
-     "GitHub · 相关代码",
-     "GitHub · Related code",
-     "https://github.com/chengshu228/Earthquake_LSTM/tree/main/chuandian",
      "title"
     ],
     [
@@ -3847,17 +3850,16 @@ const portfolio = {
      "Under by more than 0.5"
     ]
    ],
+   "repositoryUrl": "https://github.com/chengshu228/Earthquake_LSTM/tree/main/chuandian",
+   "repositoryLabel": [
+    "GitHub · 川滇相关代码",
+    "GitHub · Sichuan–Yunnan code"
+   ],
    "links": [
     [
      "论文原文",
      "Article",
      "https://html.rhhz.net/ZGKXYDXXB/1634086078925-441599902.htm",
-     "title"
-    ],
-    [
-     "GitHub · 相关代码",
-     "GitHub · Related code",
-     "https://github.com/chengshu228/Earthquake_LSTM/tree/main/chuandian",
      "title"
     ],
     [
@@ -3972,17 +3974,16 @@ const portfolio = {
      "SVR normalized RMSE"
     ]
    ],
+   "repositoryUrl": "https://github.com/chengshu228/Spring_LSTM",
+   "repositoryLabel": [
+    "GitHub · 泉流量预测",
+    "GitHub · Spring discharge"
+   ],
    "links": [
     [
      "论文原文",
      "Article",
      "https://link.springer.com/article/10.1007/s11600-020-00522-0",
-     "title"
-    ],
-    [
-     "GitHub",
-     "GitHub",
-     "https://github.com/chengshu228/Spring_LSTM",
      "title"
     ],
     [
