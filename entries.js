@@ -1640,20 +1640,20 @@ const portfolio = {
    "from": "2026-10",
    "to": "present",
    "kind": [
-    "操作仿真",
-    "Manipulation"
+    "感知与操作",
+    "Perception and manipulation"
    ],
    "title": [
     "查房机器人｜单臂垃圾拾取与投放",
     "Room inspection robot · Single-arm litter pickup and disposal"
    ],
    "sub": [
-    "算法工程师 · 垃圾识别、定位与单臂抓取",
-    "Algorithm Engineer · Litter detection, localization and single-arm grasping"
+    "算法工程师 · 垃圾识别与定位、模型选型及单臂抓取",
+    "Algorithm Engineer · Litter detection, localization, policy selection and single-arm grasping"
    ],
    "desc": [
-    "查房机器人需要先从客房图像中识别并定位垃圾，再用一只机械臂把垃圾拾起并投放到指定位置。除了找对目标，还要确保夹爪能夹稳垃圾，移动时不会掉落。",
-    "The room inspection robot needs to identify and locate litter in guest-room images before using one arm to pick it up and place it in a designated spot. The challenge is to select the right object and keep it from slipping during transport."
+    "查房机器人需要从客房图像中识别并定位垃圾，再用一只机械臂把它送到指定位置。RoboTwin 评测帮助我筛选候选策略。夹爪能否夹稳垃圾、移动时是否掉落、松开后落在何处，则需要在 MuJoCo 的拾取场景中逐步检查。",
+    "The room inspection robot needs to identify and locate litter in a guest-room image, then use one arm to move it to a designated spot. I used RoboTwin to screen policies and a MuJoCo pickup scene to check whether the gripper held the object securely, whether it slipped in transit and where it landed after release."
    ],
    "body": [
     [
@@ -1661,12 +1661,16 @@ const portfolio = {
      "I split the visual task into identifying which items the cleanup instruction refers to and locating each one in the guest-room image. I am studying how a vision-language-action (VLA) model can combine these observations with the instruction to generate a grasp for a single arm."
     ],
     [
-     "我在 MuJoCo 中搭建单臂垃圾拾取与投放场景，配置夹爪与物体的接触关系，设置两路相机视角。我把控制器和 π0.5、GR00T 两种策略接入同一场景，以便在相同条件下复测。",
-     "I built a single-arm litter pickup and disposal scene in MuJoCo, configured contact between the gripper and the object, and set up two camera views. I connected a controller and both policies, π0.5 and GR00T, to the same scene for repeatable tests."
+     "我独立搭建了覆盖 50 项通用操作任务的 RoboTwin 2.0 评测环境，按 19 个 VLA/WAM 模型各自支持的任务记录成功率、跨场景表现和 GPU 需求。其中 12 个模型在相同条件下各完成 1,000 回合，每项任务在标准和随机化场景下各跑 10 回合。我把部分任务的结果单列，整理出模型选型报告和 GPU 配置建议。",
+     "I set up RoboTwin 2.0 with 50 general manipulation tasks. For each of 19 VLA and WAM models, I recorded success rates, performance across scenes and GPU requirements on the tasks it supported. Twelve models completed the same 1,000 episodes, with 10 trials per task in each of two settings, standard and randomized. I reported partial runs separately and recommended policies and GPU configurations."
     ],
     [
-     "我把两路相机的回放与仿真中的物体位置逐步对照。抓取时看夹爪何时接触物体，移动时看物体能否跟随夹爪，投放时看物体何时脱离夹爪。这样可以分别检查视觉观测、控制指令和物理交互。",
-     "I compared both camera feeds with the simulated object position. I checked when the gripper made contact, whether the object moved with it and when the object came free. This let me check the visual observations, controller commands and physical interactions separately."
+     "为了把候选策略放到具体的清理任务中检验，我在 MuJoCo 中搭建了单臂拾取与投放场景，配置夹爪与物体的接触关系、控制器和两路相机，让不同策略可以在相同的初始条件下复测。",
+     "To test policies on the cleanup task itself, I built a single-arm pickup and disposal scene in MuJoCo and configured gripper contact, the controller and two cameras so I could repeat tests from the same starting conditions."
+    ],
+    [
+     "我把 π0.5 和 GR00T 接入同一个仿真场景，将两路相机的回放与物体的仿真位置逐步对照。抓取时检查夹爪何时接触垃圾，移动时观察物体是否滑落，投放时确认夹爪松开后物体的落点。",
+     "I integrated π0.5 and GR00T into the same simulation and compared both camera feeds with the simulated object position. I checked when the gripper made contact, whether the object slipped during transfer and where it landed after release."
     ],
     [
      "我验证了夹爪与物体的接触以及双相机渲染，交付了仿真代码、场景配置和操作文档。在真实客房中，我仍在联调垃圾识别、定位与单臂抓取，尚未统计真机拾取成功率。",
@@ -1674,10 +1678,21 @@ const portfolio = {
     ]
    ],
    "tags": [
+    "RoboTwin 2.0",
+    "VLA",
+    "WAM",
+    "模型评测与选型",
+    "模型选型",
+    "GPU",
+    "Policy evaluation",
+    "Policy selection",
+    "接触建模",
+    "Contact modeling",
+    "双相机渲染",
+    "Dual-camera rendering",
     "MuJoCo",
     "π0.5",
     "GR00T",
-    "VLA",
     "单臂捡垃圾",
     "单臂垃圾拾取",
     "Single-arm litter pickup",
@@ -1689,19 +1704,19 @@ const portfolio = {
    ],
    "metrics": [
     [
-     "2",
-     "接入的操作策略",
-     "Integrated policies"
+     "19",
+     "RoboTwin 实测模型",
+     "Models tested in RoboTwin"
+    ],
+    [
+     "12",
+     "同条件完整评测的模型",
+     "Models with comparable full runs"
     ],
     [
      "2",
-     "相机视角",
-     "Camera views"
-    ],
-    [
-     "3",
-     "核对环节 · 抓取、移动、投放",
-     "Stages checked · Grasp, carry, release"
+     "MuJoCo 接入策略",
+     "Policies integrated in MuJoCo"
     ]
    ],
    "repositoryUrl": null,
@@ -1715,23 +1730,35 @@ const portfolio = {
      "Perception · Litter detection and localization"
     ],
     [
-     "个人职责 · 搭建单臂拾取场景",
-     "My role · Building the single-arm pickup scene"
+     "RoboTwin 2.0 · 模型评测与选型",
+     "RoboTwin 2.0 · Model evaluation and selection"
     ],
     [
-     "验证方法 · 抓取、移动与投放",
-     "Method · Grasp, carry and release"
+     "MuJoCo · 搭建单臂拾取与投放场景",
+     "MuJoCo · Simulating single-arm litter pickup and disposal"
     ],
     [
-     "仿真交付与真机验证进度",
-     "Simulation deliverables and hardware testing"
+     "π0.5 与 GR00T · 逐步验证抓取、移动和投放",
+     "π0.5 and GR00T · Checking the grasp, transfer and release"
+    ],
+    [
+     "交付成果与真机联调",
+     "Deliverables and hardware testing"
     ]
    ],
    "role": [
-    "算法工程师 · 垃圾识别、定位与单臂抓取",
-    "Algorithm Engineer · Litter detection, localization and single-arm grasping"
+    "算法工程师 · 垃圾识别与定位、模型选型及单臂抓取",
+    "Algorithm Engineer · Litter detection, localization, policy selection and single-arm grasping"
    ],
    "skills": [
+    [
+     "RoboTwin 2.0",
+     "RoboTwin 2.0"
+    ],
+    [
+     "VLA/WAM",
+     "VLA/WAM"
+    ],
     [
      "MuJoCo",
      "MuJoCo"
@@ -1749,28 +1776,24 @@ const portfolio = {
      "Litter detection and localization"
     ],
     [
-     "接触建模",
-     "Contact modeling"
-    ],
-    [
-     "双相机渲染",
-     "Dual-camera rendering"
+     "双相机验证",
+     "Dual-camera validation"
     ]
    ],
    "outcome": [
     [
-     "我正在研究",
-     "垃圾识别与定位",
-     "，并在 MuJoCo 中接入 ",
+     "我用 RoboTwin 2.0 评测了 ",
+     "19 个 VLA/WAM 模型",
+     "，提出选型和 GPU 配置建议。随后在 MuJoCo 中接入 ",
      "π0.5 和 GR00T",
-     "，用两路相机核对单臂抓取、移动和投放的过程，交付了可复用的仿真场景和测试代码。"
+     "，用两路相机核对单臂抓取、移动和投放垃圾的过程。"
     ],
     [
-     "I am working on ",
-     "litter detection and localization",
-     ". In MuJoCo, I integrated ",
+     "I evaluated ",
+     "19 VLA and WAM models",
+     " in RoboTwin 2.0 and recommended policies and GPU configurations. I then integrated ",
      "π0.5 and GR00T",
-     ", checked each grasp, transfer and release using two camera views, and delivered reusable scenes and test code."
+     " in MuJoCo and checked each grasp, transfer and release from two camera views."
     ]
    ]
   },
@@ -5001,7 +5024,8 @@ const portfolio = {
      206,
      40
     ]
-   ]
+   ],
+   "project": "arm"
   },
   {
    "id": "wsi-map",
