@@ -95,9 +95,9 @@ function hero(){return `<section class="hero">
  <h1>${t('程术 <small>Shu Cheng</small>','Shu Cheng <small>程术</small>')}</h1>
  <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Embodied AI Engineer <i></i> PhD from UCAS')}</h2>
  <p>${t('我在上海研发服务机器人，曾在香港科技大学等高校从事博士后研究。从博士阶段至今，我积累了 8 年以上的机器学习研究与工程实践经验。','I build service robots in Shanghai. I have over eight years of experience in machine learning research and engineering, including postdoctoral work at the Hong Kong University of Science and Technology and other universities.')}</p>
- <p>${t('我研究视觉语言动作模型（VLA）、世界模型和世界动作模型（WAM）。我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并评测了 <strong>19 个 VLA/WAM 模型</strong>，比较任务成功率、跨场景泛化能力和 GPU 需求。','I study vision-language-action (VLA) models, world models and world action models (WAMs). I independently set up the 50-task RoboTwin 2.0 benchmark, then deployed and evaluated <strong>19 VLA/WAM models</strong> for task success, generalization across scenes and GPU requirements.')}</p>
+ <p>${t('我研究视觉语言动作模型（VLA）、世界模型和世界动作模型（WAM）。我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并评测了 <span class="introMetric">19 个 VLA/WAM 模型</span>，比较任务成功率、跨场景泛化能力和 GPU 需求。','I study vision-language-action (VLA) models, world models and world action models (WAMs). I independently set up the 50-task RoboTwin 2.0 benchmark, then deployed and evaluated <span class="introMetric">19 VLA/WAM models</span> for task success, generalization across scenes and GPU requirements.')}</p>
  <p>${t('我用 MuJoCo 和 Isaac Lab 验证机械臂操作与人形机器人运动控制策略，并通过 ROS 2 将目标检测和实例分割算法部署到商用机器人上。','I test manipulation and humanoid control policies in MuJoCo and Isaac Lab, and use ROS 2 to deploy object detection and instance segmentation on commercial robots.')}</p>
- <p>${t('在香港创新及科技基金（ITF）资助的智能管网项目中，我主导算法研究，对接政府部门和合作企业。我将迁移学习用于管网泄漏检测，模型在高层住宅现场测试中的 <strong>F1 分数达到 0.94</strong>。其他项目涵盖病理图像块分类、非结构化文本处理和大语言模型微调。','I led algorithm research and coordinated with government and industry partners on a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF). My transfer learning model detected leaks in a high-rise residential building with an <strong>F1 score of 0.94</strong>. I have also classified pathology image patches, processed unstructured text and fine-tuned large language models.')}</p>
+ <p>${t('在香港创新及科技基金（ITF）资助的智能管网项目中，我主导算法研究，对接政府部门和合作企业。我将迁移学习用于管网泄漏检测，模型在高层住宅现场测试中的 <span class="introMetric">F1 分数达到 0.94</span>。其他项目涵盖病理图像块分类、非结构化文本处理和大语言模型微调。','I led algorithm research and coordinated with government and industry partners on a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF). My transfer learning model detected leaks in a high-rise residential building with an <span class="introMetric">F1 score of 0.94</span>. I have also classified pathology image patches, processed unstructured text and fine-tuned large language models.')}</p>
  ${motto}
  <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 仿真演示','G1 simulation')}<span>${t('23 秒','23s')}</span></button></div>
  <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
@@ -285,21 +285,21 @@ function setupShowcase(){
 }
 function coreTechnologies(){
  const topics=[
-  ['具身智能','Embodied AI',['VLA','WAM','World Model','VLM']],
-  ['机器人学习','Robot learning',['Reinforcement Learning','Imitation Learning','Motion Tracking']],
-  ['运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim']],
-  ['视觉感知','Visual perception',['Object Detection','Instance Segmentation','Pose Estimation']],
-  ['多模态算法','Multimodal algorithms',['Qwen3-VL','SAM 2.1','YOLO','Transformer']],
-  ['物理仿真','Physics simulation',['Isaac Lab','MuJoCo','RoboTwin']],
-  ['工程部署','Deployment',['ROS 2','DDS','ONNX','Linux']],
-  ['科学智能','AI for science',['Sim-to-Real','Transfer Learning','Sensor Fusion']]
+  ['chip','具身智能','Embodied AI',['VLA','WAM','World Model','VLM']],
+  ['network','机器人学习','Robot learning',['Reinforcement Learning','Imitation Learning','Motion Tracking']],
+  ['arm','运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim']],
+  ['focus','视觉感知','Visual perception',['Object Detection','Instance Segmentation','Pose Estimation']],
+  ['layers','多模态算法','Multimodal algorithms',['Qwen3-VL','SAM 2.1','YOLO','Transformer']],
+  ['project','物理仿真','Physics simulation',['Isaac Lab','MuJoCo','RoboTwin']],
+  ['terminal','工程部署','Deployment',['ROS 2','DDS','ONNX','Linux']],
+  ['atom','科学智能','AI for science',['Sim-to-Real','Transfer Learning','Sensor Fusion']]
  ]
  return `<section class="wrap expertise">
  ${sectionHead('expertise','CORE TECHNOLOGIES')}
- <dl>${topics.map(([cn,english,terms])=>`<div><dt>${t(cn,english)}</dt><dd lang="en">${tagList(terms)}</dd></div>`).join('')}</dl>
+ <dl>${topics.map(([symbol,cn,english,terms])=>`<div><dt>${icon(symbol,20)}${t(cn,english)}</dt><dd lang="en">${tagList(terms)}</dd></div>`).join('')}</dl>
  </section>`
 }
-function home(){return hero()+selectedProjects()+coreTechnologies()+`
+function home(){return hero()+coreTechnologies()+selectedProjects()+`
  <section class="wrap history" id="history">${sectionHead('history','TIMELINE')}${tools('home')}<div id="results"></div></section>`}
 function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1><p>${txt(copy)}</p></div>`}
 function listPage(k){

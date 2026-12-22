@@ -1,5 +1,11 @@
 const $=s=>document.querySelector(s);
 const symbols={
+ chip:'<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/>',
+ network:'<circle cx="5" cy="12" r="2.5"/><circle cx="13" cy="5" r="2.5"/><circle cx="19" cy="14" r="2.5"/><circle cx="10" cy="19" r="2.5"/><path d="m7 10 4-3m3.5 0 3 5m-1 3-4 3M8 17l-2-3m1.5-2 9 1.5"/>',
+ arm:'<circle cx="7" cy="15" r="2.5"/><circle cx="10" cy="5" r="2.5"/><path d="M3 21h9l-2-4.5M5 17l-1 4m2-8 2-7m1 7 2-6m2-2 6 3-1.5 3L11 8m8 2 2 2m-5 2 1 3 3 1m-1-6 3 1v3"/>',
+ focus:'<path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="4"/>',
+ terminal:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6.5 9 3 3-3 3M13 15h4.5"/>',
+ atom:'<ellipse cx="12" cy="12" rx="11" ry="4.6" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.6" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
  play:'<path d="m7 4 12 8-12 8z" fill="currentColor" stroke="none"/>',
  layers:'<path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/>',
  chart:'<path d="M4 4v16h16m-12-4v-5m5 5V6m5 10V9"/>',
