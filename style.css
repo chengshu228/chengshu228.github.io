@@ -709,17 +709,20 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .paperDetail .paperBackground p,.paperDetail .paperSection p{font-size:15.5px;line-height:1.82;color:var(--text)}
 .paperDetail .paperSection+.paperSection{border-top:1px solid var(--line);padding-top:18px;margin-top:19px}
 .paperDetail .paperAbstract h3{color:var(--hi)}
-.paperDetail .paperSources+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(26%,1fr));align-items:start;border-top:0;margin:0 0 18px;padding:18px 0;gap:16px}
+.paperDetail>.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(26%,1fr));align-items:start;border-top:0;margin:0 0 18px;padding:18px 0;gap:16px}
 .paperDetail .metrics :is(dt,dd){overflow-wrap:anywhere}
 .paperDetail .metrics dd{font-variant-numeric:tabular-nums}
 @container project (max-width:420px){
- #projectPanel.paperDetail .paperSources+.metrics{column-gap:9px}
+ #projectPanel.paperDetail>.metrics{column-gap:9px}
  #projectPanel.paperDetail .metrics dd{font-size:clamp(16px,5.7cqw,21px);letter-spacing:-.03em}
  #projectPanel.paperDetail .paperBackground p,#projectPanel.paperDetail .paperSection p{font-size:15px}
  #projectPanel.paperDetail .paperSection+.paperSection{margin-top:16px;padding-top:16px}
 }
 .paperDetail .paperSources{border-bottom:1px solid var(--line);padding-bottom:18px;margin-top:-5px}
 .paperSources p{font-size:14px;color:var(--quiet)}
+.paperDetail .paperAccess,.paperAccess{margin:0 0 12px;padding:0;border:0}
+.paperSources.paperAccess .resources{flex-wrap:wrap;gap:4px 14px}
+.paperDetail>.detailIntro+.metrics{border-top:1px solid var(--line)}
 .paperSources .resources{margin-top:7px;gap:8px 18px}
 .paperSources .resources a{font-size:14px;min-height:38px;display:inline-flex;align-items:center;color:var(--brand)}
 .paperSources .resources a:first-child{border-radius:7px;padding:6px 12px;background:var(--soft)}
