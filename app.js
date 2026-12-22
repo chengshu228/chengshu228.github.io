@@ -9,7 +9,8 @@ const symbols={
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',close:'<path d="m5 5 14 14M5 19 19 5"/>',
  github:'<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.1.8-.25.8-.55v-2.12c-3.22.7-3.89-1.36-3.89-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.76 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.12-3.06 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.14c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/>',
- linkedin:'<path fill="currentColor" stroke="none" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m1.1 7.7V19h3V9.7zm1.5-4.6a1.73 1.73 0 1 0 .01 3.46 1.73 1.73 0 1 0-.01-3.46M10 9.7V19h3v-4.6c0-2.8 3.1-2.97 3.1-.15V19h3v-5.44c0-4.47-4.36-4.98-6.1-2.69V9.7z" fill-rule="evenodd"/>',
+ next:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+ article:'<path d="M3 4h18v16H3zM3 9h18m-14 4 2 2-2 2m5 0h4"/>',
  arrow:'<path d="M5 19 19 5M6 5h13v13"/>',up:'<path d="M12 21V4m-7 7 7-7 7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',
  year:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/>',
  sort:'<path d="M4 5h10M4 10h7m-7 5h4m10-10v15m-4-4 4 4 4-4"/>',
@@ -25,13 +26,25 @@ try{en=localStorage.getItem('shu-locale')==='en';dark=localStorage.getItem('shu-
 const t=(a,b)=>en?b:a;
 const tr={'几何计算':'Geometry','回放测试':'Replay testing','遥操作':'Teleoperation','概念设计':'Concept design','具身智能':'Embodied AI','强化学习':'RL','计算机视觉':'Vision','人机交互':'HRI','机器人仿真':'Simulation','算法工程师':'Algorithms','机器人':'Robotics','机器学习':'ML','文献综述':'Review','地球物理':'Geophysics','时间序列':'Time series','太阳活动':'Solar activity','神经网络':'Neural networks','水文时间序列':'Hydrology','计算传播':'Communication','地球物理学报':'Geophysics','博士':'PhD','中国科学院大学':'UCAS','统计物理':'Statistical physics','硕士':'Master’s','云南大学':'Yunnan University','学士':'Bachelor’s','青岛理工大学':'QUT','论文全文':'Full paper','论文 DOI':'DOI','成果目录':'Publications','博士论文':'Dissertation','GitHub 简介':'GitHub profile'};
 const translated=s=>en?(tr[s]||s):s;
-function label(key){return {home:t('首页','Home'),projects:t('项目','Projects'),papers:t('论文','Papers'),articles:t('技术文章','Technical articles'),ssh:t('通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'),about:t('关于我','About'),all:t('全部','All'),project:t('项目','Projects'),paper:t('论文','Papers'),experience:t('经历','Milestones')}[key]}
+function label(key){
+ return {
+  home:t('首页','Home'),projects:t('工程项目','Projects'),articles:t('技术文章','Articles'),
+  papers:t('学术研究','Research'),about:t('关于我','About'),ssh:t('通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'),
+  all:t('全部','All'),project:t('工程项目','Projects'),article:t('技术文章','Articles'),
+  paper:t('学术研究','Research'),experience:t('工作与教育','Experience')
+ }[key]
+}
 const view=()=>['projects','papers','about','articles','ssh'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
 const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const month=m=>en?months[m-1]:m+' 月';
 const when=e=>'<time>'+e[1]+' · '+month(e[2])+'</time>';
 const links='target="_blank" rel="noopener noreferrer"';
 function hero(){
+ const profiles=[
+  ['GitHub','https://github.com/chengshu228'],
+  ['LinkedIn','https://www.linkedin.com/in/shu-cheng-b7a490224/'],
+  ['ResearchGate','https://www.researchgate.net/profile/Shu-Cheng-18']
+ ];
  return `<section class="hero">
    <div class="landscape" role="img" aria-label="${t('银色人形机器人概念渲染图','Concept render of a silver humanoid robot')}"></div>
    <div class="wrap intro">
@@ -41,10 +54,9 @@ function hero(){
      <p>${t('专注于人形机器人运动控制、视觉感知与强化学习。','I build and evaluate humanoid motion policies and robotic vision systems.')}</p>
      <div class="social">
        <a class="primary" href="#projects">${icon('layers',19)}${t('查看项目','View projects')}</a>
-       <a class="github" ${links} href="https://github.com/chengshu228">${icon('github',19)}GitHub</a>
-       <a class="network" ${links} aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/shu-cheng-b7a490224/">${icon('linkedin',23)}</a>
-       <a class="network rg" ${links} aria-label="ResearchGate" title="ResearchGate" href="https://www.researchgate.net/profile/Shu-Cheng-18">R<sup>G</sup></a>
+       <button class="demo" data-detail="g1" data-play aria-haspopup="dialog">${icon('play',19)}${t('G1 仿真演示','G1 simulation')}<span>${t('23 秒','23s')}</span></button>
      </div>
+     <div class="profiles">${profiles.map(([name,url])=>`<a ${links} href="${url}">${name}${icon('arrow',14)}</a>`).join('')}</div>
    </div>
  </section>`
 }
@@ -53,22 +65,47 @@ function art(i){
 }
 const tags=e=>'<div class="tags">'+e[9].map(s=>'<span>'+translated(s)+'</span>').join('')+'</div>';
 const meta=(e,date)=>`<div class="meta"><span class="category">${icon(e[3],16)}${label(e[3])}</span>${date?when(e):''}</div>`;
+function relatedLinks(e){
+ const sources=e[12].filter(([,,kind])=>kind==='source');
+ return e[12].map(([name,url,kind,shortName])=>{
+  if(!kind)return '';
+  const title=kind==='resource'?t('查看资料','Resources'):sources.length===1?t('GitHub 源码','Source code'):(shortName||name);
+  return `<a class="source" ${links} href="${url}" aria-label="${title} · ${e[en?6:5]} (GitHub)">${icon('github',16)}${title}${icon('arrow',13)}</a>`
+ }).join('')
+}
 function card(e,grid){
- const isG1=e[0]==='g1';
+ const isG1=e[0]==='g1',article=e[3]==='article',title=e[en?6:5];
+ const artwork=e[0]==='ssh'?`<div class="terminal" aria-hidden="true"><div><b>$</b> ssh user@host<br><b>~</b> hostname<br>ubuntu<span></span></div></div>`:art(e[4]);
+ const detail=article?`<a class="details" href="#${e[0]}" aria-label="${t('阅读全文','Read article')} · ${title}">${t('阅读全文','Read article')}${icon('next',16)}</a>`
+ :`<button class="details" data-detail="${e[0]}" aria-label="${t('查看详情','View details')} · ${title}" aria-haspopup="dialog">${t('查看详情','View details')}${icon('next',16)}</button>`;
  return `<article class="card ${e[3]}">
-  <div class="visual">${art(e[4])}${isG1?`<button class="play" data-detail="g1" data-play aria-label="${t('播放 G1 仿真对比','Play the G1 simulation')}" title="${t('播放仿真对比','Play the simulation')}">${icon('play',18)}<span>00:23</span></button>`:''}</div>
-  <div class="copy">${meta(e,grid)}<h3><button data-detail="${e[0]}" aria-haspopup="dialog">${e[en?6:5]}</button></h3><p>${e[en?8:7]}</p>${tags(e)}</div>
+  <div class="visual">${artwork}${isG1?`<button class="play" data-detail="g1" data-play aria-haspopup="dialog" aria-label="${t('播放 G1 仿真对比','Play the G1 simulation')}">${icon('play',18)}<span>00:23</span></button>`:''}</div>
+  <div class="copy">${meta(e,grid)}<h3>${title}</h3><p>${e[en?8:7]}</p>${tags(e)}
+    <div class="actions">${detail}
+      ${isG1?`<button class="watch" data-detail="g1" data-play aria-haspopup="dialog">${icon('play',16)}${t('观看演示','Watch demo')}</button>`:''}
+      ${relatedLinks(e)}
+    </div>
+  </div>
  </article>`
 }
 function renderList(){
- const page=view(),grid=page==='projects';
+ const page=view(),grid=page==='projects',home=page==='home';
  const sub=archive.filter(e=>filter==='all'||e[3]===filter);
  const years=Array.from(new Set(sub.map(e=>''+e[1])));
  if(!years.includes(year))year='all';
  const rows=sub.filter(e=>year==='all'||e[1]==year);
  if(reverse)rows.reverse();
- const sortLabel=reverse?t('切换到最新在前','Show newest first'):t('切换到最早在前','Show oldest first');
- $('.titlebar').innerHTML=(page==='home'?`<h2>${t('时间轴','Timeline')}${en?'':'<span>TIMELINE</span>'}</h2>`:`<strong>${rows.length} ${grid?t('个项目','projects'):t('条研究记录','research entries')}</strong>`)+`<div class="filters">${page==='home'?'<div class="tabs">'+['all','project','paper','experience'].map(k=>'<button data-filter="'+k+'" class="'+(filter===k?'on':'')+'" aria-pressed="'+(filter===k)+'">'+label(k)+'</button>').join('')+'</div>':''}<div class="options"><label class="year">${icon('year',16)}${year==='all'?t('全部年份','All years'):year}${icon('down',15)}<select id="year" aria-label="${t('年份','Year')}">${['all',...years].map(n=>'<option value="'+n+'" '+(n===year?'selected':'')+'>'+(n==='all'?t('全部年份','All years'):n)+'</option>').join('')}</select></label><button class="sort" title="${sortLabel}" aria-label="${sortLabel}">${icon(reverse?'asc':'sort',20)}</button></div></div>`;
+ const sortLabel=reverse?t('切换到最新优先','Show newest first'):t('切换到最早优先','Show oldest first');
+ const order=reverse?t('最早优先','Oldest first'):t('最新优先','Newest first');
+ const short={all:label('all'),project:t('项目','Projects'),article:t('文章','Posts'),paper:t('研究','Research'),experience:t('经历','Bio')};
+ const category=k=>`<button data-filter="${k}" class="${filter===k?'on':''}" aria-pressed="${filter===k}" aria-label="${label(k)}"><span>${label(k)}</span><span>${short[k]}</span></button>`;
+ const tabs=home?`<div class="tabs" role="group" aria-label="${t('时间轴分类','Timeline filters')}">${['all','project','article','paper','experience'].map(category).join('')}</div>`:'';
+ const count=grid?t('个项目','projects'):t('条研究记录','research entries');
+ $('.titlebar').innerHTML=(home?`<h2>${t('时间轴','Timeline')}${en?'':'<span>TIMELINE</span>'}</h2>`:`<strong>${rows.length} ${count}</strong>`)+
+ `<div class="filters">${tabs}<div class="options">
+   <label class="year">${icon('year',16)}${year==='all'?t('全部年份','All years'):year}${icon('down',15)}<select id="year" aria-label="${t('年份','Year')}">${['all',...years].map(n=>'<option value="'+n+'" '+(n===year?'selected':'')+'>'+(n==='all'?t('全部年份','All years'):n)+'</option>').join('')}</select></label>
+   <button class="sort" title="${sortLabel}" aria-label="${order} · ${sortLabel}">${icon(reverse?'asc':'sort',18)}${order}</button>
+ </div></div>`;
  $('.items').innerHTML=rows.map((e,i)=>grid?card(e,true):`<div class="item"><div class="when ${rows[i-1]?.[1]===e[1]?'sameYear':''}"><b>${e[1]}</b><small>${month(e[2])}</small></div><div class="spine"></div>${card(e,false)}</div>`).join('');
 }
 function about(){
@@ -93,11 +130,12 @@ function render(){
  document.querySelector('.brand').ariaLabel=t('程术 首页','Shu Cheng Home');$('#nav').ariaLabel=t('主导航','Main navigation');$('#langname').textContent=t('EN','中');$('#language').ariaLabel=t('English','简体中文');$('#menu').ariaLabel=t('导航菜单','Navigation menu');theme();
  $('#toplink').innerHTML=t('回到顶部','Back to top');
  if(page==='articles'){
-  $('main').innerHTML = `<section class="wrap page"><div class="pageHeading"><h1>${label('articles')}</h1></div><h2><a href="#ssh">${label('ssh')} →</a></h2><p>${t('从 Windows、macOS 或 Linux 终端连接 Ubuntu，核对主机身份并排查常见连接问题。','Connect from Windows, macOS or Linux, verify the host identity and troubleshoot common errors.')}</p></section>`;
+  $('main').innerHTML = `<section class="wrap page"><div class="pageHeading"><h1>${label('articles')}</h1></div>
+   <div class="items readingList">${archive.filter(e=>e[3]==='article').map(e=>card(e,true)).join('')}</div></section>`;
   return;
  }
  if(page==='ssh'){
-  $('main').innerHTML = `<article class="wrap page" style="max-width:52rem;line-height:1.8"><a href="#articles">← ${label('articles')}</a><div class="pageHeading"><h1>${label('ssh')}</h1></div>
+  $('main').innerHTML = `<article class="wrap page tutorial"><a href="#articles">← ${label('articles')}</a><div class="pageHeading"><h1>${label('ssh')}</h1></div>
   <h2>${t('1. 在 Ubuntu 上确认连接信息','1. Check the Ubuntu host')}</h2>
   <p>${t('确保两台电脑接入可互通的局域网，或先连接可访问目标网段的 VPN。在目标 Ubuntu 电脑上运行以下命令，分别查看登录用户名、有线或无线网卡的 IP 地址，以及默认 SSH 端口的监听状态。','Use a reachable local network or a VPN that routes to the host. On Ubuntu, check the account name, the address of the active Ethernet or Wi-Fi interface, and whether the default SSH port is listening.')}</p>
   <pre><code>whoami
