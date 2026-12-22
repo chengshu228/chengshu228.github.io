@@ -191,7 +191,21 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 .movie video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:11px;background:#050913}
 figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .detail .movie{max-width:98dvh;margin-inline:auto}
-.trialTitle{margin-top:36px;font-size:clamp(21px,2vw,26px)}
+.projectContext{display:block;font-size:13px;font-weight:600;color:var(--hi);margin-bottom:3px}
+.projectStory .projectStep+.projectStep{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.projectStep>:is(h2,h3){font-size:19px;line-height:1.48;letter-spacing:-.012em;text-wrap:pretty}
+.projectStory .projectStep p{margin:7px 0 0;line-height:1.85}
+.detail:has(.projectStory) .metrics:not(.danceReplay+.metrics){display:grid;grid-template-columns:repeat(auto-fit,minmax(26%,1fr));align-items:start}
+.detail:has(.projectStory) .metrics dd{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .projectStep>:is(h2,h3){font-size:17px}
+ .projectStory .projectStep+.projectStep{margin-top:18px;padding-top:16px}
+}
+@media(max-width:440px){
+ .detail:has(.projectStory) .metrics:not(.danceReplay+.metrics){column-gap:8px}
+ .detail:has(.projectStory) .metrics:not(.danceReplay+.metrics) dd{font-size:clamp(16px,5.05vw,21px)}
+ .detail:has(.projectStory) .metrics dt{overflow-wrap:anywhere}
+}
 .metrics{display:flex;gap:18px 24px;flex-wrap:wrap;border-block:1px solid var(--line);padding:22px 0;margin:26px 0}
 .metrics div{display:flex;flex-direction:column-reverse;justify-content:flex-end;flex:1 1 145px;gap:6px}
 .metrics dd{font-weight:640;font-size:clamp(24px,2.3vw,36px);line-height:1.15;color:var(--brand);letter-spacing:-.025em}
@@ -597,7 +611,7 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 #projectPanel .metrics dd{font-size:clamp(21px,3.25cqw,27px)}
 #projectPanel .metrics dt{font-size:13px}
 #projectPanel .related{padding-bottom:0}
-#projectPanel .related h2,#projectPanel .experiment h2,#projectPanel .trialTitle{font-size:21px}
+#projectPanel .related h2,#projectPanel .experiment h2{font-size:21px}
 #projectPanel .related a{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:48px;font-size:15px}
 #projectPanel .related a:last-child{border-bottom:0}
 #projectPanel .danceReplay{gap:16px;grid-template-columns:minmax(0,1fr) 164px}
@@ -630,7 +644,7 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  #projectPanel .metrics dt{font-size:12px}
  #projectPanel .metrics{gap:14px 10px}
  #projectPanel .danceSteps button{gap:6px;padding-inline:7px;font-size:12px}
- #projectPanel .related h2,#projectPanel .experiment h2,#projectPanel .trialTitle{font-size:18px}
+ #projectPanel .related h2,#projectPanel .experiment h2{font-size:18px}
  #projectPanel .pathway>div{flex-direction:column;align-items:stretch}
  #projectPanel .pathway>div svg{align-self:center;transform:rotate(90deg)}
  #projectPanel .waveEvidence{padding-left:12px}

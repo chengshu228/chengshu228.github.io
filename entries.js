@@ -1017,32 +1017,33 @@ const portfolio = {
     "Robot dance and whole-body control on the Unitree G1"
    ],
    "sub": [
-    "人形机器人 · 强化学习与动作跟踪",
-    "Humanoid robotics · Reinforcement learning and motion tracking"
+    "人形机器人 · 动作重定向与全身控制 · 优化中",
+    "Humanoid robotics · Motion retargeting and whole-body control · In progress"
    ],
    "desc": [
-    "我正在为酒店迎宾表演开发宇树 G1 的舞蹈动作。我把视频中的人体动作映射到机器人的 29 个关节，用强化学习训练跟踪策略，重点解决起舞、转身换步和收势时的平衡问题。",
-    "I’m developing dance routines for the Unitree G1 to welcome hotel guests. I map human motion from video to the robot’s 29 joints and train a control policy with reinforcement learning. I focus on keeping the robot balanced as it starts, turns, changes steps and comes to a stop."
+    "酒店迎宾舞蹈需要机器人从站姿起舞，衔接六段舞步，再稳定收势。转身和换步时，支撑脚与重心同时变化，单段动作跟得上，连起来仍可能失衡。",
+    "A hotel reception routine calls for the G1 to start from standing, link six dance sequences and finish upright. During turns and steps, the support foot and centre of mass change together, making transitions harder than individual moves."
    ],
    "body": [
     [
-     "把六段舞步连起来，难点在于转身和换步时如何转移重心，以及最后一步如何站稳。我保留了 37.2 秒的原始舞序，在首尾各加入 2 秒的站立与平滑过渡，并提高了训练中起步、转身和收势的采样频率。",
-     "The hardest part was transferring weight between the feet during turns, step changes and the final stop. I kept the original 37.2-second routine intact, added two seconds at each end for standing and transitions, and sampled starts, turns and finishes more often during training."
+     "我将单目视频中的人体动作重定向到 G1 的 29 个关节，训练一套全身跟踪策略，在独立的 MuJoCo 环境中复测。我保留 37.2 秒的原始舞序，在首尾各加入 2 秒的站立与平滑过渡，全程 41.2 秒。",
+     "I retargeted human motion from monocular video to the G1’s 29 joints, trained one whole-body policy and evaluated it independently in MuJoCo. I preserved the original 37.2 seconds of choreography and added two seconds of standing and blending at each end for a 41.2-second routine."
     ],
     [
-     "我用近端策略优化算法（PPO）继续训练基线策略，在训练中改变电机响应、通信延迟、摩擦和质量参数，并对踝关节接近限位、手腕过于靠近身体等情况施加惩罚。导出 ONNX 后，我在独立的 MuJoCo 环境中复测，物理仿真频率为 200 Hz，控制频率为 50 Hz。",
-     "I fine-tuned the baseline policy with Proximal Policy Optimization (PPO), varying motor response, communication delay, friction and mass. I added penalties when the ankles approached their joint limits or the wrists came too close to the body. I exported the policy to ONNX and tested it in a separate MuJoCo environment with 200 Hz physics and 50 Hz control."
+     "我在 Isaac Lab 中用近端策略优化（PPO）继续训练基线策略，提高起步、转身和收势片段的采样频率。训练时改变电机响应、通信延迟、摩擦和质量参数，惩罚踝关节接近限位和手腕过于靠近身体的动作。导出 ONNX 后，在 200 Hz 物理仿真、50 Hz 控制频率下复测。",
+     "I fine-tuned the baseline with proximal policy optimization (PPO) in Isaac Lab, sampling starts, turns and finishes more often. I varied actuator response, communication delay, friction and mass, and penalized ankle motion near joint limits and insufficient wrist clearance. I exported the policy to ONNX and retested it at 200 Hz physics and 50 Hz control."
     ],
     [
-     "基线策略在高延迟和抖动叠加动力学变化时有 5 次失跟。新策略在该工况下完成了全部 128 次测试，在全部 9 种工况下共完成 1,152 次。主测试也用于选择策略。选定策略后，我用新的随机种子另测了 108 次，全部完成。",
-     "The baseline lost track five times when high latency and jitter coincided with changes in dynamics. The updated policy completed all 128 runs under that condition and all 1,152 runs across the nine conditions. I used the main tests for model selection, then froze the policy and ran 108 additional trials with new random seeds. It completed all 108."
+     "延迟、抖动与动力学变化叠加时，基线策略失跟 5 次，改进策略完成 128/128 次。用于选型的 9 组主测试共完成 1,152/1,152 次跟踪，骨盆水平位置误差为 8.53 cm，关节角平均绝对误差为 7.20°。选定策略后，使用新随机种子补测 108 次，全部完成。",
+     "Under combined delay, jitter and dynamics changes, the baseline lost tracking five times. The revised policy completed all 128 trials. Across nine conditions used for policy selection, it completed 1,152 of 1,152 runs, with 8.53 cm horizontal pelvis error and 7.20° mean absolute joint-angle error. After selection, it completed all 108 additional trials with new random seeds."
     ],
     [
-     "全程跟踪仍可能伴随关节越界、腕部空间不足或自碰撞。主测试中，至少出现其中一项的回合从 482 个降至 207 个，但发生自碰撞的回合从 25 个增至 30 个。新策略在 835 个回合中出现过力矩饱和。这些结果仅来自离线仿真，六段连跳尚未在真机上验证。",
-     "Across the main tests, the number of runs with a joint-limit violation, insufficient wrist clearance or self-collision fell from 482 to 207. Self-collisions alone rose from 25 to 30 runs, and actuator torque saturated in 835 runs with the updated policy. All results come from offline simulation. The six-part routine has not been tested on the physical robot."
+     "在主测试中，出现关节越界、腕部空间不足或自碰撞的回合从 482 个降至 207 个。其中发生自碰撞的回合从 25 个增至 30 个，改进策略还在 835 个回合中出现过力矩饱和。全程跟踪只说明动作没有中断。六段舞蹈尚未在真机上验证，文末的真机结果来自独立挥手测试。",
+     "In the main evaluation, episodes with joint-limit violations, inadequate wrist clearance or self-collision fell from 482 to 207. Episodes with self-collision rose from 25 to 30, and torque saturation occurred in 835 runs with the revised policy. Completion measures uninterrupted tracking. The six-part dance has yet to be tested on hardware. The hardware results below cover a separate waving task."
     ]
    ],
    "tags": [
+    "Isaac Lab",
     "PPO",
     "MuJoCo",
     "ONNX Runtime",
@@ -1105,6 +1106,24 @@ const portfolio = {
      ],
      "video": "assets/whip.mp4"
     }
+   ],
+   "projectSections": [
+    [
+     "个人职责 · 从视频到 29 个关节",
+     "My role · From video to 29 joints"
+    ],
+    [
+     "技术方法 · 起步、转身与收势",
+     "Method · Starts, turns and finishes"
+    ],
+    [
+     "实验结果 · 9 种仿真工况",
+     "Results · Nine simulation conditions"
+    ],
+    [
+     "结果边界 · 仍需优化的动作",
+     "Limitations · Remaining motion issues"
+    ]
    ]
   },
   {
@@ -1116,44 +1135,45 @@ const portfolio = {
     "Robot vision"
    ],
    "title": [
-    "迎宾机器人的端侧视觉与行为判断",
-    "On-device perception for a reception robot"
+    "商用轮式机器人｜视觉感知与多场景智能交互",
+    "Vision and interaction for a wheeled service robot"
    ],
    "sub": [
-    "商用轮式机器人 · 视觉与系统联调",
-    "Commercial mobile robotics · Perception & integration"
+    "酒店迎宾 · 算法工程师",
+    "Hotel reception · Algorithm Engineer"
    ],
    "desc": [
-    "结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。",
-    "Camera calibration, body orientation and dwell time help the robot distinguish passersby from waiting visitors."
+    "酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要判断谁在等候服务，并把同一位访客的位置、姿态和停留时间准确传给交互模块。",
+    "In a hotel lobby, several people may approach, pause or walk past at once. The robot needs to identify who is waiting for service and pass each guest’s position, posture and waiting time to the interaction software."
    ],
    "body": [
     [
-     "我负责相机内外参标定，在 ROS 2 节点中用 OpenCV DNN 加载 ONNX 模型。将人体框底边中点投影到标定地面后，可以估计访客与机器人的距离。",
-     "I calibrated the cameras and ran ONNX models with OpenCV DNN in ROS 2. Projecting the bottom center of a detection onto the calibrated floor plane gives an estimate of the visitor’s distance."
+     "我负责相机内外参标定，开发年龄估计、儿童识别、人物属性、表情、着装和动物识别模块。参与多人观察、姿态和距离判断，并设计轮椅、儿童车和行李的检测方案。",
+     "I calibrated the cameras’ intrinsic and extrinsic parameters and developed modules for age estimation, child detection, personal attributes, facial expression, clothing and animal recognition. I contributed to multi-person observation, pose and distance estimation, and designed approaches to detect wheelchairs, strollers and luggage."
     ],
     [
-     "广角与近场相机分别计时。远场判定要求访客在 1.5 至 2.5 米的观察区连续停留超过 3 秒。出现漏检、轨迹关联歧义或时间戳异常时，系统重新计时，避免把两个人的停留时间相加。",
-     "The wide and near cameras time visits independently. The wide view registers a dwell after more than three continuous seconds in a 1.5–2.5 m zone. Missing detections, ambiguous associations or invalid timestamps reset the timer so that two people’s visits do not merge."
+     "我在 ROS 2 节点中用 OpenCV DNN 运行 ONNX 模型，将人体框底边中点投影到标定地面，结合距离、朝向与停留时间判断意图。广角和近场相机分别计时。远场规则要求同一人在 1.5 至 2.5 米区域连续停留超过 3 秒。漏检、身份关联不清或时间戳异常时重新计时，避免把两个人的停留时间相加。",
+     "I ran ONNX models with OpenCV DNN in a ROS 2 node and projected the bottom centre of each person’s bounding box onto the calibrated floor plane. I combined distance, orientation and dwell time, with separate timers for wide-angle and near-field views. In the far field, one visitor must stay 1.5–2.5 m away for over three seconds. A missed detection, ambiguous track or invalid timestamp resets the timer so two visits cannot be added together."
     ],
     [
-     "我还开发了年龄估计、儿童识别、人物属性、面部表情、着装和动物识别模块，参与多人观察与姿态判断，并为轮椅、儿童车和行李等目标设计识别方案。原始画面留在采集设备上，视觉节点只发布结构化观测。",
-     "I worked on age estimation and recognition of children, facial expressions, clothing and animals. I also helped with multi-person tracking and pose assessment and designed detection approaches for wheelchairs, strollers and luggage. The node publishes structured observations while raw video stays on the device."
+     "我维护虚拟大厅和真实摄像头两套测试环境，保留标定前后的画面对照和典型误判样本，供版本复测。对同一次观测，逐项比对视觉测试台、ROS 2 消息和下游接收端的数据，可以定位误差发生在识别、消息封装还是接收环节。原始画面留在采集设备上，节点只发布结构化结果。",
+     "I maintained a virtual lobby and a live camera test setup, saving before-and-after calibration views and representative errors for regression tests. I traced each observation through the vision bench, ROS 2 message and receiving service to locate discrepancies in recognition, serialization or reception. The node publishes structured observations and keeps raw images on the capture device."
     ],
     [
-     "在虚拟大厅和真实摄像头环境中，我保存标定前后的画面对照，记录典型误判样本，供后续版本复测。",
-     "For both the virtual lobby and physical cameras, I saved before-and-after calibration views and representative misclassifications for regression testing."
+     "迎宾表演由宇树 G1 人形机器人承担。我负责动作重定向和全身跟踪策略优化，重点处理起舞、转身换步和收势的平衡。六段连跳已在 MuJoCo 中完成 41.2 秒的连续演示，真机舞蹈仍待验证。",
+     "For the reception performance, I retargeted human motion to a separate Unitree G1 humanoid and refined whole-body tracking through the start, turns and finish. The six-part sequence runs continuously for 41.2 seconds in MuJoCo. Hardware validation of the dance is still pending."
     ]
    ],
    "tags": [
     "ROS 2",
-    "OpenCV",
-    "ONNX"
+    "OpenCV DNN",
+    "ONNX",
+    "Camera calibration"
    ],
    "metrics": [
     [
      "1.5–2.5 m",
-     "远场观察范围",
+     "远场观察区",
      "Observation zone"
     ],
     [
@@ -1163,14 +1183,32 @@ const portfolio = {
     ],
     [
      "3",
-     "数据核验环节",
-     "Verification points"
+     "观测数据核验环节",
+     "Data checkpoints"
     ]
    ],
    "links": [],
    "group": "projects",
    "image": 1,
-   "area": "robot"
+   "area": "robot",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 区分路过与等候",
+     "Method · Distinguishing passersby from waiting guests"
+    ],
+    [
+     "联调结果 · 三方数据核验",
+     "Integration results · Checking each observation at three points"
+    ],
+    [
+     "迎宾舞蹈 · 持续优化中",
+     "Reception dance · In progress"
+    ]
+   ]
   },
   {
    "id": "robotwin",
@@ -1181,31 +1219,36 @@ const portfolio = {
     "Policy evaluation"
    ],
    "title": [
-    "RoboTwin 双臂操作策略评测",
-    "Bimanual policy evaluation in RoboTwin"
+    "客房巡检机器人｜RoboTwin 双臂操作模型评测",
+    "Room inspection · Bimanual policy evaluation in RoboTwin"
    ],
    "sub": [
-    "客房巡检机器人 · 模型选型与算力评估",
-    "Room inspection · Policy selection & GPU sizing"
+    "算法工程师 · 具身智能模型选型与算力评估",
+    "Algorithm Engineer · Model selection and GPU requirements"
    ],
    "desc": [
-    "搭建覆盖 50 项操作任务的评测环境，实测 19 个 VLA 和 WAM 模型，比较任务表现与 GPU 需求。",
-    "I built a 50-task benchmark and tested 19 VLA and WAM models to compare task performance and GPU requirements."
+    "为客房巡检机器人选择操作策略时，需要同时考虑任务适用性、GPU 资源和真机试验成本。我用统一的双臂操作任务集比较候选模型，并记录每个结果实际覆盖的任务。",
+    "Choosing a manipulation policy for room inspection requires balancing task coverage, GPU requirements and the cost of hardware trials. I compared candidates on a common bimanual benchmark and documented the scope of each result."
    ],
    "body": [
     [
-     "我独立搭建 RoboTwin 2.0 评测环境，部署视觉语言动作模型（VLA）与世界动作模型（WAM）。候选模型包括 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM 和 Zero-WAM。",
-     "I set up RoboTwin 2.0 and deployed vision-language-action (VLA) and world action models (WAM). The candidates included π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM."
+     "我独立搭建 RoboTwin 2.0 评测环境，部署并实测 19 个视觉语言动作模型（VLA）和世界动作模型（WAM），包括 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM 和 Zero-WAM，负责运行任务、分析成功率及评估 GPU 需求。",
+     "I independently set up RoboTwin 2.0 and deployed and tested 19 vision-language-action (VLA) and world action models (WAMs), including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. I ran tasks, analysed success rates and assessed GPU requirements."
     ],
     [
-     "部分模型只公开了少量任务的权重。我分别记录完整评测、部分任务实测和论文报告结果，保留每组实际任务数和回合数，再汇总为选型报告和 GPU 算力需求表。",
-     "Some models provide weights for only a subset of tasks. I separated full runs, partial tests and published figures, recorded the actual task and episode counts for each, and delivered a model comparison report and GPU requirements table."
+     "任务集包含 50 项操作任务。完整评测在标准和随机化两种场景下逐项运行，每种场景各 10 回合，共 1,000 回合。部分模型只公开了少数任务的权重，我按实际覆盖的任务和回合数单独统计。",
+     "The benchmark comprises 50 tasks. Each full evaluation runs 10 episodes per task in each of two settings, standard and randomized, for 1,000 episodes. When checkpoints were available for only a subset of tasks, I reported the actual task and episode counts separately."
+    ],
+    [
+     "我交付了模型评测报告及 GPU 算力需求分析表，按任务对照成功率、场景变化下的表现和资源需求。完整实测、部分任务实测和论文报告值分开列示，便于根据目标任务筛选候选策略，再决定哪些值得进入机械臂仿真验证。",
+     "I delivered a model comparison report and a GPU requirements table showing task success, performance under scene variation and compute needs. I separated full runs, partial runs and published results so the team could shortlist policies for each target task and prioritize arm simulation trials."
     ]
    ],
    "tags": [
     "RoboTwin 2.0",
     "VLA",
-    "WAM"
+    "WAM",
+    "GPU"
    ],
    "metrics": [
     [
@@ -1233,7 +1276,21 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 3,
-   "area": "robot"
+   "area": "robot",
+   "projectSections": [
+    [
+     "个人职责 · 部署与实测",
+     "My role · Deployment and evaluation"
+    ],
+    [
+     "技术方法 · 统一评测条件",
+     "Method · Comparable evaluation conditions"
+    ],
+    [
+     "评测结果 · 模型选型与资源配置",
+     "Results · Policy selection and compute planning"
+    ]
+   ]
   },
   {
    "id": "arm",
@@ -1244,25 +1301,29 @@ const portfolio = {
     "Manipulation"
    ],
    "title": [
-    "MuJoCo 机械臂操作与 π0.5 策略验证",
-    "Robot arm simulation with MuJoCo and π0.5"
+    "客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5 策略验证",
+    "Room inspection · Robot arm simulation with MuJoCo and π0.5"
    ],
    "sub": [
-    "客房巡检机器人 · 物理仿真",
-    "Room inspection · Physics simulation"
+    "算法工程师 · 机械臂操作与物理仿真",
+    "Algorithm Engineer · Robot manipulation and physics simulation"
    ],
    "desc": [
-    "搭建开盖、物品拾取与投放两类操作场景，验证物理交互和双相机渲染。",
-    "I built lid-opening and pick-and-place scenes and tested physical interactions and dual-camera rendering."
+    "客房操作既要处理手与物体的接触，也要让策略从相机画面判断物体位置。为降低反复调试真机的成本，我把开盖、物品拾取与投放两类任务搬到物理仿真中。",
+    "Room-service manipulation depends on physical contact and camera-based object localization. I built simulated lid-opening and pick-and-place tasks so policies could be tested repeatedly before hardware trials."
    ],
    "body": [
     [
-     "为了在实机测试前重复验证操作策略，我用 MuJoCo 搭建机械臂仿真环境，配置两种任务所需的物体、交互与相机视角。",
-     "I built a MuJoCo environment with task-specific objects, interactions and camera views so that manipulation policies could be tested repeatedly before hardware trials."
+     "我负责 MuJoCo 场景建模、机械臂与物体交互配置、相机布置、控制器接入和策略联调。开盖场景关注接触后盖体的运动，拾取与投放场景关注抓取、移动和释放的连续过程。",
+     "I modelled the MuJoCo scenes, configured arm–object interactions, positioned the cameras and integrated the controller and policy. The lid task focused on motion after contact. The pick-and-place task covered grasping, transport and release."
     ],
     [
-     "我在仿真环境中接入控制器和 π0.5 策略，交付可复用的仿真代码、场景配置与操作文档。",
-     "I connected the controller and π0.5 policy to the simulated arm and delivered reusable simulation code, scene configurations and operating instructions."
+     "我对照两路相机画面和仿真中的物体运动，检查渲染结果，再接入控制器与 π0.5 策略。将物理交互、视觉输入和动作执行分开检查，便于确定问题出在哪一步。",
+     "I checked that both camera views reflected the simulated object motion, then connected the controller and π0.5 policy. Checking physics, image inputs and policy execution separately helped isolate integration problems."
+    ],
+    [
+     "完成两类场景的物理交互与双相机渲染验证，交付可复用的仿真代码、场景配置及操作文档。后续可在相同场景和视角下重复验证不同策略。验证范围为仿真环境与策略接入，尚无真机任务成功率。",
+     "I verified physical interaction and dual-camera rendering in both scenes and delivered reusable simulation code, scene configurations and operating instructions. Policies can be retested with the same scene and viewpoints. These results cover simulation and integration. Hardware task success rates have yet to be established."
     ]
    ],
    "tags": [
@@ -1285,7 +1346,21 @@ const portfolio = {
    "links": [],
    "group": "projects",
    "image": 4,
-   "area": "robot"
+   "area": "robot",
+   "projectSections": [
+    [
+     "个人职责 · 两类操作场景",
+     "My role · Two manipulation scenarios"
+    ],
+    [
+     "技术方法 · 双相机与控制器联调",
+     "Method · Two camera views and a controller"
+    ],
+    [
+     "验证结果与交付物",
+     "Validation and deliverables"
+    ]
+   ]
   },
   {
    "id": "inspect",
@@ -1296,62 +1371,99 @@ const portfolio = {
     "Room inspection"
    ],
    "title": [
-    "客房巡检机器人的花洒归位判定",
-    "Shower-head placement checks for a room inspection robot"
+    "客房巡检机器人｜物品检测、归位判断与垃圾拾取",
+    "Room inspection · Object detection, placement checks and waste pickup"
    ],
    "sub": [
-    "酒店客房 · 几何判定与回放测试",
-    "Hotel rooms · Geometry & replay tests"
+    "算法工程师 · 视觉感知与操作策略",
+    "Algorithm Engineer · Visual perception and manipulation"
    ],
    "desc": [
-    "把手柄与支架的相对位置转化为三项几何检查，在 31 个支架样本上逐项回放。",
-    "I translated the relation between a handle and its holder into three geometry checks and replayed 31 holder samples."
+    "酒店交房前，需要确认花洒是否挂牢、洗护用品是否配齐并放在规定位置，还要找出待清理的垃圾。我把这些需求拆成物品识别、位置与数量核验、拾取决策三类任务。",
+    "Before a hotel room is released, staff check that the shower head is seated, toiletries are complete and correctly placed, and no litter remains. I broke these checks down into object recognition, placement and quantity checks, and pickup decisions."
    ],
    "body": [
     [
-     "我使用人工标注的手柄轴线和卡口边缘，依次检查两者夹角、交点是否位于允许区间，以及交点到手柄的距离。",
-     "I checked the angle between the annotated handle axis and the holder edge, whether their intersection was in range, and the distance from the intersection to the handle."
+     "我负责客房物品识别与目标检测，设计计算机视觉（CV）和视觉语言模型（VLM）的任务分工、协同与降级方案。几何规则处理位置关系，语义识别辅助判断物品类别，缺少有效证据时保留待复核状态。我交付了方案评审稿，参与编写《数据集收集平台标准》。",
+     "I developed room item recognition and detection methods and designed how computer vision (CV) and vision-language models (VLMs) share tasks and handle uncertain inputs. Geometry checks placement, semantic recognition helps identify items, and inconclusive cases remain open for review. I delivered the design for review and co-authored the dataset collection platform standard."
     ],
     [
-     "我将判定逻辑封装为 ROS 2 服务，按原场景划分验证集和测试集。离线回放覆盖 31 个支架，分别记录空卡口、未归位和无效输入的处理结果。",
-     "I wrapped the checks in a ROS 2 service and split validation and test data by scene. Offline replay covered 31 holders and distinguished empty holders, misplaced shower heads and invalid inputs."
+     "我将判定逻辑封装为 ROS 2 服务。根据人工标注的手柄轴线与卡口边缘，依次检查夹角、交点所在区间和交点到手柄的距离。人工确认卡口为空时判为未归位，点位缺失或无效时返回未知。",
+     "I implemented a ROS 2 service that checks the angle between an annotated handle axis and socket edge, the intersection’s position along the edge and its distance from the handle. A confirmed empty socket counts as unseated. Missing or invalid points return an unknown result."
     ],
     [
-     "在更广泛的客房巡检方案中，我设计了计算机视觉与视觉语言模型的任务分工及降级策略，交付方案评审稿，并参与制定数据采集平台标准。",
-     "For the wider inspection system, I designed how computer vision and vision-language models divide tasks and handle fallbacks, delivered a design for review and helped draft data collection standards."
+     "按原始场景划分数据后，我逐个回放支架样本。验证集的 7 个已归位和 9 个未归位样本、测试集的 10 个已归位和 5 个未归位样本均判定正确。该结果只评估人工标注输入下的几何规则，尚未验证从原始图像自动检测到归位判断的端到端准确率。",
+     "I split the data by original scene and replayed each holder. All 7 seated and 9 unseated validation examples and all 10 seated and 5 unseated test examples were classified correctly. This evaluates the geometric rule on manual annotations. End-to-end accuracy from raw images remains untested."
+    ],
+    [
+     "我核查了 252 张图片及对应标注，共 630 个框，其中洗发水 174 个、沐浴露 159 个、润发乳 95 个，另有 202 个品类待确认。根据核查结果，整理了逐瓶补标、点位可见性和配置复核清单。判断缺件或错位时，还需对照房型和点位的应配数量。",
+     "I audited 252 images containing 630 annotated boxes. Of these, 174 were labelled shampoo, 159 body wash and 95 conditioner. Another 202 needed category review. I prepared checklists for bottle-level relabelling, location visibility and configuration review. Detecting missing or misplaced items also requires the expected stock for that room type and location."
+    ],
+    [
+     "我正在研究如何从客房图像中识别垃圾并定位拾取目标，再将视觉观测与清理指令输入视觉语言动作模型（VLA），生成机械臂的拾取动作。目前仍在研究操作方案，尚无真机拾取成功率。",
+     "I am investigating how to locate litter in room images and use a vision-language-action (VLA) model to turn observations and cleanup instructions into arm motions. The approach is under evaluation. A hardware pickup success rate has yet to be measured."
     ]
    ],
    "tags": [
     "ROS 2",
+    "Object detection",
     "CV",
-    "VLM"
+    "VLM",
+    "VLA"
    ],
    "metrics": [
     [
-     "31",
-     "支架回放样本",
-     "Holder samples"
+     "16/16",
+     "花洒验证集判对数",
+     "Correct on validation"
     ],
     [
-     "3",
-     "几何检查条件",
-     "Geometry checks"
+     "15/15",
+     "花洒测试集判对数",
+     "Correct on test"
+    ],
+    [
+     "630",
+     "洗护用品标注框",
+     "Toiletry boxes audited"
     ]
    ],
    "links": [],
    "group": "projects",
    "image": 2,
-   "area": "robot"
+   "area": "robot",
+   "projectSections": [
+    [
+     "个人职责 · 巡检方案与数据标准",
+     "My role · Inspection design and data standards"
+    ],
+    [
+     "技术方法 · 花洒是否归位",
+     "Method · Is the shower head seated?"
+    ],
+    [
+     "回放结果 · 31 个花洒支架",
+     "Replay results · 31 shower holders"
+    ],
+    [
+     "数据核查 · 洗护用品在位与缺件",
+     "Data audit · Toiletry placement and missing items"
+    ],
+    [
+     "在研任务 · 垃圾定位与 VLA 拾取",
+     "In progress · Litter localization and VLA pickup"
+    ]
+   ]
   },
   {
    "id": "guide",
    "title": [
-    "遥操作引导臂设计",
-    "Designing a teleoperation arm"
+    "双臂遥操作｜可调式引导臂设计",
+    "Adjustable leader arms for bimanual teleoperation"
    ],
    "desc": [
-    "设计一对与机器人上肢关节布局一致的引导臂，探索更直接的动作映射。",
-    "A concept for a pair of leader arms that mirror the robot’s joint layout."
+    "操作员的手臂与机器人上肢在关节位置和臂长上存在差异。引导臂的结构设计决定了操作员做出的动作能否直接映射到机器人。",
+    "Differences in joint positions and link lengths complicate the mapping between a human operator and a robot. I explored whether the geometry of a physical leader arm could simplify that mapping."
    ],
    "sub": [
     "个人项目",
@@ -1367,16 +1479,31 @@ const portfolio = {
    ],
    "body": [
     [
-     "这份方案从操作员的动作出发。若引导臂与机器人上肢的关节位置、自由度和臂长一致，就可以简化动作映射。",
-     "I explored a leader arm with the same joint positions, degrees of freedom and link lengths as the robot, aiming to simplify motion mapping."
+     "我负责双臂结构构思和末端接口选型，梳理操作员身高、机器人关节布局与末端执行器对设计的要求。",
+     "I developed the dual-arm concept and considered interface options for users of different heights, robot joint layouts and end effectors."
     ],
     [
-     "设计中，支架高度可调，手端模块可以更换，分别适配灵巧手和夹爪。这个阶段的记录是结构构思和选型考虑。",
-     "The concept includes an adjustable stand and replaceable controls for a dexterous hand or a gripper. The work documented here covers mechanical design and component selection."
+     "左右引导臂按机器人上肢的关节位置、自由度和臂长布置，尽量让关节运动一一对应。支架高度可调，手端模块可更换，分别适配灵巧手和夹爪。",
+     "I aligned joint positions, degrees of freedom and link lengths with the target robot to allow direct joint correspondence. The design uses an adjustable support and interchangeable modules for a dexterous hand or a gripper."
+    ],
+    [
+     "整理出一对引导臂的结构方案、支架调节方式及两类末端的选型依据。目前成果为设计方案，映射误差和操控延迟仍需通过样机测量。",
+     "I documented the paired-arm layout, height adjustment and selection criteria for both end-effector options. Mapping error and control latency remain to be measured on a prototype."
     ]
    ],
    "links": [],
-   "metrics": [],
+   "metrics": [
+    [
+     "2",
+     "左右引导臂",
+     "Leader arms"
+    ],
+    [
+     "2",
+     "拟适配的末端类型",
+     "Planned end-effector types"
+    ]
+   ],
    "from": "2026-09",
    "periodLabel": [
     "方案设计",
@@ -1384,7 +1511,21 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 4,
-   "area": "robot"
+   "area": "robot",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法",
+     "Design approach"
+    ],
+    [
+     "阶段成果 · 概念设计",
+     "Outcome · Concept design"
+    ]
+   ]
   },
   {
    "id": "leak",
@@ -1393,8 +1534,8 @@ const portfolio = {
     "Mapping methods for leak detection"
    ],
    "desc": [
-    "整理机器学习在泄漏检测中的应用，公开八组文献补充表。",
-    "Eight supplementary tables mapping machine learning approaches to leak detection."
+    "不同管网泄漏研究采用的观测信号、训练数据和评测条件各不相同。我整理机器学习文献，帮助读者按研究问题查找可比较的方法。",
+    "Leak detection studies use different signals, training data and evaluation conditions. I organized the literature so readers can find comparable methods for a given monitoring problem."
    ],
    "sub": [
     "个人项目",
@@ -1410,12 +1551,16 @@ const portfolio = {
    ],
    "body": [
     [
-     "我按模型家族整理泄漏检测文献，涵盖支持向量机、树模型、神经网络、物理信息神经网络和迁移学习等方向。",
-     "I organized work on leak detection by method, including support vector machines, tree models, neural networks, physics-informed networks and transfer learning."
+     "我按模型家族梳理文献，整理各类方法处理的泄漏问题和实验设定，负责汇总并公开综述附表。",
+     "I grouped studies by model family, documented their leak detection tasks and experimental settings, and published the supplementary tables."
     ],
     [
-     "这些表格用于对照不同研究的问题设定和方法，仓库提供的是综述材料。",
-     "The repository contains the supplementary tables for comparing studies and their assumptions."
+     "将支持向量机、树模型、人工神经网络、卷积网络、循环网络和图神经网络分表整理，另列物理信息神经网络和迁移学习，便于追踪物理约束与外部数据的使用方式。",
+     "I separated support vector machines, tree models, feedforward networks, CNNs, recurrent networks and graph neural networks. Two further tables cover physics-informed networks and transfer learning, making it easier to trace how studies use physical constraints and external data."
+    ],
+    [
+     "公开 S1 至 S8 共 8 份电子表格，可按方法查找研究，再结合各自的实验条件比较结果。跨数据集的指标保留原研究语境，不合并排名。",
+     "I released eight spreadsheets, S1 through S8, for tracing methods back to their studies. Readers can compare results in their original settings without combining scores from different datasets into one ranking."
     ]
    ],
    "links": [
@@ -1425,7 +1570,13 @@ const portfolio = {
      "https://github.com/chengshu228/Challenges-in-Leak-Detection"
     ]
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "8",
+     "公开文献附表",
+     "Public review tables"
+    ]
+   ],
    "from": "2026-06",
    "periodLabel": [
     "综述附表公开",
@@ -1433,7 +1584,21 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 5,
-   "area": "science"
+   "area": "science",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法",
+     "Review method"
+    ],
+    [
+     "成果 · 8 份可查阅的附表",
+     "Output · Eight reference tables"
+    ]
+   ]
   },
   {
    "id": "pipes",
@@ -1444,55 +1609,60 @@ const portfolio = {
     "Fault diagnostics"
    ],
    "title": [
-    "高层住宅供水管网的泄漏检测与定位",
-    "Leak detection and localization in high-rise buildings"
+    "香港 ITF 智能管道项目｜多模态感知与泄漏诊断",
+    "Hong Kong ITF Smart Pipes · Multimodal sensing and leak diagnosis"
    ],
    "sub": [
-    "香港科技大学 · 香港创新及科技基金 ITF",
-    "HKUST · Innovation and Technology Fund"
+    "香港科技大学 · 博士后研究员 · 主导算法研究与合作对接",
+    "HKUST · Postdoctoral Researcher · Algorithm lead and partner liaison"
    ],
    "desc": [
-    "用水力仿真补充现场故障样本，再比较不同传感器组合的检测收益与部署成本。",
-    "I used hydraulic simulations to supplement field data and compared the detection benefits of different sensor configurations."
+    "香港创新及科技基金（ITF）资助的 Smart Pipes for Sustainable Buildings 项目研究高层住宅供水监测。现场泄漏样本稀少，建筑运行条件多变，每增加一种传感器都会带来部署成本。项目需要回答怎样检测泄漏、定位到户，以及额外传感器能带来多少收益。",
+    "Smart Pipes for Sustainable Buildings, funded by Hong Kong’s Innovation and Technology Fund (ITF), addressed high-rise water monitoring. Real leaks were scarce, operating conditions varied and additional sensors cost money. We studied how to detect a leak, locate the affected household and quantify the value of extra sensors."
    ],
    "body": [
     [
-     "在 Smart Pipes for Sustainable Buildings 项目中，我主导算法研究和政企需求对接，负责设计实验、协调技术协作，并比较多种传感器组合、网络架构和训练策略。",
-     "For Smart Pipes for Sustainable Buildings, I led algorithm research, coordinated requirements with government and industry partners and designed experiments comparing sensor combinations, architectures and training strategies."
+     "作为子课题负责人，我对接政府、企业与高校的监测需求，制定技术路线和实验方案，组织传感器组合、模型架构与训练策略的对比实验，并负责技术报告和学术论文撰写。",
+     "I led the algorithm workstream and coordinated requirements with government, industry and university partners. I designed experiments comparing sensor combinations, network architectures and training strategies, and wrote technical reports and manuscripts."
     ],
     [
-     "现场泄漏样本有限。我先用水力仿真数据预训练一维卷积网络，再用少量现场标注数据微调。高层住宅现场实验的泄漏检测 F1 为 0.94。",
-     "With few labeled leaks in the field, I pretrained a 1D CNN on hydraulic simulations and fine-tuned it on a small labeled field dataset. Leak detection reached an F1 score of 0.94 in a high-rise residential building."
+     "我用水力仿真数据预训练一维卷积神经网络（1D-CNN），再用少量带标签的现场数据微调。模型在高层住宅现场实验中的泄漏检测 F1 达到 0.94。",
+     "I pretrained a one-dimensional convolutional network (1D-CNN) on hydraulic simulations and fine-tuned it with a small labelled field dataset. Leak detection reached an F1 score of 0.94 in a high-rise residential field trial."
     ],
     [
-     "关阀实验中，单一压力信号的分类准确率为 97.53%。我分别测试了压力、振动和流量信号的组合，评估传感器配置对检测表现的影响。",
-     "In the closed-valve experiment, a pressure-only model reached 97.53% accuracy. I tested different combinations of pressure, vibration and flow to assess their effect on detection."
+     "我构建多模态卷积网络，比较压力、振动和流量的不同组合。关阀实验中，仅使用压力信号时，分类准确率为 97.53%，F1 为 0.9851。融合流量后 F1 达到 0.9924，绝对增量为 0.0073，可据此权衡加装流量传感器的成本。",
+     "I compared combinations of pressure, vibration and flow with a multimodal convolutional network. In the closed-valve experiment, pressure alone achieved 97.53% classification accuracy and 0.9851 F1. Adding flow raised F1 to 0.9924. The absolute gain of 0.0073 provided a basis for weighing the cost of a flow sensor."
     ],
     [
-     "在覆盖 4 层、12 户的无噪声仿真中，多任务模型联合预测泄漏楼层、住户和具体位置，联合定位准确率达到 95.33%。我还对不同噪声条件下的模型表现进行了评估。",
-     "In a noise-free simulation covering 12 homes on four floors, a multitask model jointly identified the floor, household and leak location with 95.33% accuracy. I also evaluated performance under varying noise levels."
+     "在覆盖 4 层、12 户的住宅供水管网仿真中，我用多任务模型同时预测楼层、住户和具体泄漏点。无噪声测试中，三项全部判对的样本占 95.33%。我还评估了噪声对定位的影响，并探索引入水力学约束。",
+     "I trained a multitask model to identify the floor, household and leak point in a simulated four-storey network serving 12 households. All three predictions were correct in 95.33% of noise-free test cases. I also evaluated sensitivity to noise and explored hydraulic constraints."
+    ],
+    [
+     "相关成果形成第一作者论文和技术报告。我参与了住宅供水管网泄漏检测发明专利申请，并在新加坡和巴西举办的 IAHR 国际会议上报告研究进展。",
+     "I prepared first-author manuscripts and technical reports, contributed to an invention patent application for residential leak detection, and presented findings at IAHR meetings in Singapore and Brazil."
     ]
    ],
    "tags": [
     "Sim-to-Real",
     "1D-CNN",
-    "Sensor fusion"
+    "Sensor fusion",
+    "Multi-task learning"
    ],
    "metrics": [
     [
      "0.94",
-     "现场检测 F1",
+     "住宅现场泄漏检测 F1",
      "Field detection F1"
     ],
     [
-     "0.9851",
-     "关阀时单压力 F1",
-     "Pressure-only F1, valve closed"
+     "+0.0073",
+     "关阀时增加流量信号的 F1 增量",
+     "F1 gain with flow, valve closed"
     ],
     [
      "95.33%",
-     "无噪声仿真定位准确率",
-     "Localization in noise-free simulation"
+     "无噪声仿真联合定位准确率",
+     "Joint localization, noise-free simulation"
     ]
    ],
    "links": [
@@ -1504,7 +1674,29 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 5,
-   "area": "science"
+   "area": "science",
+   "projectSections": [
+    [
+     "个人职责 · 算法研究与政企合作",
+     "My role · Algorithm research and partnerships"
+    ],
+    [
+     "技术方法与现场结果 · 仿真迁移",
+     "Method and field results · Transfer from simulation"
+    ],
+    [
+     "对比实验 · 多装一个传感器的收益",
+     "Sensor comparison · The benefit of an extra sensor"
+    ],
+    [
+     "仿真结果 · 楼层、住户与泄漏点联合定位",
+     "Simulation results · Floor, household and leak point"
+    ],
+    [
+     "研究产出",
+     "Research outputs"
+    ]
+   ]
   },
   {
    "id": "esg",
@@ -1523,17 +1715,21 @@ const portfolio = {
     "SUSTech · Research collaboration"
    ],
    "desc": [
-    "清洗约 3 TB 招聘文本，结合大模型标注与人工复核训练三分类模型。",
-    "I processed roughly 3 TB of job postings and combined language model annotations with human review to train a three-class classifier."
+    "职位描述把岗位职责、技能要求和企业表述写在一起。为研究企业招聘中的环境与社会议题，需要从大规模非结构化文本中识别相关内容。",
+    "Job descriptions mix responsibilities, skill requirements and corporate statements. To study environmental and social themes in recruitment, we needed to identify relevant passages in a large unstructured corpus."
    ],
    "body": [
     [
-     "我参与清洗大规模非结构化招聘文本，将大语言模型接入自动标注流程，通过提示词设计和人工复核构建训练数据集。",
-     "I helped clean a large corpus of job postings and integrated a language model into the labeling workflow. Prompt design and human review helped build the training set."
+     "我参与南方科技大学的招聘文本研究，负责语料清洗、标注流程设计及金融领域预训练语言模型 FinBERT 的微调。",
+     "I worked on the SUSTech recruitment text study, contributing to corpus cleaning, designing the annotation workflow and fine-tuning the financial language model FinBERT."
     ],
     [
-     "我微调金融领域预训练模型 FinBERT，将文本分为环境、社会与非 ESG 三类。",
-     "I fine-tuned FinBERT, a pretrained financial language model, to assign environmental, social or non-ESG labels."
+     "我设计提示词，让大语言模型按研究定义给文本分配初始标签，再结合人工复核构建训练样本。用复核后的样本训练 FinBERT，把逐条阅读转化为可批量执行的分类任务。",
+     "I designed prompts for an LLM to propose labels using the study definitions. Human review produced the training examples used to fine-tune FinBERT for batch classification."
+    ],
+    [
+     "参与清洗约 3 TB 原始招聘文本，完成环境、社会和非 ESG 三分类流程。3 TB 指原始语料规模，人工复核针对其中的训练样本。",
+     "I helped clean approximately 3 TB of raw job postings and implemented a three-way classifier for environmental, social and non-ESG text. The volume refers to the source corpus. Human review covered the training examples."
     ]
    ],
    "tags": [
@@ -1544,8 +1740,8 @@ const portfolio = {
    "metrics": [
     [
      "≈3 TB",
-     "招聘文本规模",
-     "Job posting corpus"
+     "原始招聘文本",
+     "Raw recruitment text"
     ],
     [
      "3",
@@ -1556,17 +1752,31 @@ const portfolio = {
    "links": [],
    "group": "projects",
    "image": 13,
-   "area": "ml"
+   "area": "ml",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 大模型标注与人工复核",
+     "Method · Assisted annotation and review"
+    ],
+    [
+     "数据规模与模型成果",
+     "Dataset and model outputs"
+    ]
+   ]
   },
   {
    "id": "page",
    "title": [
-    "建立个人学术主页",
-    "Building my academic home on GitHub"
+    "双语个人网站与项目时间轴",
+    "Bilingual portfolio and project timeline"
    ],
    "desc": [
-    "从 Academic Pages 学术主页到双语个人网站，按时间串联机器人项目、论文与开源代码。",
-    "I rebuilt my Academic Pages site as a bilingual portfolio linking robotics projects, publications and code."
+    "我的项目、论文和技术文章原先分散在不同页面。读者需要从一段经历找到对应实验、演示和代码，也需要在手机上方便地切换中英文。",
+    "Projects, papers and technical notes were scattered across pages. I wanted readers to move from a role to its experiments, demos and code, and switch languages easily on a phone."
    ],
    "sub": [
     "个人项目",
@@ -1584,8 +1794,16 @@ const portfolio = {
    ],
    "body": [
     [
-     "最初我使用 Academic Pages 模板整理研究资料。现在的网站用 HTML、CSS 和 JavaScript 实现，中英文页面共用同一份项目与经历数据。读者可以按年份和研究方向筛选，也可以从项目直接查看评测方法、视频或论文。",
-     "I started with the Academic Pages template. The current site uses HTML, CSS and JavaScript, with one set of project and career records for both languages. Readers can filter by year and topic, then open an evaluation, video or paper from the project page."
+     "我从 Academic Pages 模板起步，重新设计信息结构、项目详情和移动端交互，负责中英文内容组织、前端实现及 GitHub Pages 发布。",
+     "Starting with an Academic Pages template, I redesigned the information architecture, project details and mobile interactions. I maintain the bilingual content, implement the front end and deploy it on GitHub Pages."
+    ],
+    [
+     "用 HTML、CSS 和 JavaScript 实现页面。首页时间轴、分类列表和项目详情共享同一份双语数据，按类别、年份和关键词筛选。桌面端在右侧更新详情，手机端在所选条目下展开。",
+     "I built the site in HTML, CSS and JavaScript. The main timeline, category lists and project details share bilingual records with category, year and keyword filters. Details open alongside the list on larger screens and inline below the selected record on phones."
+    ],
+    [
+     "把个人经历、工程项目、学术研究和技术文章接入同一条时间轴。发布时核对页面与资源版本，在 320 至 1,440 像素宽的视口下检查语言切换、筛选、展开和视频入口。",
+     "I integrated experience, projects, research and articles into one timeline. Release checks compare published assets with the source and test language switching, filters, inline expansion and video access at viewport widths from 320 to 1,440 pixels."
     ]
    ],
    "links": [
@@ -1600,22 +1818,47 @@ const portfolio = {
      "https://github.com/chengshu228/chengshu228"
     ]
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "2",
+     "界面语言",
+     "Languages"
+    ],
+    [
+     "4",
+     "时间轴记录类型",
+     "Timeline categories"
+    ]
+   ],
    "from": "2024-02",
    "to": "present",
    "group": "projects",
    "image": 10,
-   "area": "misc"
+   "area": "misc",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 一份数据，多处展示",
+     "Method · One dataset, multiple views"
+    ],
+    [
+     "交付与验证",
+     "Delivery and validation"
+    ]
+   ]
   },
   {
    "id": "thesis",
    "title": [
-    "公开博士论文的 LaTeX 源码",
-    "Publishing the source of my dissertation"
+    "博士论文开源｜三类自然时间序列的机器学习建模",
+    "Open dissertation · Machine learning for three natural time series"
    ],
    "desc": [
-    "把太阳黑子、泉流量和地震三个时间序列问题放在同一篇论文里。",
-    "Three time-series studies in one dissertation: sunspots, spring discharge and earthquakes."
+    "太阳黑子、泉流量和地震目录都记录了随时间变化的自然现象，观测尺度和预测目标却各不相同。博士研究关注历史窗口和预测跨度如何影响模型表现。",
+    "Sunspots, spring discharge and seismic catalogues describe processes at different scales. My doctoral research examined how much history to use and how far ahead to forecast in each setting."
    ],
    "sub": [
     "个人项目",
@@ -1631,12 +1874,16 @@ const portfolio = {
    ],
    "body": [
     [
-     "《基于机器学习的时间序列分析：以太阳黑子、泉流量和地震预报为例》",
-     "Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction."
+     "我完成博士论文《基于机器学习的时间序列分析：以太阳黑子、泉流量和地震预报为例》，整理研究方法、实验分析和图表，并公开 LaTeX 源码。",
+     "I wrote my dissertation on machine learning for time series using sunspots, spring discharge and earthquake forecasting as case studies. I organized the methods, experiments and figures and released the LaTeX source."
     ],
     [
-     "我比较了不同输入窗口和预测窗口对模型表现的影响。2023 年是源文件整理到 GitHub 的时间，博士学位于 2022 年获得。",
-     "I studied how the lengths of the input and prediction windows affect the models. The source was archived in 2023, after the degree was awarded in 2022."
+     "我用卷积网络和 LSTM 研究太阳活动的时空变化，用多层感知机、LSTM 与支持向量回归比较泉流量预测，并从历史地震目录构建时空特征，开展回溯检验。",
+     "I used convolutional networks and LSTMs to study solar activity, compared multilayer perceptrons, LSTMs and support vector regression for spring discharge, and derived spatiotemporal features from historical seismic catalogues for retrospective testing."
+    ],
+    [
+     "论文以 6 章组织研究，三个案例分别讨论太阳黑子时空分布重建、降水与泉流量的滞后关系、地震序列的回溯预测。2022 年获得博士学位，2023 年 6 月将论文源文件整理至 GitHub。",
+     "The six chapters include case studies on reconstructing sunspot patterns, modelling the lag between rainfall and discharge, and retrospective earthquake forecasting. I earned the PhD in 2022 and published the dissertation source on GitHub in June 2023."
     ]
    ],
    "links": [
@@ -1646,7 +1893,18 @@ const portfolio = {
      "https://github.com/chengshu228/phd-thesis"
     ]
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "3",
+     "时间序列研究案例",
+     "Time-series case studies"
+    ],
+    [
+     "6",
+     "论文正文章节",
+     "Dissertation chapters"
+    ]
+   ],
    "from": "2023-06",
    "periodLabel": [
     "源码公开",
@@ -1654,7 +1912,21 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 11,
-   "area": "misc"
+   "area": "misc",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 针对不同时间尺度设计实验",
+     "Method · Matching the time scale to the task"
+    ],
+    [
+     "研究成果与源码公开",
+     "Research outputs and source release"
+    ]
+   ]
   },
   {
    "id": "finance",
@@ -1673,17 +1945,21 @@ const portfolio = {
     "PolyU · Financial text analysis"
    ],
    "desc": [
-    "提取新闻主题的语义特征，与结构化金融数据联合建模，研究二者随时间变化的关联。",
-    "I combined real estate news topics with structured financial data to study their relationship over time."
+    "房地产报道的关注点会随时间变化。研究希望把新闻主题与同期市场数据放在同一时间轴上，考察新闻语义与股价波动的动态关联。",
+    "The focus of real estate reporting changes over time. We aligned news topics with market observations to study how shifts in coverage coincided with stock price movements."
    ],
    "body": [
     [
-     "作为项目核心参与人，我用主题建模把非结构化新闻转换为可随时间追踪的语义特征，研究新闻主题变化与股票价格波动之间的联系。",
-     "As a core project contributor, I used topic modeling to turn unstructured news into time-varying semantic features and studied how they relate to changes in stock prices."
+     "作为香港理工大学项目的核心参与人，我负责新闻文本的特征提取、多因子预测模型开发、训练和性能评估。",
+     "As a core contributor at The Hong Kong Polytechnic University, I extracted features from news articles and developed, trained and evaluated a multifactor forecasting model."
     ],
     [
-     "我将文本特征与结构化金融时间序列共同输入 LSTM 多因子模型，完成模型训练与预测性能评估。",
-     "I combined text features with financial time series as inputs to a multivariate LSTM, then trained the model and evaluated its forecasts."
+     "我对房地产报道进行主题建模，提取反映各时期报道重点的语义特征，再与结构化金融时间序列按时间对齐，输入长短期记忆网络（LSTM）。",
+     "I used topic modelling to capture changes in real estate coverage over time. I aligned the resulting semantic features with structured financial time series and used both as inputs to a long short-term memory (LSTM) network."
+    ],
+    [
+     "完成新闻文本与市场数据的联合建模及预测性能评估。得到的主题特征序列可与同期股价走势逐段对照，用来分析哪些时期出现了关注点变化与股价波动并存的现象。",
+     "I trained and evaluated a joint forecasting model. The time-indexed topic features allow period-by-period comparisons with prices, highlighting intervals when coverage and market volatility changed together."
     ]
    ],
    "tags": [
@@ -1691,11 +1967,31 @@ const portfolio = {
     "Topic modeling",
     "LSTM"
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "2",
+     "联合建模的数据来源",
+     "Data sources modelled together"
+    ]
+   ],
    "links": [],
    "group": "projects",
    "image": 17,
-   "area": "ml"
+   "area": "ml",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 从新闻主题到时序特征",
+     "Method · Turning topics into time series"
+    ],
+    [
+     "模型与分析成果",
+     "Model and analysis outputs"
+    ]
+   ]
   },
   {
    "id": "spectra",
@@ -1704,8 +2000,8 @@ const portfolio = {
     "From mass spectra to molecular structures"
    ],
    "desc": [
-    "把质谱到分子 SMILES 表示的转换，建模成序列学习问题。",
-    "Treating spectra-to-SMILES conversion as a sequence learning problem."
+    "质谱记录一组谱峰，分子结构则可以用 SMILES 字符串表示。这个实验探索怎样把两种表示配成训练样本，从谱峰序列生成候选分子表示。",
+    "A mass spectrum records peaks, while SMILES encodes a molecular structure as text. I explored how to pair these representations and generate candidate SMILES sequences from spectral inputs."
    ],
    "sub": [
     "个人项目",
@@ -1721,8 +2017,16 @@ const portfolio = {
    ],
    "body": [
     [
-     "这个实验尝试将质谱作为输入序列，预测描述分子结构的 SMILES 字符串。两个开发分支分别保留了 Transformer 和 Seq2Seq 的实现。",
-     "The experiments use a mass spectrum as input and predict a SMILES string describing the molecule. Two branches preserve separate implementations."
+     "我负责质谱与 SMILES 数据准备、词表构建、序列模型训练和预测脚本开发，分别维护 Seq2Seq 和 Transformer 两条实验分支。",
+     "I prepared spectra and SMILES data, built vocabularies and wrote training and prediction scripts for separate Seq2Seq and Transformer branches."
+    ],
+    [
+     "将质谱与对应分子记录配对，分别处理输入谱峰和目标字符串。模型读取质谱序列，逐步预测 SMILES 符号，从而把结构推断转化为序列生成任务。",
+     "I paired spectra with molecular records and prepared the input peaks and target strings separately. The models read spectral sequences and predict SMILES tokens in order, framing structure inference as sequence generation."
+    ],
+    [
+     "公开两个分支的预处理、训练和推理代码，可分别检查输入表示和解码过程。项目展示的是候选结构生成流程，尚未给出经实验确认的分子鉴定准确率。",
+     "I released preprocessing, training and inference code for both branches so that input representation and decoding can be inspected separately. The project demonstrates candidate generation. Experimental identification accuracy has yet to be established."
     ]
    ],
    "links": [
@@ -1737,7 +2041,13 @@ const portfolio = {
      "https://github.com/chengshu228/MassSpectra/tree/seq2seq"
     ]
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "2",
+     "模型实现分支",
+     "Model branches"
+    ]
+   ],
    "from": "2022-07",
    "periodLabel": [
     "模型开发",
@@ -1745,7 +2055,21 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 8,
-   "area": "ml"
+   "area": "ml",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 序列到序列预测",
+     "Method · Sequence prediction"
+    ],
+    [
+     "实验产出",
+     "Experimental output"
+    ]
+   ]
   },
   {
    "id": "fault",
@@ -1754,8 +2078,8 @@ const portfolio = {
     "Fault inversion and seismic catalogs"
    ],
    "desc": [
-    "公开断层反演和地震目录分析代码，比较空间与时间两种建模思路。",
-    "Code for two complementary problems in geophysics: spatial inversion and temporal modeling."
+    "地震研究中，测站位移描述空间变形，地震目录记录事件的时间演化。我分别整理两类观测的建模代码，研究怎样从空间分布反演断层参数、从事件序列提取时间依赖。",
+    "Station displacements describe deformation in space, while seismic catalogues record events over time. I built separate workflows for inferring fault parameters and extracting temporal patterns from seismicity."
    ],
    "sub": [
     "个人项目",
@@ -1772,8 +2096,16 @@ const portfolio = {
    ],
    "body": [
     [
-     "在断层反演项目中，我用卷积神经网络探索测站位移与断层参数之间的关系。在地震目录项目中，我整理了南加州、日本和川滇地区的历史序列，尝试用 LSTM 表达时间依赖。",
-     "I explored the relationship between station displacements and fault parameters with CNNs. In a second project I used LSTMs with earthquake catalogs from Southern California, Japan and Sichuan–Yunnan."
+     "我整理测站位移数据与地震目录，开发数据转换、特征生成、模型训练和结果绘图脚本，分别维护断层反演与地震序列分析代码。",
+     "I organized station displacements and earthquake catalogues and wrote scripts for data conversion, feature generation, training and visualization in two separate repositories."
+    ],
+    [
+     "在反演任务中，用卷积神经网络学习测站位移分布与断层参数的关系。在时序任务中，按区域筛选和合并历史目录，生成地震活动特征，再用 LSTM 分析其时间依赖。",
+     "For inversion, I used CNNs to relate the spatial pattern of station displacements to fault parameters. For time-series modelling, I filtered and merged regional catalogues, computed seismicity features and used LSTMs to examine temporal dependencies."
+    ],
+    [
+     "公开两个代码仓库，目录处理覆盖南加州、日本和川滇三个区域。相关川滇合作研究中，按 80% 训练、20% 测试划分，2010 至 2019 年 6 级及以上地震的回溯检验 R 评分为 0.407。该结果限定于这项历史检验。",
+     "I published two repositories covering catalogue analysis in Southern California, Japan and Sichuan–Yunnan. In a related collaborative Sichuan–Yunnan study, an 80/20 train–test split yielded an R score of 0.407 for retrospective tests of magnitude 6 or larger events from 2010 to 2019. This score applies to that historical evaluation."
     ]
    ],
    "links": [
@@ -1788,7 +2120,18 @@ const portfolio = {
      "https://github.com/chengshu228/Earthquake_LSTM"
     ]
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "2",
+     "公开代码仓库",
+     "Public repositories"
+    ],
+    [
+     "3",
+     "地震目录研究区域",
+     "Catalogue regions"
+    ]
+   ],
    "from": "2022-07",
    "to": "2022-10",
    "periodLabel": [
@@ -1797,17 +2140,31 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 6,
-   "area": "science"
+   "area": "science",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 空间反演与时序建模",
+     "Method · Spatial inversion and sequence modelling"
+    ],
+    [
+     "代码与研究结果",
+     "Code and research findings"
+    ]
+   ]
   },
   {
    "id": "spring",
    "title": [
-    "龙子祠泉流量预测",
-    "Forecasting Longzici Spring discharge"
+    "龙子祠泉流量预测｜三种模型的时序对比",
+    "Longzici Spring discharge · Comparing three forecasting models"
    ],
    "desc": [
-    "用同一组水文序列对比 BPNN、LSTM 和支持向量回归。",
-    "Comparing a feedforward network, LSTM and support vector regression on spring discharge."
+    "降水经过地下岩溶系统后才反映在泉流量上，响应存在滞后。研究利用龙子祠泉 32 年的降水和流量观测，比较不同模型和历史窗口对预测的影响。",
+    "Rainfall reaches a karst spring after a delay. I used 32 years of precipitation and discharge observations from Longzici Spring to compare models and the effects of different input windows."
    ],
    "sub": [
     "个人项目",
@@ -1818,13 +2175,23 @@ const portfolio = {
     "Project"
    ],
    "tags": [
-    "水文时间序列",
+    "MLP",
+    "LSTM",
+    "SVR",
     "Python"
    ],
    "body": [
     [
-     "这项工作把时间序列方法带到水文观测中。我用龙子祠泉流量记录考察不同模型及输入窗口的表现，相关代码于 2022 年 7 月归档。",
-     "I used observations from Longzici Spring to compare methods and input windows. The code was archived in July 2022."
+     "我负责整理多变量水文序列，构建和比较预测模型，分析滞后窗口对误差的影响，撰写第一作者论文并整理研究代码。",
+     "I prepared the multivariate hydrological series, built and compared forecasting models, analysed errors across lag windows and wrote the first-author paper. I also archived the research code."
+    ],
+    [
+     "我在相同观测序列上比较反向传播训练的多层感知机（MLP）、长短期记忆网络（LSTM）和支持向量回归（SVR），改变输入时间窗口，用归一化数据上的均方根误差（RMSE）评估预测。",
+     "I compared a multilayer perceptron trained by backpropagation, an LSTM and support vector regression on the same observations. I varied the input window and measured root mean squared error (RMSE) on normalized data."
+    ],
+    [
+     "MLP 和 LSTM 的归一化 RMSE 分别为 0.0318 和 0.0329，两者均优于 SVR。该实验中 MLP 误差略低，两个神经网络的 RMSE 相差 0.0011。论文发表于 Acta Geophysica，代码于 2022 年 7 月归档。",
+     "Normalized RMSE was 0.0318 for the MLP and 0.0329 for the LSTM. Both outperformed SVR, with the MLP ahead by 0.0011 RMSE in this experiment. The study appeared in Acta Geophysica, and I archived the code in July 2022."
     ]
    ],
    "links": [
@@ -1834,7 +2201,23 @@ const portfolio = {
      "https://github.com/chengshu228/Spring_LSTM"
     ]
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "32",
+     "观测记录年数",
+     "Years of observations"
+    ],
+    [
+     "0.0318",
+     "MLP 归一化 RMSE",
+     "MLP normalized RMSE"
+    ],
+    [
+     "0.0329",
+     "LSTM 归一化 RMSE",
+     "LSTM normalized RMSE"
+    ]
+   ],
    "from": "2022-07",
    "periodLabel": [
     "代码归档",
@@ -1842,17 +2225,31 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 12,
-   "area": "science"
+   "area": "science",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 对齐输入窗口与误差尺度",
+     "Method · Consistent windows and error scales"
+    ],
+    [
+     "实验结果",
+     "Experimental results"
+    ]
+   ]
   },
   {
    "id": "nlp",
    "title": [
-    "用自然语言处理分析公众评论",
-    "Studying public comments with NLP"
+    "公众评论分析｜主题建模与情感分析",
+    "Public comments · Topic modelling and sentiment analysis"
    ],
    "desc": [
-    "从文本中提取讨论主题，分析评论表达的情绪。",
-    "Extracting themes and sentiment from public comments."
+    "面对大量中文评论，我希望提取人们集中讨论的话题，再比较不同话题下的情绪分布。单纯统计高频词很难同时回答这两个问题。",
+    "Word counts alone tell us little about what people discuss or how sentiment differs across topics. I explored both questions in a collection of Chinese-language comments."
    ],
    "sub": [
     "个人项目",
@@ -1863,13 +2260,23 @@ const portfolio = {
     "Project"
    ],
    "tags": [
-    "NLP",
-    "计算传播"
+    "Jieba",
+    "LDA",
+    "Gensim",
+    "SnowNLP"
    ],
    "body": [
     [
-     "除了自然科学数据，我也尝试用计算方法处理文本。这组代码围绕评论语料，探索了主题建模和情感分析。",
-     "I also explored computational approaches to text. This code applies topic modeling and sentiment analysis to a collection of comments."
+     "我整理评论合并、中文分词、主题建模、情感打分和可视化脚本，将整体语料分析和分类别统计放在同一套流程中。",
+     "I assembled scripts for merging comments, Chinese word segmentation, topic modelling, sentiment scoring and visualization. The workflow supports both corpus-wide and category-level analysis."
+    ],
+    [
+     "使用 Jieba 分词和词频表示构建语料，用潜在狄利克雷分配（LDA）提取讨论主题。困惑度实验用前 80% 语料训练，在剩余 20% 上比较 1 至 9 个主题的配置。另用 SnowNLP 对评论进行情感打分。",
+     "I tokenized the text with Jieba, built word-count representations and fitted latent Dirichlet allocation (LDA) models. The perplexity experiment trains on the first 80% of the corpus and evaluates one to nine topics on the remaining 20%. I used SnowNLP to score sentiment separately."
+    ],
+    [
+     "公开主题数对比、关键词和词云展示、整体及分组情感分布的分析代码。困惑度用于比较主题模型，情感分布用于描述语料，两种结果分别解读。",
+     "I published code for comparing topic counts, visualizing keywords and word clouds, and examining sentiment distributions overall and by group. Perplexity measures topic-model fit, while sentiment distributions describe the comments."
     ]
    ],
    "links": [
@@ -1879,7 +2286,18 @@ const portfolio = {
      "https://github.com/chengshu228/Computational_Communication_NLP"
     ]
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "1–9",
+     "候选主题数",
+     "Topic counts tested"
+    ],
+    [
+     "80/20",
+     "困惑度实验的数据划分",
+     "Train/test split for perplexity"
+    ]
+   ],
    "from": "2022-07",
    "periodLabel": [
     "代码公开",
@@ -1887,7 +2305,21 @@ const portfolio = {
    ],
    "group": "projects",
    "image": 13,
-   "area": "ml"
+   "area": "ml",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 主题数选择与情感统计",
+     "Method · Topic selection and sentiment scoring"
+    ],
+    [
+     "分析成果",
+     "Analysis outputs"
+    ]
+   ]
   },
   {
    "id": "wsi",
@@ -1902,21 +2334,25 @@ const portfolio = {
     "Grading image patches from whole-slide scans"
    ],
    "sub": [
-    "复旦大学 · 医学人工智能",
-    "Fudan University · Medical AI"
+    "复旦大学 · 博士后研究员 · 计算机视觉",
+    "Fudan University · Postdoctoral Researcher · Computer vision"
    ],
    "desc": [
-    "按中性粒细胞密度将 5 万余个病理图像块分为三级，图像块分类准确率为 96%。",
-    "I classified over 50,000 pathology patches into three neutrophil density grades with 96% patch-level accuracy."
+    "一张全视野病理切片（WSI）中，不同区域的中性粒细胞密度可能差异很大。复旦大学的医学影像研究需要保留这种局部差异，并对大量图像块进行一致分级。",
+    "Neutrophil density can vary widely across a whole-slide image (WSI). This medical imaging study at Fudan University needed consistent grading across many patches while preserving local variation."
    ],
    "body": [
     [
-     "这项国家级研究以全视野病理切片（WSI）为输入。我负责图像预处理、视觉特征提取、迁移学习模型训练与性能评估。",
-     "This national research project used whole-slide images (WSI). My work covered preprocessing, visual feature extraction, transfer learning and model evaluation."
+     "我参与国家级医学影像研究项目，负责开发全视野病理切片自动分析系统，承担图像预处理、视觉特征提取、模型训练与性能评估。",
+     "I developed a whole-slide analysis system as part of a national medical imaging project. My responsibilities included image preprocessing, visual feature extraction, classifier training and performance evaluation."
     ],
     [
-     "每个图像块根据中性粒细胞密度分级。96% 指的是图像块的三级分类准确率，研究没有用这个数字衡量整张切片或患者层面的诊断效果。",
-     "Each patch was graded by neutrophil density. The 96% figure measures three-way classification of patches. Slide-level and patient-level diagnostic performance were outside the scope of this metric."
+     "以局部图像块为分析单元，用迁移学习训练分类模型。模型根据每个图像块中的中性粒细胞密度预测三个等级之一，保留同一切片不同区域的分级结果。",
+     "I trained a classifier through transfer learning with individual patches as the unit of analysis. It assigns each patch to one of three neutrophil density grades, retaining regional variation across the slide."
+    ],
+    [
+     "完成 5 万余个病理图像块的自动分级，模型在图像块三级分类任务上的准确率达到 96%。评估范围限于图像块，不能据此推断整张切片或患者层面的诊断准确率。",
+     "The system graded more than 50,000 pathology image patches and achieved 96% accuracy on the three-class patch task. This evaluation does not establish diagnostic accuracy for whole slides or patients."
     ]
    ],
    "tags": [
@@ -1944,7 +2380,21 @@ const portfolio = {
    "links": [],
    "group": "projects",
    "image": 8,
-   "area": "ml"
+   "area": "ml",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 局部图像块分级",
+     "Method · Local patch grading"
+    ],
+    [
+     "实验结果 · 三级分类准确率 96%",
+     "Results · 96% three-class accuracy"
+    ]
+   ]
   },
   {
    "id": "lattice",
@@ -1961,22 +2411,28 @@ const portfolio = {
     "AI for science"
    ],
    "desc": [
-    "用蒙特卡洛模拟生成二维渗流结构，比较四种卷积网络对临界状态的识别能力。",
-    "I generated 2D lattices with Monte Carlo simulations and compared four CNNs on critical-state identification."
+    "二维格点上，占据概率改变到一定程度时，会出现贯穿系统的连通结构。我们研究神经网络能否根据格点图识别这一临界区间，以及在缺少标签时能提取哪些物理信息。",
+    "As site occupation increases on a two-dimensional lattice, a spanning cluster emerges. We studied whether networks could identify the transition region from lattice images and what physical information could be extracted without labels."
    ],
    "body": [
     [
-     "我用变分自编码器与卷积变分自编码器生成扰动样本，评估模型在噪声下的表现和跨分布外推能力。",
-     "I used a VAE and a convolutional VAE to generate perturbed samples for noise and out-of-distribution tests."
+     "作为项目核心参与人，我参与构建蒙特卡洛模拟数据集，设计并比较 4 种卷积网络，负责扰动样本生成、抗噪测试和无监督特征分析。",
+     "As a core contributor, I helped generate a Monte Carlo dataset, designed and compared four CNN architectures, and worked on perturbed samples, robustness tests and unsupervised feature analysis."
     ],
     [
-     "在没有标签时，我将 PCA 和 K-means 用于特征提取与聚类，研究能否从结构变化中识别相变点。研究预印本于 2021 年公开。",
-     "I explored PCA and K-means for identifying phase transitions from unlabeled configurations. The preprint appeared in 2021."
+     "我用卷积网络进行阈值分类和物理参数预测，通过变分自编码器（VAE）与卷积 VAE 生成扰动样本，考察模型对噪声和分布变化的敏感性。另用主成分分析（PCA）和 K-means 检查无标签结构。",
+     "I used CNNs for threshold classification and physical parameter prediction. A variational autoencoder (VAE) and a convolutional VAE generated perturbed samples for tests of noise sensitivity and generalization. I also explored unlabelled patterns using PCA and K-means."
+    ],
+    [
+     "基于阈值分类的卷积网络能够定位相变区间。PCA 可提取与格点占据概率相关的信息，但未能同样恢复描述系统连通性的序参量。研究预印本于 2021 年公开，代码于 2022 年发布。",
+     "Threshold-based CNN classifiers located the transition region. PCA captured information related to site occupation probability but did not recover the order parameter describing connectivity as effectively. The preprint appeared in 2021, and the code was released in 2022."
     ]
    ],
    "tags": [
+    "Monte Carlo",
     "CNN",
     "VAE",
+    "PCA",
     "K-means"
    ],
    "links": [
@@ -1991,12 +2447,37 @@ const portfolio = {
      "https://github.com/chengshu228/Percolation_Model_ML"
     ]
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "4",
+     "对比的 CNN 架构",
+     "CNN architectures"
+    ],
+    [
+     "2",
+     "变分自编码器类型",
+     "VAE variants"
+    ]
+   ],
    "from": "2020-01",
    "to": "2020-12",
    "group": "projects",
    "image": 14,
-   "area": "science"
+   "area": "science",
+   "projectSections": [
+    [
+     "个人职责",
+     "My role"
+    ],
+    [
+     "技术方法 · 有监督与无监督对照",
+     "Method · Supervised and unsupervised comparisons"
+    ],
+    [
+     "实验结果与公开成果",
+     "Findings and public outputs"
+    ]
+   ]
   }
  ],
  "research": [

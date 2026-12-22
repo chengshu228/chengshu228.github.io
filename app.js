@@ -607,7 +607,7 @@ function filtered(){
  // Keep multiword place names like “Sha Tin” together in the search.
  const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
  const terms=place?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -732,7 +732,7 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['robotwin','arm'],robotwin:['arm','vision','zhonglu'],arm:['robotwin','inspect'],vision:['inspect','zhonglu'],inspect:['vision','arm'],pipes:['hkust','iahr-br','fusion','transfer','patent','review'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
+ g1:['vision','robotwin','arm'],robotwin:['arm','inspect','vision','zhonglu'],arm:['robotwin','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
@@ -757,6 +757,13 @@ function projectEvidence(e){
   </section>`
  return ''
 }
+function projectStory(e,embedded){
+ const level=embedded?3:2
+ return `<div class="prose projectStory">${e.body.map((paragraph,i)=>{
+  const graphic=i===1&&e.id!=='robotwin'?methodGraphic(e.id):''
+  return `<section class="projectStep"><h${level}>${esc(txt(e.projectSections[i]))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
+ }).join('')}</div>`
+}
 function detail(e,embedded=false){
 
  const other=relatedEntries(e)
@@ -770,15 +777,11 @@ function detail(e,embedded=false){
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(section?'experience/'+section:e.group)}">${icon('back',17)}${label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
- ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
+ ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${isProject?`<span class="projectContext">${t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
  ${metricsList(e)}
- ${e.id==='robotwin'?'':methodGraphic(e.id)}
- ${e.workSections?`<div class="prose">${workSummary(e,true)}</div>`:isSchool?`<div class="schoolBody">${schoolBody(e)}</div>`:`<div class="prose">${e.body.map((v,i)=>{
-  const title=isG&&i===0?t('单一策略如何衔接六段舞步','Connecting six sequences with one policy'):isG&&i===2?t('仿真结果与局限','Results and limitations'):''
-  return (title?`<h2 class="trialTitle">${title}</h2>`:'')+`<p>${esc(txt(v))}</p>`
- }).join('')}</div>`}
+ ${isProject?projectStory(e,embedded):e.workSections?`<div class="prose">${workSummary(e,true)}</div>`:isSchool?`<div class="schoolBody">${schoolBody(e)}</div>`:`<div class="prose">${e.body.map(v=>`<p>${esc(txt(v))}</p>`).join('')}</div>`}
  ${projectEvidence(e)}
  ${resources.length?`<div class="resources">${resources.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${other.length?`<section class="related"><h2>${t('延伸阅读','Related work')}</h2>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}

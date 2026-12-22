@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>全视野病理切片的图像块分级 · 程术 Shu Cheng</title>
-<meta name="description" content="按中性粒细胞密度将 5 万余个病理图像块分为三级，图像块分类准确率为 96%。">
+<meta name="description" content="一张全视野病理切片（WSI）中，不同区域的中性粒细胞密度可能差异很大。复旦大学的医学影像研究需要保留这种局部差异，并对大量图像块进行一致分级。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="全视野病理切片的图像块分级 · 程术 Shu Cheng">
-<meta property="og:description" content="按中性粒细胞密度将 5 万余个病理图像块分为三级，图像块分类准确率为 96%。">
+<meta property="og:description" content="一张全视野病理切片（WSI）中，不同区域的中性粒细胞密度可能差异很大。复旦大学的医学影像研究需要保留这种局部差异，并对大量图像块进行一致分级。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-8.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/wsi/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/wsi/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=ee2da606dd">
+<link rel="stylesheet" href="style.css?v=5a5ad36f3a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,8 +25,17 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>全视野病理切片的图像块分级</h1><p>研发时期 · 2022.03 – 2023.04</p><p>按中性粒细胞密度将 5 万余个病理图像块分为三级，图像块分类准确率为 96%。</p><p>这项国家级研究以全视野病理切片（WSI）为输入。我负责图像预处理、视觉特征提取、迁移学习模型训练与性能评估。</p><p>每个图像块根据中性粒细胞密度分级。96% 指的是图像块的三级分类准确率，研究没有用这个数字衡量整张切片或患者层面的诊断效果。</p></div></main>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>全视野病理切片的图像块分级</h1>
+<p>研发时期 · 2022.03 – 2023.04</p>
+<p>复旦大学 · 博士后研究员 · 计算机视觉</p>
+<p class="lead"><span class="projectContext">项目背景</span>一张全视野病理切片（WSI）中，不同区域的中性粒细胞密度可能差异很大。复旦大学的医学影像研究需要保留这种局部差异，并对大量图像块进行一致分级。</p>
+<dl class="metrics"><div><dt>图像块</dt><dd>50,000+</dd></div><div><dt>密度等级</dt><dd>3</dd></div><div><dt>图像块分类准确率</dt><dd>96%</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h2>个人职责</h2><p>我参与国家级医学影像研究项目，负责开发全视野病理切片自动分析系统，承担图像预处理、视觉特征提取、模型训练与性能评估。</p></section>
+<section class="projectStep"><h2>技术方法 · 局部图像块分级</h2><p>以局部图像块为分析单元，用迁移学习训练分类模型。模型根据每个图像块中的中性粒细胞密度预测三个等级之一，保留同一切片不同区域的分级结果。</p></section>
+<section class="projectStep"><h2>实验结果 · 三级分类准确率 96%</h2><p>完成 5 万余个病理图像块的自动分级，模型在图像块三级分类任务上的准确率达到 96%。评估范围限于图像块，不能据此推断整张切片或患者层面的诊断准确率。</p></section>
+</div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=09bca66ad1"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=18ee7b1314"></script>
+<script src="entries.js?v=352b5085aa"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=0a0272638d"></script>
 </body></html>

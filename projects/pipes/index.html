@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
-<title>高层住宅供水管网的泄漏检测与定位 · 程术 Shu Cheng</title>
-<meta name="description" content="用水力仿真补充现场故障样本，再比较不同传感器组合的检测收益与部署成本。">
+<title>香港 ITF 智能管道项目｜多模态感知与泄漏诊断 · 程术 Shu Cheng</title>
+<meta name="description" content="香港创新及科技基金（ITF）资助的 Smart Pipes for Sustainable Buildings 项目研究高层住宅供水监测。现场泄漏样本稀少，建筑运行条件多变，每增加一种传感器都会带来部署成本。项目需要回答怎样检测泄漏、定位到户，以及额外传感器能带来多少收益。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
-<meta property="og:title" content="高层住宅供水管网的泄漏检测与定位 · 程术 Shu Cheng">
-<meta property="og:description" content="用水力仿真补充现场故障样本，再比较不同传感器组合的检测收益与部署成本。">
+<meta property="og:title" content="香港 ITF 智能管道项目｜多模态感知与泄漏诊断 · 程术 Shu Cheng">
+<meta property="og:description" content="香港创新及科技基金（ITF）资助的 Smart Pipes for Sustainable Buildings 项目研究高层住宅供水监测。现场泄漏样本稀少，建筑运行条件多变，每增加一种传感器都会带来部署成本。项目需要回答怎样检测泄漏、定位到户，以及额外传感器能带来多少收益。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-5.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/pipes/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/pipes/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=ee2da606dd">
+<link rel="stylesheet" href="style.css?v=5a5ad36f3a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,8 +25,20 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>高层住宅供水管网的泄漏检测与定位</h1><p>研发时期 · 2024.09 – 2025.12</p><p>用水力仿真补充现场故障样本，再比较不同传感器组合的检测收益与部署成本。</p><p>在 Smart Pipes for Sustainable Buildings 项目中，我主导算法研究和政企需求对接，负责设计实验、协调技术协作，并比较多种传感器组合、网络架构和训练策略。</p><p>现场泄漏样本有限。我先用水力仿真数据预训练一维卷积网络，再用少量现场标注数据微调。高层住宅现场实验的泄漏检测 F1 为 0.94。</p><p>关阀实验中，单一压力信号的分类准确率为 97.53%。我分别测试了压力、振动和流量信号的组合，评估传感器配置对检测表现的影响。</p><p>在覆盖 4 层、12 户的无噪声仿真中，多任务模型联合预测泄漏楼层、住户和具体位置，联合定位准确率达到 95.33%。我还对不同噪声条件下的模型表现进行了评估。</p></div></main>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>香港 ITF 智能管道项目｜多模态感知与泄漏诊断</h1>
+<p>研发时期 · 2024.09 – 2025.12</p>
+<p>香港科技大学 · 博士后研究员 · 主导算法研究与合作对接</p>
+<p class="lead"><span class="projectContext">项目背景</span>香港创新及科技基金（ITF）资助的 Smart Pipes for Sustainable Buildings 项目研究高层住宅供水监测。现场泄漏样本稀少，建筑运行条件多变，每增加一种传感器都会带来部署成本。项目需要回答怎样检测泄漏、定位到户，以及额外传感器能带来多少收益。</p>
+<dl class="metrics"><div><dt>住宅现场泄漏检测 F1</dt><dd>0.94</dd></div><div><dt>关阀时增加流量信号的 F1 增量</dt><dd>+0.0073</dd></div><div><dt>无噪声仿真联合定位准确率</dt><dd>95.33%</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h2>个人职责 · 算法研究与政企合作</h2><p>作为子课题负责人，我对接政府、企业与高校的监测需求，制定技术路线和实验方案，组织传感器组合、模型架构与训练策略的对比实验，并负责技术报告和学术论文撰写。</p></section>
+<section class="projectStep"><h2>技术方法与现场结果 · 仿真迁移</h2><p>我用水力仿真数据预训练一维卷积神经网络（1D-CNN），再用少量带标签的现场数据微调。模型在高层住宅现场实验中的泄漏检测 F1 达到 0.94。</p></section>
+<section class="projectStep"><h2>对比实验 · 多装一个传感器的收益</h2><p>我构建多模态卷积网络，比较压力、振动和流量的不同组合。关阀实验中，仅使用压力信号时，分类准确率为 97.53%，F1 为 0.9851。融合流量后 F1 达到 0.9924，绝对增量为 0.0073，可据此权衡加装流量传感器的成本。</p></section>
+<section class="projectStep"><h2>仿真结果 · 楼层、住户与泄漏点联合定位</h2><p>在覆盖 4 层、12 户的住宅供水管网仿真中，我用多任务模型同时预测楼层、住户和具体泄漏点。无噪声测试中，三项全部判对的样本占 95.33%。我还评估了噪声对定位的影响，并探索引入水力学约束。</p></section>
+<section class="projectStep"><h2>研究产出</h2><p>相关成果形成第一作者论文和技术报告。我参与了住宅供水管网泄漏检测发明专利申请，并在新加坡和巴西举办的 IAHR 国际会议上报告研究进展。</p></section>
+</div>
+<p><a href="https://github.com/chengshu228/Challenges-in-Leak-Detection" target="_blank" rel="noopener noreferrer">综述补充表</a></p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=09bca66ad1"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=18ee7b1314"></script>
+<script src="entries.js?v=352b5085aa"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=0a0272638d"></script>
 </body></html>

@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
-<title>客房巡检机器人的花洒归位判定 · 程术 Shu Cheng</title>
-<meta name="description" content="把手柄与支架的相对位置转化为三项几何检查，在 31 个支架样本上逐项回放。">
+<title>客房巡检机器人｜物品检测、归位判断与垃圾拾取 · 程术 Shu Cheng</title>
+<meta name="description" content="酒店交房前，需要确认花洒是否挂牢、洗护用品是否配齐并放在规定位置，还要找出待清理的垃圾。我把这些需求拆成物品识别、位置与数量核验、拾取决策三类任务。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
-<meta property="og:title" content="客房巡检机器人的花洒归位判定 · 程术 Shu Cheng">
-<meta property="og:description" content="把手柄与支架的相对位置转化为三项几何检查，在 31 个支架样本上逐项回放。">
+<meta property="og:title" content="客房巡检机器人｜物品检测、归位判断与垃圾拾取 · 程术 Shu Cheng">
+<meta property="og:description" content="酒店交房前，需要确认花洒是否挂牢、洗护用品是否配齐并放在规定位置，还要找出待清理的垃圾。我把这些需求拆成物品识别、位置与数量核验、拾取决策三类任务。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-2.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/inspect/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/inspect/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=ee2da606dd">
+<link rel="stylesheet" href="style.css?v=5a5ad36f3a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,8 +25,19 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>客房巡检机器人的花洒归位判定</h1><p>研发时期 · 2026.10 – 至今</p><p>把手柄与支架的相对位置转化为三项几何检查，在 31 个支架样本上逐项回放。</p><p>我使用人工标注的手柄轴线和卡口边缘，依次检查两者夹角、交点是否位于允许区间，以及交点到手柄的距离。</p><p>我将判定逻辑封装为 ROS 2 服务，按原场景划分验证集和测试集。离线回放覆盖 31 个支架，分别记录空卡口、未归位和无效输入的处理结果。</p><p>在更广泛的客房巡检方案中，我设计了计算机视觉与视觉语言模型的任务分工及降级策略，交付方案评审稿，并参与制定数据采集平台标准。</p></div></main>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>客房巡检机器人｜物品检测、归位判断与垃圾拾取</h1>
+<p>研发时期 · 2026.10 – 至今</p>
+<p>算法工程师 · 视觉感知与操作策略</p>
+<p class="lead"><span class="projectContext">项目背景</span>酒店交房前，需要确认花洒是否挂牢、洗护用品是否配齐并放在规定位置，还要找出待清理的垃圾。我把这些需求拆成物品识别、位置与数量核验、拾取决策三类任务。</p>
+<dl class="metrics"><div><dt>花洒验证集判对数</dt><dd>16/16</dd></div><div><dt>花洒测试集判对数</dt><dd>15/15</dd></div><div><dt>洗护用品标注框</dt><dd>630</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h2>个人职责 · 巡检方案与数据标准</h2><p>我负责客房物品识别与目标检测，设计计算机视觉（CV）和视觉语言模型（VLM）的任务分工、协同与降级方案。几何规则处理位置关系，语义识别辅助判断物品类别，缺少有效证据时保留待复核状态。我交付了方案评审稿，参与编写《数据集收集平台标准》。</p></section>
+<section class="projectStep"><h2>技术方法 · 花洒是否归位</h2><p>我将判定逻辑封装为 ROS 2 服务。根据人工标注的手柄轴线与卡口边缘，依次检查夹角、交点所在区间和交点到手柄的距离。人工确认卡口为空时判为未归位，点位缺失或无效时返回未知。</p></section>
+<section class="projectStep"><h2>回放结果 · 31 个花洒支架</h2><p>按原始场景划分数据后，我逐个回放支架样本。验证集的 7 个已归位和 9 个未归位样本、测试集的 10 个已归位和 5 个未归位样本均判定正确。该结果只评估人工标注输入下的几何规则，尚未验证从原始图像自动检测到归位判断的端到端准确率。</p></section>
+<section class="projectStep"><h2>数据核查 · 洗护用品在位与缺件</h2><p>我核查了 252 张图片及对应标注，共 630 个框，其中洗发水 174 个、沐浴露 159 个、润发乳 95 个，另有 202 个品类待确认。根据核查结果，整理了逐瓶补标、点位可见性和配置复核清单。判断缺件或错位时，还需对照房型和点位的应配数量。</p></section>
+<section class="projectStep"><h2>在研任务 · 垃圾定位与 VLA 拾取</h2><p>我正在研究如何从客房图像中识别垃圾并定位拾取目标，再将视觉观测与清理指令输入视觉语言动作模型（VLA），生成机械臂的拾取动作。目前仍在研究操作方案，尚无真机拾取成功率。</p></section>
+</div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=09bca66ad1"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=18ee7b1314"></script>
+<script src="entries.js?v=352b5085aa"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=0a0272638d"></script>
 </body></html>

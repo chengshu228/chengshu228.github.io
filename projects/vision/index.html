@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
-<title>迎宾机器人的端侧视觉与行为判断 · 程术 Shu Cheng</title>
-<meta name="description" content="结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。">
+<title>商用轮式机器人｜视觉感知与多场景智能交互 · 程术 Shu Cheng</title>
+<meta name="description" content="酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要判断谁在等候服务，并把同一位访客的位置、姿态和停留时间准确传给交互模块。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
-<meta property="og:title" content="迎宾机器人的端侧视觉与行为判断 · 程术 Shu Cheng">
-<meta property="og:description" content="结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。">
+<meta property="og:title" content="商用轮式机器人｜视觉感知与多场景智能交互 · 程术 Shu Cheng">
+<meta property="og:description" content="酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要判断谁在等候服务，并把同一位访客的位置、姿态和停留时间准确传给交互模块。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-1.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/vision/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/vision/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=ee2da606dd">
+<link rel="stylesheet" href="style.css?v=5a5ad36f3a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,8 +25,18 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>迎宾机器人的端侧视觉与行为判断</h1><p>研发时期 · 2026.11 – 至今</p><p>结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。</p><p>我负责相机内外参标定，在 ROS 2 节点中用 OpenCV DNN 加载 ONNX 模型。将人体框底边中点投影到标定地面后，可以估计访客与机器人的距离。</p><p>广角与近场相机分别计时。远场判定要求访客在 1.5 至 2.5 米的观察区连续停留超过 3 秒。出现漏检、轨迹关联歧义或时间戳异常时，系统重新计时，避免把两个人的停留时间相加。</p><p>我还开发了年龄估计、儿童识别、人物属性、面部表情、着装和动物识别模块，参与多人观察与姿态判断，并为轮椅、儿童车和行李等目标设计识别方案。原始画面留在采集设备上，视觉节点只发布结构化观测。</p><p>在虚拟大厅和真实摄像头环境中，我保存标定前后的画面对照，记录典型误判样本，供后续版本复测。</p></div></main>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>商用轮式机器人｜视觉感知与多场景智能交互</h1>
+<p>研发时期 · 2026.11 – 至今</p>
+<p>酒店迎宾 · 算法工程师</p>
+<p class="lead"><span class="projectContext">项目背景</span>酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要判断谁在等候服务，并把同一位访客的位置、姿态和停留时间准确传给交互模块。</p>
+<dl class="metrics"><div><dt>远场观察区</dt><dd>1.5–2.5 m</dd></div><div><dt>连续停留阈值</dt><dd>&gt;3 s</dd></div><div><dt>观测数据核验环节</dt><dd>3</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h2>个人职责</h2><p>我负责相机内外参标定，开发年龄估计、儿童识别、人物属性、表情、着装和动物识别模块。参与多人观察、姿态和距离判断，并设计轮椅、儿童车和行李的检测方案。</p></section>
+<section class="projectStep"><h2>技术方法 · 区分路过与等候</h2><p>我在 ROS 2 节点中用 OpenCV DNN 运行 ONNX 模型，将人体框底边中点投影到标定地面，结合距离、朝向与停留时间判断意图。广角和近场相机分别计时。远场规则要求同一人在 1.5 至 2.5 米区域连续停留超过 3 秒。漏检、身份关联不清或时间戳异常时重新计时，避免把两个人的停留时间相加。</p></section>
+<section class="projectStep"><h2>联调结果 · 三方数据核验</h2><p>我维护虚拟大厅和真实摄像头两套测试环境，保留标定前后的画面对照和典型误判样本，供版本复测。对同一次观测，逐项比对视觉测试台、ROS 2 消息和下游接收端的数据，可以定位误差发生在识别、消息封装还是接收环节。原始画面留在采集设备上，节点只发布结构化结果。</p></section>
+<section class="projectStep"><h2>迎宾舞蹈 · 持续优化中</h2><p>迎宾表演由宇树 G1 人形机器人承担。我负责动作重定向和全身跟踪策略优化，重点处理起舞、转身换步和收势的平衡。六段连跳已在 MuJoCo 中完成 41.2 秒的连续演示，真机舞蹈仍待验证。</p></section>
+</div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=09bca66ad1"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=18ee7b1314"></script>
+<script src="entries.js?v=352b5085aa"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=0a0272638d"></script>
 </body></html>

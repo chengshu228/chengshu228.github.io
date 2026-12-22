@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>断层反演与地震序列建模 · 程术 Shu Cheng</title>
-<meta name="description" content="公开断层反演和地震目录分析代码，比较空间与时间两种建模思路。">
+<meta name="description" content="地震研究中，测站位移描述空间变形，地震目录记录事件的时间演化。我分别整理两类观测的建模代码，研究怎样从空间分布反演断层参数、从事件序列提取时间依赖。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="断层反演与地震序列建模 · 程术 Shu Cheng">
-<meta property="og:description" content="公开断层反演和地震目录分析代码，比较空间与时间两种建模思路。">
+<meta property="og:description" content="地震研究中，测站位移描述空间变形，地震目录记录事件的时间演化。我分别整理两类观测的建模代码，研究怎样从空间分布反演断层参数、从事件序列提取时间依赖。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-6.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/fault/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/fault/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=ee2da606dd">
+<link rel="stylesheet" href="style.css?v=5a5ad36f3a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,8 +25,19 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>断层反演与地震序列建模</h1><p>代码更新 · 2022.07 – 2022.10</p><p>公开断层反演和地震目录分析代码，比较空间与时间两种建模思路。</p><p>在断层反演项目中，我用卷积神经网络探索测站位移与断层参数之间的关系。在地震目录项目中，我整理了南加州、日本和川滇地区的历史序列，尝试用 LSTM 表达时间依赖。</p></div></main>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>断层反演与地震序列建模</h1>
+<p>代码更新 · 2022.07 – 2022.10</p>
+<p>个人项目</p>
+<p class="lead"><span class="projectContext">项目背景</span>地震研究中，测站位移描述空间变形，地震目录记录事件的时间演化。我分别整理两类观测的建模代码，研究怎样从空间分布反演断层参数、从事件序列提取时间依赖。</p>
+<dl class="metrics"><div><dt>公开代码仓库</dt><dd>2</dd></div><div><dt>地震目录研究区域</dt><dd>3</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h2>个人职责</h2><p>我整理测站位移数据与地震目录，开发数据转换、特征生成、模型训练和结果绘图脚本，分别维护断层反演与地震序列分析代码。</p></section>
+<section class="projectStep"><h2>技术方法 · 空间反演与时序建模</h2><p>在反演任务中，用卷积神经网络学习测站位移分布与断层参数的关系。在时序任务中，按区域筛选和合并历史目录，生成地震活动特征，再用 LSTM 分析其时间依赖。</p></section>
+<section class="projectStep"><h2>代码与研究结果</h2><p>公开两个代码仓库，目录处理覆盖南加州、日本和川滇三个区域。相关川滇合作研究中，按 80% 训练、20% 测试划分，2010 至 2019 年 6 级及以上地震的回溯检验 R 评分为 0.407。该结果限定于这项历史检验。</p></section>
+</div>
+<p><a href="https://github.com/chengshu228/Fault_Inverse_CNN" target="_blank" rel="noopener noreferrer">Fault_Inverse_CNN</a></p>
+<p><a href="https://github.com/chengshu228/Earthquake_LSTM" target="_blank" rel="noopener noreferrer">Earthquake_LSTM</a></p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=09bca66ad1"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=18ee7b1314"></script>
+<script src="entries.js?v=352b5085aa"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=0a0272638d"></script>
 </body></html>

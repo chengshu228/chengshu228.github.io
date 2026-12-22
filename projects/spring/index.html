@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
-<title>龙子祠泉流量预测 · 程术 Shu Cheng</title>
-<meta name="description" content="用同一组水文序列对比 BPNN、LSTM 和支持向量回归。">
+<title>龙子祠泉流量预测｜三种模型的时序对比 · 程术 Shu Cheng</title>
+<meta name="description" content="降水经过地下岩溶系统后才反映在泉流量上，响应存在滞后。研究利用龙子祠泉 32 年的降水和流量观测，比较不同模型和历史窗口对预测的影响。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
-<meta property="og:title" content="龙子祠泉流量预测 · 程术 Shu Cheng">
-<meta property="og:description" content="用同一组水文序列对比 BPNN、LSTM 和支持向量回归。">
+<meta property="og:title" content="龙子祠泉流量预测｜三种模型的时序对比 · 程术 Shu Cheng">
+<meta property="og:description" content="降水经过地下岩溶系统后才反映在泉流量上，响应存在滞后。研究利用龙子祠泉 32 年的降水和流量观测，比较不同模型和历史窗口对预测的影响。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-12.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/spring/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/spring/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=ee2da606dd">
+<link rel="stylesheet" href="style.css?v=5a5ad36f3a">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,8 +25,18 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>龙子祠泉流量预测</h1><p>代码归档 · 2022.07</p><p>用同一组水文序列对比 BPNN、LSTM 和支持向量回归。</p><p>这项工作把时间序列方法带到水文观测中。我用龙子祠泉流量记录考察不同模型及输入窗口的表现，相关代码于 2022 年 7 月归档。</p></div></main>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>龙子祠泉流量预测｜三种模型的时序对比</h1>
+<p>代码归档 · 2022.07</p>
+<p>个人项目</p>
+<p class="lead"><span class="projectContext">项目背景</span>降水经过地下岩溶系统后才反映在泉流量上，响应存在滞后。研究利用龙子祠泉 32 年的降水和流量观测，比较不同模型和历史窗口对预测的影响。</p>
+<dl class="metrics"><div><dt>观测记录年数</dt><dd>32</dd></div><div><dt>MLP 归一化 RMSE</dt><dd>0.0318</dd></div><div><dt>LSTM 归一化 RMSE</dt><dd>0.0329</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h2>个人职责</h2><p>我负责整理多变量水文序列，构建和比较预测模型，分析滞后窗口对误差的影响，撰写第一作者论文并整理研究代码。</p></section>
+<section class="projectStep"><h2>技术方法 · 对齐输入窗口与误差尺度</h2><p>我在相同观测序列上比较反向传播训练的多层感知机（MLP）、长短期记忆网络（LSTM）和支持向量回归（SVR），改变输入时间窗口，用归一化数据上的均方根误差（RMSE）评估预测。</p></section>
+<section class="projectStep"><h2>实验结果</h2><p>MLP 和 LSTM 的归一化 RMSE 分别为 0.0318 和 0.0329，两者均优于 SVR。该实验中 MLP 误差略低，两个神经网络的 RMSE 相差 0.0011。论文发表于 Acta Geophysica，代码于 2022 年 7 月归档。</p></section>
+</div>
+<p><a href="https://github.com/chengshu228/Spring_LSTM" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=09bca66ad1"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=18ee7b1314"></script>
+<script src="entries.js?v=352b5085aa"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=0a0272638d"></script>
 </body></html>
