@@ -27,7 +27,22 @@
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>公众评论分析｜主题建模与情感分析</h1>
 <p>代码公开 · 2022.07</p>
-<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span></div>
+<div class="affil projectByline"><span class="projectOrg" title="个人项目">个人项目</span><span class="projectRole">算法开发者 · 主题建模与情感分析</span></div>
+<div class="careerSkills"><span>Jieba</span><span>LDA</span><span>Gensim</span><span>SnowNLP</span></div>
+<p class="careerOutcome">用留出的 20% 语料比较 <strong>1 至 9 个主题</strong>的 LDA 模型困惑度，并公开关键词、词云和<strong>分组情感分布</strong>的分析与展示代码。</p>
+<details lang="en"><summary>Read in English</summary>
+<h2>Public comments · Topic modelling and sentiment analysis</h2>
+<div class="affil projectByline"><span class="projectOrg" title="Personal project">Personal project</span><span class="projectRole">Algorithm developer · Topic modeling and sentiment analysis</span></div>
+<div class="careerSkills"><span>Jieba</span><span>LDA</span><span>Gensim</span><span>SnowNLP</span></div>
+<p class="careerOutcome">I compared LDA models with <strong>one to nine topics</strong> using perplexity on a 20% holdout and published code for keywords, word clouds and <strong>sentiment distributions by group</strong>.</p>
+<p class="lead"><span class="projectContext">Background</span>Word counts alone tell us little about what people discuss or how sentiment differs across topics. I explored both questions in a collection of Chinese-language comments.</p>
+<dl class="metrics"><div><dt>Topic counts tested</dt><dd>1–9</dd></div><div><dt>Train/test split for perplexity</dt><dd>80/20</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h3>My role</h3><p>I assembled scripts for merging comments, Chinese word segmentation, topic modelling, sentiment scoring and visualization. The workflow supports both corpus-wide and category-level analysis.</p></section>
+<section class="projectStep"><h3>Method · Topic selection and sentiment scoring</h3><p>I tokenized the text with Jieba, built word-count representations and fitted latent Dirichlet allocation (LDA) models. The perplexity experiment trains on the first 80% of the corpus and evaluates one to nine topics on the remaining 20%. I used SnowNLP to score sentiment separately.</p></section>
+<section class="projectStep"><h3>Analysis outputs</h3><p>I published code for comparing topic counts, visualizing keywords and word clouds, and examining sentiment distributions overall and by group. Perplexity measures topic-model fit, while sentiment distributions describe the comments.</p></section>
+</div>
+</details>
 <div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228/Computational_Communication_NLP" target="_blank" rel="noopener noreferrer">GitHub · 评论分析</a></div></div>
 <p class="lead"><span class="projectContext">项目背景</span>面对大量中文评论，我希望提取人们集中讨论的话题，再比较不同话题下的情绪分布。单纯统计高频词很难同时回答这两个问题。</p>
 <dl class="metrics"><div><dt>候选主题数</dt><dd>1–9</dd></div><div><dt>困惑度实验的数据划分</dt><dd>80/20</dd></div></dl>
@@ -38,5 +53,5 @@
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=68ac5a788a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=675db326ad"></script>
+<script src="entries.js?v=5a33e86a49"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9a57ce97ae"></script>
 </body></html>
