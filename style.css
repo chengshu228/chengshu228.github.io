@@ -754,7 +754,14 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 
 .dateRail [data-type=articles] .railMeta>.badge{color:var(--mint);display:flex;flex-wrap:nowrap;align-items:flex-start}
 .dateRail [data-type=articles] .badge svg{flex:none;margin-top:3px}
+.articleFilters small{margin-left:3px;color:var(--quiet);font-size:12px;font-variant-numeric:tabular-nums}
+.articleFilters [aria-pressed=true] small{color:inherit}
+.articleLookup .search{width:min(64%,232px)}
+.articleLookup .search input{width:100%}
+@media(max-width:350px){.articleFilters .choices button{padding-inline:5px}}
 .articleDetail .meta{flex-wrap:wrap}
+.articleDetail .meta .articleArea{color:var(--mint)}
+.articleDetail .meta .articleArea+span{color:var(--quiet);font-weight:500}
 .articleDetail .chapterPicker{display:inline-flex;align-items:center;position:relative;margin:5px 0 2px;background:var(--chip);color:var(--hi);border-radius:7px;max-width:100%}
 .chapterPicker select{appearance:none;min-width:0;width:13em;font-size:14px;font-weight:530;padding:7px 33px;min-height:38px}
 .chapterPicker option{color:var(--ink);background:var(--card)}
