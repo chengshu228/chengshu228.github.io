@@ -721,8 +721,15 @@ function actionClock(){
  return guideDiagram(caption,124,commands+`<path d="M24 70H336" stroke="var(--quiet)"/>`+frames+
   `<text x="180" y="114" font-weight="400">${t('仿真时间 (ms)','Simulation time (ms)')}</text>`)
 }
+function modelResults(){
+ return `${guideHeading(2,'模型参数量、训练算力、推理速度与论文对比','Model size, training compute, inference speed and published results')}
+ <p>${t('VLAct 的两场景均值为 91.50%，只比论文低 0.15 个百分点。分开看，标准场景高 1.30 个百分点，随机化场景低 1.60 个百分点。Motus 在两种场景下都低于论文，差距分别为 8.26 和 7.02 个百分点。','VLAct averaged 91.50%, just 0.15 percentage points below the paper. The split scores tell a different story. Our clean score was 1.30 points higher and our randomized score was 1.60 points lower. Motus fell short by 8.26 and 7.02 points respectively.')}</p>
+ <p>${t('差值为实测减公开值，单位为百分点（pp）。两场景均值按标准和随机化等权计算。每项任务我们通常测 10 回合，一些论文测 100 回合。样本量、种子或权重不同，差值只作参考。横线表示未测、未报告或没有可比结果。','Gaps are our success rates minus published rates in percentage points (pp). The mean gives equal weight to clean and randomized scenes. We usually ran 10 trials per task and condition, while some papers ran 100. Sample counts, seeds or checkpoints can differ. A dash means untested, unreported or not comparable.')}</p>
+ <robotwin-models lang="${en?'en':'zh-CN'}">${t('正在汇总模型对比…','Loading model comparisons…')}</robotwin-models>
+ <p class="waveNote">${t('训练步数和批量用于说明训练规模，不能直接换算成 GPU·时。推理速度按一次预测或一个动作块的耗时记录。设备、动作块长度和计时范围不同，延迟无法直接换算为机械臂的闭环控制频率。','Steps and batch sizes describe training scale. GPU-hours require a runtime measurement. Inference latency covers one call or action chunk. Hardware, chunk length and timing boundaries vary, so these figures do not establish a closed-loop control rate.')}</p>`
+}
 function taskResults(){
- return `${guideHeading(2,'50 项任务的成功率','Success rates for all 50 tasks')}
+ return `${guideHeading(3,'50 项任务的成功率','Success rates for all 50 tasks')}
  <p>${t('先看与垃圾拾取动作相近的两项任务。把瓶子放入垃圾桶（put_bottles_dustbin）时，VLAct 在两种场景都成功了 10/10，合计 100%。FastWAM 两种场景都是 7/10，合计 70%。换成把物体放进篮子（place_object_basket），FastWAM 为 19/20，VLAct 为 18/20。换一个放置目标，领先的模型也随之改变。','Two tasks illustrate how the target matters for litter pickup. On put_bottles_dustbin, VLAct scored 10/10 in both conditions (100% overall), while FastWAM scored 7/10 in each (70%). On place_object_basket, FastWAM finished ahead with 19/20 against VLAct’s 18/20. A different placement target changed which model led.')}</p>
  <p>${t('表中每格上方是任务成功率，下方是成功次数与实测回合数。默认对比 12 个模型，切换场景可看标准和随机化成绩。单选模型还能查看 ACT、CogACT 和 LingBot-VLA 2.0 的不同评测条件。','Each cell shows a success rate above the number of successes and attempts. Compare 12 models across conditions, or select one model for all three scores. ACT, CogACT and LingBot-VLA 2.0 are available separately because their evaluation protocols differ.')}</p>
  <robotwin-tasks lang="${en?'en':'zh-CN'}">${t('正在加载 50 项任务的实测结果…','Loading the 50 task results…')}</robotwin-tasks>
@@ -736,12 +743,12 @@ function benchmarkResults(entry){
  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="${t('RoboTwin 实测结果','RoboTwin results')}">
  <table style="font-variant-numeric:tabular-nums">
  <caption>${t('12 个模型的实测结果，每种场景各 500 回合','12 models, 500 episodes each in clean and randomized scenes')}</caption>
- <thead><tr>${headers.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${taskResults()}`
+ <thead><tr>${headers.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${modelResults()}${taskResults()}`
 }
 const guideFigures={robotwin:benchmarkResults,'shower-geometry':holderDiagram,'robotwin-coverage':coverageDemo,'wsi-map':patchMap,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
-  const number=entry.id==='robotwin'&&i>entry.figureAt?i+1:i
+  const number=entry.id==='robotwin'&&i>entry.figureAt?i+2:i
   const heading=i?guideHeading(number,...entry.headings[i]):''
   const text=txt(pair).split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')
   const sample=entry.code?.[i]
@@ -781,7 +788,9 @@ function articleDetail(entry){
 }
 function articleChapters(){
  const panel=$('robotwin-tasks')
- if(panel)import('./articles/robotwin/tasks.js?v=8e440f71d4').catch(()=>{
+ if(panel)import('./articles/robotwin/tasks.js?v=aa10abe9a6').catch(()=>{
+  const comparison=$('robotwin-models')
+  if(comparison)comparison.textContent=t('模型对比加载失败，请刷新页面重试。','Model comparisons could not load. Refresh to try again.')
   panel.textContent=t('任务明细加载失败，请刷新页面重试。','Task scores could not load. Refresh to try again.')
  })
  const picker=$('[data-chapter]')
