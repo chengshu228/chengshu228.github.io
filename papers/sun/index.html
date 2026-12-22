@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/papers/sun/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=f4bc2c0b95">
+<link rel="stylesheet" href="style.css?v=c47ec4963c">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,12 +25,12 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>基于神经网络预测太阳黑子变化</h1><p>第一作者 · 中国科学院大学学报 39(5), 615–626</p><p>程术、石耀霖、张怀</p><p>DOI 10.7523/j.ucas.2021.0068</p><h2>研究背景</h2><p>同样的太阳黑子总数，可能对应完全不同的纬度分布。要研究太阳活动周期，既需要追踪黑子数量的起伏，也需要描述活动带如何向低纬度迁移。 神经网络能否同时刻画太阳活动的周期变化，以及黑子出现的纬度如何随时间迁移？</p><dl class="metrics"><div><dt>历史观测年数</dt><dd>300+</dd></div><div><dt>纬度分区</dt><dd>13</dd></div><div><dt>年均黑子数峰值预测</dt><dd>163.4</dd></div></dl>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>基于神经网络预测太阳黑子变化</h1><div class="paperSources paperAccess" role="group" aria-label="原文与代码"><div class="resources"><a href="https://html.rhhz.net/ZGKXYDXXB/1635324143468-546264003.htm">论文原文</a><a href="https://github.com/chengshu228/Sunspot_ANN">GitHub</a></div></div><p>第一作者 · 中国科学院大学学报 39(5), 615–626</p><p>程术、石耀霖、张怀</p><p>DOI 10.7523/j.ucas.2021.0068</p><h2>研究背景</h2><p>同样的太阳黑子总数，可能对应完全不同的纬度分布。要研究太阳活动周期，既需要追踪黑子数量的起伏，也需要描述活动带如何向低纬度迁移。 神经网络能否同时刻画太阳活动的周期变化，以及黑子出现的纬度如何随时间迁移？</p><dl class="metrics"><div><dt>历史观测年数</dt><dd>300+</dd></div><div><dt>纬度分区</dt><dd>13</dd></div><div><dt>年均黑子数峰值预测</dt><dd>163.4</dd></div></dl>
 <h2>个人贡献</h2><p>作为第一作者，我整理年均黑子数、月均黑子数和月均黑子面积，构建神经网络预测模型，并将各纬度带的面积序列组合成时间与纬度对应的蝴蝶图。</p>
 <h2>技术方法</h2><p>用 LSTM 和一维卷积网络分析不同时间分辨率的记录。数量序列用于估计周期峰值，面积记录按 13 个纬度带分别建模，再沿纬度排列各带的月度结果。</p>
 <h2>创新点</h2><p>把周期强度与活动带迁移放在同一项研究中检验。分纬度重建保留了总量曲线看不到的空间变化，可以直观看出一个太阳周内活动区的位置如何移动。</p>
-<h2>论文摘要</h2><p>研究用 LSTM 与一维卷积网络分析自 1700 年起的年均黑子数、1749 年起的月均黑子数及 1874 年起的黑子面积记录。将面积按 13 个纬度带分别建模，重建太阳黑子蝴蝶图。</p><h2>研究成果</h2><p>重建了黑子面积随时间与纬度变化的蝴蝶图。论文对第 25 太阳周给出的年均黑子数峰值预测为 163.4（2025 年），月均峰值预测为 245.9（2024 年 10 月）。两项均为论文发表时的预测值，年均和月均采用不同的时间尺度。</p><div class="resources"><a href="https://html.rhhz.net/ZGKXYDXXB/1635324143468-546264003.htm">论文全文</a><a href="https://github.com/chengshu228/Sunspot_ANN">代码</a></div></div></main>
+<h2>论文摘要</h2><p>研究用 LSTM 与一维卷积网络分析自 1700 年起的年均黑子数、1749 年起的月均黑子数及 1874 年起的黑子面积记录。将面积按 13 个纬度带分别建模，重建太阳黑子蝴蝶图。</p><h2>研究成果</h2><p>重建了黑子面积随时间与纬度变化的蝴蝶图。论文对第 25 太阳周给出的年均黑子数峰值预测为 163.4（2025 年），月均峰值预测为 245.9（2024 年 10 月）。两项均为论文发表时的预测值，年均和月均采用不同的时间尺度。</p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=d00d5f69f9"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=294df5bcfd"></script>
+<script src="entries.js?v=810a55b85e"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=3f7eed9fe8"></script>
 </body></html>
