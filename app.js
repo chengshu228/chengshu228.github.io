@@ -509,8 +509,8 @@ function paperCitation(e){
  if(!e.citation)return ''
  const copy=(key,name)=>`<button type="button" class="more" data-reference="${key}" aria-live="polite">${icon('link',15)}${t('复制 ','Copy ')}${name}</button>`
  return `<section class="paperSection paperCitation">
- <h3>${t('引用格式','Cite this paper')}</h3>
- <div class="referenceActions">${copy('apa','APA')}${copy('bib','BibTeX')}${copy('doi','DOI')}</div>
+ <h3>${t('引用格式',e.id==='patent'?'Cite this application':e.id==='thesis'?'Cite this dissertation':'Cite this paper')}</h3>
+ <div class="referenceActions">${copy('apa','APA')}${copy('bib','BibTeX')}${e.doi?copy('doi','DOI'):e.applicationNumber?copy('application',t('申请号','application number')):''}</div>
  <p data-value="apa">${esc(e.citation.apa).replace(esc(e.citation.journal),j=>'<em>'+j+'</em>')}</p>
  <details><summary>${t('查看 BibTeX','View BibTeX')}</summary><pre data-value="bib">${esc(e.citation.bib)}</pre></details>
  </section>`
@@ -526,10 +526,10 @@ function paperDetail(e){
  <button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
  <h2 id="projectTitle">${esc(txt(e.title))}</h2>
  ${titleLinks?`<div class="paperSources paperAccess" role="group" aria-label="${t('原文与代码','Paper and code')}"><div class="resources">${titleLinks}</div></div>`:''}
- ${e.citation&&!en?`<p class="paperOriginal" lang="en">${esc(e.title[1])}</p>`:''}
- <div class="affil">${esc(txt(e.sub))}</div>
+ ${e.citation&&!en&&e.title[0]!==e.title[1]?`<p class="paperOriginal" lang="en">${esc(e.title[1])}</p>`:''}
+ <div class="affil">${e.applicationNumber?esc(txt(e.sub).split(' · ')[0])+' · <span data-value="application">'+esc(e.applicationNumber)+'</span>':esc(txt(e.sub))}</div>
  ${e.authors?`<p class="byline">${esc(txt(e.authors))}</p>`:''}
- ${e.doi?`<p class="byline">DOI <span data-value="doi">${esc(e.doi)}</span></p>`:''}
+ ${e.doi?`<p class="byline">${e.id==='percolation'?t('预印本 DOI','Preprint DOI'):'DOI'} <a ${ln} data-value="doi" href="https://doi.org/${esc(e.doi)}">${esc(e.doi)}</a></p>`:''}
  <div class="paperBackground" data-research="background"><h3>${t('研究背景','Research background')}</h3><p>${esc(txt(e.background))} ${esc(txt(e.question))}</p></div>${tagList(e.tags)}</div>
  ${e.availability||sources?`<section class="paperSources" aria-label="${t('原文与资料','Paper and resources')}">
  ${e.availability?`<p>${esc(txt(e.availability))}</p>`:''}
@@ -538,7 +538,7 @@ function paperDetail(e){
  <section class="paperSection" data-research="contribution"><h3>${t('个人贡献','My contribution')}</h3><p>${esc(txt(e.contribution))}</p></section>
  <section class="paperSection" data-research="method"><h3>${t('技术方法','Methods')}</h3><p>${esc(txt(e.method))}</p></section>
  <section class="paperSection" data-research="innovation"><h3>${t('创新点','What was new')}</h3><p>${esc(txt(e.innovation))}</p></section>
- <section class="paperSection" data-research="findings"><h3>${e.id==='patent'?t('申请成果','Application status'):e.citation?t('研究成果与现场部署难点','Findings and field challenges'):t('研究成果','Findings')}</h3><p>${esc(txt(e.findings))}</p></section>
+ <section class="paperSection" data-research="findings"><h3>${e.id==='patent'?t('申请成果','Application status'):e.id==='review'?t('研究成果与现场部署难点','Findings and field challenges'):t('研究成果','Findings')}</h3><p>${esc(txt(e.findings))}</p></section>
  <section class="paperSection paperAbstract" data-research="abstract"><h3>${abstract}</h3><p>${esc(txt(e.abstract))}</p></section>
  ${(e.sections||[]).map(s=>`<section class="paperSection"><h3>${esc(txt(s.heading))}</h3><p>${esc(txt(s.text))}</p></section>`).join('')}
  ${paperCitation(e)}
@@ -627,7 +627,7 @@ function filtered(){
  // Keep multiword place names like “Sha Tin” together in the search.
  const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
  const terms=place?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -803,7 +803,9 @@ function detail(e,embedded=false){
  ${metricsList(e)}
  ${isProject?projectStory(e,embedded):e.workSections?`<div class="prose">${workSummary(e,true)}</div>`:isSchool?`<div class="schoolBody">${schoolBody(e)}</div>`:`<div class="prose">${e.body.map(v=>`<p>${esc(txt(v))}</p>`).join('')}</div>`}
  ${projectEvidence(e)}
+ ${e.citation&&e.availability?`<p class="byline">${esc(txt(e.availability))}</p>`:''}
  ${resources.length?`<div class="resources">${resources.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
+ ${paperCitation(e)}
  ${other.length?`<section class="related"><h2>${t('延伸阅读','Related work')}</h2>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
  ${embedded?`<button class="more projectReturn" data-collapse-project>${icon('up',16)}${t('收起项目','Collapse project')}</button>`:''}
  </article>`
