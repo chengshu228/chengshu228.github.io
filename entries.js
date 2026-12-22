@@ -891,8 +891,8 @@ const portfolio = {
     "Master’s degree · Labor Economics"
    ],
    "location": [
-    "昆明",
-    "Kunming"
+    "昆明市五华区",
+    "Wuhua District, Kunming"
    ],
    "desc": [
     "从计算机科学转入劳动经济学，学习用统计模型分析经济数据中多种因素的共同影响。",
@@ -956,8 +956,8 @@ const portfolio = {
     "Bachelor’s degree · Computer Science (Network Engineering)"
    ],
    "location": [
-    "青岛",
-    "Qingdao"
+    "青岛市黄岛区",
+    "Huangdao District, Qingdao"
    ],
    "desc": [
     "从编程与数据结构起步，系统学习计算机网络、数据库原理和数字信号处理。",
