@@ -3,7 +3,7 @@ const {experience,research,articles}=portfolio
 const studies=portfolio.researchProjects||[]
 const studyDetails=studies.flatMap(study=>{
  const detail=study.detail||{...portfolio.projects.find(p=>p.id===study.project),group:'studies'}
- return [...(study.dissertation?[study.dissertation]:[]),...(study.doctoralStudies||[]),detail]
+ return [...(study.dissertation?[study.dissertation]:[]),...(study.doctoralStudies||[]),detail,...(study.additionalStudies||[])]
 })
 const studyIds=new Set(studyDetails.map(x=>x.id))
 const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide','spring'].includes(x.id))
@@ -48,7 +48,7 @@ const projectHost={
  g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
  pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
  page:'personal',thesis:'phd',
- spectra:'personal',fault:'phd',nlp:'personal'
+ spectra:'fudan',fault:'phd',nlp:'personal'
 }
 const hostLabels={
  zhonglu:['中露科技','Zhonglu'],hkust:['香港科技大学','HKUST'],
@@ -168,7 +168,7 @@ function hero(){return `<section class="hero">
  <details class="backgroundNote">
  <summary>${t('更多研究经历','More research experience')}</summary>
  <p>${t('在香港科技大学，我主导香港创新及科技基金（ITF）资助的智能管网项目的算法研究，对接政府部门和合作企业。我用水力仿真数据预训练模型，再用少量现场数据微调。高层住宅现场测试中，泄漏检测 <span class="introMetric">F1 达到 0.94</span>。','At HKUST, I led algorithm research on a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF) and worked with government and industry partners. I pretrained a leak detector on hydraulic simulations and fine-tuned it on a small set of field observations. It achieved an <span class="introMetric">F1 score of 0.94</span> in a high-rise residential building.')}</p>
- <p>${t('在南方科技大学，我微调 FinBERT，识别招聘文本中的环境与社会信息。在香港理工大学，我研究房地产新闻主题与股价波动的关系。在复旦大学，我按中性粒细胞密度对病理图像块进行分级。','At Southern University of Science and Technology, I fine-tuned FinBERT to identify environmental and social information in job postings. At The Hong Kong Polytechnic University, I studied how real estate news topics related to stock price movements. At Fudan University, I graded pathology image patches by neutrophil density.')}</p>
+ <p>${t('在南方科技大学，我微调 FinBERT，识别招聘文本中的环境与社会信息。在香港理工大学，我研究房地产新闻主题与股价波动的关系。在复旦大学做博士后期间，我按中性粒细胞密度对病理图像块进行分级，也研究了如何从质谱推断分子结构。','At Southern University of Science and Technology, I fine-tuned FinBERT to identify environmental and social information in job postings. At The Hong Kong Polytechnic University, I studied how real estate news topics related to stock price movements. As a postdoctoral researcher at Fudan University, I graded pathology image patches by neutrophil density and studied how to infer molecular structures from mass spectra.')}</p>
  <p>${t('在中国科学院大学读博期间，我研究太阳黑子、泉流量和地震序列，也用卷积网络识别二维渗流的临界状态。从博士阶段至今，我积累了 8 年以上机器学习研究与工程实践经验。','During my PhD at the University of Chinese Academy of Sciences, I studied sunspot, spring discharge and earthquake records and used convolutional networks to identify phase transitions in two-dimensional percolation. Including my doctoral work, I have over eight years of experience in machine learning research and engineering.')}</p>
  </details>
  ${motto}
@@ -427,9 +427,9 @@ function dissertationSummary(e,school){
 function studyPoints(points){
  return points.map(([name,copy])=>`<div><dt>${esc(txt(name))}</dt><dd>${studyText(txt(copy))}</dd></div>`).join('')
 }
-function doctoralStudy(e){
+function studySummary(e,context){
  const links=e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
- return `<div class="studyContext"><span class="studySchool">${t('博士期间研究','Doctoral research')}</span><span class="studyType">${esc(txt(e.periodLabel))} · ${span(e)}</span></div>
+ return `<div class="studyContext"><span class="studySchool">${esc(context)}</span><span class="studyType">${esc(txt(e.periodLabel))} · ${span(e)}</span></div>
   <h3 id="study-${e.id}" tabindex="-1">${esc(txt(e.title))}</h3>
   ${entryKeywords(e)}
   <dl>${studyPoints(e.points)}</dl>
@@ -447,7 +447,7 @@ function studyEntry(study){
  <div class="track" aria-hidden="true"><i></i></div>
  <div class="studyBody">
   ${study.dissertation?dissertationSummary(study.dissertation,school):''}
-  ${(study.doctoralStudies||[]).map(doctoralStudy).join('')}
+  ${(study.doctoralStudies||[]).map(e=>studySummary(e,t('博士期间研究','Doctoral research'))).join('')}
   <div class="studyContext"><span class="studySchool">${study.dissertation?span(project):esc(txt(school.title))}</span><span class="studyRole">${esc(txt(study.role))}</span><span class="studyType">${t('项目类别','Category')} · ${esc(txt(study.category))}</span></div>
   <h3 id="study-${project.id}" tabindex="-1">${esc(txt(study.title))}</h3>
   ${entryKeywords(project)}
@@ -456,7 +456,8 @@ function studyEntry(study){
    <summary>${icon('down',16)}${figure||visual?t('实验数据与技术图表','Results and figures'):t('研究数据与方法','Data and methods')}</summary>
    ${metricsList(project)}${figure}${visual}
   </details>
-  <div class="studyLinks">${links.map(([name,url])=>`<a href="${esc(url)}" ${url.startsWith('https:')?ln:''}>${esc(name)}${icon('arrow',14)}</a>`).join('')}</div>
+  <div class="studyLinks"${study.additionalStudies?.length?' style="margin-bottom:18px"':''}>${links.map(([name,url])=>`<a href="${esc(url)}" ${url.startsWith('https:')?ln:''}>${esc(name)}${icon('arrow',14)}</a>`).join('')}</div>
+  ${(study.additionalStudies||[]).map(e=>studySummary(e,txt(school.title)+' · '+txt(e.kind))).join('')}
  </div></article>`
 }
 function researchPage(publications){
@@ -485,7 +486,7 @@ function studyStart(target){
  return row?.getAttribute('aria-labelledby')===target?.id?row:target?.previousElementSibling
 }
 function researchPosition(){
- const anchor=location.hash.match(/^#papers\/at\/(thesis|fault|lattice)$/)?.[1]
+ const anchor=location.hash.match(/^#papers\/at\/(thesis|fault|lattice|spectra)$/)?.[1]
  const heading=anchor&&'#study-'+anchor
  const row=heading&&$(heading)?.closest('.studyRow')?.getBoundingClientRect()
  if(row&&row.top<innerHeight&&row.bottom>0){
@@ -1265,7 +1266,7 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','fault','lattice','sun','karst','sichuan']
+ g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi','spectra'],phd:['thesis','fault','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
@@ -1373,6 +1374,7 @@ function about(){
  <p>${t('我用主题模型提取不同时期房地产新闻的关注点，将这些特征与同期金融时间序列对齐，再用 LSTM 构建多因子模型，研究新闻主题的变化与股价波动之间的关系。','I used topic modeling to track shifts in real estate news coverage. I aligned the topic features with financial time series and built a multifactor LSTM model to study how changes in coverage related to stock price movements.')}</p>
  <h3><span class="meta">${span(byId.wsi)}</span><a class="more" href="${href(byId.wsi)}">${t('复旦大学 · 病理切片图像分级','Fudan University · Grading pathology image patches')}${icon('next',17)}</a></h3>
  <p>${t('同一张病理切片中，不同区域的中性粒细胞密度可能相差很大。我用迁移学习训练模型，按细胞密度对 5 万余个病理图像块进行三级分类，图像块分类准确率达到 96%。','Neutrophil density can vary widely across a single pathology slide. I used transfer learning to classify more than 50,000 image patches into three grades by neutrophil density. The model achieved 96% accuracy at the patch level.')}</p>
+ <p>${t('在复旦大学做博士后期间，我也研究了如何','At Fudan, I also studied how to ')}<a href="${href(byId.spectra)}"><u>${t('从质谱推断分子结构','infer molecular structures from mass spectra')}</u></a>${t('。我用 Seq2Seq 和 Transformer 读取谱峰序列，生成表示候选分子结构的 SMILES 字符串。','. I used Seq2Seq and Transformer models to generate candidate SMILES strings from sequences of spectral peaks.')}</p>
  <h3><span class="meta">${span(byId.phd)} · ${t('博士研究','Doctoral research')}</span><a class="more" href="${href(byId.thesis)}">${t('中国科学院大学 · 自然时间序列建模','University of Chinese Academy of Sciences · Modeling natural time series')}${icon('next',17)}</a></h3>
  <p>${t('读博期间，我研究不同预测任务需要多长的观测记录。我用卷积网络和 LSTM 重建太阳黑子的时空分布，分析降水与泉流量之间的滞后关系，并用历史地震目录做回溯检验。','During my PhD, I studied how much observation history different forecasting tasks require. I used convolutional networks and LSTMs to reconstruct sunspot patterns over time, analyzed the lag between rainfall and spring discharge, and ran retrospective tests on historical earthquake catalogs.')}</p>
  <p>${t('在','In a study of ')}<a href="${href(byId.lattice)}"><u>${t('二维渗流研究','two-dimensional percolation')}</u></a>${t('中，我参与构建蒙特卡洛模拟数据集，设计并比较了 4 种卷积网络，用格点图识别从局部连通到整体贯通的临界区间。',', I helped build a dataset using Monte Carlo simulations. I designed and compared four convolutional networks to identify when a connected cluster first spans the lattice.')}</p></section>
