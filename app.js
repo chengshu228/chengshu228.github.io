@@ -1,9 +1,12 @@
 const {experience,research,articles}=portfolio
 // Research owns these records. Also recognize older cached catalogs that filed them under projects.
 const studies=portfolio.researchProjects||[]
-const studyIds=new Set(studies.map(x=>x.project))
+const studyDetails=studies.flatMap(study=>{
+ const detail=study.detail||{...portfolio.projects.find(p=>p.id===study.project),group:'studies'}
+ return study.dissertation?[study.dissertation,detail]:[detail]
+})
+const studyIds=new Set(studyDetails.map(x=>x.id))
 const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide'].includes(x.id))
-const studyDetails=studies.map(x=>x.detail||{...portfolio.projects.find(p=>p.id===x.project),group:'studies'})
 const pages={experience,projects,papers:research,articles}
 const records=[...projects,...experience,...research,...articles]
 const byId=Object.fromEntries([...records,...studyDetails].map(x=>[x.id,x]))
@@ -44,7 +47,7 @@ function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
 const projectHost={
  g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
  pipes:'hkust',esg:'sustech',finance:'polyu',wsi:'fudan',lattice:'phd',
- page:'personal',thesis:'personal',
+ page:'personal',thesis:'phd',
  spectra:'personal',fault:'personal',spring:'personal',nlp:'personal'
 }
 const hostLabels={
@@ -58,7 +61,7 @@ const studyRoles={
  esg:['研究合作 · 参与人','Research collaborator'],
  finance:['独立研究项目 · 核心参与人','Independent research project · Core contributor'],
  wsi:['博士后研究员 · 国家级项目参与人','Postdoctoral Researcher · Contributor to a national research project'],
- lattice:['核心参与人','Core contributor']
+ lattice:['核心参与人','Core contributor'],thesis:['博士研究生 · 固体地球物理学','PhD student · Solid Earth Geophysics']
 }
 function projectOrg(e,full=false){
  const id=projectHost[e.id]
@@ -399,19 +402,31 @@ function titleBlock(k){return `<div class="pageHead"><span class="kicker">${({pr
 function studyText(s){
  return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
 }
+function dissertationSummary(e,school){
+ const [zh,eng,url]=e.links.find(link=>link[2].endsWith('/phd-thesis'))
+ return `<div class="studyContext"><span class="studySchool">${esc(txt(school.title))}</span><span class="studyRole">${esc(txt(e.role))}</span><span class="studyType">${t('固体地球物理学','Solid Earth Geophysics')}</span></div>
+  <h3 id="study-${e.id}" tabindex="-1">${esc(txt(e.title))}</h3>
+  <dl>${studyPoints(e.points)}</dl>
+  <div class="studyLinks" style="margin-bottom:18px"><a href="${href(e)}">${t('论文详情与引用','Dissertation and citation')}${icon('arrow',14)}</a>${linkOut(url,t(zh,eng))}</div>`
+}
+function studyPoints(points){
+ return points.map(([name,copy])=>`<div><dt>${esc(txt(name))}</dt><dd>${studyText(txt(copy))}</dd></div>`).join('')
+}
 function studyEntry(study){
  const project=byId[study.project],school=byId[projectHost[project.id]]
+ const period=study.dissertation||project
  const sources=[...(study.sources||[]),...project.links]
  const links=[[t('研究详情','Research details'),href(project)],...sources.filter((x,i)=>sources.findIndex(y=>x[2]===y[2])===i).map(([zh,eng,url])=>[t(zh,eng),url])]
  const figure=methodGraphic(project.id,4)
  const visual=project.id==='wsi'?`<div class="art" role="img" aria-label="${t('切片局部取样示意图','Sampling a region of a pathology slide')}">${cover(project)}</div>`:''
- return `<article class="studyRow" data-study="${project.id}" aria-labelledby="study-${project.id}">
- <div class="studyPeriod"><time datetime="${project.from}">${date(project.from)}</time> – <time datetime="${project.to}">${date(project.to)}</time></div>
+ return `<article class="studyRow" data-study="${project.id}" aria-labelledby="study-${period.id}">
+ <div class="studyPeriod"><time datetime="${period.from}">${date(period.from)}</time> – <time datetime="${period.to}">${date(period.to)}</time></div>
  <div class="track" aria-hidden="true"><i></i></div>
  <div class="studyBody">
-  <div class="studyContext"><span class="studySchool">${esc(txt(school.title))}</span><span class="studyRole">${esc(txt(study.role))}</span><span class="studyType">${t('项目类别','Category')} · ${esc(txt(study.category))}</span></div>
+  ${study.dissertation?dissertationSummary(study.dissertation,school):''}
+  <div class="studyContext"><span class="studySchool">${study.dissertation?span(project):esc(txt(school.title))}</span><span class="studyRole">${esc(txt(study.role))}</span><span class="studyType">${t('项目类别','Category')} · ${esc(txt(study.category))}</span></div>
   <h3 id="study-${project.id}" tabindex="-1">${esc(txt(study.title))}</h3>
-  <dl>${study.points.map(([name,copy])=>`<div><dt>${esc(txt(name))}</dt><dd>${studyText(txt(copy))}</dd></div>`).join('')}</dl>
+  <dl>${studyPoints(study.points)}</dl>
   <details class="studyEvidence">
    <summary>${icon('down',16)}${figure||visual?t('实验数据与技术图表','Results and figures'):t('研究数据与方法','Data and methods')}</summary>
    ${metricsList(project)}${figure}${visual}${tagList(project.tags)}
@@ -440,7 +455,17 @@ function researchPage(publications){
   ${publications}
  </section></section>`
 }
+function studyStart(target){
+ const row=target?.closest('.studyRow')
+ return row?.getAttribute('aria-labelledby')===target?.id?row:target?.previousElementSibling
+}
 function researchPosition(){
+ const anchor=location.hash.match(/^#papers\/at\/(thesis|lattice)$/)?.[1]
+ const heading=anchor&&'#study-'+anchor
+ const row=heading&&$(heading)?.closest('.studyRow')?.getBoundingClientRect()
+ if(row&&row.top<innerHeight&&row.bottom>0){
+  return ()=>studyStart($(heading))?.scrollIntoView({block:'start',behavior:'instant'})
+ }
  const edge=$('body>header').getBoundingClientRect().bottom+34
  const review=$('.detail #review')?.getBoundingClientRect()
  if(review&&review.top>=edge-34&&review.top<innerHeight){
@@ -1380,7 +1405,7 @@ function render(reset=false){
  }else if(reset&&study&&id==='at'){
   requestAnimationFrame(()=>{
    const target=document.getElementById('study-'+study.id)
-   target?.closest('.studyRow').scrollIntoView({block:'start',behavior:'instant'})
+   studyStart(target)?.scrollIntoView({block:'start',behavior:'instant'})
    target?.focus({preventScroll:true})
   })
  }else if(reset&&route==='papers/publications'){
