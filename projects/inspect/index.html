@@ -27,7 +27,23 @@
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>查房机器人｜物品检测</h1>
 <p>研发时期 · 2026.10 – 至今</p>
-<div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="subtitle">算法工程师 · 视觉感知与物品检测</span></div>
+<div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="projectRole">算法工程师 · 客房物品检测与归位判断</span></div>
+<div class="careerSkills"><span>目标检测</span><span>几何判定</span><span>VLM</span><span>ROS 2</span></div>
+<p class="careerOutcome">将花洒归位规则封装为 ROS 2 服务，离线回放<strong>人工标注的支架样本</strong>，验证集 <strong>16/16、测试集 15/15</strong> 均判定正确。</p>
+<details lang="en"><summary>Read in English</summary>
+<h2>Room inspection robot · Object detection</h2>
+<div class="affil projectByline"><span class="projectOrg" title="Shanghai Zhonglu Technology Group">Shanghai Zhonglu Technology Group</span><span class="projectRole">Algorithm Engineer · Object detection and placement checks</span></div>
+<div class="careerSkills"><span>Object detection</span><span>Geometric checks</span><span>VLM</span><span>ROS 2</span></div>
+<p class="careerOutcome">I built a ROS 2 service to check shower head placement and correctly classified <strong>16/16 validation and 15/15 test cases</strong> in offline replay using <strong>manual annotations</strong>.</p>
+<p class="lead"><span class="projectContext">Background</span>Before a hotel room is ready for the next guest, staff check that the shower head is back in its holder and that all toiletries are in place. I develop object detection algorithms for the room inspection robot to identify items and check their counts and locations against the requirements for each room type.</p>
+<dl class="metrics"><div><dt>Correct on validation</dt><dd>16/16</dd></div><div><dt>Correct on test</dt><dd>15/15</dd></div><div><dt>Toiletry boxes audited</dt><dd>630</dd></div></dl>
+<div class="prose projectStory">
+<section class="projectStep"><h3>My role · Inspection design and data standards</h3><p>I developed room item recognition and detection methods and designed how computer vision (CV) and vision-language models (VLMs) share tasks and handle uncertain inputs. Geometry checks placement, semantic recognition helps identify items, and inconclusive cases remain open for review. I delivered the design for review and co-authored the dataset collection platform standard.</p></section>
+<section class="projectStep"><h3>Method · Is the shower head seated?</h3><p>I implemented a ROS 2 service that checks the angle between an annotated handle axis and socket edge, the intersection’s position along the edge and its distance from the handle. A confirmed empty socket counts as unseated. Missing or invalid points return an unknown result.</p></section>
+<section class="projectStep"><h3>Replay results · 31 shower holders</h3><p>I split the data by original scene and replayed each holder. All 7 seated and 9 unseated validation examples and all 10 seated and 5 unseated test examples were classified correctly. This evaluates the geometric rule on manual annotations. End-to-end accuracy from raw images remains untested.</p></section>
+<section class="projectStep"><h3>Data audit · Toiletry placement and missing items</h3><p>I audited 252 images containing 630 annotated boxes. Of these, 174 were labelled shampoo, 159 body wash and 95 conditioner. Another 202 needed category review. I prepared checklists for bottle-level relabelling, location visibility and configuration review. Detecting missing or misplaced items also requires the expected stock for that room type and location.</p></section>
+</div>
+</details>
 <div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">项目代码链接待核实</span></div></div>
 <p class="lead"><span class="projectContext">项目背景</span>酒店客房交付前，工作人员需要确认花洒是否放回支架、洗护用品是否配齐并摆放到位。我为查房机器人开发物品检测算法，识别客房里的物品，并按房型核对数量和位置。</p>
 <dl class="metrics"><div><dt>花洒验证集判对数</dt><dd>16/16</dd></div><div><dt>花洒测试集判对数</dt><dd>15/15</dd></div><div><dt>洗护用品标注框</dt><dd>630</dd></div></dl>
@@ -39,5 +55,5 @@
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=68ac5a788a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=675db326ad"></script>
+<script src="entries.js?v=5a33e86a49"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9a57ce97ae"></script>
 </body></html>
