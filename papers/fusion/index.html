@@ -12,6 +12,10 @@
 <meta property="og:description" content="关阀实验中，单压力信号 F1 达到 0.9851，增加流量信号后达到 0.9924。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-9.webp">
 <meta property="og:url" content="https://chengshu228.github.io/papers/fusion/">
+<meta name="citation_title" content="Beyond Multimodal Fusion: The Cost-Effectiveness of Single Signals for Leak Detection in High-Rise Buildings">
+<meta name="citation_author" content="Shu Cheng">
+<meta name="citation_author" content="Oussama Choura">
+<meta name="citation_author" content="Moez Louati">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/papers/fusion/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -25,11 +29,20 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>压力信号能否独立完成高层建筑泄漏检测？</h1><p>第一作者 · 多模态感知</p><h2>研究背景</h2><p>增加传感器需要额外的布线、维护和数据同步。对于传感器预算有限的建筑，单一信号的检测能力直接影响设备选型。 在高层建筑中，增加流量或振动传感器能为压力检测带来多大收益？</p><dl class="metrics"><div><dt>关阀 · 压力 F1</dt><dd>0.9851</dd></div><div><dt>关阀 · 压力与流量 F1</dt><dd>0.9924</dd></div><div><dt>F1 绝对增量</dt><dd>+0.0073</dd></div></dl>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>压力信号能否独立完成高层建筑泄漏检测？</h1><p lang="en">Beyond Multimodal Fusion: The Cost-Effectiveness of Single Signals for Leak Detection in High-Rise Buildings</p><p>在审 · 2026 · 第一作者 · 多模态感知</p><p>程术（Shu Cheng）、Oussama Choura、Moez Louati</p><h2>研究背景</h2><p>增加传感器需要额外的布线、维护和数据同步。对于传感器预算有限的建筑，单一信号的检测能力直接影响设备选型。在高层建筑中，增加流量或振动传感器能为压力检测带来多大收益？</p>
+<p>稿件在审，暂无可核实的 DOI 或公开全文。引用时请注明在审状态。</p><div class="resources"><a href="https://scholar.google.com/scholar?q=%22Beyond%20Multimodal%20Fusion%3A%20The%20Cost-Effectiveness%20of%20Single%20Signals%20for%20Leak%20Detection%20in%20High-Rise%20Buildings%22">Google 学术检索</a> · <a href="https://search.crossref.org/search/works?q=Beyond%20Multimodal%20Fusion%3A%20The%20Cost-Effectiveness%20of%20Single%20Signals%20for%20Leak%20Detection%20in%20High-Rise%20Buildings">Crossref 检索</a></div>
 <h2>个人贡献</h2><p>作为第一作者，我构建多模态卷积神经网络，设计压力、振动和流量的单信号与融合对照实验，计算不同配置带来的检测收益。</p>
 <h2>技术方法</h2><p>在相同阀门状态下，以压力模型为基线，逐一对照其他传感器组合。用分类准确率衡量整体判对比例，用 F1 考察泄漏识别的精确率和召回率。</p>
 <h2>创新点</h2><p>用相同工况下的 F1 差值衡量新增信号的边际收益。这个差值可以与安装和维护成本一起评估，帮助判断是否值得增加流量传感器。</p>
-<h2>论文摘要</h2><p>利用卷积神经网络分别处理压力、振动和流量信号，在相同工况下比较单一信号与多传感器融合方案。实验同时考察分类准确率和泄漏检测 F1。</p><h2>研究成果</h2><p>关阀时，单压力模型准确率为 97.53%，F1 为 0.9851。加入流量信号后 F1 提高至 0.9924，绝对增量为 0.0073。这个差值只反映关阀实验。</p><p>稿件在审，暂无公开原文链接。</p><div class="resources"></div></div></main>
+<h2>研究成果</h2><p>关阀时，单压力模型准确率为 97.53%，F1 为 0.9851。加入流量信号后 F1 提高至 0.9924，绝对增量为 0.0073。这个差值只反映关阀实验。</p>
+<h2>论文摘要</h2><p>利用卷积神经网络分别处理压力、振动和流量信号，在相同工况下比较单一信号与多传感器融合方案。实验同时考察分类准确率和泄漏检测 F1。</p>
+<h2>增加一只传感器能带来什么</h2><p>关阀实验中，压力模型已经能识别大部分泄漏。把压力与流量联合使用后，F1 从 0.9851 提高到 0.9924。选型时还需考虑流量计的安装、同步与维护成本，单凭这组数据无法给出投资回报。</p>
+<section class="paperCitation"><h2>引用格式</h2><p data-value="apa" lang="en">Cheng, S., Choura, O., &amp; Louati, M. (2026). <em>Beyond multimodal fusion: The cost-effectiveness of single signals for leak detection in high-rise buildings</em> [Manuscript submitted for publication].</p><details><summary>查看 BibTeX</summary><pre data-value="bib">@unpublished{Cheng2026Signals,
+  author = {Cheng, Shu and Choura, Oussama and Louati, Moez},
+  title = {{Beyond Multimodal Fusion: The Cost-Effectiveness of Single Signals for Leak Detection in High-Rise Buildings}},
+  year = {2026},
+  note = {Manuscript submitted for publication, under review}
+}</pre></details></section></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
 <script src="entries.js?v=3ef4098680"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=a5c2c853f4"></script>
