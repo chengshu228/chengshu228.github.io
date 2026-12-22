@@ -2369,8 +2369,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "我参与国家级医学影像研究项目，负责开发全视野病理切片自动分析系统，承担图像预处理、视觉特征提取、模型训练与性能评估。",
-     "I developed a whole-slide analysis system as part of a national medical imaging project. My responsibilities included image preprocessing, visual feature extraction, classifier training and performance evaluation."
+     "负责开发全视野病理切片自动分析系统，承担图像预处理、视觉特征提取、模型训练与性能评估。",
+     "I developed an automated system for analyzing whole-slide pathology images. I handled image preprocessing, visual feature extraction, model training and performance evaluation."
     ],
     [
      "以局部图像块为分析单元，用迁移学习训练分类模型。模型根据每个图像块中的中性粒细胞密度预测三个等级之一，保留同一切片不同区域的分级结果。",
