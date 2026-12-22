@@ -491,3 +491,274 @@ class RoboTwinModels extends HTMLElement{
  }
 }
 customElements.define('robotwin-models',RoboTwinModels)
+
+// Scores are matched by canonical task ID, never by their order in a PDF.
+// Each pair is [clean %, randomized %]. Null is an absent observation, not zero.
+const referenceModels=["G0.5","FastWAM","LingBot-VA","Efficient-WAM","Motus","π0.5","Flash-WAM","X-VLA","Zero-WAM","ACT","CogACT","LingBot-VLA 2.0"]
+const taskReferences={
+ adjust_bottle:[[100,100],[100,100],[90,94],[98,98],[89,93],[79,83],[98,98],[97,56],null,[97,23],[99,null],[100,99]],
+ beat_block_hammer:[[100,96],[99,97],[96,98],[94,92],[95,88],[63,50],[99,97],[78,18],null,[56,3],null,[96,89]],
+ blocks_ranking_rgb:[[100,100],[100,100],[99,98],[83,89],[99,97],[43,35],[73,74],[79,26],null,[1,0],null,[91,88]],
+ blocks_ranking_size:[[96,96],[94,98],[94,96],[50,53],[75,63],[8,14],[72,65],[42,9],null,[0,0],null,[84,78]],
+ click_alarmclock:[[100,100],[100,100],[99,100],[99,99],[100,100],[97,93],[100,100],[96,69],null,[32,4],null,[84,69]],
+ click_bell:[[100,100],[100,100],[100,100],[100,100],[100,100],[75,76],[100,100],[100,61],null,[58,3],null,[91,81]],
+ dump_bin_bigbin:[[94,96],[97,96],[89,96],[90,90],[95,91],[30,42],[94,93],[94,59],null,[68,1],null,[97,94]],
+ grab_roller:[[100,100],[100,100],[100,100],[100,100],[100,100],[90,89],[100,100],[99,66],null,[94,25],[89,null],[100,100]],
+ handover_block:[[98,84],[95,81],[99,78],[85,78],[86,73],[18,19],[71,34],[27,30],null,[42,0],null,[99,92]],
+ handover_mic:[[98,100],[99,100],[94,96],[86,99],[78,63],[28,18],[66,63],[100,38],null,[85,0],null,[99,98]],
+ hanging_mug:[[40,56],[58,62],[40,28],[18,13],[38,38],[3,3],[32,28],[34,15],null,[7,0],null,[49,49]],
+ lift_pot:[[100,100],[100,100],[100,99],[96,97],[96,99],[0,0],[98,95],[99,75],null,[88,0],null,[100,100]],
+ move_can_pot:[[98,94],[90,88],[94,97],[92,94],[34,74],[29,27],[95,92],[50,44],null,[22,4],null,[98,96]],
+ move_pillbottle_pad:[[96,96],[100,99],[99,99],[84,89],[93,96],[33,29],[93,89],[52,29],null,[0,0],null,[97,100]],
+ move_playingcard_away:[[100,98],[100,100],[100,99],[96,94],[100,96],[59,67],[100,100],[94,57],null,[36,0],null,[100,100]],
+ move_stapler_pad:[[80,70],[77,64],[91,79],[70,68],[83,85],[16,18],[39,36],[58,35],[69.14,null],[0,0],null,[84,84]],
+ open_laptop:[[100,98],[98,100],[92,94],[90,88],[95,91],[19,35],[95,94],[85,73],null,[56,0],null,[98,100]],
+ open_microwave:[[92,88],[62,45],[82,86],[98,98],[95,91],[35,37],[25,27],[85,57],[59.0,null],[86,0],null,[99,99]],
+ pick_diverse_bottles:[[84,86],[80,85],[89,82],[75,67],[90,91],[5,3],[92,88],[27,25],null,[7,0],null,[86,86]],
+ pick_dual_bottles:[[96,88],[100,96],[100,99],[88,88],[96,90],[10,6],[99,84],[30,27],null,[31,0],null,[96,98]],
+ place_a2b_left:[[94,94],[95,93],[97,93],[89,85],[88,79],[62,60],[88,93],[62,21],null,[1,0],null,[93,93]],
+ place_a2b_right:[[94,90],[93,99],[97,95],[91,87],[91,87],[62,57],[91,92],[54,17],null,[0,0],null,[96,93]],
+ place_bread_basket:[[98,98],[91,93],[97,95],[91,87],[91,94],[48,56],[89,72],[75,39],[35.0,null],[6,0],null,[92,89]],
+ place_bread_skillet:[[96,90],[90,93],[95,90],[95,92],[86,83],[38,46],[86,88],[82,17],null,[7,0],null,[87,88]],
+ place_burger_fries:[[100,98],[96,99],[97,95],[98,100],[98,98],[66,70],[94,93],[98,47],null,[49,0],null,[99,98]],
+ place_can_basket:[[68,72],[71,69],[81,84],[85,83],[81,76],[19,25],[79,76],[58,18],null,[1,0],null,[85,75]],
+ place_cans_plasticbox:[[96,100],[99,96],[100,99],[100,99],[98,94],[40,47],[96,97],[100,85],null,[16,0],null,[95,98]],
+ place_container_plate:[[100,98],[96,100],[99,97],[99,97],[98,99],[71,78],[97,97],[98,60],null,[72,1],null,[100,100]],
+ place_dual_shoes:[[88,94],[94,88],[94,89],[84,82],[93,87],[12,7],[65,64],[98,28],null,[9,0],null,[96,99]],
+ place_empty_cup:[[100,100],[100,100],[100,100],[99,99],[99,98],[75,86],[99,99],[98,34],[84.87,null],[61,0],[28,null],[100,100]],
+ place_fan:[[100,94],[96,96],[99,93],[95,89],[91,87],[25,36],[65,78],[72,27],null,[1,0],null,[99,94]],
+ place_mouse_pad:[[84,84],[83,89],[93,96],[84,79],[66,68],[21,26],[85,80],[19,3],null,[0,0],null,[94,94]],
+ place_object_basket:[[90,92],[89,88],[91,88],[89,87],[81,87],[43,36],[78,84],[50,0],null,[15,0],null,[87,94]],
+ place_object_scale:[[96,94],[90,97],[96,95],[95,91],[88,85],[40,49],[96,97],[39,13],[24.67,null],[0,0],null,[97,94]],
+ place_object_stand:[[100,96],[90,94],[99,96],[93,96],[98,97],[74,65],[95,92],[78,33],null,[1,0],null,[99,99]],
+ place_phone_stand:[[94,98],[97,99],[97,97],[82,69],[87,86],[49,53],[96,95],[80,9],null,[2,0],[18,null],[91,100]],
+ place_shoe:[[98,94],[96,99],[98,98],[95,97],[99,97],[57,61],[56,79],[70,51],null,[5,0],null,[99,99]],
+ press_stapler:[[92,92],[90,97],[85,82],[95,98],[93,98],[80,70],[89,93],[70,13],null,[31,6],null,[98,99]],
+ put_bottles_dustbin:[[90,90],[95,90],[87,91],[78,79],[81,79],[12,9],[19,15],[0,1],null,[27,1],null,[89,94]],
+ put_object_cabinet:[[90,90],[94,89],[85,87],[73,60],[88,71],[24,15],[62,39],[78,82],null,[15,0],null,[92,97]],
+ rotate_qrcode:[[96,98],[93,89],[96,91],[67,55],[89,73],[47,56],[88,82],[78,52],null,[1,0],null,[92,92]],
+ scan_object:[[100,92],[89,92],[96,91],[79,79],[67,66],[42,38],[78,68],[60,44],null,[2,0],null,[98,96]],
+ shake_bottle:[[100,100],[100,100],[100,97],[100,99],[100,97],[91,100],[100,97],[99,99],null,[74,10],null,[100,99]],
+ shake_bottle_horizontally:[[100,100],[100,100],[100,99],[100,100],[100,98],[96,100],[99,95],[99,100],null,[63,4],null,[100,99]],
+ stack_blocks_three:[[98,100],[95,97],[99,98],[64,72],[91,95],[15,16],[90,89],[22,15],[9.0,null],[0,0],null,[100,93]],
+ stack_blocks_two:[[100,100],[100,100],[100,98],[94,98],[100,98],[48,56],[100,99],[87,55],null,[25,0],null,[100,99]],
+ stack_bowls_three:[[94,86],[80,81],[86,83],[67,78],[79,87],[33,35],[60,67],[80,42],null,[48,0],null,[86,87]],
+ stack_bowls_two:[[96,90],[92,98],[94,98],[99,96],[98,98],[78,66],[97,90],[83,10],null,[82,0],null,[98,95]],
+ stamp_seal:[[88,92],[90,94],[96,97],[95,93],[93,92],[36,23],[89,85],[52,13],[47.0,null],[2,0],null,[86,96]],
+ turn_switch:[[74,80],[61,59],[44,45],[69,67],[84,78],[5,6],[61,61],[40,13],null,[5,2],null,[80,87]]
+}
+function taskSources(t){
+ const paper=(id,page,table,note)=>({type:'paper',link:'https://arxiv.org/pdf/'+id+'#page='+page,title:t('论文表 '+table,'Paper, Table '+table),note})
+ const missing=(link,note)=>({type:'none',link,title:t('原文','Paper'),note})
+ return {
+  'G0.5':paper('2608.11739v1',32,7,t('附录逐项均值为 93.72% 和 92.84%，主表按一位小数报告。','The appendix averages are 93.72% and 92.84%. The main table rounds to one decimal.')),
+  'VLAct':missing('https://huggingface.co/StarVLA/VLAct_Qwen3OFT_Robotwin_all_Finetune',t('VLAct-OFT 的 Data Scaling 组只查到汇总分，未找到可核实的逐任务成绩。','Only aggregate scores were verified for VLAct-OFT in the Data Scaling setting.')),
+  'FastWAM':paper('2603.16666v2',13,3,t('采用 Fast-WAM (Ours) 列，论文每项每种场景各测 100 回合。','The Fast-WAM (Ours) columns use 100 trials per task and condition.')),
+  'LingBot-VA':paper('2601.21998v2',25,'S1',t('用 Easy、Hard 对照标准和随机化。逐行均值为 92.90% 和 91.50%，论文汇总为 92.93% 和 91.55%。','Easy and Hard approximate our two conditions. Rows average 92.90% and 91.50%. The paper reports 92.93% and 91.55% overall.')),
+  'OpenWAM':missing('https://arxiv.org/abs/2609.07398',t('Dual Joint Self-Attention 只核实到两组汇总分，未找到可核实的 50 项明细。','Only the two aggregate scores could be verified for Dual Joint Self-Attention.')),
+  'Efficient-WAM':paper('2606.10040v3',16,6,t('取标准模型列。逐行均值为 86.72% 和 85.74%，论文按一位小数汇总。','Standard model columns. Row means are 86.72% and 85.74%, rounded to one decimal in the paper.')),
+  'Motus':paper('2512.13030v2',18,14,t('使用最后两列的完整 Motus 模型成绩。','The last two columns report the full Motus model.')),
+  'π0.5':{type:'baseline',title:t('第三方 · Motus 表 14','Third party · Motus Table 14'),link:'https://arxiv.org/pdf/2512.13030v2#page=18',note:t('π0.5 原文没有 RoboTwin 成绩。这里单列 Motus 团队复现的 π0.5 基线，训练设置与本次不同。','The original π0.5 paper has no RoboTwin scores. This separately trained baseline comes from the Motus team.')},
+  'Flash-WAM':paper('2606.05254v2',18,9,t('取公开学生模型对应的 1v/1a 两列。本地去噪配置尚未逐项核实。','We use the 1v/1a columns for the released student. Local denoising settings have not been fully verified.')),
+  'SmolVLA':missing('https://arxiv.org/abs/2506.01844',t('原文的仿真基准是 LIBERO 和 Meta-World，未核实到作者的 RoboTwin 逐项成绩。','The paper evaluates LIBERO and Meta-World. No per-task RoboTwin scores from the authors were verified.')),
+  'X-VLA':paper('2510.10274v1',32,16,t('逐项采用表 16 的 Easy 和 Hard。重算均值为 70.1% 和 38.2%，原表汇总为 70.0% 和 39.0%。两处各保留原值。','We use the Easy and Hard rows in Table 16. They average 70.1% and 38.2%. The summary row reads 70.0% and 39.0%. Both are preserved as printed.')),
+  'Zero-WAM':paper('2608.26103v2',11,2,t('仅 7 个未见任务有标准场景成绩，取三个种子的均值。盖章、移动订书机两项更改了成功判定，只展示两边的成绩。','Only seven held-out tasks have clean results, averaged over three seeds. Stamp Seal and Move Stapler to Pad use modified success criteria, so their gaps are omitted.')),
+  'ACT':{type:'baseline',title:t('第三方 · RoboTwin 榜单','Third party · RoboTwin'),link:'https://robotwin-platform.github.io/leaderboard.html',note:t('取 RoboTwin 团队的单任务微调 ACT 基线。原论文没有 RoboTwin 数据。本地 xPolicy 只测了标准场景。','The RoboTwin team reports a single-task fine-tuned ACT baseline. The ACT paper has no RoboTwin data. Our xPolicy run covers clean scenes only.')},
+  'CogACT':{type:'baseline',title:t('第三方 · Dexbotic 模型卡','Third party · Dexbotic'),link:'https://huggingface.co/Dexmal/robotwin-db-cogact',note:t('Dexbotic 的 DB-CogACT 模型卡只给出 4 项标准成绩。其余 46 项本地也未测。','Dexbotic’s DB-CogACT card gives four clean scores. We tested the same four tasks in both conditions.')},
+  'LingBot-VLA 2.0':{type:'official',title:t('作者模型卡 · v2','Official v2 model card'),link:'https://huggingface.co/robbyant/lingbot-vla-v2-6b-robotwin',note:t('取 6B RoboTwin 模型卡的逐项成绩。本地每项每种场景各测 100 回合，权重修订版尚未完全确认。','The 6B RoboTwin model card lists all 50 tasks. Our run used 100 episodes per condition. The exact local checkpoint revision is unconfirmed.')}
+ }
+}
+function taskComparison(row,i){
+ const id=row[0],name=models[i][0]
+ const pair=taskReferences[id][referenceModels.indexOf(name)]??[null,null]
+ const changed=name==='Zero-WAM'&&['stamp_seal','move_stapler_pad'].includes(id)
+ const data=['clean','randomized'].map((condition,j)=>{
+  const observed=observation(row,i,condition)
+  return {observed,ours:observed?rate(observed):null,ref:pair[j],changed:changed&&j===0}
+ })
+ const combined=data.every(x=>x.observed)?observation(row,i,'overall'):null
+ data.push({observed:combined,ours:combined?rate(combined):null,ref:pair.every(x=>x!=null)?(pair[0]+pair[1])/2:null})
+ return data.map(d=>({...d,gap:d.ours==null||d.ref==null||d.changed?null:Math.round((d.ours-d.ref)*100)/100}))
+}
+function taskComparisonCSV(){
+ const refs=taskSources((zh,en)=>en)
+ const fields=['task_id','task_zh','model','reference_type','reference_name','source_url',...['clean','randomized','mean'].flatMap(k=>['wins','runs','ours_pct','reference_pct','gap_pp'].map(f=>k+'_'+f)),'comparison_note']
+ const lines=[fields]
+ for(const row of tasks)models.forEach(([name],i)=>{
+  const source=refs[name],scores=taskComparison(row,i)
+  lines.push([row[0],row[1],name,source.type,source.title,source.link,...scores.flatMap(x=>[...(x.observed??[null,null]),x.ours,x.ref,x.gap]),scores[0].changed?'Changed success criteria. No gap calculated.':source.note])
+ })
+ const quote=x=>'"'+String(x??'').replaceAll('"','""')+'"'
+ return '\uFEFF'+lines.map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n'
+}
+
+// Pivot the same table between one model's 50 tasks and one task's 15 models.
+const comparisonStyles=`
+:host{margin-top:18px}
+.top,.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.top{justify-content:space-between}
+.top>.csv{font-size:13px;font-weight:600;padding:5px 0;color:var(--brand)}
+.filters{margin-top:12px}
+select{flex:1 1 185px;width:100%;text-overflow:ellipsis}
+input{flex:1 1 120px}
+.legend,.source,.summary{font-size:13px;line-height:1.65;margin:10px 0}
+.summary{display:block;font-size:12px;color:var(--quiet);margin:10px 0 6px}
+a{color:var(--brand);text-underline-offset:3px}
+.legend b,.local,tbody button{color:var(--brand)}
+.legend b{font-weight:650}
+.source{border-left:3px solid var(--line);padding-left:10px}
+table{table-layout:fixed;width:100%}
+th:first-child,tbody th{min-width:0;width:31%;max-width:none}
+td{min-width:0;width:23%;white-space:normal;height:67px;line-height:1.5}
+td strong{font-weight:650}
+td span{font-weight:480;white-space:nowrap}
+td .slash{font-weight:400;color:var(--quiet)}
+td small{color:var(--text);font-size:12px;margin-top:2px;font-weight:480}
+td .count{color:var(--quiet);font-size:11.5px}
+tbody button{text-align:left;line-height:1.4;font-weight:620;overflow-wrap:anywhere;padding:4px 0;max-width:100%}
+tbody button:hover{text-decoration:underline}
+tbody th small{font:11.3px/1.45 ui-monospace,monospace}
+tbody th a{display:inline-block;font-size:11px;font-weight:450;margin-top:4px}
+thead button{white-space:normal;overflow-wrap:anywhere;padding:6px 2px}
+td.empty{height:auto}
+@container(max-width:650px){
+ td .slash{display:none}
+ td .paper{display:block}
+ tbody th{font-size:12px;padding:7px}
+ td{padding:7px 1px;font-size:12.5px}
+ td .count,td small{font-size:11px}
+ thead button{font-size:12px;gap:1px}
+ .legend,.source,.summary{font-size:12px}
+ .filters{gap:6px}
+ select,input{flex:1 1 0;min-width:0}
+ input{max-width:40%}
+ .choices{flex-grow:1}
+ .choices button{flex:1}
+}
+@container(max-width:420px){
+ .top{gap:3px}
+ .choices{flex-basis:100%}
+ th:first-child,tbody th{width:34%}
+ td{width:22%}
+ tbody th small{font-size:10px}
+ thead button{padding:6px 1px;font-size:11.5px}
+ thead th:first-child button{padding-left:6px}
+ td strong,td span{font-size:12px}
+ td small{font-size:10.5px}
+ .filters{margin-top:6px}
+ th[aria-sort=none] button span{display:none}
+}
+@container(max-width:310px){
+ td .count,td small{font-size:10px}
+ td span,td strong{font-size:11px}
+ .filters{display:grid;grid-template-columns:minmax(0,1fr)}
+ input{max-width:100%}
+}
+`
+const signedGap=n=>(n>0?'+':n<0?'−':'')+Math.abs(n)
+class RoboTwinComparison extends HTMLElement{
+ connectedCallback(){
+  if(this.shadowRoot)return
+  this.replaceChildren()
+  const root=this.attachShadow({mode:'open'})
+  const en=this.lang==='en',t=(zh,english)=>en?english:zh
+  const refs=taskSources(t)
+  const labels=t(['标准','随机化','两场景均值'],['Clean','Randomized','Mean'])
+  const taskName=r=>en?r[0]:r[1]
+  const link=s=>`<a href="${s.link}" target="_blank" rel="noopener noreferrer">${s.title}</a>`
+  let byTask=false,model=models.findIndex(m=>m[0]==='FastWAM'),task=tasks.findIndex(r=>r[0]==='put_bottles_dustbin'),key=0,asc=true
+  root.innerHTML=`<style>${styles}${comparisonStyles}</style>
+   <div class="top">
+    <div class="choices" role="group" aria-label="${t('逐项对比方式','Compare by')}">
+     <button type="button" data-pivot="model">${t('按模型看 50 项任务','By model · 50 tasks')}</button>
+     <button type="button" data-pivot="task">${t('按任务看 15 个模型','By task · 15 models')}</button>
+    </div>
+    <button class="csv" type="button">${t('下载逐项对比 CSV','Download task comparisons')} ↓</button>
+   </div>
+   <div class="filters"><select></select><input type="search"></div>
+   <div class="source"></div>
+   <p class="legend"></p><span class="summary" role="status"></span>
+   <div class="scroll" role="region" tabindex="0" aria-label="${t('实测与公开逐项成绩','Measured and published task scores')}">
+    <table><thead></thead><tbody></tbody></table>
+   </div>`
+  const $=s=>root.querySelector(s)
+  const select=$('select'),input=$('input'),area=$('.scroll')
+  const cell=d=>{
+   const pct=n=>n==null?'—':n+'%'
+   const extra=d.gap==null?(d.changed?t('判定不同','Criteria differ'):'—'):signedGap(d.gap)+' pp'
+   const count=d.observed?d.observed.join('/'):''
+   return `<td><strong class="local">${pct(d.ours)}</strong><span class="slash"> / </span><span class="paper">${pct(d.ref)}</span><small>${extra}</small>${count?`<small class="count">${count}</small>`:''}</td>`
+  }
+  function render(headers=true){
+   const filter=input.value.trim().toLowerCase().replace(/[ -]+/g,'_')
+   const records=(byTask?models:tasks).map((v,id)=>{
+    const i=byTask?id:model,row=tasks[byTask?task:id]
+    return {id,i,row,title:byTask?models[i][0]:taskName(row),values:taskComparison(row,i)}
+   }).filter(r=>(byTask?r.title:r.row.slice(0,2).join(' ')).toLowerCase().replace(/[ -]+/g,'_').includes(filter))
+   records.sort((a,b)=>{
+    if(!key)return (asc?1:-1)*(a.id-b.id)
+    const x=a.values[key-1].gap,y=b.values[key-1].gap
+    if(x==null||y==null)return Number(x==null)-Number(y==null)
+    return (asc?1:-1)*(x-y)||a.id-b.id
+   })
+   if(headers){
+    const cols=[byTask?t('模型','Model'):t('任务','Task'),...labels]
+    $('thead').innerHTML=`<tr>${cols.map((title,j)=>`<th scope="col" aria-sort="${key===j?(asc?'ascending':'descending'):'none'}"><button data-key="${j}" type="button">${title}<span aria-hidden="true">${key===j?(asc?'↑':'↓'):'↕'}</span></button></th>`).join('')}</tr>`
+   }
+   $('tbody').innerHTML=records.map(r=>{
+    const meta=refs[models[r.i][0]]
+    const title=r.title.replaceAll('_','_<wbr>')
+    const sub=byTask?`<div>${link(meta)}</div>`:en?'':`<small>${r.row[0].replaceAll('_','_<wbr>')}</small>`
+    return `<tr><th scope="row"><button type="button" data-item="${r.id}">${title}</button>${sub}</th>${r.values.map(cell).join('')}</tr>`
+   }).join('')||`<tr><td class="empty" colspan="4">${t('没有匹配记录，请清空搜索。','No results. Clear the search to see all rows.')}</td></tr>`
+   const total=byTask?models.length:tasks.length
+   const both=records.filter(r=>r.values.some(v=>v.ours!=null&&v.ref!=null)).length
+   $('.summary').textContent=t(`显示 ${records.length}/${total} 行 · ${both} 行有实测和对照数据 · 点击场景名按差值排序`,`${records.length}/${total} rows · ${both} with paired results · Select a condition to sort by gap`)
+   area.scrollTop=0
+  }
+  function reset(){
+   key=0;asc=true;input.value='';area.scrollLeft=0
+   root.querySelectorAll('[data-pivot]').forEach(btn=>btn.setAttribute('aria-pressed',(btn.dataset.pivot==='task')===byTask))
+   select.setAttribute('aria-label',byTask?t('选择对照任务','Task to compare'):t('选择对照模型','Model to compare'))
+   select.innerHTML=(byTask?tasks:models).map((r,i)=>`<option value="${i}">${byTask&&!en?r[1]+' · ':''}${r[0]}</option>`).join('')
+   select.value=String(byTask?task:model)
+   input.placeholder=byTask?t('搜索模型','Find a model'):t('搜索任务或 ID','Find a task or ID')
+   input.setAttribute('aria-label',input.placeholder)
+   const ref=refs[models[model][0]]
+   $('.source').innerHTML=byTask?`<b>${taskName(tasks[task])}</b>${en?'':' · '+tasks[task][0]}<br>${t('点击模型名查看该模型的全部任务。模型名下的链接标明数据来源。','Select a model to see all its tasks. The link below each model identifies the source.')}`:`<b>${models[model][0]}</b> · ${link(ref)}<br>${ref.note}`
+   const name=byTask?t('公开值','Published'):ref.type==='baseline'?t('第三方复现','Third party'):t('作者成绩','Authors')
+   $('.legend').innerHTML=`<b>${t('实测','Ours')}</b> / ${name} ${t('。下方依次为差值（百分点）和实测成功次数 / 回合数。横线表示未测、缺少公开值或不适用。','· Gap in percentage points, then wins / trials. A dash marks missing or inapplicable data.')}`
+   render()
+  }
+  select.onchange=()=>{if(byTask)task=Number(select.value);else model=Number(select.value);reset()}
+  input.oninput=()=>render(false)
+  $('.choices').onclick=e=>{
+   const btn=e.target.closest('[data-pivot]')
+   if(!btn)return
+   byTask=btn.dataset.pivot==='task';reset()
+  }
+  $('tbody').onclick=e=>{
+   const btn=e.target.closest('[data-item]')
+   if(!btn)return
+   if(byTask)model=Number(btn.dataset.item);else task=Number(btn.dataset.item)
+   byTask=!byTask;reset();select.focus({preventScroll:true})
+   $('.top').scrollIntoView({block:'nearest'})
+  }
+  $('thead').onclick=e=>{
+   const btn=e.target.closest('[data-key]')
+   if(!btn)return
+   const next=Number(btn.dataset.key)
+   asc=key===next?!asc:true;key=next;render()
+   $(`[data-key="${key}"]`).focus({preventScroll:true})
+  }
+  $('.csv').onclick=()=>{
+   const a=document.createElement('a')
+   a.download='RoboTwin-50-tasks-vs-published.csv'
+   a.href=URL.createObjectURL(new Blob([taskComparisonCSV()],{type:'text/csv;charset=utf-8'}))
+   a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+  reset()
+ }
+}
+customElements.define('robotwin-comparison',RoboTwinComparison)
