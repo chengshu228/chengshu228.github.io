@@ -30,14 +30,14 @@
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><a class="more" href="index.html#papers/at/thesis">科研经历</a><h1>博士论文 · 自然时间序列的机器学习建模</h1>
-<span class="entryKeywords"><small>关键词</small><span>自然时间序列</span><span>太阳黑子</span><span>泉流量预测</span><span>地震预报</span><span>LSTM</span></span>
+<span class="entryKeywords"><small>关键词</small><span>自然时间序列</span><span>太阳黑子</span><span>龙子祠泉</span><span>泉流量预测</span><span>地震预报</span><span>LSTM</span></span>
 <p>中国科学院大学 · 博士研究 · 2018.09 – 2022.01</p>
 <div class="affil projectByline"><span class="projectOrg" title="中国科学院大学">中国科学院大学</span><span class="projectRole">博士研究生 · 固体地球物理学</span></div>
 <div class="careerSkills"><span>CNN</span><span>LSTM</span><span>支持向量回归</span><span>时空特征提取</span><span>LaTeX</span></div>
 <p class="careerOutcome">以<strong>太阳黑子、泉流量和地震预报</strong>为例，研究历史窗口与预测跨度对模型表现的影响，公开含实验分析与图表的<strong>博士论文 LaTeX 源码</strong>。</p>
 <details lang="en"><summary>Read in English</summary>
 <h2>Doctoral dissertation · Machine learning for natural time series</h2>
-<span class="entryKeywords"><small>Keywords</small><span>Natural time series</span><span>Sunspots</span><span>Spring discharge forecasting</span><span>Earthquake prediction</span><span>LSTM</span></span>
+<span class="entryKeywords"><small>Keywords</small><span>Natural time series</span><span>Sunspots</span><span>Longzici Spring</span><span>Spring discharge forecasting</span><span>Earthquake prediction</span><span>LSTM</span></span>
 <p>Doctoral research · Sep 2018 – Jan 2022</p>
 <div class="affil projectByline"><span class="projectOrg" title="University of Chinese Academy of Sciences">University of Chinese Academy of Sciences</span><span class="projectRole">PhD student · Solid Earth Geophysics</span></div>
 <div class="careerSkills"><span>CNN</span><span>LSTM</span><span>SVR</span><span>Spatiotemporal features</span><span>LaTeX</span></div>
@@ -47,7 +47,8 @@
 <div class="prose projectStory">
 <section class="projectStep"><h3>Dissertation and research question</h3><p>My doctoral dissertation, “Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction”, examined how much observational history each forecasting task required.</p></section>
 <section class="projectStep"><h3>Method · Matching the time scale to the task</h3><p>I used convolutional networks and LSTMs to study solar activity, compared multilayer perceptrons, LSTMs and support vector regression for spring discharge, and derived spatiotemporal features from historical seismic catalogues for retrospective testing.</p></section>
-<section class="projectStep"><h3>Key findings</h3><p>The combined LSTM and one-dimensional CNN performed slightly better than either model alone for sunspots. At Longzici Spring, one month of discharge history supported a one-month forecast. In Southern California, several models fit the training data closely but made much larger errors on held-out earthquake records.</p></section>
+<section class="projectStep"><h3>Key findings</h3><p>The combined LSTM and one-dimensional CNN performed slightly better than either model alone for sunspots. In Southern California, several models fit the training data closely but made much larger errors on held-out earthquake records.</p></section>
+<section class="projectStep"><h3>Forecasting discharge at Longzici Spring</h3><p>Water takes time to travel through a karst aquifer, so spring discharge responds to rainfall with a delay. To find out how much history was needed for a one-month forecast, I varied the input window for three models trained on the same 32 years of rainfall and discharge records at Longzici Spring. The previous month’s discharge alone gave a good forecast. On normalized data, root mean squared error (RMSE) was 0.0318 for a multilayer perceptron (MLP), 0.0329 for a long short-term memory network (LSTM) and 0.1991 for support vector regression (SVR). The MLP’s advantage of 0.0011 over the LSTM was specific to these data and settings. I published the study in Acta Geophysica in 2021 and archived the code in July 2022.</p><a href="papers/karst/">Longzici Spring paper and citation</a> · <a href="https://github.com/chengshu228/Spring_LSTM">Research code</a></section>
 </div>
 <p>The dissertation is dated December 2021. I received my PhD in 2022 and released the LaTeX source in June 2023. No DOI has been verified.</p><a href="https://github.com/chengshu228/phd-thesis">Dissertation LaTeX source</a>
 </details>
@@ -57,7 +58,8 @@
 <div class="prose projectStory">
 <section class="projectStep"><h2>博士论文与研究问题</h2><p>我的博士论文《基于机器学习的时间序列分析：以太阳黑子、泉流量和地震预报为例》比较了三类预测任务，考察每类任务需要多长的历史观测记录。</p></section>
 <section class="projectStep"><h2>技术方法 · 针对不同时间尺度设计实验</h2><p>我用卷积网络和 LSTM 研究太阳活动的时空变化，用多层感知机、LSTM 与支持向量回归比较泉流量预测，并从历史地震目录构建时空特征，开展回溯检验。</p></section>
-<section class="projectStep"><h2>主要研究结果</h2><p>太阳黑子实验中，LSTM 与一维卷积组合的预测表现略优于单一模型。龙子祠泉实验中，仅使用前一个月的流量就能较好地预测下一个月。南加州地震实验则暴露出过拟合，部分模型在训练集上误差很小，在测试集上误差却明显增大。</p></section>
+<section class="projectStep"><h2>主要研究结果</h2><p>太阳黑子实验中，LSTM 与一维卷积组合的预测表现略优于单一模型。南加州地震实验则暴露出过拟合，部分模型在训练集上误差很小，在测试集上误差却明显增大。</p></section>
+<section class="projectStep" id="spring" tabindex="-1"><h2>龙子祠泉流量预测</h2><p>降水渗入地下岩溶系统后，需要一段时间才会影响泉流量。为了判断预测下个月的流量需要多长的观测历史，我用龙子祠泉 32 年的降水和流量记录，改变输入时间窗口，在同一组观测数据上比较多层感知机（MLP）、长短期记忆网络（LSTM）和支持向量回归（SVR）。仅用上一个月的流量就能较好地预测下一个月的流量。三种模型在归一化数据上的均方根误差（RMSE）分别为 0.0318、0.0329 和 0.1991。MLP 比 LSTM 低 0.0011，这一差异只适用于本次实验的观测数据和设置。相关论文于 2021 年发表于 Acta Geophysica，我于 2022 年 7 月归档了研究代码。</p><a href="papers/karst/">龙子祠泉研究论文与引用</a> · <a href="https://github.com/chengshu228/Spring_LSTM">研究代码</a></section>
 </div>
 <p>论文题名页署期为 2021 年 12 月。我于 2022 年获博士学位，2023 年 6 月公开 LaTeX 源码。暂无可核实的 DOI。</p><div class="resources"><a href="https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B%22">Google 学术检索</a> · <a href="https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B">百度学术检索</a></div><section class="paperCitation"><h2>引用格式</h2><p data-value="apa" lang="en">Cheng, S. (2021). <em>Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction</em> [Doctoral dissertation, University of Chinese Academy of Sciences]. GitHub. https://github.com/chengshu228/phd-thesis</p><details><summary>查看 BibTeX</summary><pre data-value="bib">@phdthesis{Cheng2021TimeSeries,
   author = {Cheng, Shu},
@@ -70,5 +72,5 @@
 }</pre></details></section></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=1844f83c1e"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=b6a0a8f3e7"></script>
+<script src="entries.js?v=91903c10a9"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=b05fd48421"></script>
 </body></html>
