@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/papers/california/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=f4bc2c0b95">
+<link rel="stylesheet" href="style.css?v=c47ec4963c">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,12 +25,12 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>基于 LSTM 神经网络的南加州中期地震预测</h1><p>合作作者 · 中国科学院大学学报 42(2), 199–208</p><p>王艺璇、张怀、石耀霖、程术</p><h2>研究背景</h2><p>地震目录中小震远多于大震，少数强震会明显影响训练与评估。改变观察时长或区域边界，模型可用的强震样本和活动特征也会随之改变。 南加州历史地震目录中的时空变化，能为中期震级预测提供哪些信息？</p><dl class="metrics"><div><dt>地震活动指标</dt><dd>11</dd></div><div><dt>模型 2 输入月数</dt><dd>24</dd></div><div><dt>模型 2 测试集 R 评分（M ≥ 6）</dt><dd>0.62</dd></div></dl>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>基于 LSTM 神经网络的南加州中期地震预测</h1><div class="paperSources paperAccess" role="group" aria-label="原文与代码"><div class="resources"><a href="https://html.rhhz.net/ZGKXYDXXB/1689212769576-766955186.htm">论文原文</a><a href="https://github.com/chengshu228/Earthquake_LSTM/tree/main/California_V2">GitHub · 相关代码</a></div></div><p>合作作者 · 中国科学院大学学报 42(2), 199–208</p><p>王艺璇、张怀、石耀霖、程术</p><h2>研究背景</h2><p>地震目录中小震远多于大震，少数强震会明显影响训练与评估。改变观察时长或区域边界，模型可用的强震样本和活动特征也会随之改变。 南加州历史地震目录中的时空变化，能为中期震级预测提供哪些信息？</p><dl class="metrics"><div><dt>地震活动指标</dt><dd>11</dd></div><div><dt>模型 2 输入月数</dt><dd>24</dd></div><div><dt>模型 2 测试集 R 评分（M ≥ 6）</dt><dd>0.62</dd></div></dl>
 <h2>个人贡献</h2><p>作为合作作者，我参与南加州地震目录的时空特征建模和 LSTM 回溯分析，与合作者一起考察不同时间窗口和区域范围对震级估计的影响。</p>
 <h2>技术方法</h2><p>从历史目录构建 11 项地震活动指标，以随后一年的最大震级为目标。设置 3 种模型配置，对照 12 个月与 24 个月的输入窗口，并在扩大研究区后复测。</p>
 <h2>创新点</h2><p>分别改变时间窗口和空间边界，使“看更长的历史”与“纳入更多强震”可以分开比较。除个例外，还用混淆矩阵和 R 评分评价整段测试期。</p>
-<h2>论文摘要</h2><p>研究从 1932 至 2021 年的南加州地震目录中提取 11 项时空特征，利用 LSTM 建模。模型以截至 2002 年 3 月的数据训练，再对其后至 2021 年 9 月的历史记录进行回溯检验。</p><h2>研究成果</h2><p>在 2002 年 3 月至 2021 年 9 月的回溯测试中，模型 2 对 6 级及以上地震的 R 评分为 0.62。研究还分析了 2010 年 4 月的 7.2 级地震个例。该分数对应特定模型与历史区间，不能据此确认实时预报能力。</p><div class="resources"><a href="https://html.rhhz.net/ZGKXYDXXB/1689212769576-766955186.htm">论文全文</a></div></div></main>
+<h2>论文摘要</h2><p>研究从 1932 至 2021 年的南加州地震目录中提取 11 项时空特征，利用 LSTM 建模。模型以截至 2002 年 3 月的数据训练，再对其后至 2021 年 9 月的历史记录进行回溯检验。</p><h2>研究成果</h2><p>在 2002 年 3 月至 2021 年 9 月的回溯测试中，模型 2 对 6 级及以上地震的 R 评分为 0.62。研究还分析了 2010 年 4 月的 7.2 级地震个例。该分数对应特定模型与历史区间，不能据此确认实时预报能力。</p></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=d00d5f69f9"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=294df5bcfd"></script>
+<script src="entries.js?v=810a55b85e"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=3f7eed9fe8"></script>
 </body></html>
