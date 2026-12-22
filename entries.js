@@ -1889,8 +1889,8 @@ const portfolio = {
      "I used convolutional networks and LSTMs to study solar activity, compared multilayer perceptrons, LSTMs and support vector regression for spring discharge, and derived spatiotemporal features from historical seismic catalogues for retrospective testing."
     ],
     [
-     "论文以 6 章组织研究，三个案例分别讨论太阳黑子时空分布重建、降水与泉流量的滞后关系、地震序列的回溯预测。2022 年获得博士学位，2023 年 6 月将论文源文件整理至 GitHub。",
-     "The six chapters include case studies on reconstructing sunspot patterns, modelling the lag between rainfall and discharge, and retrospective earthquake forecasting. I earned the PhD in 2022 and published the dissertation source on GitHub in June 2023."
+     "太阳黑子实验中，LSTM 与一维卷积组合的预测表现略优于单一模型。龙子祠泉实验中，仅使用前一个月的流量就能较好地预测下一个月。南加州地震实验则暴露出过拟合，部分模型在训练集上误差很小，在测试集上误差却明显增大。",
+     "The combined LSTM and one-dimensional CNN performed slightly better than either model alone for sunspots. At Longzici Spring, one month of discharge history supported a one-month forecast. In Southern California, several models fit the training data closely but made much larger errors on held-out earthquake records."
     ]
    ],
    "links": [
@@ -1898,6 +1898,16 @@ const portfolio = {
      "GitHub",
      "GitHub",
      "https://github.com/chengshu228/phd-thesis"
+    ],
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B%22"
+    ],
+    [
+     "百度学术检索",
+     "Baidu Scholar",
+     "https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B"
     ]
    ],
    "metrics": [
@@ -1933,7 +1943,16 @@ const portfolio = {
      "研究成果与源码公开",
      "Research outputs and source release"
     ]
-   ]
+   ],
+   "availability": [
+    "引用按论文题名页署期（2021 年 12 月）。2022 年获博士学位，2023 年 6 月公开 LaTeX 源码。暂无可核实的 DOI。",
+    "The citation follows the December 2021 title page. The degree was awarded in 2022 and the LaTeX source was released in June 2023. No DOI has been verified."
+   ],
+   "citation": {
+    "apa": "Cheng, S. (2021). Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction [Doctoral dissertation, University of Chinese Academy of Sciences]. GitHub. https://github.com/chengshu228/phd-thesis",
+    "bib": "@phdthesis{Cheng2021TimeSeries,\n  author = {Cheng, Shu},\n  title = {{Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction}},\n  school = {University of Chinese Academy of Sciences},\n  year = {2021},\n  month = {December},\n  language = {Chinese},\n  url = {https://github.com/chengshu228/phd-thesis}\n}",
+    "journal": "Time series analysis based on machine learning: The cases of sunspot, spring discharge and earthquake prediction"
+   }
   },
   {
    "id": "finance",
@@ -2654,7 +2673,7 @@ const portfolio = {
    ],
    "title": [
     "从水力仿真到高层建筑现场的泄漏检测",
-    "Transferring leak detectors from simulation to high-rise buildings"
+    "A Transfer Learning-Based Leak Detection Solution for Field Application in High-Rise Building Water Networks"
    ],
    "sub": [
     "第一作者 · 迁移学习",
@@ -2686,7 +2705,18 @@ const portfolio = {
      "Field F1 in both settings"
     ]
    ],
-   "links": [],
+   "links": [
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22A%20Transfer%20Learning-Based%20Leak%20Detection%20Solution%20for%20Field%20Application%20in%20High-Rise%20Building%20Water%20Networks%22"
+    ],
+    [
+     "Crossref 检索",
+     "Search Crossref",
+     "https://search.crossref.org/search/works?q=A%20Transfer%20Learning-Based%20Leak%20Detection%20Solution%20for%20Field%20Application%20in%20High-Rise%20Building%20Water%20Networks"
+    ]
+   ],
    "group": "papers",
    "image": 9,
    "area": "misc",
@@ -2703,8 +2733,8 @@ const portfolio = {
     "Field F1 exceeded 0.90 with the valve open and with it closed in the high-rise building tested. The experiment showed that limited local labels could adapt the simulation-trained model at this site. Other networks require independent validation."
    ],
    "availability": [
-    "稿件在审，暂无公开原文链接。",
-    "This manuscript is under review. No public full text is available yet."
+    "稿件在审，暂无可核实的 DOI 或公开全文。引用时请注明在审状态。",
+    "This manuscript is under review. No DOI or public full text has been verified. The citation identifies it as a submitted manuscript."
    ],
    "background": [
     "真实楼宇中的漏损很少有完整记录，也很难在有人居住时反复制造泄漏。仿真可以提供标签，现场管材、用水习惯和边界条件却会改变信号。",
@@ -2721,6 +2751,27 @@ const portfolio = {
    "innovation": [
     "将“哪些特征可以沿用”和“哪些特征需要现场校准”转化为可对照的分层微调实验。按阀门状态分别报告性能，使单一工况下的失效不会被平均值掩盖。",
     "I varied which layers were updated to test which learned features could transfer and which needed local calibration. Reporting the two valve states separately makes failures in one setting visible."
+   ],
+   "authors": [
+    "程术（Shu Cheng）、Oussama Choura、Moez Louati",
+    "Shu Cheng, Oussama Choura and Moez Louati"
+   ],
+   "citation": {
+    "apa": "Cheng, S., Choura, O., & Louati, M. (2026). A transfer learning-based leak detection solution for field application in high-rise building water networks [Manuscript submitted for publication].",
+    "bib": "@unpublished{Cheng2026Transfer,\n  author = {Cheng, Shu and Choura, Oussama and Louati, Moez},\n  title = {{A Transfer Learning-Based Leak Detection Solution for Field Application in High-Rise Building Water Networks}},\n  year = {2026},\n  note = {Manuscript submitted for publication, under review}\n}",
+    "journal": "A transfer learning-based leak detection solution for field application in high-rise building water networks"
+   },
+   "sections": [
+    {
+     "heading": [
+      "如何判断迁移是否有效",
+      "How to tell whether transfer helps"
+     ],
+     "text": [
+      "仿真样本可以反复生成，现场标签却很有限。实验将预训练得到的特征保留到不同网络层，再用相同的现场任务检验。分开报告开阀和关阀的结果，可以检查模型是否只在一种水力边界下有效。",
+      "Simulated leaks can be repeated much more easily than field tests. The experiments varied how many pretrained layers were kept fixed for the same field task. Separate scores for open and closed valves show whether the detector works under both hydraulic conditions."
+     ]
+    }
    ]
   },
   {
@@ -2732,7 +2783,7 @@ const portfolio = {
    ],
    "title": [
     "压力信号能否独立完成高层建筑泄漏检测？",
-    "How far can pressure alone go in leak detection?"
+    "Beyond Multimodal Fusion: The Cost-Effectiveness of Single Signals for Leak Detection in High-Rise Buildings"
    ],
    "sub": [
     "第一作者 · 多模态感知",
@@ -2769,7 +2820,18 @@ const portfolio = {
      "Absolute F1 gain"
     ]
    ],
-   "links": [],
+   "links": [
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22Beyond%20Multimodal%20Fusion%3A%20The%20Cost-Effectiveness%20of%20Single%20Signals%20for%20Leak%20Detection%20in%20High-Rise%20Buildings%22"
+    ],
+    [
+     "Crossref 检索",
+     "Search Crossref",
+     "https://search.crossref.org/search/works?q=Beyond%20Multimodal%20Fusion%3A%20The%20Cost-Effectiveness%20of%20Single%20Signals%20for%20Leak%20Detection%20in%20High-Rise%20Buildings"
+    ]
+   ],
    "group": "papers",
    "image": 9,
    "area": "misc",
@@ -2786,8 +2848,8 @@ const portfolio = {
     "With the valve closed, pressure alone yielded 97.53% accuracy and an F1 of 0.9851. Adding flow raised F1 to 0.9924, an absolute gain of 0.0073 in this setting."
    ],
    "availability": [
-    "稿件在审，暂无公开原文链接。",
-    "This manuscript is under review. No public full text is available yet."
+    "稿件在审，暂无可核实的 DOI 或公开全文。引用时请注明在审状态。",
+    "This manuscript is under review. No DOI or public full text has been verified. The citation identifies it as a submitted manuscript."
    ],
    "background": [
     "增加传感器需要额外的布线、维护和数据同步。对于传感器预算有限的建筑，单一信号的检测能力直接影响设备选型。",
@@ -2804,6 +2866,27 @@ const portfolio = {
    "innovation": [
     "用相同工况下的 F1 差值衡量新增信号的边际收益。这个差值可以与安装和维护成本一起评估，帮助判断是否值得增加流量传感器。",
     "I measured the incremental value of an extra signal as the change in F1 under matched conditions. That change can be weighed against installation and maintenance costs when deciding whether to add a flow sensor."
+   ],
+   "authors": [
+    "程术（Shu Cheng）、Oussama Choura、Moez Louati",
+    "Shu Cheng, Oussama Choura and Moez Louati"
+   ],
+   "citation": {
+    "apa": "Cheng, S., Choura, O., & Louati, M. (2026). Beyond multimodal fusion: The cost-effectiveness of single signals for leak detection in high-rise buildings [Manuscript submitted for publication].",
+    "bib": "@unpublished{Cheng2026Signals,\n  author = {Cheng, Shu and Choura, Oussama and Louati, Moez},\n  title = {{Beyond Multimodal Fusion: The Cost-Effectiveness of Single Signals for Leak Detection in High-Rise Buildings}},\n  year = {2026},\n  note = {Manuscript submitted for publication, under review}\n}",
+    "journal": "Beyond multimodal fusion: The cost-effectiveness of single signals for leak detection in high-rise buildings"
+   },
+   "sections": [
+    {
+     "heading": [
+      "增加一只传感器能带来什么",
+      "What does an extra sensor add?"
+     ],
+     "text": [
+      "关阀实验中，压力模型已经能识别大部分泄漏。把压力与流量联合使用后，F1 从 0.9851 提高到 0.9924。选型时还需考虑流量计的安装、同步与维护成本，单凭这组数据无法给出投资回报。",
+      "With the valve closed, pressure alone already gave an F1 of 0.9851. Adding flow raised it to 0.9924. A deployment decision also depends on installation, synchronization and maintenance costs, which these scores do not measure."
+     ]
+    }
    ]
   },
   {
@@ -2815,11 +2898,11 @@ const portfolio = {
    ],
    "title": [
     "用于检测住宅楼供水管网泄漏的系统及方法",
-    "System and method for detecting leaks in residential water networks"
+    "System and method for detecting leaks in the water supply network of a residential building"
    ],
    "sub": [
-    "发明专利申请 · 202610610104.7",
-    "Invention patent application · 202610610104.7"
+    "中国发明专利申请 · 202610610104.7",
+    "Chinese invention patent application · 202610610104.7"
    ],
    "desc": [
     "参与研发融合物理仿真、深度神经网络与迁移学习的住宅楼供水管网异常识别系统。",
@@ -2847,7 +2930,18 @@ const portfolio = {
      "Invention patent application"
     ]
    ],
-   "links": [],
+   "links": [
+    [
+     "按申请号检索",
+     "Search by application number",
+     "https://patents.google.com/?q=202610610104.7"
+    ],
+    [
+     "按中文题名检索",
+     "Search by Chinese title",
+     "https://patents.google.com/?q=%22%E7%94%A8%E4%BA%8E%E6%A3%80%E6%B5%8B%E4%BD%8F%E5%AE%85%E6%A5%BC%E4%BE%9B%E6%B0%B4%E7%AE%A1%E7%BD%91%E6%B3%84%E6%BC%8F%E7%9A%84%E7%B3%BB%E7%BB%9F%E5%8F%8A%E6%96%B9%E6%B3%95%22"
+    ]
+   ],
    "group": "papers",
    "image": 9,
    "area": "misc",
@@ -2864,8 +2958,8 @@ const portfolio = {
     "One invention patent application (202610610104.7) covers the residential leak detection system and its operating method, linking simulation-based training, local adaptation and operational monitoring."
    ],
    "availability": [
-    "此处列出的是专利申请，暂无公开说明书链接。",
-    "This entry refers to a patent application. A public specification link is not yet available."
+    "香港科技大学于 2026 年 5 月 6 日提交申请。此处按申请号引用，暂无公开说明书链接或 DOI。",
+    "The Hong Kong University of Science and Technology filed this application on May 6, 2026. Cite it by application number. No public specification or DOI has been verified."
    ],
    "background": [
     "同一类泄漏在不同楼宇中的压力响应可能不同。新楼宇投用时，通常缺少足够的真实故障样本来单独训练模型。",
@@ -2882,6 +2976,28 @@ const portfolio = {
    "innovation": [
     "将训练过程拆成仿真预训练和楼宇适配两个阶段。通用泄漏特征由仿真数据提供，具体管网的响应差异由现场样本校准。",
     "The design divides learning into simulation pretraining and building-specific adaptation. Simulations supply general leak signatures, while local measurements capture the response of the target network."
+   ],
+   "authors": [
+    "M·卢埃提、O·乔拉、程术、李森",
+    "Moez Louati, Oussama Choura, Shu Cheng and Sen Li"
+   ],
+   "applicationNumber": "202610610104.7",
+   "citation": {
+    "apa": "Louati, M., Choura, O., Cheng, S., & Li, S. (2026). System and method for detecting leaks in the water supply network of a residential building (Chinese patent application No. 202610610104.7). The Hong Kong University of Science and Technology.",
+    "bib": "@misc{Louati2026Residential,\n  author = {Louati, Moez and Choura, Oussama and Cheng, Shu and Li, Sen},\n  title = {{System and method for detecting leaks in the water supply network of a residential building}},\n  year = {2026},\n  howpublished = {Chinese invention patent application No. 202610610104.7},\n  note = {Filed May 6, 2026 by The Hong Kong University of Science and Technology}\n}",
+    "journal": "System and method for detecting leaks in the water supply network of a residential building"
+   },
+   "sections": [
+    {
+     "heading": [
+      "从仿真样本到楼宇监测",
+      "From simulated examples to building monitoring"
+     ],
+     "text": [
+      "仿真阶段提供已知运行状态的样本，现场阶段用楼宇自身的数据调整模型。申请涵盖这套处理流程及其配套系统，申请号用于追踪审查进度。",
+      "Simulations supply examples with known operating states. Measurements from the target building then calibrate the model. The application covers both the workflow and the system that implements it. The application number identifies the filing."
+     ]
+    }
    ]
   },
   {
@@ -2892,7 +3008,7 @@ const portfolio = {
     "Under review"
    ],
    "title": [
-    "Machine Learning Percolation Model",
+    "二维渗流模型与临界状态识别",
     "Machine Learning Percolation Model"
    ],
    "sub": [
@@ -2946,6 +3062,16 @@ const portfolio = {
      "GitHub",
      "https://github.com/chengshu228/Percolation_Model_ML",
      "title"
+    ],
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22Machine%20Learning%20Percolation%20Model%22"
+    ],
+    [
+     "DataCite 记录",
+     "DataCite record",
+     "https://commons.datacite.org/doi.org/10.48550/arxiv.2101.08928"
     ]
    ],
    "group": "papers",
@@ -2964,8 +3090,8 @@ const portfolio = {
     "The first three CNNs estimated the physical quantities studied, while the fourth located the transition region through threshold classification. PCA captured information about permeability but did not recover the order parameter. The preprint and code were released in 2021 and 2022, respectively."
    ],
    "availability": [
-    "下方为 2021 年公开的预印本和研究代码。2026 年的稿件仍在审。",
-    "The links lead to the 2021 preprint and research code. The 2026 manuscript is under review."
+    "以下 DOI 和引文对应 2021 年 1 月 22 日公开的 arXiv 预印本。2026 年在审稿尚无可核实的期刊 DOI。",
+    "The DOI and citation refer to the arXiv preprint posted on January 22, 2021. No journal DOI has been verified for the manuscript under review in 2026."
    ],
    "background": [
     "二维格点上，局部簇会随占据概率增加而逐渐连成贯穿系统的结构。仅仅估计有多少格点被占据，还不足以判断这些格点是否整体连通。",
@@ -2982,6 +3108,28 @@ const portfolio = {
    "innovation": [
     "通过改变分类阈值，检验网络是否在临界区附近学到了连通结构。再把结果与无监督表示对照，区分恢复整体占据水平与识别相变这两种能力。",
     "Varying the classification threshold tested whether the network learned connectivity near the transition. The comparison with unsupervised representations distinguished estimating overall occupation from recognizing a phase change."
+   ],
+   "authors": [
+    "程术（Shu Cheng）、Fei He、Huai Zhang、Ka-Di Zhu、Yaolin Shi",
+    "Shu Cheng, Fei He, Huai Zhang, Ka-Di Zhu and Yaolin Shi"
+   ],
+   "doi": "10.48550/arXiv.2101.08928",
+   "citation": {
+    "apa": "Cheng, S., He, F., Zhang, H., Zhu, K.-D., & Shi, Y. (2021). Machine learning percolation model [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2101.08928",
+    "bib": "@misc{Cheng2021Percolation,\n  author = {Cheng, Shu and He, Fei and Zhang, Huai and Zhu, Ka-Di and Shi, Yaolin},\n  title = {{Machine Learning Percolation Model}},\n  year = {2021},\n  eprint = {2101.08928},\n  archivePrefix = {arXiv},\n  doi = {10.48550/arXiv.2101.08928},\n  url = {https://arxiv.org/abs/2101.08928}\n}",
+    "journal": "Machine learning percolation model"
+   },
+   "sections": [
+    {
+     "heading": [
+      "识别占据比例还是贯通结构？",
+      "Occupied sites or a spanning cluster?"
+     ],
+     "text": [
+      "两张格点图可以有相同的占据比例，却只有一张存在贯穿格点的路径。把回归、阈值分类和无监督降维放在同一组构型上比较，能看清哪些方法只学到局部统计量，哪些方法还保留了临界转变的信息。",
+      "Two lattices can have the same fraction of occupied sites while only one has a path across it. Comparing regression, threshold classification and dimensionality reduction on the same configurations separates sensitivity to occupancy from evidence of a transition in connectivity."
+     ]
+    }
    ]
   },
   {
@@ -2996,8 +3144,8 @@ const portfolio = {
     "Machine Learning for Building Water Pipeline Leak Detection"
    ],
    "sub": [
-    "第一作者 · 第 41 届 IAHR 世界大会 · 新加坡",
-    "First author · 41st IAHR World Congress · Singapore"
+    "第一作者 · 第 41 届 IAHR 世界大会海报 · 新加坡",
+    "First author · Poster at the 41st IAHR World Congress · Singapore"
    ],
    "desc": [
     "用多任务卷积网络同时预测泄漏楼层、住户与具体位置。",
@@ -3034,7 +3182,18 @@ const portfolio = {
      "Joint accuracy in noise-free simulation"
     ]
    ],
-   "links": [],
+   "links": [
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22Machine%20Learning%20for%20Building%20Water%20Pipeline%20Leak%20Detection%22"
+    ],
+    [
+     "Crossref 检索",
+     "Search Crossref",
+     "https://search.crossref.org/search/works?q=Machine%20Learning%20for%20Building%20Water%20Pipeline%20Leak%20Detection"
+    ]
+   ],
    "group": "papers",
    "image": 9,
    "area": "misc",
@@ -3051,8 +3210,8 @@ const portfolio = {
     "In the noise-free simulation, all three labels were correct in 95.33% of cases. This figure applies to that simulation setting only."
    ],
    "availability": [
-    "暂未找到与此次报告题名相符的公开原文。",
-    "No public full text matching this presentation title has been identified."
+    "2025 年 6 月 22–27 日在新加坡举行的大会海报。暂无与海报同题的公开全文或可核实的 DOI。",
+    "Poster at the June 22–27, 2025 congress in Singapore. No public full text or DOI has been verified for this poster title."
    ],
    "background": [
     "一栋住宅中的多户人家可能共用立管，同一处泄漏会影响多个楼层的观测。维修人员收到报警后，还需要把排查范围缩小到具体住户和管段。",
@@ -3069,6 +3228,27 @@ const portfolio = {
    "innovation": [
     "把楼层、住户、漏点作为相互关联的定位目标。联合指标可以识别楼层正确、住户却选错的情形，比单看楼层准确率更接近维修人员的实际需求。",
     "Treating the floor, flat and leak point as linked targets makes partial errors visible. A correct floor paired with the wrong flat still fails the joint test, which better reflects where a crew needs to go."
+   ],
+   "authors": [
+    "程术（Shu Cheng）、Oussama Choura、Moez Louati",
+    "Shu Cheng, Oussama Choura and Moez Louati"
+   ],
+   "citation": {
+    "apa": "Cheng, S., Choura, O., & Louati, M. (2025, June 22–27). Machine learning for building water pipeline leak detection [Poster presentation]. 41st IAHR World Congress, Singapore.",
+    "bib": "@misc{Cheng2025Singapore,\n  author = {Cheng, Shu and Choura, Oussama and Louati, Moez},\n  title = {{Machine Learning for Building Water Pipeline Leak Detection}},\n  howpublished = {Poster presented at the 41st {IAHR} World Congress, Singapore},\n  month = {June},\n  year = {2025}\n}",
+    "journal": "Machine learning for building water pipeline leak detection"
+   },
+   "sections": [
+    {
+     "heading": [
+      "联合定位准确率如何计算",
+      "How joint localization was scored"
+     ],
+     "text": [
+      "如果楼层和住户正确、具体位置错误，该样本仍记为定位失败。95.33% 衡量的是三项同时命中的比例。实验还改变了仿真噪声水平，用来检查从理想信号转向带噪信号时的表现。",
+      "An example counted as a miss even when the floor and flat were correct if the leak point was wrong. The 95.33% score requires all three predictions to match. Additional simulations varied the noise level to test sensitivity to degraded signals."
+     ]
+    }
    ]
   },
   {
@@ -3132,6 +3312,16 @@ const portfolio = {
      "IAHR 会议数据库",
      "IAHR conference library",
      "https://www.iahr.org/library/infor?pid=41053"
+    ],
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22Physics-Informed%20Hybrid%20Learning%20for%20Predictive%20Leak%20Diagnostics%20in%20High-Rise%20Water%20Systems%22"
+    ],
+    [
+     "Crossref 检索",
+     "Search Crossref",
+     "https://search.crossref.org/search/works?q=Physics-Informed%20Hybrid%20Learning%20for%20Predictive%20Leak%20Diagnostics%20in%20High-Rise%20Water%20Systems"
     ]
    ],
    "group": "papers",
@@ -3164,6 +3354,31 @@ const portfolio = {
    "innovation": [
     "在训练损失中加入两项物理约束，分别检查泄漏量与压降的关系，以及预测的波反射系数与理论值是否一致。模型由此可以利用传感器标签之外的水力学信息。",
     "Two physical constraints supplement the training labels. One relates leak flow to the pressure drop. The other penalizes disagreement between predicted and theoretical wave reflection coefficients."
+   ],
+   "authors": [
+    "程术（Shu Cheng）、Oussama Choura、Moez Louati",
+    "Shu Cheng, Oussama Choura and Moez Louati"
+   ],
+   "citation": {
+    "apa": "Cheng, S., Choura, O., & Louati, M. (2025). Physics-informed hybrid learning for predictive leak diagnostics in high-rise water systems. In Proceedings of the 1st International Meeting on Transient Flows. IAHR. https://anais.abrhidro.org.br/job.php?Job=18789",
+    "bib": "@inproceedings{Cheng2025Vitoria,\n  author = {Cheng, Shu and Choura, Oussama and Louati, Moez},\n  title = {{Physics-Informed Hybrid Learning for Predictive Leak Diagnostics in High-Rise Water Systems}},\n  booktitle = {Proceedings of the 1st International Meeting on Transient Flows},\n  year = {2025},\n  address = {Vitória, Brazil},\n  url = {https://anais.abrhidro.org.br/job.php?Job=18789}\n}",
+    "journal": "Proceedings of the 1st International Meeting on Transient Flows"
+   },
+   "availability": [
+    "2025 年 11 月 25–26 日，巴西维多利亚。会议论文集已公开全文，IAHR 条目暂未列出 DOI。",
+    "Vitória, Brazil, November 25–26, 2025. The proceedings include the full paper. The IAHR record does not list a DOI."
+   ],
+   "sections": [
+    {
+     "heading": [
+      "怎样验证物理约束的作用",
+      "How the proposed validation works"
+     ],
+     "text": [
+      "会议论文设计了两步验证。先在仿真样本上预训练，再用香港科技大学第 4 座的实测数据进行迁移和验证。方案将现场数据的 30% 用于迁移、70% 留作验证，论文发表时仍在采集和检验现场证据。",
+      "The design starts with simulation pretraining and then uses measurements from Tower 4 at HKUST. The paper proposes using 30% of the measurements for adaptation and reserving 70% for validation. Field validation was still in progress when the paper appeared."
+     ]
+    }
    ]
   },
   {
@@ -3224,6 +3439,16 @@ const portfolio = {
      "GitHub · Related code",
      "https://github.com/chengshu228/Earthquake_LSTM/tree/main/California_V2",
      "title"
+    ],
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8ELSTM%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8D%97%E5%8A%A0%E5%B7%9E%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%B5%8B%22"
+    ],
+    [
+     "百度学术检索",
+     "Baidu Scholar",
+     "https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%20LSTM%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8D%97%E5%8A%A0%E5%B7%9E%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%B5%8B"
     ]
    ],
    "group": "papers",
@@ -3260,6 +3485,24 @@ const portfolio = {
    "innovation": [
     "分别改变时间窗口和空间边界，使“看更长的历史”与“纳入更多强震”可以分开比较。除个例外，还用混淆矩阵和 R 评分评价整段测试期。",
     "Changing the time window and the geographic boundary in separate steps distinguished a longer input history from the inclusion of more large events. Confusion matrices and R scores covered the whole test period as well as individual cases."
+   ],
+   "doi": "10.7523/j.ucas.2023.068",
+   "citation": {
+    "apa": "Wang, Y., Zhang, H., Shi, Y., & Cheng, S. (2025). Medium-term prediction of earthquakes in Southern California using LSTM neural network. Journal of University of Chinese Academy of Sciences, 42(2), 199–208. https://doi.org/10.7523/j.ucas.2023.068",
+    "bib": "@article{Wang2025California,\n  author = {Wang, Yixuan and Zhang, Huai and Shi, Yaolin and Cheng, Shu},\n  title = {{Medium-term prediction of earthquakes in Southern California using LSTM neural network}},\n  journal = {Journal of University of Chinese Academy of Sciences},\n  year = {2025},\n  volume = {42},\n  number = {2},\n  pages = {199--208},\n  doi = {10.7523/j.ucas.2023.068},\n  language = {Chinese}\n}",
+    "journal": "Journal of University of Chinese Academy of Sciences, 42"
+   },
+   "sections": [
+    {
+     "heading": [
+      "一次命中能说明什么？",
+      "What does one successful case show?"
+     ],
+     "text": [
+      "2010 年 4 月的 7.2 级地震提供了一个可逐月回看的个例。评价整个测试期时，研究同时统计命中、误报和漏报。模型 2 的 R 评分 0.62 对应 6 级及以上的判定阈值，不能换算成单次地震的发生概率。",
+      "The magnitude 7.2 earthquake in April 2010 offers a case that can be examined month by month. The evaluation also accounts for false alarms and missed events over the full test period. Model 2’s R score of 0.62 applies to a magnitude threshold of 6 and does not estimate the probability of a particular earthquake."
+     ]
+    }
    ]
   },
   {
@@ -3321,6 +3564,16 @@ const portfolio = {
      "GitHub",
      "https://github.com/chengshu228/Sunspot_ANN",
      "title"
+    ],
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E9%A2%84%E6%B5%8B%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E5%8F%98%E5%8C%96%22"
+    ],
+    [
+     "百度学术检索",
+     "Baidu Scholar",
+     "https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E9%A2%84%E6%B5%8B%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E5%8F%98%E5%8C%96"
     ]
    ],
    "group": "papers",
@@ -3358,6 +3611,23 @@ const portfolio = {
    "innovation": [
     "把周期强度与活动带迁移放在同一项研究中检验。分纬度重建保留了总量曲线看不到的空间变化，可以直观看出一个太阳周内活动区的位置如何移动。",
     "The study evaluated cycle strength and the migration of active bands together. Reconstructing each latitude band preserved spatial changes hidden in a single aggregate curve."
+   ],
+   "citation": {
+    "apa": "Cheng, S., Shi, Y., & Zhang, H. (2022). Predicting sunspot variations through neural network. Journal of University of Chinese Academy of Sciences, 39(5), 615–626. https://doi.org/10.7523/j.ucas.2021.0068",
+    "bib": "@article{Cheng2022Sun,\n  author = {Cheng, Shu and Shi, Yaolin and Zhang, Huai},\n  title = {{Predicting sunspot variations through neural network}},\n  journal = {Journal of University of Chinese Academy of Sciences},\n  year = {2022},\n  volume = {39},\n  number = {5},\n  pages = {615--626},\n  doi = {10.7523/j.ucas.2021.0068},\n  language = {Chinese}\n}",
+    "journal": "Journal of University of Chinese Academy of Sciences, 39"
+   },
+   "sections": [
+    {
+     "heading": [
+      "从一条曲线到蝴蝶图",
+      "From a time series to a butterfly diagram"
+     ],
+     "text": [
+      "把每个月的黑子面积按纬度带排列，横轴为时间，纵轴为纬度，便能看见黑子活动带从较高纬度逐渐向赤道靠拢。年均数、月均数和分纬度面积各自回答不同问题，峰值要按相同的时间尺度比较。",
+      "Ordering each month’s sunspot areas by latitude reveals the migration of active bands toward the equator. Time runs horizontally and latitude vertically. Annual counts, monthly counts and area by latitude describe different aspects of activity, so peaks must be compared at the same temporal resolution."
+     ]
+    }
    ]
   },
   {
@@ -3369,7 +3639,7 @@ const portfolio = {
    ],
    "title": [
     "长短时记忆神经网络在中期地震预报中的探索——以川滇地区为例",
-    "Exploring intermediate-term earthquake forecasting in Sichuan and Yunnan with LSTMs"
+    "Exploration of long short-term memory neural network in intermediate earthquake forecast: A case study in Sichuan-Yunnan region"
    ],
    "sub": [
     "合作作者 · 地球物理学报 65(1), 12–25",
@@ -3424,6 +3694,16 @@ const portfolio = {
      "作者成果目录",
      "Author bibliography",
      "https://people.ucas.edu.cn/~0002017"
+    ],
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22%E9%95%BF%E7%9F%AD%E6%97%B6%E8%AE%B0%E5%BF%86%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%9C%A8%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%AD%E7%9A%84%E6%8E%A2%E7%B4%A2%E2%80%94%E2%80%94%E4%BB%A5%E5%B7%9D%E6%BB%87%E5%9C%B0%E5%8C%BA%E4%B8%BA%E4%BE%8B%22"
+    ],
+    [
+     "百度学术检索",
+     "Baidu Scholar",
+     "https://xueshu.baidu.com/s?wd=%E9%95%BF%E7%9F%AD%E6%97%B6%E8%AE%B0%E5%BF%86%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%9C%A8%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%AD%E7%9A%84%E6%8E%A2%E7%B4%A2%E2%80%94%E2%80%94%E4%BB%A5%E5%B7%9D%E6%BB%87%E5%9C%B0%E5%8C%BA%E4%B8%BA%E4%BE%8B"
     ]
    ],
    "group": "papers",
@@ -3460,6 +3740,27 @@ const portfolio = {
    "innovation": [
     "把空间分区与时间外推结合起来。通过改变训练截止时间，区分特定历史事件的回溯结果和较长测试期内的整体评分。",
     "Combining spatial subdivision with out-of-time testing allowed us to move the training cutoff and distinguish a retrospective case study from performance over a longer test period."
+   ],
+   "citation": {
+    "apa": "Li, L., Shi, Y., & Cheng, S. (2022). Exploration of long short-term memory neural network in intermediate earthquake forecast: A case study in Sichuan-Yunnan region. Chinese Journal of Geophysics, 65(1), 12–25. https://doi.org/10.6038/cjg2022P0086",
+    "bib": "@article{Li2022Sichuan,\n  author = {Li, Linfang and Shi, Yaolin and Cheng, Shu},\n  title = {{Exploration of long short-term memory neural network in intermediate earthquake forecast: A case study in Sichuan-Yunnan region}},\n  journal = {Chinese Journal of Geophysics},\n  year = {2022},\n  volume = {65},\n  number = {1},\n  pages = {12--25},\n  doi = {10.6038/cjg2022P0086},\n  language = {Chinese}\n}",
+    "journal": "Chinese Journal of Geophysics, 65"
+   },
+   "availability": [
+    "可通过 DOI 或作者成果目录核对出版信息。期刊旧版页面在部分网络下可能无法访问。",
+    "The DOI and author bibliography identify the article. The journal’s legacy page may be unavailable on some networks."
+   ],
+   "sections": [
+    {
+     "heading": [
+      "为什么比较两种时间划分？",
+      "Why compare two chronological splits?"
+     ],
+     "text": [
+      "按 7∶3 划分时，2008 年汶川地震落在测试期内，可用于回溯个例。按 8∶2 划分时，训练期更长，测试集中包含的强震也发生变化。因此比较 R 评分时，要同时说明时间段和震级阈值。",
+      "With a 70/30 split, the 2008 Wenchuan earthquake falls in the test period. An 80/20 split extends the training history and changes which large events remain for testing. Interpreting an R score requires both the evaluation period and the magnitude threshold."
+     ]
+    }
    ]
   },
   {
@@ -3471,11 +3772,11 @@ const portfolio = {
    ],
    "title": [
     "运用 LSTM 神经网络对川滇地区的地震中期预报——回溯性预测 2008 年汶川 Ms 8.0 地震的探索",
-    "A retrospective LSTM study of the 2008 Wenchuan earthquake"
+    "Application of LSTM neural network for intermediate-term earthquake prediction: Retrospective prediction of 2008 Wenchuan Mₛ8.0 earthquake"
    ],
    "sub": [
-    "合作作者 · 中国科学院大学学报 39(1)",
-    "Co-author · Journal of University of Chinese Academy of Sciences 39(1)"
+    "合作作者 · 中国科学院大学学报 39(1), 1–12",
+    "Co-author · Journal of University of Chinese Academy of Sciences 39(1), 1–12"
    ],
    "desc": [
     "改变研究区域和样本权重，回溯检验模型对汶川地震的预测表现及稳健性。",
@@ -3520,6 +3821,16 @@ const portfolio = {
      "GitHub · Related code",
      "https://github.com/chengshu228/Earthquake_LSTM/tree/main/chuandian",
      "title"
+    ],
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22%E8%BF%90%E7%94%A8LSTM%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%AF%B9%E5%B7%9D%E6%BB%87%E5%9C%B0%E5%8C%BA%E7%9A%84%E5%9C%B0%E9%9C%87%E4%B8%AD%E6%9C%9F%E9%A2%84%E6%8A%A5%E2%80%94%E2%80%94%E5%9B%9E%E6%BA%AF%E6%80%A7%E9%A2%84%E6%B5%8B2008%E5%B9%B4%E6%B1%B6%E5%B7%9DMS8.0%E5%9C%B0%E9%9C%87%E7%9A%84%E6%8E%A2%E7%B4%A2%22"
+    ],
+    [
+     "百度学术检索",
+     "Baidu Scholar",
+     "https://xueshu.baidu.com/s?wd=%E8%BF%90%E7%94%A8%20LSTM%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%AF%B9%E5%B7%9D%E6%BB%87%E5%9C%B0%E5%8C%BA%E7%9A%84%E5%9C%B0%E9%9C%87%E4%B8%AD%E6%9C%9F%E9%A2%84%E6%8A%A5%E2%80%94%E2%80%94%E5%9B%9E%E6%BA%AF%E6%80%A7%E9%A2%84%E6%B5%8B%202008%20%E5%B9%B4%E6%B1%B6%E5%B7%9D%20Ms%208.0%20%E5%9C%B0%E9%9C%87%E7%9A%84%E6%8E%A2%E7%B4%A2"
     ]
    ],
    "group": "papers",
@@ -3556,6 +3867,24 @@ const portfolio = {
    "innovation": [
     "将汶川地震个例与完整测试集分开分析。以 ±0.5 级为误差带，分别统计落在误差带内、高估和低估的比例，避免单个强震掩盖整体偏差。",
     "We analysed the Wenchuan case separately from the full test set. A ±0.5 magnitude tolerance separated estimates within range from overestimates and underestimates, exposing errors that one case alone could hide."
+   ],
+   "doi": "10.7523/j.ucas.2021.0063",
+   "citation": {
+    "apa": "Shi, Y., Li, L., & Cheng, S. (2022). Application of LSTM neural network for intermediate-term earthquake prediction: Retrospective prediction of 2008 Wenchuan Mₛ8.0 earthquake. Journal of University of Chinese Academy of Sciences, 39(1), 1–12. https://doi.org/10.7523/j.ucas.2021.0063",
+    "bib": "@article{Shi2022Wenchuan,\n  author = {Shi, Yaolin and Li, Linfang and Cheng, Shu},\n  title = {{Application of LSTM neural network for intermediate-term earthquake prediction: Retrospective prediction of 2008 Wenchuan $M_{S}$8.0 earthquake}},\n  journal = {Journal of University of Chinese Academy of Sciences},\n  year = {2022},\n  volume = {39},\n  number = {1},\n  pages = {1--12},\n  doi = {10.7523/j.ucas.2021.0063},\n  language = {Chinese}\n}",
+    "journal": "Journal of University of Chinese Academy of Sciences, 39"
+   },
+   "sections": [
+    {
+     "heading": [
+      "从个例回到完整测试集",
+      "From one event to the full test set"
+     ],
+     "text": [
+      "研究改变空间边界，并提高大震样本在误差计算中的权重，检查个例结果对建模选择的敏感性。整组测试的误差分布还显示了高估和低估出现的频率，两者关系到不同的预报风险。",
+      "The study varied the spatial boundary and the weight given to large events in the loss function. These checks probe how sensitive the case study is to modelling choices. The full test set also reveals how often estimates were too high or too low, two errors with different consequences."
+     ]
+    }
    ]
   },
   {
@@ -3567,11 +3896,11 @@ const portfolio = {
    ],
    "title": [
     "华北岩溶泉流量波动的机器学习预测",
-    "Machine Learning for Predicting Discharge Fluctuation of a Karst Spring in North China"
+    "Machine learning for predicting discharge fluctuation of a karst spring in North China"
    ],
    "sub": [
-    "第一作者 · Acta Geophysica 69, 257–270",
-    "First author · Acta Geophysica 69, 257–270"
+    "第一作者 · Acta Geophysica 69(1), 257–270",
+    "First author · Acta Geophysica 69(1), 257–270"
    ],
    "desc": [
     "以 32 年降水和泉流量记录比较多层感知机、长短期记忆网络与支持向量回归。",
@@ -3617,6 +3946,16 @@ const portfolio = {
      "GitHub",
      "https://github.com/chengshu228/Spring_LSTM",
      "title"
+    ],
+    [
+     "Google 学术检索",
+     "Google Scholar",
+     "https://scholar.google.com/scholar?q=%22Machine%20learning%20for%20predicting%20discharge%20fluctuation%20of%20a%20karst%20spring%20in%20North%20China%22"
+    ],
+    [
+     "Crossref 检索",
+     "Search Crossref",
+     "https://search.crossref.org/search/works?q=10.1007%2Fs11600-020-00522-0"
     ]
    ],
    "group": "papers",
@@ -3649,6 +3988,28 @@ const portfolio = {
    "innovation": [
     "在同一组水文记录上同时考察输入历史长度与模型结构，检验循环网络在处理滞后响应时，能否比结构更简单的前馈网络进一步降低误差。",
     "Varying the input history and model architecture on the same hydrological record tested whether a recurrent model captured delayed responses more accurately than a simpler feedforward network."
+   ],
+   "authors": [
+    "程术（Shu Cheng）、Xiaojuan Qiao、Yaolin Shi、Dawei Wang",
+    "Shu Cheng, Xiaojuan Qiao, Yaolin Shi and Dawei Wang"
+   ],
+   "doi": "10.1007/s11600-020-00522-0",
+   "citation": {
+    "apa": "Cheng, S., Qiao, X., Shi, Y., & Wang, D. (2021). Machine learning for predicting discharge fluctuation of a karst spring in North China. Acta Geophysica, 69(1), 257–270. https://doi.org/10.1007/s11600-020-00522-0",
+    "bib": "@article{Cheng2021Karst,\n  author = {Cheng, Shu and Qiao, Xiaojuan and Shi, Yaolin and Wang, Dawei},\n  title = {{Machine learning for predicting discharge fluctuation of a karst spring in North China}},\n  journal = {Acta Geophysica},\n  year = {2021},\n  volume = {69},\n  number = {1},\n  pages = {257--270},\n  doi = {10.1007/s11600-020-00522-0}\n}",
+    "journal": "Acta Geophysica, 69"
+   },
+   "sections": [
+    {
+     "heading": [
+      "误差指标如何解读",
+      "Interpreting the errors"
+     ],
+     "text": [
+      "多层感知机和 LSTM 的平均绝对误差分别为 0.0254 和 0.0272，与均方根误差给出的排序相同。误差是在归一化序列上计算的，换算成实际流量误差需要原始量纲及归一化参数。",
+      "Mean absolute error was 0.0254 for the multilayer perceptron and 0.0272 for the LSTM, giving the same ranking as RMSE. The scores were computed on normalized series. Interpreting them in discharge units requires the original scale and normalization parameters."
+     ]
+    }
    ]
   }
  ],
