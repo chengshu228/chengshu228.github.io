@@ -36,22 +36,22 @@ Object.assign(symbols,{
   email:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   pin:'<path d="M19.5 10C19.5 16 12 22 12 22S4.5 16 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.4"/>'
 });
-function sshPage(){return `<article class="wrap page tutorial"><a href="${go('articles')}">← ${label('articles')}</a><div class="pageHeading"><h1>${label('ssh')}</h1></div>
-  <h2>${t('1. 在 Ubuntu 上确认连接信息','1. Check the Ubuntu host')}</h2>
+function renderSshGuide(entry){return `<p class="articleSummary">${esc(txt(entry.desc))}</p>
+  <h3>${t('1. 在 Ubuntu 上确认连接信息','1. Check the Ubuntu host')}</h3>
   <p>${t('确保两台电脑接入可互通的局域网，或先连接可访问目标网段的 VPN。在目标 Ubuntu 电脑上运行以下命令，分别查看登录用户名、有线或无线网卡的 IP 地址，以及默认 SSH 端口的监听状态。','Use a reachable local network or a VPN that routes to the host. On Ubuntu, check the account name, the address of the active Ethernet or Wi-Fi interface, and whether the default SSH port is listening.')}</p>
   <pre><code>whoami
 ip -br addr
 ss -ltn 'sport = :22'</code></pre>
   <p>${t('检查输出中的 LISTEN 记录。仅绑定回环地址的服务只能接受本机连接。','Look for a LISTEN entry. A service bound only to a loopback address accepts local connections only.')}</p>
-  <h2>${t('2. 从另一台电脑连接','2. Connect from the other computer')}</h2>
+  <h3>${t('2. 从另一台电脑连接','2. Connect from the other computer')}</h3>
   <p>${t('打开 Windows PowerShell、macOS 或 Linux 终端。把 USER 和 HOST 分别替换成上一步得到的 Ubuntu 用户名和网卡地址。','Open Windows PowerShell or a macOS or Linux terminal. Replace USER and HOST with the Ubuntu account name and interface address from step 1.')}</p>
   <pre><code>ssh USER@HOST</code></pre>
   <p>${t('首次连接时，若提示确认 ED25519 指纹，在目标 Ubuntu 电脑上运行下面的命令。核对两边的 SHA256 指纹一致后输入 yes。若提示输入密码，使用远端账号密码并回车，输入时屏幕不会显示字符。','If the first connection asks you to verify an ED25519 fingerprint, run the command below on the Ubuntu host. Type yes only after the SHA256 fingerprints match. If prompted for a password, enter the remote account password and press Enter. The terminal hides the characters.')}</p>
   <pre style="white-space:pre-wrap"><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code></pre>
-  <h2>${t('3. 确认登录并结束会话','3. Verify and end the session')}</h2>
+  <h3>${t('3. 确认登录并结束会话','3. Verify and end the session')}</h3>
   <p>${t('运行 hostname 和 whoami 核对主机及账号。接下来输入的命令会在 Ubuntu 上执行，输入 exit 即可返回本机。','Run hostname and whoami to confirm the host and account. Subsequent commands run on Ubuntu. Type exit to return to your local terminal.')}</p>
-  <h2>${t('常见连接问题','Troubleshooting')}</h2>
+  <h3>${t('常见连接问题','Troubleshooting')}</h3>
   <ul><li><strong>Connection timed out</strong> — ${t('确认目标电脑在线、地址仍有效，检查 VPN 路由与防火墙。','Check that the host is online and its address is current. Check the VPN route and firewall.')}</li>
   <li><strong>Connection refused</strong> — ${t('确认 SSH 服务正在监听；如果使用自定义端口，运行 ssh -p PORT USER@HOST，将 PORT 替换为实际端口。','Check that SSH is listening. For a custom port, use ssh -p PORT USER@HOST with the actual port number.')}</li>
-  <li><strong>Permission denied</strong> — ${t('核对远端账号及认证方式。如果服务器要求密钥登录，请使用该账号已授权的密钥。','Check the remote account and authentication method. For key-based login, use a key authorized for that account.')}</li></ul></article>`}
+  <li><strong>Permission denied</strong> — ${t('核对远端账号及认证方式。如果服务器要求密钥登录，请使用该账号已授权的密钥。','Check the remote account and authentication method. For key-based login, use a key authorized for that account.')}</li></ul>`}
 const tr={'几何计算':'Geometry','回放测试':'Replay testing','遥操作':'Teleoperation','概念设计':'Concept design','具身智能':'Embodied AI','强化学习':'RL','计算机视觉':'Vision','人机交互':'HRI','机器人仿真':'Simulation','算法工程师':'Algorithms','机器人':'Robotics','机器学习':'ML','文献综述':'Review','地球物理':'Geophysics','时间序列':'Time series','太阳活动':'Solar activity','神经网络':'Neural networks','水文时间序列':'Hydrology','计算传播':'Communication','地球物理学报':'Geophysics','博士':'PhD','中国科学院大学':'UCAS','统计物理':'Statistical physics','硕士':'Master’s','云南大学':'Yunnan University','学士':'Bachelor’s','青岛理工大学':'QUT','论文全文':'Full paper','论文 DOI':'DOI','成果目录':'Publications','博士论文':'Dissertation','GitHub 简介':'GitHub profile'};

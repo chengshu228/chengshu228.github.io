@@ -258,11 +258,7 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 }
 .skill{display:grid;grid-template-columns:185px 1fr 24px;align-items:center}
 .skill span{font-size:14.5px;color:var(--text);font-weight:440}
-.tutorial h1{margin:24px 0 36px;font-size:36px}.tutorial h2{margin-top:32px;font-size:22px}.tutorial>a{color:var(--brand)}.tutorial pre{padding:19px 22px;background:#0c1b2f;color:#ade3ff;border:1px solid #223857;border-radius:10px;overflow:auto;line-height:1.9;font-size:14px}
-.articleLink{display:grid;grid-template-columns:minmax(210px,30%) 1fr;align-items:center;gap:32px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.terminal{border-radius:9px;background:radial-gradient(ellipse at 100% 0,#14465d,transparent 75%),#050e1c;color:#daedff;font:500 16px/1.8 monospace;padding:32px}
-.terminal b{color:#63dfcf}.terminal span{display:inline-block;width:8px;height:16px;background:#72d7ee;vertical-align:middle;margin-left:3px}
-.articleLink h2{font-size:22px;margin:9px 0}.articleLink .more{margin-top:12px}
+.tutorial h3{margin-top:32px;font-size:22px}.tutorial pre{padding:19px 22px;background:#0c1b2f;color:#ade3ff;border:1px solid #223857;border-radius:10px;overflow:auto;line-height:1.9;font-size:14px}
 @media(min-width:1640px){.hero picture img{object-position:64% 46%}.hero picture{max-width:1920px;margin-inline:auto;mask-image:linear-gradient(to right,transparent 0%,#000 32%,#000 calc(50% + 495px),transparent calc(50% + 812px))}}
 @media(max-width:1170px){
  .wrap{width:90%}.tiles{gap:17px}.tileText{padding:17px}.tileBottom{padding:0 17px 17px}.intro p{max-width:53%}.choices button{padding-inline:11px}
@@ -325,9 +321,8 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .detail{padding-top:14px}.detailIntro.paired{display:flex;flex-direction:column;align-items:stretch;gap:22px}
  .paired .art{aspect-ratio:2.05}.detailNav{margin-bottom:20px;padding-bottom:10px}.detailIntro{margin-bottom:20px}
  .detail .tags{margin-top:14px}.lead{margin-top:12px}.metrics{gap:15px;margin:21px 0;padding:17px 0}.metrics dt{font-size:12px}.metrics div{flex-basis:90px}.metrics dd{font-size:22px}
- .prose p,.tutorial p,.tutorial li,.about section p{font-size:15.5px;line-height:1.9}.experiment{padding:19px 14px}.experiment h2,.tutorial h2{font-size:19px}
+ .prose p,.tutorial p,.tutorial li,.about section p{font-size:15.5px;line-height:1.9}.experiment{padding:19px 14px}.experiment h2,.tutorial h3{font-size:19px}
  .experiment p,summary{font-size:13.5px}
- .articleLink{grid-template-columns:1fr;gap:15px;padding:16px}.articleLink h2{font-size:19px}.articleLink p{font-size:14px}
  .skill{grid-template-columns:1fr 20px;gap:6px}.skill span{grid-column:1}.skill svg{grid-column:2;grid-row:1/3}
  #demo{padding:12px}.demoTitle h2{font-size:16px}.foot{gap:10px}.foot .brand{display:none}.foot button{margin-left:auto}
 }
@@ -394,16 +389,13 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 }
 
 /* Remote G1 tutorial */
-.waveCover{aspect-ratio:1.72;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 20%,#16355a80,transparent 75%),linear-gradient(110deg,#071629,#08182c);border:1px solid #233e60;border-radius:8px}
-.waveCover svg{width:100%;max-height:100%}
 .waveGuide{max-width:53rem;line-height:1.85}
 .waveGuide .guideHead{margin:26px 0 22px}
-.waveGuide h1{font-size:clamp(1.75rem,3.2vw,2.6rem);line-height:1.3;text-wrap:balance;margin:12px 0 18px}
 .waveGuide p{margin:.9em 0}
 .waveGuide a{color:var(--brand)}
 .waveGuide a:hover{text-decoration:underline;text-underline-offset:4px}
-.waveGuide h2{display:flex;align-items:baseline;gap:13px;line-height:1.45;font-size:clamp(1.2rem,2.5vw,1.5rem);margin:2em 0 .65em}
-.waveGuide h2 span{color:var(--brand);font:600 .94rem var(--display);letter-spacing:.05em}
+.waveGuide h3{display:flex;align-items:baseline;gap:13px;line-height:1.45;font-size:clamp(1.2rem,2.5vw,1.5rem);margin:2em 0 .65em}
+.waveGuide h3 span{color:var(--brand);font:600 .94rem var(--display);letter-spacing:.05em}
 .waveGuide strong,.waveGuide th{color:var(--ink)}
 .waveGuide ol{padding-left:1.4em}
 .waveGuide li+li{margin-top:.7em}
@@ -438,7 +430,7 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .waveStats small,.waveNote{color:var(--quiet);font-size:.9rem}
 .waveRefs{display:flex;gap:0 25px;flex-wrap:wrap}
 .waveRefs a{display:inline-flex;gap:5px;align-items:center;min-height:44px;font-size:.95rem}
-@media(max-width:620px){
+@container project (max-width:620px){
  .waveGuide .guideHead{margin-top:15px}
  .waveMap{grid-template-columns:1fr;gap:10px}
  .waveMap .wavePath{display:flex;flex-direction:column;justify-content:center;align-items:center;border-block:1px solid #314964;padding:8px 0}
@@ -452,16 +444,11 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
  .waveSequence div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
  .waveStats div{font-size:.85rem;gap:6px;grid-template-columns:3.5em 1fr 5.9em}
 }
-.waveGuide h1 span{white-space:nowrap}
-.articleLink + .articleLink{margin-top:22px}
-.articleLink {grid-template-columns:minmax(0,30%) minmax(0,1fr)}
-.waveCover{min-width:0}
 .waveGuide .guideHead .meta{justify-content:flex-start;gap:16px}
 .waveGuide details pre{color:var(--text)}
 .waveGuide td,.waveGuide th{overflow-wrap:anywhere}
-@media(max-width:730px){.articleLink{grid-template-columns:minmax(0,1fr)}}
 .wavePath i{display:inline-block;font-style:normal}
-@media(max-width:620px){.wavePath i{transform:rotate(90deg)}}
+@container project (max-width:620px){.wavePath i{transform:rotate(90deg)}}
 /* Keep the full biography accessible without pushing the two project links below it. */
 .intro .backgroundNote{width:56%;margin-top:8px}
 .intro .backgroundNote summary{display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:4px 0;color:#95c6ff;font-size:14px;font-weight:550;list-style:none}
@@ -514,8 +501,6 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 }
 
 .experienceReader{display:grid;grid-template-columns:minmax(255px,30%) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start}
-.experienceChoices{display:grid;gap:10px;min-width:0}
-.experienceReader[data-section=education] .experienceChoices,.experienceReader[data-section=job] #experiencePanel{position:sticky;top:calc(var(--header-height) + 16px)}
 .jobKind{color:var(--mint);font-size:13px;font-weight:580}
 .jobIntro{margin-top:18px;line-height:1.8}
 #experiencePanel .tags{margin-top:12px}
@@ -529,13 +514,7 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .jobRelated a{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:42px;padding:8px 0;font-size:14px;color:var(--brand)}
 .jobRelated a+a{border-top:1px solid var(--line)}
 .jobRelated a:hover{text-decoration:underline}
-.experienceButton{display:grid;gap:5px;width:100%;text-align:left;padding:18px 34px 18px 19px;border-radius:12px;border:1px solid var(--line);background:var(--card);position:relative;line-height:1.48}
-.experienceButton time,.experienceTop time{color:var(--quiet);font-size:13px;font-variant-numeric:tabular-nums}
-.experienceButton strong{font-size:18px;line-height:1.35;letter-spacing:-.01em}
-.experienceButton span{font-size:13px;color:var(--text)}
-.experienceButton svg{position:absolute;right:13px;top:calc(50% - 9px);color:var(--quiet)}
-.experienceButton[aria-expanded=true]{background:var(--soft);border-color:var(--brand)}
-.experienceButton[aria-expanded=true] :is(strong,svg),.experienceButton:hover strong{color:var(--brand)}
+.experienceTop time{color:var(--quiet);font-size:13px;font-variant-numeric:tabular-nums}
 #experiencePanel{border:1px solid var(--line);border-radius:15px;padding:clamp(20px,2.4vw,34px);background:var(--card)}
 .experienceTop,.experienceLinks,.schoolBadges,.experienceLinks a{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 .experienceTop{justify-content:space-between}
@@ -555,14 +534,9 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 @media(max-width:760px){
  .experienceReader{display:flex;flex-direction:column;gap:10px;align-items:stretch}
  .experienceChoices{width:100%}
- .experienceReader[data-section=education] .experienceChoices,.experienceReader[data-section=job] #experiencePanel{position:static}
  .jobIntro{margin-top:10px}.jobBody p,.jobIntro{font-size:15px;line-height:1.8}
  #experiencePanel .metrics div{flex-basis:95px}
  #experiencePanel .metrics dt{font-size:12px}
- .experienceButton{padding:14px 39px 14px 15px;gap:4px}
- .experienceButton strong{font-size:17px}
- .experienceButton svg{transform:rotate(90deg)}
- .experienceButton[aria-expanded=true] svg{transform:rotate(-90deg)}
  #experiencePanel{padding:16px;margin-top:-4px}
  #experienceTitle,.experienceRole,.experienceTop time{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  #experienceTitle{margin:0}
@@ -572,10 +546,9 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  #experiencePanel:not(:has(.schoolBadges)) .schoolBody section:first-child{margin-top:0}
  .experienceLinks{margin-top:16px;padding-top:11px}
 }
-@media(max-height:600px){.experienceReader[data-section=education] .experienceChoices{position:static}}
 
 .projectReader{display:grid;align-items:start;grid-template-columns:minmax(248px,30%) minmax(0,1fr);gap:clamp(18px,2.2vw,32px)}
-.projectChoices{display:grid;min-width:0;gap:9px;position:sticky;top:calc(var(--header-height) + 14px);max-height:calc(100dvh - var(--header-height) - 28px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--grid) transparent;padding-right:5px;overflow-anchor:none}
+.projectChoices,.experienceChoices{display:grid;min-width:0;position:sticky;top:calc(var(--header-height) + 14px);max-height:calc(100dvh - var(--header-height) - 28px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--grid) transparent;padding-right:5px;overflow-anchor:none}
 #projectPanel{container:project / inline-size;width:100%;max-width:none;margin:0;padding:clamp(20px,2.2vw,32px);border:1px solid var(--line);border-radius:15px;background:var(--card);min-width:0}
 #projectPanel .detailIntro{margin-bottom:22px}
 #projectPanel .meta{justify-content:flex-start;gap:7px 13px;font-size:13px}
@@ -628,7 +601,7 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 }
 @media(max-width:760px){
  .projectReader{grid-template-columns:minmax(0,1fr)}
- .projectChoices{position:static;max-height:none;overflow:visible;padding:0}
+ .projectChoices,.experienceChoices{position:static;max-height:none;overflow:visible;padding:0}
  #projectPanel{padding:15px 13px;margin:-4px 0 5px;border-radius:12px}
  #projectPanel .projectReturn{display:flex;min-height:42px;margin:16px auto 0}
  #projectPanel .detailIntro{margin-bottom:16px}
@@ -651,7 +624,6 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .dateRail{gap:0;--rail-date:70px;--rail-width:31px;--rail-pad:19px}
 .dateRail>button{display:grid;grid-template-columns:var(--rail-date) var(--rail-width) minmax(0,1fr) 23px;align-items:stretch;position:relative;gap:0;width:100%;padding:0;background:transparent;border:0;border-radius:0;text-align:left;line-height:1.45}
 .dateRail>button:focus-visible{outline-offset:-2px}
-.dateRail>.experienceButton[aria-expanded=true]{background:transparent}
 .dateRail .railMeta .schoolBadges{gap:4px;line-height:1.3}
 .dateRail .railMeta .schoolBadges span{padding:1px 6px;font-size:11.5px}
 .dateRail>button::after{content:"";position:absolute;bottom:0;left:calc(var(--rail-date) + var(--rail-width));right:0;height:1px;background:var(--line)}
@@ -688,7 +660,7 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .paperSources .resources a:first-child{border-radius:7px;padding:6px 12px;background:var(--soft)}
 .paperSources .resources a:hover{text-decoration:underline}
 @media(min-width:761px){
- .projectReader,.experienceReader[data-section=education]{grid-template-columns:minmax(288px,35.5%) minmax(0,1fr);gap:clamp(22px,2.6vw,40px)}
+ .projectReader,.experienceReader{grid-template-columns:minmax(288px,35.5%) minmax(0,1fr);gap:clamp(22px,2.6vw,40px)}
 }
 @media(min-width:761px) and (max-width:1080px),(max-width:480px){
  .dateRail{--rail-date:59px;--rail-width:23px;--rail-pad:16px}
@@ -696,7 +668,7 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .dateRail .railContent strong{font-size:15px}
  .dateRail .railDate time,.dateRail .railDate time+time{font-size:11.5px}
  .dateRail .railMeta{gap:0 6px}
- html[lang=en] .dateRail [data-type=experience] .railMeta .badge{display:none}
+ html[lang=en] [data-section=education] .railMeta .badge{display:none}
 }
 @media(max-width:760px){
  .dateRail>button>svg{transform:rotate(90deg)}
@@ -704,4 +676,48 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .dateRail #experiencePanel,.dateRail #projectPanel{margin:10px 0}
  .dateRail .paperSection p{font-size:15px}
  .paperDetail h3{font-size:17px}
+}
+
+.dateRail [data-type=articles] .railMeta>.badge{color:var(--mint);display:flex;flex-wrap:nowrap;align-items:flex-start}
+.dateRail [data-type=articles] .badge svg{flex:none;margin-top:3px}
+.articleDetail .meta{flex-wrap:wrap}
+.articleDetail .chapterPicker{display:inline-flex;align-items:center;position:relative;margin:5px 0 2px;background:var(--chip);color:var(--hi);border-radius:7px;max-width:100%}
+.chapterPicker select{appearance:none;min-width:0;width:13em;font-size:14px;font-weight:530;padding:7px 33px;min-height:38px}
+.chapterPicker option{color:var(--ink);background:var(--card)}
+.chapterPicker svg{position:absolute;left:10px;pointer-events:none}
+.chapterPicker svg:last-child{left:auto;right:10px}
+.articleDetail .articleBody .guideHead{margin:17px 0 21px}
+.articleBody h3{font-size:clamp(18px,3.25cqw,22px);line-height:1.45}
+.articleBody pre{max-width:100%;tab-size:4}
+.articleBody .waveRefs a{max-width:100%}
+.articleBody h3:focus,#projectTitle:focus{outline:none}
+.articleEnd{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.articleEnd .more,.jobReturn{font-size:14px;min-height:44px}
+#projectPanel .articleEnd .projectReturn{margin:0}
+.jobReturn{display:none;margin:14px auto 0}
+@media(max-width:760px){
+ .jobReturn{display:flex}
+ .experienceReader[data-section=job] .experienceTop{display:none}
+ .experienceReader[data-section=job] .jobIntro{margin-top:0}
+ #projectPanel.articleDetail:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px}
+ .articleDetail .meta{grid-column:2;grid-row:1}
+ .articleDetail .meta>:is(span,time){display:none}
+ .articleDetail #projectTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .articleDetail .chapterPicker{grid-column:1;grid-row:1;justify-self:start;margin:0}
+ .articleDetail :is(.articleBody,.articleEnd){grid-column:1/-1;min-width:0}
+ .articleDetail .articleBody{display:flow-root}
+ .articleDetail .chapterPicker select{width:12em;font-size:13px}
+ .articleDetail .meta .more{gap:4px;white-space:nowrap}
+ .articleEnd .more{font-size:13px;gap:4px}
+}
+@container project (max-width:490px){
+ .articleBody pre{font-size:13px;padding:12px}
+ .articleBody p,.articleBody li{font-size:15px;line-height:1.85}
+ .articleBody ul{padding-left:1.25em}
+ .articleBody .waveRefs a{font-size:14px}
+ .articleBody .waveSequence div{gap:10px}
+ .articleBody .waveSequence strong{text-align:left}
+ .articleBody .waveSequence span{text-align:right}
+ .articleBody .deployTree b{white-space:pre-wrap;overflow-wrap:anywhere}
+ #projectPanel.articleDetail .meta .more{margin-left:0}
 }

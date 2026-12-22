@@ -49,18 +49,13 @@ while True:
             print(last, flush=True)
     time.sleep(0.05)`;
 
-function renderWaveGuide(entry){
- const title=txt(entry.title);
+function renderWaveGuide(){
  const code=sample=>`<pre><code>${sample.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</code></pre>`;
  const fold=(name,content)=>`<details><summary>${name}</summary>${content}</details>`;
- const section=(n,zh,eng)=>`<h2><span>${String(n).padStart(2,'0')}</span>${t(zh,eng)}</h2>`;
+ const section=(n,zh,eng)=>`<h3><span>${String(n).padStart(2,'0')}</span>${t(zh,eng)}</h3>`;
  const path=(heading,detail)=>`<div><strong>${heading}</strong><span>${detail}</span></div>`;
  const docs=(url,name)=>`<a ${ln} href="${url}">${name}${icon('arrow',14)}</a>`;
- return `<article class="wrap page tutorial waveGuide">
- <a href="${go('articles')}">← ${label('articles')}</a>
- <div class="guideHead">
-  <div class="meta"><span>${label('articles')}</span><time>${span(entry)}</time></div>
-  <h1>${en?title:title.replace('宇树 G1 挥手','<span>宇树 G1 挥手</span>')}</h1>
+ return `<div class="guideHead">
   <p>${t('服务器发出一次任务，宇树 G1 抬起右臂，连续挥手 50 次，最后放下。现场电脑退出后，谁来维持动作？如果网络中断，谁来决定停止？','A server sends one request. A Unitree G1 raises its arm, waves 50 times and lowers it once. What keeps the motion running when the setup laptop disconnects? Who stops it if the link fails?')}</p>
  </div>
  <figure class="waveMap">
@@ -183,35 +178,11 @@ on each local tick:
  ${fold(t('能看见状态，却收不到预演回执','State arrives but preview has no reply'),`<p>${t('确认请求和回执各自的方向、消息类型与认证设置，核对板端是否就绪、回执编号是否属于当前任务。不要用反复发送真机任务来测试连通性。','Verify request and reply direction, message definitions and authentication. Check board readiness and match the reply ID to the request. Use previews for connectivity testing.')}</p>`)}
  ${fold(t('中途停止或动作不完整','Motion stops or a sweep is incomplete'),`<p>${t('先由现场人员确认安全。查看最早出现的故障，区分温升、控制器冲突、反馈过期、倾斜和心跳中断。保留保护阈值，修复原因后从只读检查和预演重新开始。','Have the on-site operator secure the robot first. Find the first fault and distinguish heat, conflicting controllers, stale state, tilt and heartbeat loss. Preserve the limits and restart with read-only checks and preview after fixing the cause.')}</p>`)}
  <p class="waveNote">${t('真机数字来自此前的测试记录。本文的 Python 读取和转发示例用隔离环境中的模拟帧验证。本次双路由模拟未收到端到端状态帧。上述 YAML 为局部示例，跨机部署需在目标网络逐段验收。','Hardware measurements come from earlier trials. The Python reader and relay were tested with simulated frames in isolation. The two-router simulation did not deliver end-to-end samples. The YAML is a fragment. Verify each hop on your own network.')}</p>
- <h2>${t('官方文档','Official references')}</h2>
+ <h3>${t('官方文档','Official references')}</h3>
  <div class="waveRefs">
  ${docs('https://github.com/unitreerobotics/unitree_sdk2_python','Unitree SDK2 Python')}
  ${docs('https://github.com/unitreerobotics/unitree_sdk2','Unitree SDK2 C++')}
  ${docs('https://eprosima-dds-router.readthedocs.io/en/latest/rst/installation/linux.html',t('DDS Router 安装','DDS Router installation'))}
  ${docs('https://eprosima-dds-router.readthedocs.io/en/latest/rst/user_manual/configuration.html',t('DDS Router 配置','DDS Router configuration'))}
- </div></article>`;
-}
-
-// Decorative diagram. The adjacent heading conveys the topic.
-function waveCover(){
- return `<div class="waveCover" aria-hidden="true">
- <svg viewBox="0 0 320 170" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-  <g stroke="#91bbff" fill="#10284c">
-   <rect x="26" y="53" width="69" height="21" rx="5"/><rect x="26" y="80" width="69" height="21" rx="5"/>
-   <path d="M38 64h15m-15 27h15M61 101v13m-18 0h36"/>
-  </g>
-  <path stroke="#69e7d7" stroke-width="4" d="M74 64h.1m8 0h.1M74 91h.1m8 0h.1"/>
-  <path stroke="#5f9fff" d="M110 73h56l-6-6m6 6-6 6"/>
-  <path stroke="#56d6c8" d="M166 96h-56l6-6m-6 6 6 6"/>
-  <g fill="#183660" stroke="#bcdaff">
-   <rect x="199" y="42" width="46" height="39" rx="15"/>
-   <rect x="205" y="51" width="34" height="19" rx="8" fill="#071728" stroke="#729ddd"/>
-   <path d="M216 82v8m12-8v8M203 131l-4-31q-1-10 10-10h26q10 0 9 10l-4 31z"/>
-   <path d="M198 96q-12 3-12 19v13M245 96l17 5 10-27" stroke-width="7"/>
-   <circle cx="262" cy="101" r="6"/><circle cx="272" cy="70" r="7"/>
-   <path d="M267 65l-4-6m7 4-1-10m6 10 3-10m2 14 5-7"/>
-  </g>
-  <path stroke="#67e9dc" d="M216 60v2m12-2v2m-13 45h14" stroke-width="4"/>
-  <path d="M255 54q0-8 6-13m23 1q7 4 9 12M250 40q4-7 10-10m27 3q10 4 14 13" stroke="#6faaff"/>
- </svg></div>`
+ </div>`;
 }

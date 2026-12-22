@@ -328,40 +328,33 @@ function listPage(k){
   papers:['期刊论文、会议报告、在审工作与专利申请。摘要根据论文和研究材料整理。','Journal articles, presentations, work under review and a patent application. Abstracts are summaries of the papers and research materials.'],
   articles:['记录工程实践中可以复用的步骤与排查方法。','Practical notes on building systems and diagnosing problems.']
  }
- return `<section class="wrap page">${titleBlock(k,descriptions[k])}${k==='articles'?'':tools(k)}<div id="results"></div></section>`
+ return `<section class="wrap page">${titleBlock(k,descriptions[k])}${tools(k)}<div id="results"></div></section>`
 }
-function releaseCover(){
- return `<div class="waveCover" aria-hidden="true">
- <svg viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <defs>
-   <pattern id="releaseGrid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".85" fill="#619add" opacity=".25"/></pattern>
-   <linearGradient id="releaseFolder" x1="0" x2=".5" y2="1"><stop stop-color="#326dbb"/><stop offset="1" stop-color="#16345c"/></linearGradient>
-  </defs>
-  <rect width="320" height="180" fill="url(#releaseGrid)"/>
-  <g stroke-width="2.3">
-   <path d="M110 91h26q13 0 13-13V61q0-13 13-13h28" stroke="#627fa7" stroke-dasharray="4 6"/>
-   <path d="M110 91h26q13 0 13 13v15q0 13 13 13h28m-7-7 7 7-7 7" stroke="#64e4d0"/>
-   <circle cx="139" cy="91" r="5" stroke="#8cbaff" fill="#0c1c34"/>
-   <path d="M30 67q0-7 7-7h21l9 9h33q7 0 7 7v34q0 7-7 7H37q-7 0-7-7z" fill="#142d50" stroke="#99c6ff"/>
-   <rect x="30" y="78" width="77" height="39" rx="6" fill="url(#releaseFolder)" stroke="#99c6ff"/>
-   <path d="m58 92-7 6 7 6m21-12 7 6-7 6m-8-15-5 18" stroke="#e9f5ff"/>
-   <rect x="202" y="28" width="90" height="40" rx="8" stroke="#4c709e" fill="#112746"/>
-   <rect x="202" y="112" width="90" height="40" rx="8" stroke="#6bdfd4" fill="#103541"/>
-   <circle cx="218" cy="48" r="3" fill="#7796bb"/><path d="m213 132 4 4 7-9" stroke="#6df0d7"/>
-  </g>
-  <g font-family="ui-monospace,monospace" font-size="18" font-weight="600"><text x="234" y="54" fill="#a7c1e1">v0.1</text><text x="234" y="138" fill="#8af5e5">v0.2</text></g>
- </svg></div>`
-}
-function articleListing(){
- const covers={
-  'robot-updates':releaseCover,
-  'g1-wave':waveCover,
-  ssh:()=>`<div class="terminal"><b>$</b> ssh user@host<br><b>~</b> hostname<br>ubuntu<span></span></div>`
+function articleDetail(entry){
+ const guides={
+  'robot-updates':['waveGuide releaseGuide',renderReleaseGuide],
+  'g1-wave':['waveGuide',renderWaveGuide],
+  ssh:['sshGuide',renderSshGuide]
  }
- return articles.map(e=>{
-  const topic=e.id==='ssh'?'Ubuntu / SSH':e.tags.slice(0,2).join(' / ')
-  return `<a href="${href(e)}" class="articleLink">${covers[e.id]()}<div><div class="meta">${date(e.from)} · ${topic}</div><h2>${txt(e.title)}</h2><p>${txt(e.desc)}</p><span class="more">${t('阅读全文','Read article')}${icon('next',17)}</span></div></a>`
- }).join('')
+ const [kind,body]=guides[entry.id]
+ return `<article id="projectPanel" class="tutorial articleDetail ${kind}" aria-labelledby="projectTitle">
+ <div class="meta"><time datetime="${entry.from}">${date(entry.from)}</time><span>${esc(txt(entry.sub))}</span>
+ <button class="more" data-copy>${icon('link',16)}${t('复制链接','Copy link')}</button></div>
+ <h2 id="projectTitle" tabindex="-1">${esc(txt(entry.title))}</h2>
+ <label class="chapterPicker">${icon('article',16)}<select data-chapter aria-label="${t('跳转到文章章节','Jump to a section')}"><option value="">${t('跳转到章节','Sections')}</option></select>${icon('down',15)}</label>
+ <div class="articleBody">${body(entry)}</div>
+ <div class="articleEnd"><button class="more" data-reader-top>${icon('up',16)}${t('回到文章开头','Back to article start')}</button>
+ <button class="more projectReturn" data-collapse-project>${t('收起全文','Collapse article')}${icon('up',16)}</button></div>
+ </article>`
+}
+function articleChapters(){
+ const picker=$('[data-chapter]')
+ if(!picker)return
+ document.querySelectorAll('.articleBody h3').forEach((heading,i)=>{
+  heading.id='chapter-'+i
+  heading.tabIndex=-1
+  picker.add(new Option(heading.innerText.trim().replace(/^(\d+)(?=\D)/,'$1 ').replace(/\s+/g,' '),heading.id))
+ })
 }
 let k='home',item=null,filter='all',year='all',q='',reverse=false,expanded=false
 function allFor(page){return page==='home'?records:pages[page]||[]}
@@ -388,6 +381,8 @@ function years(e){
  return Array.from({length:end-start+1},(_,i)=>String(end-i))
 }
 function tools(page){
+ if(page==='articles')return `<div class="lookup articleLookup"><span id="count" role="status"></span>
+ <label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索技术文章','Search articles')}" type="search" value="${esc(q)}" placeholder="${t('搜索文章或关键词','Search articles')}"></label></div>`
  const list=allFor(page)
  const ys=[...new Set(list.filter(e=>match(e,filter)).flatMap(years))].sort().reverse()
  if(!ys.includes(year))year='all'
@@ -425,20 +420,28 @@ function experiencePanel(entry){
  <h2 id="experienceTitle">${esc(txt(entry.title))}</h2><div class="experienceRole">${esc(txt(entry.sub))}</div>
  ${school?`<div class="schoolBody">${schoolBody(entry)}</div>`:jobBody(entry)}
  ${!school||entry.links.length?`<div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}
- ${school?'':`<a href="${href(entry)}" class="more">${t('独立页面','Standalone page')}${icon('arrow',15)}</a>`}</div>`:''}</article>`
+ ${school?'':`<a href="${href(entry)}" class="more">${t('独立页面','Standalone page')}${icon('arrow',15)}</a>`}</div>`:''}
+ ${school?'':`<button type="button" class="more jobReturn" data-close-job="${entry.id}">${icon('up',16)}${t('收起详情','Collapse details')}</button>`}</article>`
 }
 function experienceReader(list){
  const mobile=compactExperience.matches,selected=selectedExperience[filter]
  let active=list.find(e=>e.id===selected)
  if(!active&&(!mobile||list.length===1&&selected!==''))active=list[0]
  selectedExperience[filter]=active?.id??selected
+ if(filter==='job')syncWorkLink(active)
  const panel=experiencePanel(active)
- const choices=list.map(e=>(filter==='education'?timelineChoice(e,active):`<button type="button" class="experienceButton" data-record="${e.id}" aria-controls="experiencePanel" aria-expanded="${active===e}">
- <time>${span(e)}</time><strong>${esc(txt(e.title))}</strong><span>${esc(txt(e.sub))}</span>${schoolBadges(e)}${icon('next',18)}</button>`)+(mobile&&active===e?panel:'')).join('')
+ const choices=list.map(e=>timelineChoice(e,active)+(mobile&&active===e?panel:'')).join('')
  const group=filter==='education'?t('选择学校','Select a university'):t('选择工作或合作单位','Select an organization')
  return `<div class="experienceReader" data-section="${filter}">
- <div class="experienceChoices${filter==='education'?' dateRail':''}" role="group" aria-label="${group}">${choices}</div>
+ <div class="experienceChoices dateRail" role="group" aria-label="${group}">${choices}</div>
  ${mobile&&active?'':panel}</div>`
+}
+function syncWorkLink(entry){
+ const route=location.hash.slice(1)||direct
+ const base='experience/job'
+ const next=entry?base+'/'+entry.id:base
+ if(route!==next&&!(route===base&&entry===experience.find(e=>experienceCategory(e)==='job')))
+  history.replaceState(null,'',go(next))
 }
 function chooseExperience(id){
  const category=experienceCategory(byId[id]),fromTimeline=filter!==category
@@ -447,7 +450,6 @@ function chooseExperience(id){
  if(category==='education')history.replaceState(null,'',go('experience/education'+(close?'':'/'+id)))
  if(fromTimeline){
   filter=category
-  if(category!=='education')history.replaceState(null,'',go('experience/'+filter))
   setFilters()
  }else result()
  const button=document.querySelector('button[data-record="'+id+'"]')
@@ -456,25 +458,24 @@ function chooseExperience(id){
  const target=compactExperience.matches?button:$('#experiencePanel')
  const header=$('header').getBoundingClientRect().bottom
  const rect=target.getBoundingClientRect()
- if(rect.top<header||rect.top>innerHeight*.55)target.scrollIntoView({block:'start',behavior:'instant'})
- if(fromTimeline&&!compactExperience.matches&&button.getBoundingClientRect().bottom>innerHeight)
-  button.scrollIntoView({block:'nearest',behavior:'instant'})
+ if(rect.top<header||rect.top>innerHeight*.55||compactExperience.matches&&!close)target.scrollIntoView({block:'start',behavior:'instant'})
 }
 compactExperience.addEventListener('change',()=>{if($('.experienceReader,.projectReader'))result()})
 let selectedRecord=null
-const hasReader=()=>k==='projects'||k==='papers'
+const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
 function timelineChoice(e,active){
- const school=e.group==='experience',paper=e.group==='papers'
- const action=school?`class="experienceButton" data-record="${e.id}"`:`data-project="${e.id}"`
- const type=school?'experience':paper?'paper':'project'
- const role=paper&&e.id!=='patent'?txt(e.sub).split(' · ')[0]:''
- return `<button type="button" ${action} data-type="${e.group}" aria-controls="${school?'experience':'project'}Panel" aria-expanded="${active===e}">
+ const experience=e.group==='experience',school=experience&&experienceCategory(e)==='education'
+ const action=experience?`class="experienceButton" data-record="${e.id}"`:`data-project="${e.id}"`
+ const type=experience?(school?'experience':'work'):({papers:'paper',articles:'article',projects:'project'})[e.group]
+ const role=type==='paper'&&e.kind[0]!=='专利申请'?txt(e.sub).split(' · ')[0]:''
+ const category=type==='article'?txt(e.sub):txt(e.kind)
+ return `<button type="button" ${action} data-type="${e.group}" aria-controls="${experience?'experience':'project'}Panel" aria-expanded="${active===e}">
  <span class="railDate"><time datetime="${e.from}">${date(e.from)}</time>${e.to?`<time>${date(e.to)}</time>`:''}</span>
  <span class="railTrack" aria-hidden="true"></span>
  <span class="railContent">
- <span class="railMeta"><span class="badge">${icon(type,14)}${esc(txt(e.kind))}</span>${school?schoolBadges(e):role&&role!==txt(e.kind)?`<span>${esc(role)}</span>`:''}</span>
+ <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):role?`<span>${esc(role)}</span>`:''}</span>
  <strong>${esc(txt(e.title))}</strong>
- ${school?`<span class="degree">${esc(txt(e.sub))}</span>`:''}</span>
+ ${experience?`<span class="degree">${esc(txt(e.sub))}</span>`:''}</span>
  ${icon('next',16)}</button>`
 }
 function paperDetail(e){
@@ -503,24 +504,25 @@ function recordReader(list){
  let active=list.find(e=>e.id===selectedRecord)
  if(!active&&(!mobile||list.length===1&&selectedRecord!==''))active=list[0]
  selectedRecord=active?.id??(selectedRecord===''?'':null)
- const panel=!active?'<article id="projectPanel" hidden></article>':k==='papers'?paperDetail(active):detail(active,true)
+ const panel=!active?'<article id="projectPanel" hidden></article>':k==='papers'?paperDetail(active):k==='articles'?articleDetail(active):detail(active,true)
  const choices=list.map(e=>timelineChoice(e,active)+(mobile&&active===e?panel:'')).join('')
- const group=k==='papers'?t('选择研究成果','Select research'):t('选择工程项目','Select a project')
+ const group=k==='articles'?t('选择技术文章','Select an article'):k==='papers'?t('选择研究成果','Select research'):t('选择工程项目','Select a project')
  return `<div class="projectReader" data-section="${k}">
  <div class="projectChoices dateRail" role="group" aria-label="${group}">${choices}</div>
  ${mobile&&active?'':panel}</div>`
 }
-function showRecord(out,list){
- const top=$('.projectChoices')?.scrollTop||0
- out.innerHTML=recordReader(list)
- const rail=$('.projectChoices'),current=rail.querySelector('[aria-expanded="true"]')
+function showReader(out,list,experience=false){
+ const top=$('.dateRail')?.scrollTop||0
+ out.innerHTML=experience?experienceReader(list):recordReader(list)
+ const rail=$('.dateRail'),current=rail.querySelector('[aria-expanded="true"]')
  if(!compactExperience.matches&&current){
   rail.scrollTop=top
   const row=current.getBoundingClientRect(),box=rail.getBoundingClientRect()
   if(row.top<box.top)rail.scrollTop+=row.top-box.top
   if(row.bottom>box.bottom)rail.scrollTop+=row.bottom-box.bottom
  }
- if(selectedRecord==='g1')setupDance()
+ if(k==='articles')articleChapters()
+ if(k==='projects'&&selectedRecord==='g1')setupDance()
 }
 function chooseRecord(id){
  const mobile=compactExperience.matches
@@ -555,7 +557,7 @@ function timelineRow(e){
  return `<article class="timelineRow" data-type="${e.group}">
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
- <a href="${href(e)}" ${k==='experience'?`data-record="${e.id}"`:''} class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span><span class="subtitle">${esc(txt(e.sub))}</span></div>
+ <a href="${e.group==='experience'&&experienceCategory(e)==='job'?go('experience/job/'+e.id):href(e)}" ${k==='experience'?`data-record="${e.id}"`:''} class="timelineInfo"><div class="infoTop"><span class="badge">${icon(e.group==='projects'?'project':e.group==='papers'?'paper':e.group==='articles'?'article':e.kind[0]==='教育'?'experience':'work',15)}${esc(kind)}</span><span class="subtitle">${esc(txt(e.sub))}</span></div>
  <h3>${esc(txt(e.title))}</h3><p>${esc(txt(e.desc))}</p>${icon('arrow',19)}</a>
  </article>`
 }
@@ -568,16 +570,16 @@ function filtered(){
 function result(){
  const out=$('#results')
  if(!out)return
- if(k==='articles'){out.innerHTML=articleListing();return}
  let list=filtered()
  const limit=k==='home'&&!expanded&&!q&&year==='all'&&filter==='all'?9:list.length
- $('#count').textContent=t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
+ $('#count').textContent=k==='articles'?t(`共 ${list.length} 篇文章`,`${list.length} ${list.length===1?'article':'articles'}`):t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
  if(!list.length){
   if(hasReader()){selectedRecord=null;syncRecordLink()}
+  if(k==='experience'&&filter==='job')syncWorkLink(null)
   out.innerHTML=`<div class="empty"><p>${t('没有匹配的记录。','No matching records.')}</p><button class="more" data-reset>${t('清除筛选条件','Clear filters')}</button></div>`;return}
- if(k==='experience'&&filter!=='all'){out.innerHTML=experienceReader(list);return}
+ if(k==='experience'&&filter!=='all'){showReader(out,list,true);return}
  if(hasReader()){
-  showRecord(out,list)
+  showReader(out,list)
   syncRecordLink()
   return
  }
@@ -591,6 +593,7 @@ function setFilters(reset=false){
  if(!$('#results'))return
  const old=$('.controls')
  if(old){$('.lookup').remove();old.outerHTML=tools(k)}
+ else if(k==='articles')$('.lookup').outerHTML=tools(k)
  result()
  revealTimelineStart()
 }
@@ -703,9 +706,7 @@ function projectEvidence(e){
  return ''
 }
 function detail(e,embedded=false){
- if(e.id==='robot-updates')return renderReleaseGuide(e)
- if(e.id==='ssh')return sshPage()
- if(e.id==='g1-wave')return renderWaveGuide(e)
+
  const other=relatedEntries(e)
  const example=exampleLink(e)
  const resources=example?e.links.slice(1):e.links
@@ -788,23 +789,19 @@ function render(reset=false){
  disposeShowcase=null
  if(reset)firstProject=0
  const route=location.hash.slice(1)||direct||'home'
- let [page,id,schoolId]=route.split('/')
- if(page==='experience'&&byId[id]?.kind[0]==='教育'){schoolId=id;id='education'}
+ let [page,id,recordId]=route.split('/')
+ if(page==='experience'&&byId[id]?.kind[0]==='教育'){recordId=id;id='education'}
  if(articles.some(e=>e.id===page)){id=page;page='articles'}
- if(page==='articles'&&id==='robot-updates'&&typeof renderReleaseGuide!=='function'){
-  location.replace(new URL(href(byId[id]),document.baseURI))
-  return
- }
- if(direct&&page==='articles'&&typeof waveCover!=='function'){
-  location.replace(new URL(go(id||'articles'),document.baseURI))
-  return
- }
+
  k=navKeys.includes(page)?page:'home'
  item=hasReader()?null:pages[k]?.find(x=>x.id===id)
  if(reset){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
   if(hasReader())selectedRecord=byId[id]?.group===k?id:null
-  if(filter==='education')selectedExperience.education=byId[schoolId]?.kind[0]==='教育'?schoolId:null
+  if(k==='experience'&&filter!=='all'){
+   const entry=byId[recordId]
+   selectedExperience[filter]=entry?.group==='experience'&&experienceCategory(entry)===filter?recordId:null
+  }
   year='all';q='';reverse=false;expanded=false
  }
  const chosen=item?txt(item.title):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
@@ -834,7 +831,7 @@ function render(reset=false){
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
  if(!item)result()
- if(reset&&((hasReader()&&id)||(filter==='education'&&schoolId))){
+ if(reset&&((hasReader()&&id)||(k==='experience'&&filter!=='all'&&recordId))){
   requestAnimationFrame(()=>{
    const target=compactExperience.matches?$('.projectChoices [aria-expanded=true],.experienceChoices [aria-expanded=true]'):$('#projectPanel,#experiencePanel')
    target?.scrollIntoView({block:'start',behavior:'instant'})
@@ -874,6 +871,15 @@ demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.cl
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button,a')
  if(!el)return
+ if(el.hasAttribute('data-reader-top')){
+  const mobile=compactExperience.matches
+  const title=mobile?$('.dateRail [aria-expanded=true]'):$('#projectTitle')
+  title.focus({preventScroll:true})
+  const target=mobile?title:$('#projectPanel')
+  target.scrollIntoView({block:'start',behavior:'instant'})
+  return
+ }
+ if(el.dataset.closeJob){chooseExperience(el.dataset.closeJob);return}
  if(el.hasAttribute('data-collapse-project')){chooseRecord(selectedRecord);return}
  if(el.dataset.project){chooseRecord(el.dataset.project);return}
  if(el.dataset.record){
@@ -896,7 +902,16 @@ document.addEventListener('click',async ev=>{
  }
  if(el.tagName==='A'&&el.href===location.href&&el.closest('header,footer')){ev.preventDefault();scrollTo(0,0)}
 })
-document.addEventListener('change',e=>{if(e.target.id==='year'){year=e.target.value;result();revealTimelineStart()}})
+document.addEventListener('change',e=>{
+ const input=e.target
+ if(input.id==='year'){year=input.value;result();revealTimelineStart()}
+ if(input.hasAttribute('data-chapter')&&input.value){
+  const section=document.getElementById(input.value)
+  section.focus({preventScroll:true})
+  section.scrollIntoView({block:'start',behavior:'instant'})
+  input.value=''
+ }
+})
 document.addEventListener('input',e=>{if(e.target.id==='search'){q=e.target.value;result()}})
 window.addEventListener('hashchange',()=>{if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
 window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
