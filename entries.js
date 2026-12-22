@@ -2105,8 +2105,8 @@ const portfolio = {
     "Fault inversion and seismic catalogs"
    ],
    "desc": [
-    "地震研究中，测站位移描述空间变形，地震目录记录事件的时间演化。我分别整理两类观测的建模代码，研究怎样从空间分布反演断层参数、从事件序列提取时间依赖。",
-    "Station displacements describe deformation in space, while seismic catalogues record events over time. I built separate workflows for inferring fault parameters and extracting temporal patterns from seismicity."
+    "测站位移反映地表的空间变形，地震目录记录地震发生的时间和位置。我用前者反演断层参数，用后者研究地震活动的时间依赖性。",
+    "I used the spatial pattern of station displacements to infer fault parameters and historical earthquake catalogues to study how seismic activity changes over time."
    ],
    "sub": [
     "个人项目",
@@ -2123,8 +2123,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "我整理测站位移数据与地震目录，开发数据转换、特征生成、模型训练和结果绘图脚本，分别维护断层反演与地震序列分析代码。",
-     "I organized station displacements and earthquake catalogues and wrote scripts for data conversion, feature generation, training and visualization in two separate repositories."
+     "我独立编写了断层反演和地震序列分析两套代码，并分别维护两个仓库。我将测站位移数据和地震目录整理成模型所需的格式，完成了特征生成、模型训练和结果可视化。",
+     "I wrote both codebases myself and maintained them in separate repositories. I converted station displacement data and earthquake catalogues into model inputs, generated features, trained the models and plotted the results."
     ],
     [
      "在反演任务中，用卷积神经网络学习测站位移分布与断层参数的关系。在时序任务中，按区域筛选和合并历史目录，生成地震活动特征，再用 LSTM 分析其时间依赖。",
