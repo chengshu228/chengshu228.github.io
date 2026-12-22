@@ -521,6 +521,33 @@ function coverageDemo(){
  <input type="range" id="extraWins" min="0" max="4" step="1" value="2">
  <output for="extraWins">${coverageResult(2)}</output></aside>`
 }
+function guideDiagram(caption,height,marks){
+ return `<figure class="holderFigure"><svg viewBox="0 0 360 ${height}" role="img" aria-label="${esc(caption)}">
+ <g fill="var(--ink)" text-anchor="middle" font-size="13" font-weight="600">${marks}</g>
+ </svg><figcaption class="waveNote">${esc(caption)}</figcaption></figure>`
+}
+function patchMap(){
+ const caption=t('每格显示一处像素的平均分。虚框表示未覆盖，0.0 表示已覆盖且得分为零。','Each cell shows the mean score for one pixel. A dashed outline marks a gap. A value of 0.0 means a patch covered the pixel and scored zero.')
+ const scores=[[.2,.2,.5,.8,.8,null],[.2,.2,.5,.8,.4,0],[null,null,null,null,0,0]]
+ const labels=scores[0].map((_,x)=>`<text x="${61+x*50}" y="23">x${x}</text>`).join('')
+ const rows=scores.map((row,y)=>`<g transform="translate(0 ${34+y*37})"><text x="19" y="21">y${y}</text>
+  ${row.map((s,x)=>`<g transform="translate(${38+50*x} 0)">
+   <rect width="46" height="33" rx="5" ${s===null?'fill="none" stroke="var(--quiet)" stroke-dasharray="3 3"':`fill="var(--brand)" fill-opacity="${.07+.4*s}"`}/>
+   <text x="23" y="21">${s===null?'–':s.toFixed(1)}</text></g>`).join('')}</g>`).join('')
+ return guideDiagram(caption,155,labels+rows)
+}
+function actionClock(){
+ const caption=t('每格是一条持续 20 毫秒的指令，圆点表示两路相机同时取图。60 毫秒处先记录 A2 的结果，再写入 B0。','Each command lasts 20 ms. Dots mark simultaneous captures by both cameras. At 60 ms, the cameras record the result of A2 just before B0 is applied.')
+ const commands=['A0','A1','A2','B0','B1','B2'].map((name,i)=>`<g transform="translate(${25+52*i} 16)">
+  <rect width="50" height="32" rx="5" fill="var(--${i<3?'brand':'mint'})" fill-opacity=".22"/>
+  <text x="25" y="21">${name}</text></g>`).join('')
+ const frames=[0,30,60,90,120].map(ms=>`<g transform="translate(${24+ms*2.6} 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"/>
+  <circle r="4" fill="var(--ink)"/><text y="24">${ms}</text></g>`).join('')
+ return guideDiagram(caption,124,commands+`<path d="M24 70H336" stroke="var(--quiet)"/>`+frames+
+  `<text x="180" y="114" font-weight="400">${t('仿真时间 (ms)','Simulation time (ms)')}</text>`)
+}
+const guideFigures={'shower-geometry':holderDiagram,'robotwin-coverage':coverageDemo,'wsi-map':patchMap,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
   const heading=i?guideHeading(i,...entry.headings[i]):''
@@ -530,7 +557,7 @@ function renderProjectGuide(entry){
   <pre${entry.area==='llm'?' class="promptText"':''}><code data-value="snippet-${i}">${esc(txt(sample))}</code></pre>`:''
   const rows=entry.examples?.[i]?.map(row=>row.map(value=>esc(txt(value))))
   const examples=rows?(entry.area==='llm'?guideQuestions(rows):guideChecks(rows)):''
-  const figure=entry.figureAt===i?(entry.area==='cv'?holderDiagram():coverageDemo()):''
+  const figure=entry.figureAt===i?guideFigures[entry.id]?.()||'':''
   return heading+text+code+figure+examples
  }).join('')
  const project=byId[entry.project]
