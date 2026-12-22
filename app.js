@@ -738,11 +738,18 @@ function modelResults(){
  <p class="waveNote">${t('训练步数和批量用于说明训练规模，不能直接换算成 GPU·时。推理速度按一次预测或一个动作块的耗时记录。设备、动作块长度和计时范围不同，延迟无法直接换算为机械臂的闭环控制频率。','Steps and batch sizes describe training scale. GPU-hours require a runtime measurement. Inference latency covers one call or action chunk. Hardware, chunk length and timing boundaries vary, so these figures do not establish a closed-loop control rate.')}</p>`
 }
 function taskResults(){
- return `${guideHeading(3,'50 项任务的成功率','Success rates for all 50 tasks')}
+ return `${guideHeading(3,'50 项任务逐项对比 · 实测与论文','All 50 tasks · our results vs. published scores')}
+ <p>${t('FastWAM 的总成功率为 91.4%，比论文两场景均值低 0.43 个百分点。具体到把瓶子放入垃圾桶（put_bottles_dustbin），实测为 14/20，论文标准和随机化场景分别为 95% 和 90%，实测比两者均值低 22.5 个百分点。换成把物体放进篮子（place_object_basket），实测为 19/20，反而比论文均值高 6.5 个百分点。','FastWAM scored 91.4% overall, 0.43 percentage points below the published split mean. On put_bottles_dustbin we recorded 14/20, or 70%. The paper reports 95% clean and 90% randomized, a mean of 92.5%. That leaves a 22.5-point shortfall. On place_object_basket, our 19/20 was 6.5 points above the published mean.')} ${linkOut('https://arxiv.org/pdf/2603.16666v2#page=13',t('Fast-WAM 论文表 3','Fast-WAM, Table 3'))}</p>
+ <p>${t('选一个模型查看全部 50 项任务，或点击任务名对比同一任务的 15 个模型。两场景均值只在标准和随机化成绩齐全时计算。差值为实测减对照，单位为百分点（pp）。','Choose a model to see all 50 tasks, or select a task name to compare the 15 models. A mean requires both conditions. Gaps are measured minus published success rates in percentage points (pp).')}</p>
+ <robotwin-comparison lang="${en?'en':'zh-CN'}">${t('正在加载逐任务对照…','Loading per-task comparisons…')}</robotwin-comparison>
+ <p class="waveNote">${t('7 篇论文和 LingBot-VLA 2.0 官方模型卡给出了完整的 50 项成绩。Zero-WAM 另有 7 项未见任务。π0.5、ACT、CogACT 的对照来自第三方，已单独标明。VLAct、OpenWAM 和 SmolVLA 尚未核实到对应的逐项公开值。少量试测的 DreamZero 和仅有论文汇总的 TurboWAM 见上一节。','Seven papers and the official LingBot-VLA 2.0 model card provide all 50 task scores. Zero-WAM adds seven held-out tasks. References for π0.5, ACT and CogACT are labeled third-party results. No matching breakdown was verified for VLAct, OpenWAM or SmolVLA. The preceding section covers the DreamZero pilot and the TurboWAM paper totals.')}</p>
+ <p class="waveNote">${t('逐项保留公开表格原值。X-VLA 的 50 项重算均值为 70.1% 和 38.2%，论文汇总行为 70.0% 和 39.0%。LingBot-VA 的逐项均值为 92.90% 和 91.50%，原文汇总为 92.93% 和 91.55%。上一节沿用原文汇总值。','We preserve the published rows. The 50 X-VLA tasks average 70.1% and 38.2%, while the summary reports 70.0% and 39.0%. The LingBot-VA rows average 92.90% and 91.50%, versus 92.93% and 91.55% in the paper. The preceding section keeps the published totals.')} ${linkOut('https://arxiv.org/pdf/2510.10274v1#page=32',t('X-VLA 表 16','X-VLA Table 16'))} · ${linkOut('https://arxiv.org/pdf/2601.21998v2#page=25',t('LingBot-VA 表 S1','LingBot-VA Table S1'))}</p>
+ <details class="rawTaskScores"><summary style="cursor:pointer;font-weight:600;color:var(--brand)">${t('查看原始实测矩阵与回合数','View the measured matrix and episode counts')}</summary>
  <p>${t('先看与垃圾拾取动作相近的两项任务。把瓶子放入垃圾桶（put_bottles_dustbin）时，VLAct 在两种场景都成功了 10/10，合计 100%。FastWAM 两种场景都是 7/10，合计 70%。换成把物体放进篮子（place_object_basket），FastWAM 为 19/20，VLAct 为 18/20。换一个放置目标，领先的模型也随之改变。','Two tasks illustrate how the target matters for litter pickup. On put_bottles_dustbin, VLAct scored 10/10 in both conditions (100% overall), while FastWAM scored 7/10 in each (70%). On place_object_basket, FastWAM finished ahead with 19/20 against VLAct’s 18/20. A different placement target changed which model led.')}</p>
  <p>${t('表中每格上方是任务成功率，下方是成功次数与实测回合数。默认对比 12 个模型，切换场景可看标准和随机化成绩。单选模型还能查看 ACT、CogACT 和 LingBot-VLA 2.0 的不同评测条件。','Each cell shows a success rate above the number of successes and attempts. Compare 12 models across conditions, or select one model for all three scores. ACT, CogACT and LingBot-VLA 2.0 are available separately because their evaluation protocols differ.')}</p>
  <robotwin-tasks lang="${en?'en':'zh-CN'}">${t('正在加载 50 项任务的实测结果…','Loading the 50 task results…')}</robotwin-tasks>
- <p class="waveNote">${t('每个标准评测场景只有 10 回合。0/10 表示该组试验全部失败，横线表示未测。数据来自本次实测，任务定义与演示见','Each standard run has ten attempts per task and condition. A score of 0/10 means all ten attempts failed. A dash means untested. Scores are from our runs. For task definitions and videos, see')} ${linkOut('https://robotwin-platform.github.io/doc/tasks/index.html',t('RoboTwin 2.0 官方任务目录','the RoboTwin 2.0 task catalog'))}${t('。','.')}</p>`
+ <p class="waveNote">${t('每个标准评测场景只有 10 回合。0/10 表示该组试验全部失败，横线表示未测。数据来自本次实测，任务定义与演示见','Each standard run has ten attempts per task and condition. A score of 0/10 means all ten attempts failed. A dash means untested. Scores are from our runs. For task definitions and videos, see')} ${linkOut('https://robotwin-platform.github.io/doc/tasks/index.html',t('RoboTwin 2.0 官方任务目录','the RoboTwin 2.0 task catalog'))}${t('。','.')}</p>
+ </details>`
 }
 function benchmarkResults(entry){
  const headers=t(['模型','标准','随机化','成功率'],['Model','Clean','Rand.','Overall'])
@@ -797,7 +804,9 @@ function articleDetail(entry){
 }
 function articleChapters(){
  const panel=$('robotwin-tasks')
- if(panel)import('./articles/robotwin/tasks.js?v=f0f040ef83').catch(()=>{
+ if(panel)import('./articles/robotwin/tasks.js?v=c054bf22e6').catch(()=>{
+  const pairs=$('robotwin-comparison')
+  if(pairs)pairs.textContent=t('逐项对照加载失败，请刷新页面重试。','Could not load per-task comparisons. Refresh to try again.')
   const comparison=$('robotwin-models')
   if(comparison)comparison.textContent=t('模型对比加载失败，请刷新页面重试。','Model comparisons could not load. Refresh to try again.')
   panel.textContent=t('任务明细加载失败，请刷新页面重试。','Task scores could not load. Refresh to try again.')
