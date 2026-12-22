@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>上海中露科技集团有限公司 · 程术 Shu Cheng</title>
-<meta name="description" content="为酒店服务机器人评测操作策略，搭建机械臂仿真场景，并将视觉算法接入 ROS 2。">
+<meta name="description" content="我在上海研发酒店服务机器人的视觉感知与交互系统，负责商用轮式机器人的相机标定、目标识别和 ROS 2 系统联调。当前的工作还包括迎宾机器人的舞蹈控制，以及查房机器人的客房物品检测与垃圾清理。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="上海中露科技集团有限公司 · 程术 Shu Cheng">
-<meta property="og:description" content="为酒店服务机器人评测操作策略，搭建机械臂仿真场景，并将视觉算法接入 ROS 2。">
+<meta property="og:description" content="我在上海研发酒店服务机器人的视觉感知与交互系统，负责商用轮式机器人的相机标定、目标识别和 ROS 2 系统联调。当前的工作还包括迎宾机器人的舞蹈控制，以及查房机器人的客房物品检测与垃圾清理。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-9.webp">
 <meta property="og:url" content="https://chengshu228.github.io/experience/zhonglu/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/experience/zhonglu/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1da05772f2">
+<link rel="stylesheet" href="style.css?v=228a412ca2">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,8 +25,8 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>上海中露科技集团有限公司</h1><p>为酒店服务机器人评测操作策略，搭建机械臂仿真场景，并将视觉算法接入 ROS 2。</p><p>我在上海负责两类任务。面向客房巡检，我独立搭建 RoboTwin 评测环境，对比 19 个 VLA 和 WAM 模型的任务表现及 GPU 需求，在 MuJoCo 中接入控制器与 π0.5 策略。</p><p>面向大厅迎宾，我负责相机标定、人物属性和表情识别，逐项核对视觉测试台、ROS 2 消息与下游接收端的数据。</p><p>我还设计了客房巡检中传统视觉与视觉语言模型的分工及降级方案，编写数据采集平台标准，并为高仿生机器人的面部表情识别设计实验。</p></div></main>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>上海中露科技集团有限公司</h1><p>算法工程师 · 具身智能与机器人视觉</p><p>我在上海研发酒店服务机器人的视觉感知与交互系统，负责商用轮式机器人的相机标定、目标识别和 ROS 2 系统联调。当前的工作还包括迎宾机器人的舞蹈控制，以及查房机器人的客房物品检测与垃圾清理。</p><section><h2>项目职责</h2><h3>大厅迎宾与视觉识别</h3><p>负责相机内外参标定，开发年龄估计、儿童识别、人物属性识别、面部表情与着装识别模块，并将识别范围扩展到大厅内的动物。</p><h3>多人观察与行为判断</h3><p>多位访客同时到达时，机器人需要分辨谁在路过、谁在等候。我参与远距离多人观察功能开发，结合人体姿态、朝向、距离和停留时间判断迎宾时机，并设计轮椅、儿童车和行李等目标的检测方案。</p><h3>迎宾机器人的舞蹈控制</h3><p>为人形机器人开发迎宾舞蹈，重点处理起舞、转身换步和收势时的重心转移，让机器人能连贯地完成动作并恢复稳定站姿。</p><h3>客房物品检测与垃圾清理</h3><p>开发客房物品识别与目标检测算法，判断物品是否归位，设计传统视觉与视觉语言模型的分工和备用方案。针对查房机器人的垃圾检测与定位，正在探索用视觉语言动作模型（VLA）将图像和清理指令转化为拾取动作。</p></section><section><h2>项目成果</h2><h3>视觉模块开发与版本复测</h3><p>完成多类视觉感知模块开发，维护虚拟大厅和真实摄像头两套测试环境。保存标定前后的画面对照，整理典型误判样本，供后续版本在相同场景中复测。另编写了数据采集平台规范，并为高仿生机器人设计了面部表情识别实验。</p><h3>ROS 2 数据一致性核验</h3><p>建立三方核验流程，逐项比对同一次观测在视觉测试台、ROS 2 消息和下游接收端的结果。出现差异时，沿数据传递路径回查，区分视觉算法误判与接口传递错误。</p><h3>六段舞步连续跟踪</h3><p>在 MuJoCo 仿真中，用同一套策略控制宇树 G1 的 29 个关节，从站立起步，连续完成六段舞步后回到站姿。全程 41.2 秒，并在不同延迟和动力学条件下进行了复测。</p><h3>操作策略评测与仿真</h3><p>独立搭建覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并实测 19 个 VLA 和 WAM 模型，按各模型实际覆盖的任务比较表现与 GPU 需求。在 MuJoCo 中搭建开盖、物品拾取与投放两类场景，接入控制器和 π0.5 策略。</p></section></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=28706e5f2c"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=33261c1af3"></script>
+<script src="entries.js?v=1b203ba34f"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=21165dbe84"></script>
 </body></html>

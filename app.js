@@ -356,7 +356,7 @@ function articleChapters(){
   picker.add(new Option(heading.innerText.trim().replace(/^(\d+)(?=\D)/,'$1 ').replace(/\s+/g,' '),heading.id))
  })
 }
-let k='home',item=null,filter='all',year='all',q='',reverse=false,expanded=false
+let k='home',item=null,filter='all',year='all',q='',reverse=false
 function allFor(page){return page==='home'?records:pages[page]||[]}
 function categories(page){
  if(page==='home')return ['all','experience','projects','papers','articles']
@@ -391,7 +391,7 @@ function tools(page){
  <div class="choices" role="group" aria-label="${t('分类','Category')}">${categoriesHtml}</div>
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
- <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):t('搜索项目、机构或技术','Search records')}"></label></div>`
+ <div class="lookup"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${t('搜索记录','Search records')}" type="search" value="${esc(q)}" placeholder="${page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('搜索论文、作者或关键词','Title, author or keyword'):t('搜索项目、机构或技术','Search records')}"></label></div>`
 }
 const compactExperience=matchMedia('(max-width:760px)')
 const selectedExperience={education:null,job:null}
@@ -405,10 +405,18 @@ function schoolBody(e){
 function metricsList(e){
  return e.metrics.length?`<dl class="metrics">${e.metrics.map(([v,zh,eng])=>`<div><dt>${esc(t(zh,eng))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''
 }
+function workSummary(e,standalone=false){
+ let i=0
+ const level=standalone?2:3
+ return e.workSections.map(section=>`<section class="workSection">
+ <h${level}>${esc(txt(section.title))}</h${level}>
+ ${section.topics.map(topic=>`<div class="workTopic"><h${level+1}>${esc(txt(topic))}</h${level+1}>
+ <p>${esc(txt(e.body[i++]))}</p></div>`).join('')}</section>`).join('')
+}
 function jobBody(e){
  const projects=relatedEntries(e)
- return `<p class="jobIntro">${esc(txt(e.desc))}</p>${tagList(e.tags)}${metricsList(e)}
- <div class="jobBody">${e.body.map(pair=>`<p>${esc(txt(pair))}</p>`).join('')}</div>
+ return `<p class="jobIntro">${esc(txt(e.desc))}</p>${tagList(e.tags)}
+ ${e.workSections?workSummary(e)+metricsList(e):metricsList(e)+`<div class="jobBody">${e.body.map(pair=>`<p>${esc(txt(pair))}</p>`).join('')}</div>`}
  ${projects.length?`<section class="jobRelated"><h3>${t('相关项目与研究','Related projects and research')}</h3>
  ${projects.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',16)}</a>`).join('')}</section>`:''}`
 }
@@ -421,7 +429,7 @@ function experiencePanel(entry){
  ${school?`<div class="schoolBody">${schoolBody(entry)}</div>`:jobBody(entry)}
  ${!school||entry.links.length?`<div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}
  ${school?'':`<a href="${href(entry)}" class="more">${t('独立页面','Standalone page')}${icon('arrow',15)}</a>`}</div>`:''}
- ${school?'':`<button type="button" class="more jobReturn" data-close-job="${entry.id}">${icon('up',16)}${t('收起详情','Collapse details')}</button>`}</article>`
+ ${school&&k!=='home'?'':`<button type="button" class="more jobReturn" data-close-job="${entry.id}">${icon('up',16)}${t('收起详情','Collapse details')}</button>`}</article>`
 }
 function experienceReader(list){
  const mobile=compactExperience.matches,selected=selectedExperience[filter]
@@ -460,20 +468,32 @@ function chooseExperience(id){
  const rect=target.getBoundingClientRect()
  if(rect.top<header||rect.top>innerHeight*.55||compactExperience.matches&&!close)target.scrollIntoView({block:'start',behavior:'instant'})
 }
-compactExperience.addEventListener('change',()=>{if($('.experienceReader,.projectReader'))result()})
+compactExperience.addEventListener('change',()=>{
+ if(!$('.experienceReader,.projectReader'))return
+ const inTimeline=k==='home'&&$('#history').getBoundingClientRect().top<=$('header').getBoundingClientRect().bottom+32
+ result()
+ if(inTimeline){
+  const row=compactExperience.matches&&$('.history .dateRail [aria-expanded=true]')
+  const target=row||$('.history .lookup')
+  target.scrollIntoView({block:'start',behavior:'instant'})
+ }
+})
 let selectedRecord=null
 const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
 function timelineChoice(e,active){
  const experience=e.group==='experience',school=experience&&experienceCategory(e)==='education'
- const action=experience?`class="experienceButton" data-record="${e.id}"`:`data-project="${e.id}"`
+ const home=k==='home'
+ const panel=(home?active?.group:e.group)==='experience'?'experiencePanel':'projectPanel'
+ const action=home?`data-history="${e.id}"`:experience?`class="experienceButton" data-record="${e.id}"`:`data-project="${e.id}"`
  const type=experience?(school?'experience':'work'):({papers:'paper',articles:'article',projects:'project'})[e.group]
  const role=type==='paper'&&e.kind[0]!=='专利申请'?txt(e.sub).split(' · ')[0]:''
- const category=type==='article'?txt(e.sub):txt(e.kind)
- return `<button type="button" ${action} data-type="${e.group}" aria-controls="${experience?'experience':'project'}Panel" aria-expanded="${active===e}">
+ const category=home&&!school?label(e.group):type==='article'?txt(e.sub):txt(e.kind)
+ const note=home?(type==='article'?txt(e.sub).split(' · ')[0]:txt(e.kind)):role
+ return `<button type="button" ${action} data-type="${e.group}" aria-controls="${panel}" aria-expanded="${active===e}">
  <span class="railDate"><time datetime="${e.from}">${date(e.from)}</time>${e.to?`<time>${date(e.to)}</time>`:''}</span>
  <span class="railTrack" aria-hidden="true"></span>
  <span class="railContent">
- <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):role?`<span>${esc(role)}</span>`:''}</span>
+ <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):note&&note!==category?`<span>${esc(note)}</span>`:''}</span>
  <strong>${esc(txt(e.title))}</strong>
  ${experience?`<span class="degree">${esc(txt(e.sub))}</span>`:''}</span>
  ${icon('next',16)}</button>`
@@ -499,14 +519,23 @@ function paperDetail(e){
  <button class="more projectReturn" data-collapse-project>${icon('up',16)}${t('收起详情','Collapse details')}</button>
  </article>`
 }
+function recordPanel(entry){
+ if(!entry)return '<article id="projectPanel" hidden></article>'
+ switch(entry.group){
+  case 'experience':return experiencePanel(entry)
+  case 'papers':return paperDetail(entry)
+  case 'articles':return articleDetail(entry)
+  default:return detail(entry,true)
+ }
+}
 function recordReader(list){
  const mobile=compactExperience.matches
  let active=list.find(e=>e.id===selectedRecord)
  if(!active&&(!mobile||list.length===1&&selectedRecord!==''))active=list[0]
  selectedRecord=active?.id??(selectedRecord===''?'':null)
- const panel=!active?'<article id="projectPanel" hidden></article>':k==='papers'?paperDetail(active):k==='articles'?articleDetail(active):detail(active,true)
+ const panel=recordPanel(active)
  const choices=list.map(e=>timelineChoice(e,active)+(mobile&&active===e?panel:'')).join('')
- const group=k==='articles'?t('选择技术文章','Select an article'):k==='papers'?t('选择研究成果','Select research'):t('选择工程项目','Select a project')
+ const group=k==='home'?t('选择时间轴记录','Select a timeline entry'):k==='articles'?t('选择技术文章','Select an article'):k==='papers'?t('选择研究成果','Select research'):t('选择工程项目','Select a project')
  return `<div class="projectReader" data-section="${k}">
  <div class="projectChoices dateRail" role="group" aria-label="${group}">${choices}</div>
  ${mobile&&active?'':panel}</div>`
@@ -521,21 +550,26 @@ function showReader(out,list,experience=false){
   if(row.top<box.top)rail.scrollTop+=row.top-box.top
   if(row.bottom>box.bottom)rail.scrollTop+=row.bottom-box.bottom
  }
- if(k==='articles')articleChapters()
- if(k==='projects'&&selectedRecord==='g1')setupDance()
+ if(out.querySelector('.articleDetail'))articleChapters()
+ if(out.querySelector('.danceReplay'))setupDance()
 }
 function chooseRecord(id){
  const mobile=compactExperience.matches
- if(!mobile&&selectedRecord===id){
-  $('#projectPanel').scrollIntoView({block:'start',behavior:'instant'})
+ const home=k==='home'
+ const same=selectedRecord===id
+ if(!mobile&&same){
+  $('#results article').scrollIntoView({block:'start',behavior:'instant'})
   return
  }
- selectedRecord=mobile&&selectedRecord===id?'':id
+ selectedRecord=mobile&&same?'':id
  result()
- const button=document.querySelector('button[data-project="'+id+'"]')
+ const button=$(`.dateRail button[${home?'data-history':'data-project'}="${id}"]`)
+ if(!button)return
  button.focus({preventScroll:true})
- const target=mobile?button:$('#projectPanel')
- if(target.getBoundingClientRect().top<$('header').getBoundingClientRect().bottom||mobile&&selectedRecord)
+ const target=mobile?button:$('#results article')
+ const top=target.getBoundingClientRect().top
+ const edge=$(home?'.history .controls':'header').getBoundingClientRect().bottom
+ if(top<edge||mobile&&(home||selectedRecord)||home&&top>innerHeight*.55)
   target.scrollIntoView({block:'start',behavior:'instant'})
 }
 function syncRecordLink(){
@@ -563,31 +597,32 @@ function timelineRow(e){
 }
 function filtered(){
  const terms=q.toLowerCase().trim().split(/\s+/)
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors].flat(2).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
 function result(){
  const out=$('#results')
  if(!out)return
- let list=filtered()
- const limit=k==='home'&&!expanded&&!q&&year==='all'&&filter==='all'?9:list.length
+ const list=filtered()
  $('#count').textContent=k==='articles'?t(`共 ${list.length} 篇文章`,`${list.length} ${list.length===1?'article':'articles'}`):t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
  if(!list.length){
+  if(k==='home')selectedRecord=null
   if(hasReader()){selectedRecord=null;syncRecordLink()}
   if(k==='experience'&&filter==='job')syncWorkLink(null)
   out.innerHTML=`<div class="empty"><p>${t('没有匹配的记录。','No matching records.')}</p><button class="more" data-reset>${t('清除筛选条件','Clear filters')}</button></div>`;return}
  if(k==='experience'&&filter!=='all'){showReader(out,list,true);return}
- if(hasReader()){
+ if(k==='home'||hasReader()){
   showReader(out,list)
-  syncRecordLink()
+  if(hasReader())syncRecordLink()
   return
  }
- out.innerHTML=`<div class="timeline">${list.slice(0,limit).map(timelineRow).join('')}</div>`+(list.length>limit?`<button class="load" data-expand>${t('展开其余 '+(list.length-limit)+' 条记录','Show '+(list.length-limit)+' more')}${icon('down',16)}</button>`:'')
+ out.innerHTML=`<div class="timeline">${list.map(timelineRow).join('')}</div>`
 }
 function setFilters(reset=false){
+ if(k==='home')selectedRecord=null
  if(reset){
-  year=filter='all';q='';reverse=false;expanded=false
+  year=filter='all';q='';reverse=false
   if(k==='experience')history.replaceState(null,'','#experience')
  }
  if(!$('#results'))return
@@ -665,7 +700,7 @@ function setupDance(){
  const video=$('.danceReplay video'),buttons=[...document.querySelectorAll('[data-seek]')]
  buttons.forEach(button=>button.onclick=()=>{
   const bounds=video.getBoundingClientRect()
-  if(bounds.top<$('header').getBoundingClientRect().bottom||bounds.bottom>innerHeight)video.scrollIntoView({block:'center',behavior:'instant'})
+  if(bounds.top<$(k==='home'?'.history .controls':'header').getBoundingClientRect().bottom||bounds.bottom>innerHeight)video.scrollIntoView({block:'center',behavior:'instant'})
   video.currentTime=Number(button.dataset.seek)
   video.play().catch(()=>video.focus())
  })
@@ -682,7 +717,7 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['robotwin','arm'],robotwin:['arm','vision','zhonglu'],arm:['robotwin','inspect'],vision:['inspect','zhonglu'],inspect:['vision','arm'],pipes:['hkust','iahr-br','fusion','transfer','patent','review'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','robotwin','arm','inspect'],hkust:['pipes','review','iahr-br'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
+ g1:['robotwin','arm'],robotwin:['arm','vision','zhonglu'],arm:['robotwin','inspect'],vision:['inspect','zhonglu'],inspect:['vision','arm'],pipes:['hkust','iahr-br','fusion','transfer','patent','review'],leak:['pipes','review'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','review','iahr-br'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
@@ -721,9 +756,9 @@ function detail(e,embedded=false){
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}<div class="affil">${esc(txt(e.sub))}</div>${isSchool?schoolBadges(e):`<p class="lead">${esc(txt(e.desc))}</p>${tagList(e.tags)}`}${example?`<div class="resources">${example}</div>`: ''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
- ${metricsList(e)}
+ ${e.workSections?'':metricsList(e)}
  ${e.id==='robotwin'?'':methodGraphic(e.id)}
- ${isSchool?`<div class="schoolBody">${schoolBody(e)}</div>`:`<div class="prose">${e.body.map((v,i)=>{
+ ${e.workSections?`<div class="prose">${workSummary(e,true)}</div>${metricsList(e)}`:isSchool?`<div class="schoolBody">${schoolBody(e)}</div>`:`<div class="prose">${e.body.map((v,i)=>{
   const title=isG&&i===0?t('单一策略如何衔接六段舞步','Connecting six sequences with one policy'):isG&&i===2?t('仿真结果与局限','Results and limitations'):''
   return (title?`<h2 class="trialTitle">${title}</h2>`:'')+`<p>${esc(txt(v))}</p>`
  }).join('')}</div>`}
@@ -797,12 +832,13 @@ function render(reset=false){
  item=hasReader()?null:pages[k]?.find(x=>x.id===id)
  if(reset){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
-  if(hasReader())selectedRecord=byId[id]?.group===k?id:null
+  if(k==='home')selectedRecord=null
+  else if(hasReader())selectedRecord=byId[id]?.group===k?id:null
   if(k==='experience'&&filter!=='all'){
    const entry=byId[recordId]
    selectedExperience[filter]=entry?.group==='experience'&&experienceCategory(entry)===filter?recordId:null
   }
-  year='all';q='';reverse=false;expanded=false
+  year='all';q='';reverse=false
  }
  const chosen=item?txt(item.title):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+chosen
@@ -837,21 +873,38 @@ function render(reset=false){
    target?.scrollIntoView({block:'start',behavior:'instant'})
   })
  }
+ if(reset&&route==='history')requestAnimationFrame(()=>$('#history')?.scrollIntoView({block:'start',behavior:'instant'}))
  if(route==='expertise')$('#expertise').scrollIntoView({block:'start'})
 }
 // A translation can change the height of the introduction and every timeline entry.
 function keepTimelinePosition(){
- const panel=$('.history .controls')?.getBoundingClientRect()
- if(!panel||panel.top>$('body>header').getBoundingClientRect().bottom+1)return
- const selector='.history .lookup,.history .timelineRow,.history .empty,.history .load'
+ const controls=$('.history .controls')
+ if(!controls||controls.getBoundingClientRect().top>$('body>header').getBoundingClientRect().bottom+1)return
+ const mobile=compactExperience.matches
+ const selector=mobile?'.history .lookup,.history .dateRail>button,.history .dateRail>article,.history .empty':'.history .lookup,.history #results article,.history .empty'
+ const edge=controls.getBoundingClientRect().bottom
  const rows=[...document.querySelectorAll(selector)]
- const index=rows.findIndex(row=>row.getBoundingClientRect().bottom>panel.bottom)
+ const index=rows.findIndex(row=>row.getBoundingClientRect().bottom>edge)
  if(index<0)return
- const rect=rows[index].getBoundingClientRect()
- const fraction=Math.max(0,(panel.bottom-rect.top)/rect.height)
+ // Keep the same paragraph or chart in view when the translated body reflows.
+ const blocks='.articleBody > *, .paperSection, .schoolBody section, .prose > *, .jobBody > *, .workTopic, .experiment, .danceReplay'
+ const parts=[...rows[index].querySelectorAll(blocks)]
+ let part=parts.findIndex(x=>Math.abs(x.getBoundingClientRect().top-edge)<20)
+ if(part<0)part=parts.findIndex(x=>x.getBoundingClientRect().bottom>edge&&x.getBoundingClientRect().top<=edge)
+ const rect=(parts[part]||rows[index]).getBoundingClientRect()
+ const fraction=(edge-rect.top)/rect.height
+ const rail=$('.history .dateRail')
+ const first=rail&&!mobile?[...rail.children].findIndex(b=>b.offsetTop+b.offsetHeight>rail.scrollTop):-1
+ const offset=first>=0?(rail.scrollTop-rail.children[first].offsetTop)/rail.children[first].offsetHeight:0
  return ()=>{
-  const row=document.querySelectorAll(selector)[index]?.getBoundingClientRect()
-  if(row)scrollBy(0,row.top+row.height*fraction-panel.bottom)
+  const node=document.querySelectorAll(selector)[index]
+  const row=(node?.querySelectorAll(blocks)[part]||node)?.getBoundingClientRect()
+  if(row)scrollBy(0,row.top+row.height*fraction-edge)
+  const next=$('.history .dateRail')
+  if(first>=0&&next?.children[first]){
+   const start=next.children[first]
+   next.scrollTop=start.offsetTop+start.offsetHeight*offset
+  }
  }
 }
 $('#language').onclick=()=>{
@@ -879,7 +932,12 @@ document.addEventListener('click',async ev=>{
   target.scrollIntoView({block:'start',behavior:'instant'})
   return
  }
- if(el.dataset.closeJob){chooseExperience(el.dataset.closeJob);return}
+ if(el.dataset.history){chooseRecord(el.dataset.history);return}
+ if(el.dataset.closeJob){
+  if(k==='home')chooseRecord(el.dataset.closeJob)
+  else chooseExperience(el.dataset.closeJob)
+  return
+ }
  if(el.hasAttribute('data-collapse-project')){chooseRecord(selectedRecord);return}
  if(el.dataset.project){chooseRecord(el.dataset.project);return}
  if(el.dataset.record){
@@ -888,15 +946,16 @@ document.addEventListener('click',async ev=>{
  }
  if(el.hasAttribute('data-play'))openDemo()
  if(el.dataset.filter){
-  filter=el.dataset.filter;year='all';expanded=false
+  filter=el.dataset.filter
+  if(k!=='home')year='all'
   if(k==='experience')history.replaceState(null,'',go(filter==='all'?'experience':'experience/'+filter))
   setFilters();[...document.querySelectorAll('[data-filter]')].find(m=>m.dataset.filter===filter)?.focus({preventScroll:true})
  }
  if(el.id==='sort'){reverse=!reverse;setFilters();$('#sort').focus({preventScroll:true})}
  if(el.hasAttribute('data-reset'))setFilters(true)
- if(el.hasAttribute('data-expand')){expanded=true;result();document.querySelectorAll('.timelineInfo')[9]?.focus({preventScroll:true})}
+
  if(el.hasAttribute('data-copy')){
-  const shareURL=hasReader()&&selectedRecord?new URL(href(byId[selectedRecord]),document.baseURI).href:location.href
+  const shareURL=(k==='home'||hasReader())&&selectedRecord?new URL(href(byId[selectedRecord]),document.baseURI).href:location.href
   try{await navigator.clipboard.writeText(shareURL);el.innerHTML=icon('check',17)+t('已复制','Copied')}
   catch{let field=document.createElement('input');field.className='linkField';field.readOnly=true;field.value=shareURL;field.ariaLabel=t('分享链接','Share link');el.replaceWith(field);field.select()}
  }
@@ -904,7 +963,12 @@ document.addEventListener('click',async ev=>{
 })
 document.addEventListener('change',e=>{
  const input=e.target
- if(input.id==='year'){year=input.value;result();revealTimelineStart()}
+ if(input.id==='year'){
+  year=input.value
+  if(k==='home')selectedRecord=null
+  result()
+  revealTimelineStart()
+ }
  if(input.hasAttribute('data-chapter')&&input.value){
   const section=document.getElementById(input.value)
   section.focus({preventScroll:true})
@@ -912,7 +976,7 @@ document.addEventListener('change',e=>{
   input.value=''
  }
 })
-document.addEventListener('input',e=>{if(e.target.id==='search'){q=e.target.value;result()}})
+document.addEventListener('input',e=>{if(e.target.id==='search'){q=e.target.value;if(k==='home')selectedRecord=null;result()}})
 window.addEventListener('hashchange',()=>{if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
 window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
 render(true)

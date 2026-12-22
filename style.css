@@ -7,7 +7,7 @@ h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.35;text-wrap:pretty}h1{f
 a,button,select,input{color:inherit;font:inherit;border:0;background:none;text-decoration:none;padding:0}button,a,select,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}a,button{transition:color .18s,background .18s,border-color .18s}a:hover,button:hover{color:var(--brand)}svg{flex:none;display:block}img,video{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--brand);outline-offset:4px}main:focus{outline:none}main{min-height:calc(100vh - var(--header-height) - var(--footer-height))}
 .wrap{width:min(86%,1192px);margin-inline:auto}
-.bar,nav,.brand,.tools,.tools button,.tools a,.actions,.btn,.kicker,.social,.social a,.intro h1,.intro h2,.sectionHead,.sectionHead h2,.more,.meta,.timecode,.tags,.foot,.foot button,.controls,.options,.choices,.year,.sort,.search,.lookup,.infoTop,.badge,.load,.resources,.resources a,.related a,.detailNav,.demoTitle,.tileBottom,.tileBottom a{display:flex;align-items:center}
+.bar,nav,.brand,.tools,.tools button,.tools a,.actions,.btn,.kicker,.social,.social a,.intro h1,.intro h2,.sectionHead,.sectionHead h2,.more,.meta,.timecode,.tags,.foot,.foot button,.controls,.options,.choices,.year,.sort,.search,.lookup,.infoTop,.badge,.resources,.resources a,.related a,.detailNav,.demoTitle,.tileBottom,.tileBottom a{display:flex;align-items:center}
 html{--bar-height:74px;--footer-height:104px;--header-height:calc(var(--bar-height) + env(safe-area-inset-top,0px) + 1px);scroll-padding-top:calc(var(--header-height) + 10px)}
 body>header{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:var(--nav);border-bottom:1px solid var(--line)}
 .bar{height:var(--bar-height);justify-content:space-between}
@@ -145,10 +145,10 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 .pageHead p{font-size:17px}
 .controls,.choices,.options,.lookup{gap:12px}
 .choices{flex-wrap:wrap;gap:6px}
-.choices button,.load{font-weight:535;font-size:14px;line-height:1.4;min-height:40px;padding:0 15px;color:var(--text);border-radius:8px;border:1px solid transparent;white-space:nowrap}
+.choices button{font-weight:535;font-size:14px;line-height:1.4;min-height:40px;padding:0 15px;color:var(--text);border-radius:8px;border:1px solid transparent;white-space:nowrap}
 .choices button[aria-pressed=true]{background:var(--soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 28%,transparent);font-weight:630}
-.choices button:hover,.load:hover,.sort:hover{color:var(--brand);background:var(--soft)}
-.year,.sort,.search,.load{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:14px}
+.choices button:hover,.sort:hover{color:var(--brand);background:var(--soft)}
+.year,.sort,.search{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:14px}
 .year,.sort{min-height:40px;justify-content:center;flex:none}
 .year{position:relative}
 .year svg{position:absolute;pointer-events:none;left:11px}
@@ -174,7 +174,7 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 [data-type="papers"] .badge{color:var(--violet)}
 [data-type="articles"] .badge{color:var(--mint)}
 [data-type="experience"] .badge{color:var(--mint)}
-.load,.empty{margin:32px auto 0;justify-content:center;gap:8px}.empty{display:grid;justify-items:center;padding:65px 0}
+.empty{margin:32px auto 0;justify-content:center;gap:8px;display:grid;justify-items:center;padding:65px 0}
 .foot{min-height:var(--footer-height);border-top:1px solid var(--line);color:var(--quiet);gap:20px;font-size:13px}.foot .brand{font-size:17px;color:var(--ink)}.foot button{gap:4px;min-height:42px}
 .detail,.about,.tutorial{max-width:915px}
 .detail{padding-top:28px}
@@ -366,7 +366,16 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .history .choices button{padding-inline:clamp(8px,1vw,14px)}
 .history .options{gap:8px;margin:0}
 .history .lookup{margin-top:0;border:0;padding-top:12px;scroll-margin-top:calc(var(--filter-height) - 10px)}
-.history :is(.timelineRow,.timelineInfo,.search,.load,.empty .more){scroll-margin-top:var(--filter-height)}
+/* Keep the active row, detail and chapter headings clear of both sticky bars. */
+.history :is(.search,.empty .more,#projectPanel,#experiencePanel,.articleBody h3,.danceReplay video){scroll-margin-top:var(--filter-height)}
+@media(min-width:761px){
+ .history .dateRail{top:calc(var(--header-height) + var(--filter-height) + 14px);max-height:calc(100dvh - var(--header-height) - var(--filter-height) - 28px)}
+}
+@media(max-width:760px){
+ .history .dateRail>button{scroll-margin-top:var(--filter-height)}
+ .history #experiencePanel .experienceTop{display:none}
+ .history #experiencePanel .jobIntro{margin-top:0}
+}
 .history .controls :focus-visible{outline-offset:-2px}
 @media(max-width:900px){
  .history{--filter-height:82px}
@@ -509,6 +518,17 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 #experiencePanel .metrics dd{font-size:clamp(20px,2vw,26px)}
 #experiencePanel .metrics dt{font-size:13px}
 .jobBody p{margin-top:15px;font-size:15.5px;line-height:1.88}
+.workSection{margin-top:24px;padding-top:21px;border-top:1px solid var(--line)}
+.workSection>:is(h2,h3){font-size:19px;letter-spacing:-.01em;line-height:1.45}
+.workTopic{margin-top:16px}
+.workTopic :is(h3,h4){color:var(--hi);font-size:15px;line-height:1.55;margin:0}
+.workSection .workTopic p{margin:4px 0 0;color:var(--text);font-size:15.5px;line-height:1.82}
+@media(max-width:760px){
+ .workSection{margin-top:20px;padding-top:16px}
+ .workSection>:is(h2,h3){font-size:18px}
+ .workTopic{margin-top:13px}
+ .workSection .workTopic p{font-size:15px}
+}
 .jobRelated{margin-top:24px}
 .jobRelated h3{font-size:16px;margin-bottom:6px}
 .jobRelated a{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:42px;padding:8px 0;font-size:14px;color:var(--brand)}
@@ -668,7 +688,7 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .dateRail .railContent strong{font-size:15px}
  .dateRail .railDate time,.dateRail .railDate time+time{font-size:11.5px}
  .dateRail .railMeta{gap:0 6px}
- html[lang=en] [data-section=education] .railMeta .badge{display:none}
+ html[lang=en] .railMeta:has(.schoolBadges) .badge{display:none}
 }
 @media(max-width:760px){
  .dateRail>button>svg{transform:rotate(90deg)}

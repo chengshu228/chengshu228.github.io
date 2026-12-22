@@ -17,50 +17,122 @@ const portfolio = {
     "Algorithm Engineer · Embodied AI & robot vision"
    ],
    "desc": [
-    "为酒店服务机器人评测操作策略，搭建机械臂仿真场景，并将视觉算法接入 ROS 2。",
-    "I evaluate manipulation policies, build robot arm simulations and integrate computer vision into ROS 2 for hotel service robots."
+    "我在上海研发酒店服务机器人的视觉感知与交互系统，负责商用轮式机器人的相机标定、目标识别和 ROS 2 系统联调。当前的工作还包括迎宾机器人的舞蹈控制，以及查房机器人的客房物品检测与垃圾清理。",
+    "I develop perception and interaction systems for hotel service robots in Shanghai. My work on commercial wheeled robots spans camera calibration, object recognition and integration with downstream ROS 2 services. I also work on dance motion control for reception robots and on recognizing room items and handling litter during inspections."
    ],
    "body": [
     [
-     "我在上海负责两类任务。面向客房巡检，我独立搭建 RoboTwin 评测环境，对比 19 个 VLA 和 WAM 模型的任务表现及 GPU 需求，在 MuJoCo 中接入控制器与 π0.5 策略。",
-     "For room inspection, I set up the RoboTwin benchmark, compared task performance and GPU requirements across 19 VLA and WAM models, and integrated a controller and the π0.5 policy in MuJoCo."
+     "负责相机内外参标定，开发年龄估计、儿童识别、人物属性识别、面部表情与着装识别模块，并将识别范围扩展到大厅内的动物。",
+     "I calibrate camera intrinsics and extrinsics and develop modules for age estimation, child detection, recognition of personal attributes, facial expressions and clothing, and animal detection in busy hotel lobbies."
     ],
     [
-     "面向大厅迎宾，我负责相机标定、人物属性和表情识别，逐项核对视觉测试台、ROS 2 消息与下游接收端的数据。",
-     "For reception robots, I calibrate cameras, develop attribute and expression recognition modules, and cross-check observations at the vision test bench, in ROS 2 messages and at the receiving service."
+     "多位访客同时到达时，机器人需要分辨谁在路过、谁在等候。我参与远距离多人观察功能开发，结合人体姿态、朝向、距离和停留时间判断迎宾时机，并设计轮椅、儿童车和行李等目标的检测方案。",
+     "When several visitors arrive together, the robot needs to distinguish people passing through from those waiting for service. I help develop long-range, multi-person observation using pose, orientation, distance and dwell time to decide when to greet someone. I also design detection methods for wheelchairs, strollers and luggage."
     ],
     [
-     "我还设计了客房巡检中传统视觉与视觉语言模型的分工及降级方案，编写数据采集平台标准，并为高仿生机器人的面部表情识别设计实验。",
-     "I also worked on fallback rules for vision and language models, wrote guidelines for the data collection platform and designed facial expression recognition experiments for lifelike robots."
+     "为人形机器人开发迎宾舞蹈，重点处理起舞、转身换步和收势时的重心转移，让机器人能连贯地完成动作并恢复稳定站姿。",
+     "I am developing dance routines for humanoid reception robots. I focus on how the robot shifts its weight when it starts dancing, turns, changes steps and returns to a stable stance."
+    ],
+    [
+     "开发客房物品识别与目标检测算法，判断物品是否归位，设计传统视觉与视觉语言模型的分工和备用方案。针对查房机器人的垃圾检测与定位，正在探索用视觉语言动作模型（VLA）将图像和清理指令转化为拾取动作。",
+     "I develop object detection and recognition for guest-room inspections, including checks for misplaced items. I design how conventional vision and vision-language models share these tasks and how the system falls back when a method fails. For litter detection and localization, I am exploring how a vision-language-action model (VLA) can translate images and cleanup instructions into pick-up actions."
+    ],
+    [
+     "完成多类视觉感知模块开发，维护虚拟大厅和真实摄像头两套测试环境。保存标定前后的画面对照，整理典型误判样本，供后续版本在相同场景中复测。另编写了数据采集平台规范，并为高仿生机器人设计了面部表情识别实验。",
+     "I implemented multiple perception modules and maintain both a virtual lobby and a test setup with physical cameras. I record before-and-after calibration images and representative errors so later versions can be tested on the same scenes. I also wrote specifications for the data collection platform and designed facial expression recognition experiments for lifelike robots."
+    ],
+    [
+     "建立三方核验流程，逐项比对同一次观测在视觉测试台、ROS 2 消息和下游接收端的结果。出现差异时，沿数据传递路径回查，区分视觉算法误判与接口传递错误。",
+     "I established a three-way check that compares individual fields for the same observation at the vision test bench, in the ROS 2 message and at the receiving service. Following mismatches through these stages helps distinguish perception errors from data transfer problems."
+    ],
+    [
+     "在 MuJoCo 仿真中，用同一套策略控制宇树 G1 的 29 个关节，从站立起步，连续完成六段舞步后回到站姿。全程 41.2 秒，并在不同延迟和动力学条件下进行了复测。",
+     "In MuJoCo, I used one policy to control all 29 joints of a Unitree G1 through a 41.2-second sequence from standing through six dance segments and back to standing. I retested the policy under varying latency and dynamics in simulation."
+    ],
+    [
+     "独立搭建覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并实测 19 个 VLA 和 WAM 模型，按各模型实际覆盖的任务比较表现与 GPU 需求。在 MuJoCo 中搭建开盖、物品拾取与投放两类场景，接入控制器和 π0.5 策略。",
+     "I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 VLA and world action models (WAMs). I compared performance and GPU requirements using each model’s actual task coverage. In MuJoCo, I built two scenarios, lid opening and pick-and-place, and integrated a controller and the π0.5 policy."
     ]
    ],
    "tags": [
+    "OpenCV",
+    "ROS 2",
+    "VLA / WAM",
     "RoboTwin",
     "MuJoCo",
-    "ROS 2",
-    "OpenCV"
+    "Unitree G1"
    ],
    "metrics": [
     [
      "19",
-     "实测模型",
-     "Models tested"
+     "实测 VLA / WAM 模型",
+     "VLA / WAM models tested"
     ],
     [
      "50",
-     "操作任务",
-     "Tasks in the suite"
+     "评测环境中的操作任务",
+     "Tasks in the benchmark"
     ],
     [
      "2",
-     "操作仿真场景",
-     "Manipulation scenes"
+     "机械臂仿真场景",
+     "Arm simulation scenarios"
     ]
    ],
    "links": [],
    "group": "experience",
    "image": 9,
-   "area": "misc"
+   "area": "misc",
+   "workSections": [
+    {
+     "title": [
+      "项目职责",
+      "Responsibilities"
+     ],
+     "topics": [
+      [
+       "大厅迎宾与视觉识别",
+       "Perception for hotel reception"
+      ],
+      [
+       "多人观察与行为判断",
+       "Understanding groups of visitors"
+      ],
+      [
+       "迎宾机器人的舞蹈控制",
+       "Dance motion control"
+      ],
+      [
+       "客房物品检测与垃圾清理",
+       "Room inspection and litter handling"
+      ]
+     ]
+    },
+    {
+     "title": [
+      "项目成果",
+      "Results"
+     ],
+     "topics": [
+      [
+       "视觉模块开发与版本复测",
+       "Vision modules and regression testing"
+      ],
+      [
+       "ROS 2 数据一致性核验",
+       "Verifying ROS 2 data delivery"
+      ],
+      [
+       "六段舞步连续跟踪",
+       "Six dance sequences in simulation"
+      ],
+      [
+       "操作策略评测与仿真",
+       "Manipulation benchmarks and simulation"
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "hyele",
