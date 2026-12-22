@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
-<title>客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5 策略验证 · 程术 Shu Cheng</title>
-<meta name="description" content="客房操作既要处理手与物体的接触，也要让策略从相机画面判断物体位置。为降低反复调试真机的成本，我把开盖、物品拾取与投放两类任务搬到物理仿真中。">
+<title>客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证 · 程术 Shu Cheng</title>
+<meta name="description" content="客房清洁涉及两种不同的操作。开关马桶盖时，机械臂需要沿铰链约束的轨迹控制盖体。拾取垃圾时，机械臂要完成抓取、移动和投放。我在 MuJoCo 中搭建了这两类场景，方便在真机测试前重复验证操作策略。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
-<meta property="og:title" content="客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5 策略验证 · 程术 Shu Cheng">
-<meta property="og:description" content="客房操作既要处理手与物体的接触，也要让策略从相机画面判断物体位置。为降低反复调试真机的成本，我把开盖、物品拾取与投放两类任务搬到物理仿真中。">
+<meta property="og:title" content="客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证 · 程术 Shu Cheng">
+<meta property="og:description" content="客房清洁涉及两种不同的操作。开关马桶盖时，机械臂需要沿铰链约束的轨迹控制盖体。拾取垃圾时，机械臂要完成抓取、移动和投放。我在 MuJoCo 中搭建了这两类场景，方便在真机测试前重复验证操作策略。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-4.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/arm/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/arm/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5a5ad36f3a">
+<link rel="stylesheet" href="style.css?v=f4bc2c0b95">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -25,17 +25,17 @@
 <nav id="nav" aria-label="主导航"></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap page"><h1>客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5 策略验证</h1>
+<main id="main" tabindex="-1"><div class="wrap page"><h1>客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证</h1>
 <p>研发时期 · 2026.10 – 至今</p>
 <p>算法工程师 · 机械臂操作与物理仿真</p>
-<p class="lead"><span class="projectContext">项目背景</span>客房操作既要处理手与物体的接触，也要让策略从相机画面判断物体位置。为降低反复调试真机的成本，我把开盖、物品拾取与投放两类任务搬到物理仿真中。</p>
-<dl class="metrics"><div><dt>操作场景</dt><dd>2</dd></div><div><dt>渲染相机</dt><dd>2</dd></div></dl>
+<p class="lead"><span class="projectContext">项目背景</span>客房清洁涉及两种不同的操作。开关马桶盖时，机械臂需要沿铰链约束的轨迹控制盖体。拾取垃圾时，机械臂要完成抓取、移动和投放。我在 MuJoCo 中搭建了这两类场景，方便在真机测试前重复验证操作策略。</p>
+<dl class="metrics"><div><dt>操作场景</dt><dd>2</dd></div><div><dt>渲染相机</dt><dd>2</dd></div><div><dt>接入的策略</dt><dd>2</dd></div></dl>
 <div class="prose projectStory">
-<section class="projectStep"><h2>个人职责 · 两类操作场景</h2><p>我负责 MuJoCo 场景建模、机械臂与物体交互配置、相机布置、控制器接入和策略联调。开盖场景关注接触后盖体的运动，拾取与投放场景关注抓取、移动和释放的连续过程。</p></section>
-<section class="projectStep"><h2>技术方法 · 双相机与控制器联调</h2><p>我对照两路相机画面和仿真中的物体运动，检查渲染结果，再接入控制器与 π0.5 策略。将物理交互、视觉输入和动作执行分开检查，便于确定问题出在哪一步。</p></section>
-<section class="projectStep"><h2>验证结果与交付物</h2><p>完成两类场景的物理交互与双相机渲染验证，交付可复用的仿真代码、场景配置及操作文档。后续可在相同场景和视角下重复验证不同策略。验证范围为仿真环境与策略接入，尚无真机任务成功率。</p></section>
+<section class="projectStep"><h2>个人职责 · 两类操作场景</h2><p>我负责马桶盖开合、垃圾拾取与投放两类场景的建模，配置机械臂与物体的接触关系和两路相机视角，接入控制器以及 π0.5 和 GR00T 两种策略。</p></section>
+<section class="projectStep"><h2>技术方法 · 物理交互与双相机验证</h2><p>开合任务重点检查机械臂接触后盖体的转动，垃圾清理任务逐步核验抓取、移动和释放。我将两路相机的画面与仿真中物体的实际运动对照，分别检查物理交互、视觉输入和控制器执行结果。</p></section>
+<section class="projectStep"><h2>验证结果与交付物</h2><p>完成两类场景的物理交互和双相机渲染验证，交付可复用的仿真代码、场景配置及操作文档，可在相同条件下复测两种策略。当前结果涵盖仿真验证与策略接入，尚无真机任务成功率。</p></section>
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=352b5085aa"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=0a0272638d"></script>
+<script src="entries.js?v=d00d5f69f9"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=294df5bcfd"></script>
 </body></html>

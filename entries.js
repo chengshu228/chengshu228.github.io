@@ -30,8 +30,8 @@ const portfolio = {
      "I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 models across two families, vision-language-action models (VLAs) and world action models (WAMs). I compared success rates and GPU requirements on the tasks each model supported, then produced a model selection report and GPU sizing recommendations."
     ],
     [
-     "基于 MuJoCo 搭建开盖、物品拾取与投放两类操作场景，验证物体与机械臂的物理交互及双相机渲染效果。接入控制器和 π0.5 策略，交付可复用的仿真代码、场景配置和操作文档。",
-     "I built two MuJoCo scenarios for lid opening and pick-and-place, checked physical interactions between the arm and objects, and verified both camera views. I integrated a controller and the π0.5 policy and delivered reusable simulation code, scene configurations and operating instructions."
+     "基于 MuJoCo 搭建马桶盖开合、垃圾拾取与投放两类操作场景，验证物体与机械臂的物理交互及双相机渲染效果。接入控制器及 π0.5、GR00T 两种策略，交付可复用的仿真代码、场景配置和操作文档。",
+     "I built two MuJoCo scenarios for opening and closing a toilet lid and for picking up and disposing of litter. I verified arm–object interactions and rendering from both cameras, integrated a controller and the π0.5 and GR00T policies, and delivered reusable simulation code, scene configurations and operating instructions."
     ],
     [
      "负责商用轮式机器人的相机内外参标定，开发年龄估计、儿童识别、人物属性、面部表情、着装及动物识别模块。参与远距离多人观察功能开发，结合姿态、朝向、距离和停留时间区分路过与等候的访客，并设计轮椅、儿童车和行李的检测方案。",
@@ -50,8 +50,8 @@ const portfolio = {
      "I study how a humanoid shifts its weight as it starts dancing, turns, changes steps and returns to standing. In MuJoCo simulation, a single policy controlled all 29 joints of a Unitree G1 through six dance segments, starting and ending in a standing pose over 41.2 seconds."
     ],
     [
-     "研究如何从客房图像中识别并定位待清理的垃圾，探索用 VLA 模型结合视觉观测和清理指令，生成机械臂的拾取动作。",
-     "I am researching litter detection and localization in guest-room images and exploring how a VLA model can turn visual observations and cleanup instructions into pick-up actions for a robot arm."
+     "研究如何从客房图像中识别并定位垃圾，将视觉观测和清理指令用于机械臂动作生成。已搭建拾取与投放仿真场景，正在研究如何把视觉识别与拾取动作衔接起来。",
+     "I study how to locate litter in guest-room images and turn visual observations and cleanup instructions into arm motions. I have built the pickup and disposal simulation and am working on connecting perception to the grasping action."
     ],
     [
      "开发客房物品识别与目标检测算法，结合物品位置与几何关系判断是否归位。例如，根据花洒手柄轴线与支架卡口的相对位置判断花洒是否放好。已将判定逻辑封装为 ROS 2 服务，使用 31 个支架样本的人工标注数据完成离线回放验证。",
@@ -63,6 +63,7 @@ const portfolio = {
     "RoboTwin",
     "MuJoCo",
     "π0.5",
+    "GR00T",
     "OpenCV",
     "ROS 2",
     "VLM",
@@ -1301,46 +1302,52 @@ const portfolio = {
     "Manipulation"
    ],
    "title": [
-    "客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5 策略验证",
-    "Room inspection · Robot arm simulation with MuJoCo and π0.5"
+    "客房巡检机器人｜MuJoCo 机械臂仿真与 π0.5、GR00T 策略验证",
+    "Room inspection · Testing π0.5 and GR00T in MuJoCo arm simulations"
    ],
    "sub": [
     "算法工程师 · 机械臂操作与物理仿真",
     "Algorithm Engineer · Robot manipulation and physics simulation"
    ],
    "desc": [
-    "客房操作既要处理手与物体的接触，也要让策略从相机画面判断物体位置。为降低反复调试真机的成本，我把开盖、物品拾取与投放两类任务搬到物理仿真中。",
-    "Room-service manipulation depends on physical contact and camera-based object localization. I built simulated lid-opening and pick-and-place tasks so policies could be tested repeatedly before hardware trials."
+    "客房清洁涉及两种不同的操作。开关马桶盖时，机械臂需要沿铰链约束的轨迹控制盖体。拾取垃圾时，机械臂要完成抓取、移动和投放。我在 MuJoCo 中搭建了这两类场景，方便在真机测试前重复验证操作策略。",
+    "Guest-room cleaning involves two distinct types of manipulation. Opening and closing a toilet lid requires following a hinged path. Disposing of litter requires grasping, carrying and releasing an object. I built both scenarios in MuJoCo to repeat tests before hardware trials."
    ],
    "body": [
     [
-     "我负责 MuJoCo 场景建模、机械臂与物体交互配置、相机布置、控制器接入和策略联调。开盖场景关注接触后盖体的运动，拾取与投放场景关注抓取、移动和释放的连续过程。",
-     "I modelled the MuJoCo scenes, configured arm–object interactions, positioned the cameras and integrated the controller and policy. The lid task focused on motion after contact. The pick-and-place task covered grasping, transport and release."
+     "我负责马桶盖开合、垃圾拾取与投放两类场景的建模，配置机械臂与物体的接触关系和两路相机视角，接入控制器以及 π0.5 和 GR00T 两种策略。",
+     "I modelled toilet lid opening and closing, as well as litter pickup and disposal. I configured arm–object contact and both camera views, then integrated a controller and the π0.5 and GR00T policies."
     ],
     [
-     "我对照两路相机画面和仿真中的物体运动，检查渲染结果，再接入控制器与 π0.5 策略。将物理交互、视觉输入和动作执行分开检查，便于确定问题出在哪一步。",
-     "I checked that both camera views reflected the simulated object motion, then connected the controller and π0.5 policy. Checking physics, image inputs and policy execution separately helped isolate integration problems."
+     "开合任务重点检查机械臂接触后盖体的转动，垃圾清理任务逐步核验抓取、移动和释放。我将两路相机的画面与仿真中物体的实际运动对照，分别检查物理交互、视觉输入和控制器执行结果。",
+     "For the lid, I checked rotation after contact with the arm. For litter, I examined grasping, transport and release in sequence. I compared both camera views with simulated object motion to check the physics, visual inputs and controller outputs separately."
     ],
     [
-     "完成两类场景的物理交互与双相机渲染验证，交付可复用的仿真代码、场景配置及操作文档。后续可在相同场景和视角下重复验证不同策略。验证范围为仿真环境与策略接入，尚无真机任务成功率。",
-     "I verified physical interaction and dual-camera rendering in both scenes and delivered reusable simulation code, scene configurations and operating instructions. Policies can be retested with the same scene and viewpoints. These results cover simulation and integration. Hardware task success rates have yet to be established."
+     "完成两类场景的物理交互和双相机渲染验证，交付可复用的仿真代码、场景配置及操作文档，可在相同条件下复测两种策略。当前结果涵盖仿真验证与策略接入，尚无真机任务成功率。",
+     "I verified physical interaction and dual-camera rendering in both scenarios. I delivered reusable simulation code, scene configurations and instructions so both policies can be retested under matched conditions. These results cover simulation and integration. Hardware success rates have yet to be measured."
     ]
    ],
    "tags": [
     "MuJoCo",
     "π0.5",
+    "GR00T",
     "VLA"
    ],
    "metrics": [
     [
      "2",
      "操作场景",
-     "Manipulation scenes"
+     "Manipulation scenarios"
     ],
     [
      "2",
      "渲染相机",
      "Camera views"
+    ],
+    [
+     "2",
+     "接入的策略",
+     "Integrated policies"
     ]
    ],
    "links": [],
@@ -1353,8 +1360,8 @@ const portfolio = {
      "My role · Two manipulation scenarios"
     ],
     [
-     "技术方法 · 双相机与控制器联调",
-     "Method · Two camera views and a controller"
+     "技术方法 · 物理交互与双相机验证",
+     "Method · Physics and dual-camera validation"
     ],
     [
      "验证结果与交付物",
@@ -1400,8 +1407,8 @@ const portfolio = {
      "I audited 252 images containing 630 annotated boxes. Of these, 174 were labelled shampoo, 159 body wash and 95 conditioner. Another 202 needed category review. I prepared checklists for bottle-level relabelling, location visibility and configuration review. Detecting missing or misplaced items also requires the expected stock for that room type and location."
     ],
     [
-     "我正在研究如何从客房图像中识别垃圾并定位拾取目标，再将视觉观测与清理指令输入视觉语言动作模型（VLA），生成机械臂的拾取动作。目前仍在研究操作方案，尚无真机拾取成功率。",
-     "I am investigating how to locate litter in room images and use a vision-language-action (VLA) model to turn observations and cleanup instructions into arm motions. The approach is under evaluation. A hardware pickup success rate has yet to be measured."
+     "我正在研究如何从客房图像中识别并定位垃圾，让视觉语言动作模型（VLA）结合清理指令生成拾取动作。在 MuJoCo 的垃圾拾取与投放场景中，已接入控制器和 π0.5、GR00T 两种策略。真实客房中的视觉定位与机械臂协同仍在验证，尚无真机拾取成功率。",
+     "I am studying how to localize litter in guest-room images and use a vision-language-action model to generate grasps from cleanup instructions. I integrated a controller and the π0.5 and GR00T policies into the MuJoCo litter pickup and disposal scenario. Perception and arm coordination in real rooms are still under evaluation. Hardware pickup success has yet to be measured."
     ]
    ],
    "tags": [
@@ -2620,7 +2627,23 @@ const portfolio = {
     "apa": "Cheng, S., & Louati, M. (in press). AI-based leak detection in water distribution systems: A review of challenges and future directions. Journal of Pipeline Systems Engineering and Practice. https://doi.org/10.1061/JPSEA2/PSENG-2298",
     "bib": "@article{ChengLouatiLeakDetection,\n  author = {Cheng, Shu and Louati, Moez},\n  title = {{AI}-Based Leak Detection in Water Distribution Systems: A Review of Challenges and Future Directions},\n  journal = {Journal of Pipeline Systems Engineering and Practice},\n  year = {in press},\n  doi = {10.1061/JPSEA2/PSENG-2298}\n}",
     "journal": "Journal of Pipeline Systems Engineering and Practice"
-   }
+   },
+   "background": [
+    "实验管网中的泄漏位置和流量可以控制。实际管网里，用水高峰、泵阀切换与背景噪声都可能改变传感器读数。",
+    "On a test rig, researchers control where and how much water escapes. In an operating network, demand peaks, valve operations and background noise can also change sensor readings."
+   ],
+   "contribution": [
+    "作为第一作者，我梳理了从传统机器学习到深度学习的泄漏检测方法，比较各研究的传感器配置、样本来源和验证条件，并整理了 8 张可检索的文献补充表。",
+    "As first author, I reviewed classical and deep learning methods, compared sensor configurations, data sources and validation settings, and organized the evidence into eight supplementary tables."
+   ],
+   "method": [
+    "我把研究按检测、区域定位、漏点精确定位和漏损特征估计分类，再分别比较仿真、实验平台和现场数据上的表现。数据库筛选纳入 138 篇，引文追踪补充 41 篇。",
+    "I grouped the evidence by detection, area localization, pinpointing and leak characterization, then compared simulation, laboratory and field studies within each task. Database screening identified 138 studies and citation tracking added 41."
+   ],
+   "innovation": [
+    "把模型结果与实际维修决策对应起来。能触发报警的模型未必能确定开挖位置，因此分别考察误报、漏报和定位误差，并追溯数据稀缺与传感噪声对这些指标的影响。",
+    "I linked each evaluation measure to a maintenance decision. An alarm alone may leave an excavation site uncertain. I therefore distinguished false alarms and missed events from localization error and examined how data scarcity and sensor noise affect each measure."
+   ]
   },
   {
    "id": "transfer",
@@ -2653,9 +2676,14 @@ const portfolio = {
    ],
    "metrics": [
     [
+     "2",
+     "阀门工况",
+     "Valve conditions"
+    ],
+    [
      ">0.90",
-     "两种阀门工况的现场 F1",
-     "Field F1 in both valve settings"
+     "两种工况的现场 F1",
+     "Field F1 in both settings"
     ]
    ],
    "links": [],
@@ -2671,12 +2699,28 @@ const portfolio = {
     "A one-dimensional convolutional network was pretrained on hydraulic simulations and adapted with a small labelled field dataset. Experiments varied which layers were frozen and evaluated the valve-open and valve-closed conditions separately."
    ],
    "findings": [
-    "两种阀门工况下，现场泄漏检测的 F1 均超过 0.90。该结果来自受测建筑，模型迁移到其他管网时仍需当地数据验证。",
-    "Field F1 exceeded 0.90 in both valve settings at the test building. Performance at other sites still needs to be evaluated against local measurements."
+    "在受测高层建筑中，开阀和关阀两种工况的现场泄漏检测 F1 均超过 0.90。实验验证了少量现场样本可用于适配仿真模型，换到其他管网后仍需独立验证。",
+    "Field F1 exceeded 0.90 with the valve open and with it closed in the high-rise building tested. The experiment showed that limited local labels could adapt the simulation-trained model at this site. Other networks require independent validation."
    ],
    "availability": [
     "稿件在审，暂无公开原文链接。",
     "This manuscript is under review. No public full text is available yet."
+   ],
+   "background": [
+    "真实楼宇中的漏损很少有完整记录，也很难在有人居住时反复制造泄漏。仿真可以提供标签，现场管材、用水习惯和边界条件却会改变信号。",
+    "Few leaks in occupied buildings are fully documented, and deliberate repeats are difficult. Simulations provide labelled cases, but pipe materials, water use and boundary conditions change the signals seen in the field."
+   ],
+   "contribution": [
+    "作为第一作者，我设计了仿真预训练与现场微调实验，搭建一维卷积网络，并比较不同参数冻结策略在两种阀门工况下的表现。",
+    "As first author, I designed the simulation-to-field experiments, built the one-dimensional convolutional network and compared layer-freezing strategies under both valve conditions."
+   ],
+   "method": [
+    "先用水力仿真序列学习泄漏特征，再固定部分网络层，只用有限的现场标注调整其余参数。分别计算开阀和关阀时的 F1，检查模型能否同时控制误报与漏报。",
+    "I pretrained the network on hydraulic time series, froze selected layers and updated the remaining weights with limited field labels. I calculated F1 separately with the valve open and closed to assess the balance between precision and recall."
+   ],
+   "innovation": [
+    "将“哪些特征可以沿用”和“哪些特征需要现场校准”转化为可对照的分层微调实验。按阀门状态分别报告性能，使单一工况下的失效不会被平均值掩盖。",
+    "I varied which layers were updated to test which learned features could transfer and which needed local calibration. Reporting the two valve states separately makes failures in one setting visible."
    ]
   },
   {
@@ -2718,6 +2762,11 @@ const portfolio = {
      "0.9924",
      "关阀 · 压力与流量 F1",
      "Pressure + flow F1, valve closed"
+    ],
+    [
+     "+0.0073",
+     "F1 绝对增量",
+     "Absolute F1 gain"
     ]
    ],
    "links": [],
@@ -2739,6 +2788,22 @@ const portfolio = {
    "availability": [
     "稿件在审，暂无公开原文链接。",
     "This manuscript is under review. No public full text is available yet."
+   ],
+   "background": [
+    "增加传感器需要额外的布线、维护和数据同步。对于传感器预算有限的建筑，单一信号的检测能力直接影响设备选型。",
+    "Adding a sensor means extra wiring, maintenance and data synchronization. In a building with a limited monitoring budget, the performance of a single signal can determine the choice of equipment."
+   ],
+   "contribution": [
+    "作为第一作者，我构建多模态卷积神经网络，设计压力、振动和流量的单信号与融合对照实验，计算不同配置带来的检测收益。",
+    "As first author, I built a multimodal convolutional network, designed single-signal and fusion comparisons for pressure, vibration and flow, and quantified the benefit of each configuration."
+   ],
+   "method": [
+    "在相同阀门状态下，以压力模型为基线，逐一对照其他传感器组合。用分类准确率衡量整体判对比例，用 F1 考察泄漏识别的精确率和召回率。",
+    "I used pressure alone as the baseline and compared sensor combinations under the same valve condition. Accuracy measures overall correct classifications, while F1 combines precision and recall for leak detection."
+   ],
+   "innovation": [
+    "用相同工况下的 F1 差值衡量新增信号的边际收益。这个差值可以与安装和维护成本一起评估，帮助判断是否值得增加流量传感器。",
+    "I measured the incremental value of an extra signal as the change in F1 under matched conditions. That change can be weighed against installation and maintenance costs when deciding whether to add a flow sensor."
    ]
   },
   {
@@ -2770,7 +2835,18 @@ const portfolio = {
     "Transfer learning",
     "Fault detection"
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "2",
+     "模型训练阶段",
+     "Training stages"
+    ],
+    [
+     "1",
+     "发明专利申请",
+     "Invention patent application"
+    ]
+   ],
    "links": [],
    "group": "papers",
    "image": 9,
@@ -2784,12 +2860,28 @@ const portfolio = {
     "The application describes generating training examples with a physical model of a residential water network, pretraining a deep neural network and fine-tuning it on measurements from the building."
    ],
    "findings": [
-    "申请将仿真样本生成、模型迁移及现场异常识别组织成一套检测流程，覆盖住宅楼供水管网泄漏检测系统及其使用方法。",
-    "The application covers a residential leak detection system and method that combine simulation, model adaptation and anomaly detection on field measurements."
+    "已提交 1 项发明专利申请（202610610104.7），涵盖住宅供水管网泄漏检测系统及其使用方法。申请方案将仿真训练、现场适配与运行监测连接起来。",
+    "One invention patent application (202610610104.7) covers the residential leak detection system and its operating method, linking simulation-based training, local adaptation and operational monitoring."
    ],
    "availability": [
     "此处列出的是专利申请，暂无公开说明书链接。",
     "This entry refers to a patent application. A public specification link is not yet available."
+   ],
+   "background": [
+    "同一类泄漏在不同楼宇中的压力响应可能不同。新楼宇投用时，通常缺少足够的真实故障样本来单独训练模型。",
+    "A similar leak can produce different pressure responses across buildings. A newly monitored property rarely has enough labelled faults to train a detector from scratch."
+   ],
+   "contribution": [
+    "我参与了住宅供水管网异常识别方案的研发，重点研究如何将水力仿真、深度神经网络与现场数据微调结合起来。",
+    "I contributed to the residential water monitoring design, focusing on how to combine hydraulic simulation, deep neural networks and fine-tuning with field measurements."
+   ],
+   "method": [
+    "用物理仿真生成带标签的运行与泄漏样本，训练基础网络。部署到目标建筑前，再利用现场观测校准网络参数，随后对运行数据进行异常识别。",
+    "Physical simulations generate labelled operating and leak scenarios for pretraining. Measurements from the target building then adapt the network before it classifies anomalies in operational data."
+   ],
+   "innovation": [
+    "将训练过程拆成仿真预训练和楼宇适配两个阶段。通用泄漏特征由仿真数据提供，具体管网的响应差异由现场样本校准。",
+    "The design divides learning into simulation pretraining and building-specific adaptation. Simulations supply general leak signatures, while local measurements capture the response of the target network."
    ]
   },
   {
@@ -2835,6 +2927,11 @@ const portfolio = {
      "4",
      "CNN 架构",
      "CNN architectures"
+    ],
+    [
+     "2",
+     "变分自编码器类型",
+     "VAE variants"
     ]
    ],
    "links": [
@@ -2861,12 +2958,28 @@ const portfolio = {
     "Monte Carlo simulations generated two-dimensional percolation configurations for four convolutional architectures. Variational autoencoders produced perturbed samples to test extrapolation and noise sensitivity. Principal component analysis provided an unsupervised comparison."
    ],
    "findings": [
-    "基于阈值分类的卷积网络能够定位相变区间。主成分分析可以提取与渗透率相关的信息，但未能同样恢复序参量。",
-    "A threshold-based convolutional classifier located the transition region. Principal component analysis recovered information about permeability but did not recover the order parameter."
+    "前三种卷积网络能够估计论文考察的物理量，第四种网络通过阈值分类定位临界区间。PCA 提取了与渗透率相关的信息，但未能恢复序参量。预印本与代码分别于 2021 年和 2022 年公开。",
+    "The first three CNNs estimated the physical quantities studied, while the fourth located the transition region through threshold classification. PCA captured information about permeability but did not recover the order parameter. The preprint and code were released in 2021 and 2022, respectively."
    ],
    "availability": [
     "下方为 2021 年公开的预印本和研究代码。2026 年的稿件仍在审。",
     "The links lead to the 2021 preprint and research code. The 2026 manuscript is under review."
+   ],
+   "background": [
+    "二维格点上，局部簇会随占据概率增加而逐渐连成贯穿系统的结构。仅仅估计有多少格点被占据，还不足以判断这些格点是否整体连通。",
+    "As occupation probability rises on a two-dimensional lattice, local clusters can form a spanning path. Knowing how many sites are occupied alone does not determine whether they connect across the system."
+   ],
+   "contribution": [
+    "作为共同第一作者，我参与构建蒙特卡洛模拟数据集，比较 4 种卷积网络，利用两种变分自编码器生成扰动样本，并分析模型在有无标签时能识别哪些物理量。",
+    "As co-first author, I helped build the Monte Carlo dataset, compared four CNN architectures, generated perturbed samples with two variational autoencoders and examined what could be inferred with and without labels."
+   ],
+   "method": [
+    "用卷积网络回归物理量并进行阈值分类，用 VAE 和卷积 VAE 生成新构型以检验抗噪与外推能力。无标签实验则使用主成分分析（PCA）和 K-means 探索格点结构。",
+    "We used CNNs for regression and threshold classification. A VAE and a convolutional VAE generated new configurations for noise and extrapolation tests. We also explored unlabelled patterns using PCA and K-means."
+   ],
+   "innovation": [
+    "通过改变分类阈值，检验网络是否在临界区附近学到了连通结构。再把结果与无监督表示对照，区分恢复整体占据水平与识别相变这两种能力。",
+    "Varying the classification threshold tested whether the network learned connectivity near the transition. The comparison with unsupervised representations distinguished estimating overall occupation from recognizing a phase change."
    ]
   },
   {
@@ -2938,6 +3051,22 @@ const portfolio = {
    "availability": [
     "暂未找到与此次报告题名相符的公开原文。",
     "No public full text matching this presentation title has been identified."
+   ],
+   "background": [
+    "一栋住宅中的多户人家可能共用立管，同一处泄漏会影响多个楼层的观测。维修人员收到报警后，还需要把排查范围缩小到具体住户和管段。",
+    "Flats can share a riser, so a single leak can affect measurements on several floors. Once an alarm is raised, a maintenance crew still needs to narrow the search to a flat and pipe location."
+   ],
+   "contribution": [
+    "作为第一作者，我参与建立住宅管网仿真场景，设计多任务卷积网络，比较不同噪声水平下的定位表现，并在新加坡第 41 届 IAHR 世界大会报告结果。",
+    "As first author, I helped model the residential network, designed the multitask CNN, evaluated localization under different noise levels and presented the results at the 41st IAHR World Congress in Singapore."
+   ],
+   "method": [
+    "在 4 层、12 户的仿真管网中生成不同位置的泄漏样本。网络从同一组信号预测楼层、住户与漏点，将三项都正确的样本计为联合定位成功。",
+    "We simulated leaks at different points in a four-storey network serving 12 households. The network estimates the floor, flat and leak point from the same signals. A joint prediction counts as correct only when all three labels match."
+   ],
+   "innovation": [
+    "把楼层、住户、漏点作为相互关联的定位目标。联合指标可以识别楼层正确、住户却选错的情形，比单看楼层准确率更接近维修人员的实际需求。",
+    "Treating the floor, flat and leak point as linked targets makes partial errors visible. A correct floor paired with the wrong flat still fails the joint test, which better reflects where a crew needs to go."
    ]
   },
   {
@@ -2969,7 +3098,23 @@ const portfolio = {
     "Physics-informed learning",
     "CNN"
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "1 kHz",
+     "压力采样频率",
+     "Pressure sampling rate"
+    ],
+    [
+     "2",
+     "物理约束",
+     "Physical constraints"
+    ],
+    [
+     "3",
+     "诊断任务",
+     "Diagnostic tasks"
+    ]
+   ],
    "links": [
     [
      "会议论文 PDF",
@@ -3001,6 +3146,22 @@ const portfolio = {
    "findings": [
     "会议论文给出了检测、定位和定量估计的联合诊断方案。文中说明现场验证仍在进行，尚未报告最终的现场准确率。",
     "The conference paper outlines a joint approach to detection, localization and leak quantification. Field validation was ongoing at the time of publication, so the paper does not report a final field accuracy."
+   ],
+   "background": [
+    "正常用水也会引起压力波动，微小泄漏产生的信号容易被淹没。仅靠现场标签训练网络，又难以覆盖高层建筑中不同楼层和用水状态。",
+    "Normal water use creates pressure transients that can obscure small leaks. Field labels alone rarely cover the range of floors and demand conditions in a high-rise building."
+   ],
+   "contribution": [
+    "作为第一作者，我提出把瞬变流水力学与卷积网络结合的诊断方案，将数值模拟、多源传感和数据增强纳入同一框架，并在巴西 IAHR 瞬变流会议上介绍这项工作。",
+    "As first author, I proposed a diagnostic approach combining transient hydraulics with convolutional networks. I brought numerical simulation, multisensor measurements and data augmentation into the design and presented it at the IAHR meeting on transient flows in Brazil."
+   ],
+   "method": [
+    "方案用瞬变压力波的小波系数初始化卷积核，再融合以 1 kHz 采样的压力信号与振动信号。多任务输出层分别估计泄漏概率、楼层与住户位置以及泄漏量。",
+    "The design initializes convolutional filters with wavelet coefficients from pressure transients. It fuses pressure sampled at 1 kHz with vibration signals and predicts leak probability, floor and flat, and leak size."
+   ],
+   "innovation": [
+    "在训练损失中加入两项物理约束，分别检查泄漏量与压降的关系，以及预测的波反射系数与理论值是否一致。模型由此可以利用传感器标签之外的水力学信息。",
+    "Two physical constraints supplement the training labels. One relates leak flow to the pressure drop. The other penalizes disagreement between predicted and theoretical wave reflection coefficients."
    ]
   },
   {
@@ -3035,8 +3196,18 @@ const portfolio = {
    "metrics": [
     [
      "11",
-     "时空特征",
-     "Spatiotemporal features"
+     "地震活动指标",
+     "Seismicity indicators"
+    ],
+    [
+     "24",
+     "模型 2 输入月数",
+     "Input months, model 2"
+    ],
+    [
+     "0.62",
+     "模型 2 测试集 R 评分（M ≥ 6）",
+     "Test R score, model 2 (M ≥ 6)"
     ]
    ],
    "links": [
@@ -3058,12 +3229,28 @@ const portfolio = {
     "The study derived 11 spatiotemporal indicators from the 1932–2021 Southern California catalogue. An LSTM trained on data through March 2002 was then tested retrospectively on records through September 2021."
    ],
    "findings": [
-    "回溯试验中，模型对 2010 年 4 月的 7.2 级地震给出了较强信号。论文使用多项指标评估整体表现，单次历史事件的结果不能证明实时预报能力。",
-    "The model flagged the April 2010 magnitude 7.2 event in the hindcast. The paper evaluates overall performance with several metrics. A single retrospective case cannot establish prospective forecasting skill."
+    "在 2002 年 3 月至 2021 年 9 月的回溯测试中，模型 2 对 6 级及以上地震的 R 评分为 0.62。研究还分析了 2010 年 4 月的 7.2 级地震个例。该分数对应特定模型与历史区间，不能据此确认实时预报能力。",
+    "For events of magnitude 6 or higher, model 2 achieved a retrospective R score of 0.62 on the March 2002 to September 2021 test period. The study also examined the April 2010 magnitude 7.2 event. These historical results do not establish real-time forecasting skill."
    ],
    "authors": [
     "王艺璇、张怀、石耀霖、程术",
     "Yixuan Wang, Huai Zhang, Yaolin Shi and Shu Cheng"
+   ],
+   "background": [
+    "地震目录中小震远多于大震，少数强震会明显影响训练与评估。改变观察时长或区域边界，模型可用的强震样本和活动特征也会随之改变。",
+    "Small events dominate earthquake catalogues. A few large earthquakes can strongly affect both training and evaluation, and changing the time window or geographic boundary changes which events the model sees."
+   ],
+   "contribution": [
+    "作为合作作者，我参与南加州地震目录的时空特征建模和 LSTM 回溯分析，与合作者一起考察不同时间窗口和区域范围对震级估计的影响。",
+    "As a co-author, I contributed to spatiotemporal feature modelling and retrospective LSTM analysis of the Southern California catalogue. We examined how the time window and study boundary affected magnitude estimates."
+   ],
+   "method": [
+    "从历史目录构建 11 项地震活动指标，以随后一年的最大震级为目标。设置 3 种模型配置，对照 12 个月与 24 个月的输入窗口，并在扩大研究区后复测。",
+    "We derived 11 seismicity indicators and targeted the largest magnitude over the following year. Three configurations compared 12- and 24-month input windows and tested an expanded study area."
+   ],
+   "innovation": [
+    "分别改变时间窗口和空间边界，使“看更长的历史”与“纳入更多强震”可以分开比较。除个例外，还用混淆矩阵和 R 评分评价整段测试期。",
+    "Changing the time window and the geographic boundary in separate steps distinguished a longer input history from the inclusion of more large events. Confusion matrices and R scores covered the whole test period as well as individual cases."
    ]
   },
   {
@@ -3106,6 +3293,11 @@ const portfolio = {
      "13",
      "纬度分区",
      "Latitude bands"
+    ],
+    [
+     "163.4",
+     "年均黑子数峰值预测",
+     "Forecast annual peak, cycle 25"
     ]
    ],
    "links": [
@@ -3132,14 +3324,30 @@ const portfolio = {
     "LSTM and one-dimensional convolutional models were applied to annual counts from 1700, monthly counts from 1749 and sunspot areas from 1874. Area series in 13 latitude bands were modelled separately to reconstruct the solar butterfly diagram."
    ],
    "findings": [
-    "模型重建了黑子活动随时间和纬度的变化。论文对第 25 个太阳活动周的预测为，年均黑子数在 2025 年达到峰值 163.4。该数值为论文发表时的预测值。",
-    "The reconstruction captures how activity shifts in time and latitude. For solar cycle 25, the paper projected a peak annual mean of 163.4 in 2025. This was a forecast at publication time."
+    "重建了黑子面积随时间与纬度变化的蝴蝶图。论文对第 25 太阳周给出的年均黑子数峰值预测为 163.4（2025 年），月均峰值预测为 245.9（2024 年 10 月）。两项均为论文发表时的预测值，年均和月均采用不同的时间尺度。",
+    "The model reconstructed a butterfly diagram of sunspot area over time and latitude. For solar cycle 25, the paper forecast an annual mean peak of 163.4 in 2025 and a monthly mean peak of 245.9 in October 2024. Both figures are forecasts made at publication and refer to different averaging periods."
    ],
    "authors": [
     "程术、石耀霖、张怀",
     "Shu Cheng, Yaolin Shi and Huai Zhang"
    ],
-   "doi": "10.7523/j.ucas.2021.0068"
+   "doi": "10.7523/j.ucas.2021.0068",
+   "background": [
+    "同样的太阳黑子总数，可能对应完全不同的纬度分布。要研究太阳活动周期，既需要追踪黑子数量的起伏，也需要描述活动带如何向低纬度迁移。",
+    "The same sunspot count can correspond to very different latitude distributions. Studying a solar cycle therefore calls for tracking both the number of spots and the migration of active bands toward lower latitudes."
+   ],
+   "contribution": [
+    "作为第一作者，我整理年均黑子数、月均黑子数和月均黑子面积，构建神经网络预测模型，并将各纬度带的面积序列组合成时间与纬度对应的蝴蝶图。",
+    "As first author, I prepared annual and monthly sunspot counts and monthly area records, built the neural forecasting models and combined latitude-specific area series into a time–latitude butterfly diagram."
+   ],
+   "method": [
+    "用 LSTM 和一维卷积网络分析不同时间分辨率的记录。数量序列用于估计周期峰值，面积记录按 13 个纬度带分别建模，再沿纬度排列各带的月度结果。",
+    "I used LSTMs and one-dimensional convolutional networks at different time resolutions. Count series supported peak forecasts. I modelled monthly areas in 13 latitude bands and arranged the results by latitude."
+   ],
+   "innovation": [
+    "把周期强度与活动带迁移放在同一项研究中检验。分纬度重建保留了总量曲线看不到的空间变化，可以直观看出一个太阳周内活动区的位置如何移动。",
+    "The study evaluated cycle strength and the migration of active bands together. Reconstructing each latitude band preserved spatial changes hidden in a single aggregate curve."
+   ]
   },
   {
    "id": "sichuan",
@@ -3179,7 +3387,12 @@ const portfolio = {
     [
      "9",
      "研究区域",
-     "Regions"
+     "Subregions"
+    ],
+    [
+     "0.407",
+     "2010–2019 年 R 评分（M ≥ 6）",
+     "R score, 2010–2019 (M ≥ 6)"
     ]
    ],
    "links": [
@@ -3212,6 +3425,22 @@ const portfolio = {
    "authors": [
     "李林芳、石耀霖、程术",
     "Linfang Li, Yaolin Shi and Shu Cheng"
+   ],
+   "background": [
+    "川滇各地的地震活动强度与时间间隔差别很大。如果只看整个区域的最大震级，可能掩盖不同子区域的活动变化。",
+    "Seismicity rates and event intervals vary across Sichuan and Yunnan. A single maximum magnitude for the entire region can obscure changes within smaller areas."
+   ],
+   "contribution": [
+    "作为合作作者，我参与川滇历史地震序列的特征分析与 LSTM 建模，和合作者一起比较不同区域、不同训练时段下的回溯结果。",
+    "As a co-author, I worked on feature analysis and LSTM modelling of the Sichuan–Yunnan catalogue. We compared retrospective results across subregions and training periods."
+   ],
+   "method": [
+    "用滑动时空窗口计算 16 项指标，估计 9 个子区域随后一年的最大震级。按时间顺序分别采用 7∶3 和 8∶2 的训练集与测试集划分，记录不同震级阈值下的表现。",
+    "We calculated 16 indicators in sliding space–time windows to estimate the next year’s maximum magnitude in nine subregions. Chronological 70/30 and 80/20 splits allowed evaluation at different magnitude thresholds."
+   ],
+   "innovation": [
+    "把空间分区与时间外推结合起来。通过改变训练截止时间，区分特定历史事件的回溯结果和较长测试期内的整体评分。",
+    "Combining spatial subdivision with out-of-time testing allowed us to move the training cutoff and distinguish a retrospective case study from performance over a longer test period."
    ]
   },
   {
@@ -3243,7 +3472,23 @@ const portfolio = {
     "LSTM",
     "Seismology"
    ],
-   "metrics": [],
+   "metrics": [
+    [
+     "70.2%",
+     "误差在 ±0.5 级内",
+     "Within ±0.5 magnitude"
+    ],
+    [
+     "18.7%",
+     "高估超过 0.5 级",
+     "Over by more than 0.5"
+    ],
+    [
+     "11.1%",
+     "低估超过 0.5 级",
+     "Under by more than 0.5"
+    ]
+   ],
    "links": [
     [
      "论文全文",
@@ -3263,12 +3508,28 @@ const portfolio = {
     "Using the 1970–2019 Sichuan–Yunnan catalogue, the study computed 16 indicators in rolling windows and estimated the largest magnitude in the next year. It varied spatial boundaries and sample weights to test the stability of the 2008 Wenchuan hindcast."
    ],
    "findings": [
-    "按 7∶3 划分训练集和测试集时，测试样本中 70.2% 的震级估计误差在 ±0.5 级以内。这一比例针对完整测试集，不能解读为汶川地震的发生概率。",
-    "In the 70/30 split, 70.2% of test estimates were within half a magnitude unit of the observed value. This fraction describes the test set as a whole and does not give the probability of the Wenchuan event."
+    "按时间顺序用前 70% 的数据训练、后 30% 测试，70.2% 的测试样本误差在 ±0.5 级以内，18.7% 高估、11.1% 低估。三项比例描述整个测试集，不能解释为 2008 年汶川地震的发生概率。",
+    "With the first 70% of the data used for training and the remaining 30% for testing, 70.2% of estimates were within ±0.5 magnitude, 18.7% were too high and 11.1% too low. These proportions describe the full test set and do not give the probability of the 2008 Wenchuan earthquake."
    ],
    "authors": [
     "石耀霖、李林芳、程术",
     "Yaolin Shi, Linfang Li and Shu Cheng"
+   ],
+   "background": [
+    "强震样本稀少，训练时如何给它们赋权，会影响模型对高震级事件的响应。汶川地震提供了一个检验模型对这些选择是否敏感的历史个例。",
+    "Large earthquakes are rare, so their weighting in training can affect how a model responds to strong events. The Wenchuan earthquake provided a historical case for sensitivity testing."
+   ],
+   "contribution": [
+    "作为合作作者，我参与地震时序建模和回溯检验，围绕研究区边界、强震样本权重和震级误差，分析模型对实验设定的敏感性。",
+    "As a co-author, I contributed to time-series modelling and retrospective evaluation. We examined sensitivity to the study boundary, the weights assigned to large events and the resulting magnitude errors."
+   ],
+   "method": [
+    "把 1970 至 2019 年地震目录转成包含 16 项指标的时空序列，训练 LSTM 估计随后一年的最大震级。通过扩大区域、改变损失函数中大震样本的权重进行对照。",
+    "We transformed the 1970–2019 catalogue into sequences of 16 indicators and trained an LSTM to estimate the following year’s maximum magnitude. We then expanded the region and varied the weights of large events in the loss function."
+   ],
+   "innovation": [
+    "将汶川地震个例与完整测试集分开分析。以 ±0.5 级为误差带，分别统计落在误差带内、高估和低估的比例，避免单个强震掩盖整体偏差。",
+    "We analysed the Wenchuan case separately from the full test set. A ±0.5 magnitude tolerance separated estimates within range from overestimates and underestimates, exposing errors that one case alone could hide."
    ]
   },
   {
@@ -3303,9 +3564,19 @@ const portfolio = {
    ],
    "metrics": [
     [
-     "32",
-     "观测年数",
-     "Years of observations"
+     "0.0318",
+     "MLP 归一化 RMSE",
+     "MLP normalized RMSE"
+    ],
+    [
+     "0.0329",
+     "LSTM 归一化 RMSE",
+     "LSTM normalized RMSE"
+    ],
+    [
+     "0.1991",
+     "SVR 归一化 RMSE",
+     "SVR normalized RMSE"
     ]
    ],
    "links": [
@@ -3332,8 +3603,24 @@ const portfolio = {
     "The study compared a multilayer perceptron, an LSTM and support vector regression on 32 years of precipitation and discharge records from Longzici Spring. Varying the input window tested how well each method captured lags and nonlinear responses."
    ],
    "findings": [
-    "在归一化数据上，多层感知机与 LSTM 的均方根误差分别为 0.0318 和 0.0329。两种神经网络均优于支持向量回归，多层感知机在该实验中略占优势。",
-    "On the normalized scale, root mean squared errors were 0.0318 for the multilayer perceptron and 0.0329 for the LSTM. Both outperformed support vector regression, with a small advantage for the perceptron in this experiment."
+    "在归一化数据上，MLP、LSTM 和 SVR 的 RMSE 分别为 0.0318、0.0329 和 0.1991。两种神经网络的误差均低于 SVR，MLP 比 LSTM 低 0.0011。该差异针对龙子祠泉的观测数据和本文设置。",
+    "On the normalized scale, RMSE was 0.0318 for the MLP, 0.0329 for the LSTM and 0.1991 for SVR. Both neural networks had lower error than SVR. The MLP led the LSTM by 0.0011 on this spring dataset under the study protocol."
+   ],
+   "background": [
+    "地下岩溶通道会延缓降水对泉流量的影响。建模时选用的历史窗口过短，可能遗漏此前降水带来的水文响应。",
+    "Groundwater movement through a karst aquifer delays the response to rainfall. A short input window can miss the effect of earlier precipitation."
+   ],
+   "contribution": [
+    "作为第一作者，我整理龙子祠泉 32 年降水与流量记录，构建三类预测模型，比较不同输入窗口对误差的影响，并公开研究代码。",
+    "As first author, I prepared 32 years of precipitation and discharge data from Longzici Spring, built three forecasting models, compared errors across input windows and released the research code."
+   ],
+   "method": [
+    "统一归一化降水和流量记录，比较多层感知机（MLP）、长短期记忆网络（LSTM）和支持向量回归（SVR）。分别计算均方误差、平均绝对误差和均方根误差（RMSE）。",
+    "I normalized the precipitation and discharge series and compared a multilayer perceptron (MLP), an LSTM and support vector regression (SVR). The evaluation used mean squared error, mean absolute error and root mean squared error (RMSE)."
+   ],
+   "innovation": [
+    "在同一组水文记录上同时考察输入历史长度与模型结构，检验循环网络在处理滞后响应时，能否比结构更简单的前馈网络进一步降低误差。",
+    "Varying the input history and model architecture on the same hydrological record tested whether a recurrent model captured delayed responses more accurately than a simpler feedforward network."
    ]
   }
  ],

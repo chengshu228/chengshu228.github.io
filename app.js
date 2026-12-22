@@ -101,7 +101,7 @@ function hero(){return `<section class="hero">
  <h1>${t('程术 <small>Shu Cheng</small>','Shu Cheng <small>程术</small>')}</h1>
  <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Embodied AI Engineer <i></i> PhD from UCAS')}</h2>
  <p>${t('我在上海研发服务机器人，博士后经历覆盖香港科技大学、复旦大学等高校。从博士阶段至今，我积累了 8 年以上机器学习研究与工程实践经验。','I develop service robots in Shanghai. My postdoctoral research included work at the Hong Kong University of Science and Technology (HKUST) and Fudan University. Since starting my PhD, I’ve gained over eight years of experience in machine learning research and engineering.')}</p>
- <p>${t('现在专注具身智能，主要方向是 VLA、WAM 和世界模型。我独立搭建了一套覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并比较了 <span class="introMetric">19 个模型</span>的任务成功率、跨场景泛化能力和 GPU 需求。仿真方面，我用 MuJoCo 和 Isaac Lab 验证机械臂操作与人形机器人运动控制策略。落地方面，通过 ROS 2 把视觉算法部署到商用机器人上。','I focus on embodied AI, especially vision-language-action (VLA) models, world action models (WAMs) and world models. I independently set up a RoboTwin 2.0 benchmark covering 50 manipulation tasks. I deployed <span class="introMetric">19 models</span> and compared their task success rates, generalization across scenes and GPU requirements. I use MuJoCo and Isaac Lab to test robotic arm manipulation and humanoid motion control policies, and ROS 2 to deploy computer vision algorithms on commercial robots.')}</p>
+ <p>${t('现在专注具身智能，主要方向是 VLA、WAM 和世界模型。我独立搭建了一套覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并比较了 <span class="introMetric">19 个模型</span>的任务成功率、跨场景泛化能力和 GPU 需求。我在 MuJoCo 中接入 π0.5 和 GR00T，验证马桶盖开合、垃圾拾取与投放，并用 Isaac Lab 训练人形机器人运动策略。落地方面，通过 ROS 2 把视觉算法部署到商用机器人上。','I focus on embodied AI, especially vision-language-action (VLA) models, world action models (WAMs) and world models. I independently set up a RoboTwin 2.0 benchmark covering 50 manipulation tasks. I deployed <span class="introMetric">19 models</span> and compared their task success rates, generalization across scenes and GPU requirements. In MuJoCo, I integrated π0.5 and GR00T for toilet lid opening and closing and for litter pickup and disposal. I also train humanoid motion policies in Isaac Lab. I deploy vision algorithms on commercial robots through ROS 2.')}</p>
  <details class="backgroundNote">
  <summary>${t('更多研究经历','More research experience')}</summary>
  <p>${t('此前在香港科技大学，我主导了香港创新及科技基金（ITF）资助的智能管网项目的算法研究，并对接政府部门和合作企业。核心思路是用水力仿真数据预训练、少量现场数据微调，在高层住宅现场测试中泄漏检测 <span class="introMetric">F1 达到 0.94</span>。这套仿真到真实的迁移思路，与机器人领域的 <span class="introMetric">Sim-to-Real</span> 是相通的。','At HKUST, I led algorithm research for a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF) and worked with government agencies and industry partners. I pretrained a leak detection model on hydraulic simulation data and fine-tuned it with a small amount of field data. It achieved an <span class="introMetric">F1 score of 0.94</span> in field tests at a high-rise residential building. The same principle underlies sim-to-real transfer in robotics.')}</p>
@@ -116,7 +116,7 @@ const featureCopy={
  robotwin:[['RoboTwin 2.0 双臂操作评测','RoboTwin 2.0 policy evaluation'],['搭建覆盖 50 项任务的评测环境，比较 19 个 VLA/WAM 模型的成功率、泛化能力与 GPU 需求。','I set up a 50-task benchmark and compared success rates, generalization and GPU needs across 19 VLA/WAM models.'],['具身智能','Embodied AI']],
  pipes:[['高层建筑供水管网泄漏检测','Leak detection in high-rises'],['用水力仿真数据预训练模型，再用少量现场样本微调，现场泄漏检测 F1 达到 0.94。','A model pretrained on hydraulic simulations and tuned on field samples reached an F1 of 0.94 on site.'],['迁移学习','Sim-to-real']],
  vision:[['迎宾机器人端侧视觉','On-device robot vision'],['结合相机标定、人体朝向和停留时间，区分路过大厅的行人和停步等候的访客。','I used camera calibration, body orientation and dwell time to distinguish passersby from waiting visitors.'],['机器人视觉','Robot vision']],
- arm:[['MuJoCo 机械臂操作仿真','Robot arms in MuJoCo'],['在开盖和拾取投放场景中接入 π0.5 策略，验证物理交互和双相机渲染。','I integrated π0.5 into lid-opening and pick-and-place simulations and tested both camera views.'],['操作仿真','Manipulation']],
+ arm:[['MuJoCo 机械臂操作仿真','Robot arms in MuJoCo'],['在 MuJoCo 中模拟马桶盖开合、垃圾拾取与投放，接入 π0.5 和 GR00T 策略，验证物理交互与双相机渲染。','I integrated π0.5 and GR00T in MuJoCo for toilet lid operation and litter disposal, checking contact physics and both camera views.'],['操作仿真','Manipulation']],
  fault:[['断层反演与地震序列建模','Faults and seismicity'],['用卷积网络研究测站位移与断层参数的关系，用 LSTM 分析三个地区的地震序列。','I used CNNs to study fault parameters and LSTMs to model earthquake sequences in three regions.'],['科学计算','Scientific computing']]
 }
 // Keep example repositories separate from the full project and its demos.
@@ -527,12 +527,16 @@ function paperDetail(e){
  <div class="affil">${esc(txt(e.sub))}</div>
  ${e.authors?`<p class="byline">${esc(txt(e.authors))}</p>`:''}
  ${e.doi?`<p class="byline">DOI <span data-value="doi">${esc(e.doi)}</span></p>`:''}
- <p class="lead">${esc(txt(e.question))}</p>${tagList(e.tags)}</div>
+ <div class="paperBackground" data-research="background"><h3>${t('研究背景','Research background')}</h3><p>${esc(txt(e.background))} ${esc(txt(e.question))}</p></div>${tagList(e.tags)}</div>
  <section class="paperSources" aria-label="${t('原文与资料','Paper and resources')}">
  ${e.availability?`<p>${esc(txt(e.availability))}</p>`:''}
  ${sources?`<div class="resources">${sources}</div>`:''}</section>
- <section class="paperSection"><h3>${e.citation?t('研究范围与方法','Scope and methods'):abstract}</h3><p>${esc(txt(e.abstract))}</p>${e.sections?metricsList(e):''}</section>
- <section class="paperSection"><h3>${e.sections?t('现场部署的三大难点','Three challenges in the field'):t('研究成果','Findings')}</h3><p>${esc(txt(e.findings))}</p>${e.sections?'':metricsList(e)}</section>
+ ${metricsList(e)}
+ <section class="paperSection" data-research="contribution"><h3>${t('个人贡献','My contribution')}</h3><p>${esc(txt(e.contribution))}</p></section>
+ <section class="paperSection" data-research="method"><h3>${t('技术方法','Methods')}</h3><p>${esc(txt(e.method))}</p></section>
+ <section class="paperSection" data-research="innovation"><h3>${t('创新点','What was new')}</h3><p>${esc(txt(e.innovation))}</p></section>
+ <section class="paperSection" data-research="findings"><h3>${e.id==='patent'?t('申请成果','Application status'):e.citation?t('研究成果与现场部署难点','Findings and field challenges'):t('研究成果','Findings')}</h3><p>${esc(txt(e.findings))}</p></section>
+ <section class="paperSection paperAbstract" data-research="abstract"><h3>${abstract}</h3><p>${esc(txt(e.abstract))}</p></section>
  ${(e.sections||[]).map(s=>`<section class="paperSection"><h3>${esc(txt(s.heading))}</h3><p>${esc(txt(s.text))}</p></section>`).join('')}
  ${paperCitation(e)}
  ${other.length?`<section class="related"><h3>${t('相关研究与项目','Related research and projects')}</h3>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
@@ -616,11 +620,11 @@ function timelineRow(e){
  </article>`
 }
 function filtered(){
- const query=q.toLowerCase().trim().replace(/\s+/g,' ')
+ const query=q.toLowerCase().trim().replace(/\s+/g,' ').replace(/\bgroot\b/g,'gr00t')
  // Keep multiword place names like “Sha Tin” together in the search.
  const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
  const terms=place?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.abstract,e.findings,e.authors,e.doi,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -818,7 +822,7 @@ function about(){
  <section class="bioTopic"><h2><span class="bioNumber">01</span> ${t('具身智能基础模型与机器人学习','Foundation models for embodied AI and robot learning')}</h2>
  <p>${t('围绕视觉语言动作模型（VLA）、世界模型（World Model）及世界动作模型（WAM），开展机器人操作策略评测、模型选型与仿真验证。','I study vision-language-action (VLA) models, world models and world action models (WAMs), focusing on how to evaluate, select and validate robot manipulation policies in simulation.')}</p>
  <p>${t('独立搭建 RoboTwin 2.0 评测环境，围绕 50 项机器人操作任务，对 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM、Zero-WAM 等 19 个候选模型开展部署与评测，综合分析任务完成表现、场景适用性及 GPU 算力需求，为机器人操作模型选型提供实验依据。','I independently set up the RoboTwin 2.0 benchmark, which covers 50 manipulation tasks. I deployed and evaluated 19 candidate models, including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. To guide model selection, I compared task performance, suitability for different scenarios and GPU requirements.')}</p>
- <p>${t('基于 MuJoCo 搭建机械臂物理仿真环境，完成开盖、物品拾取与投放等典型操作场景的建模、物理交互及双相机渲染验证，并接入控制器与 π0.5 操作策略。','I built a robot arm simulation in MuJoCo for tasks such as opening lids and picking up and placing objects. I verified the physical interactions and dual-camera rendering, then integrated a controller and the π0.5 manipulation policy.')}</p>
+ <p>${t('在 MuJoCo 中搭建马桶盖开合、垃圾拾取与投放两类机械臂仿真场景，验证接触运动与双相机渲染效果，接入控制器和 π0.5、GR00T 两种策略。仿真代码、场景配置与操作文档可用于重复测试。','I built MuJoCo arm simulations for opening and closing a toilet lid and for picking up and disposing of litter. I verified contact dynamics and both camera views, integrated a controller and the π0.5 and GR00T policies, and documented the code and scene configurations for repeatable testing.')}</p>
  <div class="resources"><a class="more" href="${href(byId['robotwin'])}">${t('查看 RoboTwin 评测方法','Explore the RoboTwin benchmark')}${icon('next',17)}</a>${exampleLink(byId.robotwin)}</div></section>
  <section class="bioTopic"><h2><span class="bioNumber">02</span> ${t('人形机器人运动控制与强化学习','Humanoid motion control and reinforcement learning')}</h2>
  <p>${t('我正在为宇树 G1 开发舞蹈动作，研究如何让机器人在不同舞步之间平稳转移重心。六段连跳是其中一项 MuJoCo 仿真成果。','I’m developing dance routines for the Unitree G1 and studying how to shift its weight smoothly between steps. One milestone is a six-part dance simulated in MuJoCo.')}</p>

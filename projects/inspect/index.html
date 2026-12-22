@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/inspect/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5a5ad36f3a">
+<link rel="stylesheet" href="style.css?v=f4bc2c0b95">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -35,9 +35,9 @@
 <section class="projectStep"><h2>技术方法 · 花洒是否归位</h2><p>我将判定逻辑封装为 ROS 2 服务。根据人工标注的手柄轴线与卡口边缘，依次检查夹角、交点所在区间和交点到手柄的距离。人工确认卡口为空时判为未归位，点位缺失或无效时返回未知。</p></section>
 <section class="projectStep"><h2>回放结果 · 31 个花洒支架</h2><p>按原始场景划分数据后，我逐个回放支架样本。验证集的 7 个已归位和 9 个未归位样本、测试集的 10 个已归位和 5 个未归位样本均判定正确。该结果只评估人工标注输入下的几何规则，尚未验证从原始图像自动检测到归位判断的端到端准确率。</p></section>
 <section class="projectStep"><h2>数据核查 · 洗护用品在位与缺件</h2><p>我核查了 252 张图片及对应标注，共 630 个框，其中洗发水 174 个、沐浴露 159 个、润发乳 95 个，另有 202 个品类待确认。根据核查结果，整理了逐瓶补标、点位可见性和配置复核清单。判断缺件或错位时，还需对照房型和点位的应配数量。</p></section>
-<section class="projectStep"><h2>在研任务 · 垃圾定位与 VLA 拾取</h2><p>我正在研究如何从客房图像中识别垃圾并定位拾取目标，再将视觉观测与清理指令输入视觉语言动作模型（VLA），生成机械臂的拾取动作。目前仍在研究操作方案，尚无真机拾取成功率。</p></section>
+<section class="projectStep"><h2>在研任务 · 垃圾定位与 VLA 拾取</h2><p>我正在研究如何从客房图像中识别并定位垃圾，让视觉语言动作模型（VLA）结合清理指令生成拾取动作。在 MuJoCo 的垃圾拾取与投放场景中，已接入控制器和 π0.5、GR00T 两种策略。真实客房中的视觉定位与机械臂协同仍在验证，尚无真机拾取成功率。</p></section>
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=352b5085aa"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=0a0272638d"></script>
+<script src="entries.js?v=d00d5f69f9"></script><script src="icons.js?v=e44be26027"></script><script src="g1-wave.js?v=a477653dfb"></script><script src="articles/robot-updates/guide.js?v=8094fd8aa6"></script><script src="app.js?v=294df5bcfd"></script>
 </body></html>

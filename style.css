@@ -702,7 +702,19 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .paperDetail .paperSection{margin-top:23px}
 .paperDetail h3{font-size:18px;line-height:1.45;margin-bottom:8px}
 .paperSection p{line-height:1.85;font-size:15.5px}
-.paperSection .metrics{margin:18px 0 0;padding:15px 0 0;border-bottom:0}
+.paperDetail .paperBackground{margin-top:19px}
+.paperDetail .paperBackground p,.paperDetail .paperSection p{font-size:15.5px;line-height:1.82;color:var(--text)}
+.paperDetail .paperSection+.paperSection{border-top:1px solid var(--line);padding-top:18px;margin-top:19px}
+.paperDetail .paperAbstract h3{color:var(--hi)}
+.paperDetail .paperSources+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(26%,1fr));align-items:start;border-top:0;margin:0 0 18px;padding:18px 0;gap:16px}
+.paperDetail .metrics :is(dt,dd){overflow-wrap:anywhere}
+.paperDetail .metrics dd{font-variant-numeric:tabular-nums}
+@container project (max-width:420px){
+ #projectPanel.paperDetail .paperSources+.metrics{column-gap:9px}
+ #projectPanel.paperDetail .metrics dd{font-size:clamp(16px,5.7cqw,21px);letter-spacing:-.03em}
+ #projectPanel.paperDetail .paperBackground p,#projectPanel.paperDetail .paperSection p{font-size:15px}
+ #projectPanel.paperDetail .paperSection+.paperSection{margin-top:16px;padding-top:16px}
+}
 .paperDetail .paperSources{border-bottom:1px solid var(--line);padding-bottom:18px;margin-top:-5px}
 .paperSources p{font-size:14px;color:var(--quiet)}
 .paperSources .resources{margin-top:7px;gap:8px 18px}
