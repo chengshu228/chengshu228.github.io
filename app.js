@@ -335,8 +335,7 @@ function titleBlock(k,copy){return `<div class="pageHead"><span class="kicker">$
 function listPage(k){
  const descriptions={
   projects:['从具身模型评测、运动控制和视觉部署，到管网检测与科学计算。','Embodied AI benchmarks, motion control, robot vision, infrastructure monitoring and scientific computing.'],
-  experience:['从计算机与经济学到地球物理，再到机器人研发。','From computer science and economics to geophysics and robotics.'],
-  articles:['按领域浏览技术文章，查找实验记录、操作步骤和排查方法。','Browse by field to find experiments, step-by-step guides and troubleshooting notes.']
+  experience:['从计算机与经济学到地球物理，再到机器人研发。','From computer science and economics to geophysics and robotics.']
  }
  return `<section class="wrap page">${titleBlock(k,descriptions[k])}${tools(k)}<div id="results"></div></section>`
 }
@@ -505,6 +504,45 @@ if __name__ == "__main__":
  <div class="waveRefs">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`
 }
 
+function holderDiagram(){
+ const caption=t('蓝线表示卡口，绿线表示可见手柄，虚线表示延长线，圆点标出交点。','Blue marks the opening and green the visible handle. Dashed lines extend the segments to the marked intersection.')
+ return `<figure class="holderFigure"><svg viewBox="0 0 360 119" role="img" aria-label="${caption}">
+ ${[50,98,50].map((x,i)=>`<g transform="translate(${120*i+6},5)">
+ <path d="M20 60H80" stroke="var(--brand)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M${x} ${i===2?'5v10':'25v60'}" stroke="var(--mint)" stroke-width="5" stroke-linecap="round"/>
+ ${i?`<path d="${i===1?'M80 60H98':'M50 15V60'}" stroke="var(--quiet)" stroke-width="1.5" stroke-dasharray="3 3"/>`:''}
+ <circle cx="${x}" cy="60" r="4" fill="var(--card)" stroke="var(--ink)" stroke-width="1.7"/>
+ <text x="50" y="106" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">${'ABC'[i]}</text></g>`).join('')}
+ </svg><figcaption class="waveNote">${caption}</figcaption></figure>`
+}
+function coverageResult(wins){
+ const rank=wins<2?t('低于','below'):wins===2?t('追平','tied with'):t('超过','above')
+ return t(`补跑成功 ${wins} 次，Jade 最终为 ${5+wins}/10（${50+wins*10}%），${rank} Amber 的 70%。`,
+          `${wins} more ${wins===1?'win':'wins'} would put Jade at ${5+wins}/10 (${50+wins*10}%), ${rank} Amber’s 70%.`)
+}
+function coverageDemo(){
+ return `<aside class="coverageDemo"><label for="extraWins">${t('试一试，4 个缺失回合能成功几次？','Try it. How many of the four missing episodes succeed?')}</label>
+ <input type="range" id="extraWins" min="0" max="4" step="1" value="2">
+ <output for="extraWins">${coverageResult(2)}</output></aside>`
+}
+function renderProjectGuide(entry){
+ const sections=entry.body.map((pair,i)=>{
+  const heading=i?guideHeading(i,...entry.headings[i]):''
+  const text=txt(pair).split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')
+  const sample=entry.code?.[i]
+  const code=sample?`<button type="button" class="more" data-reference="snippet-${i}" aria-live="polite">${icon('link',15)}${entry.area==='llm'?t('复制提示词','Copy prompt'):t('复制代码','Copy code')}</button>
+  <pre${entry.area==='llm'?' class="promptText"':''}><code data-value="snippet-${i}">${esc(txt(sample))}</code></pre>`:''
+  const rows=entry.examples?.[i]?.map(row=>row.map(value=>esc(txt(value))))
+  const examples=rows?(entry.area==='llm'?guideQuestions(rows):guideChecks(rows)):''
+  const figure=entry.figureAt===i?(entry.area==='cv'?holderDiagram():coverageDemo()):''
+  return heading+text+code+figure+examples
+ }).join('')
+ const project=byId[entry.project]
+ return sections+`<h3>${t('相关项目','Related project')}</h3>
+ <div class="waveRefs"><a href="${href(project)}">${esc(txt(project.title))}${icon('next',16)}</a>
+ ${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`
+}
+
 function articleDetail(entry){
  const guides={
   'agent-loop':['waveGuide agentGuide',renderAgentGuide],
@@ -512,7 +550,7 @@ function articleDetail(entry){
   'g1-wave':['waveGuide',renderWaveGuide],
   ssh:['waveGuide sshGuide',renderSshGuide]
  }
- const [kind,body]=guides[entry.id]
+ const [kind,body]=guides[entry.id]||['waveGuide',renderProjectGuide]
  return `<article id="projectPanel" class="tutorial articleDetail ${kind}" aria-labelledby="projectTitle">
  <div class="meta"><time datetime="${entry.from}">${date(entry.from)}</time><span class="articleArea">${label(entry.area)}</span><span>${esc(txt(entry.sub))}</span>
  <button class="more" data-copy>${icon('link',16)}${t('复制链接','Copy link')}</button></div>
@@ -806,7 +844,7 @@ function filtered(){
  // Keep multiword place names like “Sha Tin” together in the search.
  const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
  const terms=place?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.group==='articles'?articleAreas[e.area]:null,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
@@ -1089,7 +1127,7 @@ function render(reset=false){
   about:t('程术的研究与工程经历、八个核心技术方向及联系方式。','Research, engineering experience, eight core technology areas and contact details for Shu Cheng.'),
   projects:t('RoboTwin 2.0 模型评测、宇树 G1 机器人舞蹈与全身运动控制、机器人视觉和跨领域研究。','RoboTwin 2.0 evaluation, Unitree G1 dance and whole-body control, robot vision and applied research.'),
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.'),
-  articles:t('Agent 架构、机器人部署、真机实测与远程开发技术记录。','Notes on agent architecture, robot deployment, hardware testing and remote development.'),
+  articles:t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.'),
   papers:t('程术的学术研究。','Research by Shu Cheng.')
  })[k]
  $('meta[property="og:title"]').content=document.title
@@ -1239,7 +1277,10 @@ document.addEventListener('change',e=>{
   input.value=''
  }
 })
-document.addEventListener('input',e=>{if(e.target.id==='search'){q=e.target.value;if(k==='home')selectedRecord=null;result()}})
+document.addEventListener('input',e=>{
+ if(e.target.id==='extraWins')e.target.nextElementSibling.value=coverageResult(e.target.valueAsNumber)
+ if(e.target.id==='search'){q=e.target.value;if(k==='home')selectedRecord=null;result()}
+})
 window.addEventListener('hashchange',()=>{if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
 window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
 render(true)
