@@ -762,16 +762,26 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 
 .dateRail [data-type=articles] .railMeta>.badge{color:var(--mint);display:flex;flex-wrap:nowrap;align-items:flex-start}
 .dateRail [data-type=articles] .badge svg{flex:none;margin-top:3px}
-.articleFilters small{margin-left:3px}
 .choices button small{color:var(--quiet);font-size:12px;font-variant-numeric:tabular-nums}
 .choices [aria-pressed=true] small{color:inherit}
+@media(min-width:731px) and (max-width:1240px){
+ .articleFilters{flex-wrap:wrap}
+ .articleFilters .choices{gap:4px}
+ .articleFilters .choices button{padding-inline:5px}
+}
+@media(min-width:490px) and (max-width:870px){
+ html[lang=en] .articleFilters .choices{display:grid;grid-template-columns:repeat(3,auto)}
+}
+@media(min-width:390px) and (max-width:675px){
+ html[lang=zh-CN] .articleFilters .choices{display:grid;grid-template-columns:repeat(3,auto)}
+}
 @media(min-width:731px) and (max-width:1100px){
  html[lang=en] #academicOutputs .choices{gap:4px}
  html[lang=en] #academicOutputs .choices button{padding-inline:4px}
 }
 @media(max-width:730px){
- .page .controls:not(.articleFilters) .choices{gap:4px 3px}
- .page .controls:not(.articleFilters) .choices button{padding-inline:7px}
+ .page .controls .choices{gap:4px 3px}
+ .page .controls .choices button{padding-inline:7px}
 }
 @media(max-width:690px){
  html[lang=en] #academicOutputs .choices{display:grid;grid-template-columns:repeat(3,auto)}
@@ -783,11 +793,10 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  html[lang=en] #academicOutputs .choices{grid-template-columns:repeat(2,auto)}
 }
 @media(max-width:360px){
- .page .controls:not(.articleFilters) .choices button{padding-inline:4px}
+ .page .controls .choices button{padding-inline:4px}
 }
 .articleLookup .search{width:min(64%,232px)}
 .articleLookup .search input{width:100%}
-@media(max-width:350px){.articleFilters .choices button{padding-inline:5px}}
 .articleDetail .meta{flex-wrap:wrap}
 .articleDetail .meta .articleArea{color:var(--mint)}
 .articleDetail .meta .articleArea+span{color:var(--quiet);font-weight:500}

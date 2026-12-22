@@ -754,7 +754,7 @@ function tools(page){
  // Category totals stay stable while the result count reflects search and year.
  const categoriesHtml=categories(page).map(c=>{
   const total=list.filter(e=>match(e,c)).length
-  const count=writing?` <small>${total}</small>`:`<small>${t('（'+total+'）',' ('+total+')')}</small>`
+  const count=`<small>${t('（'+total+'）',' ('+total+')')}</small>`
   return `<button data-filter="${c}" aria-pressed="${c===filter}">${groupName(c)}${count}</button>`
  }).join('')
  const categoryLabel=writing?t('文章领域','Article fields'):t('分类','Category')
