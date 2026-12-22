@@ -169,7 +169,7 @@ function hero(){return `<section class="hero">
  </section>`}
 const featureCopy={
  g1:[['迎宾机器人 · 舞蹈与平衡控制','Reception robot · Dance and balance'],['我为迎宾机器人编排舞蹈，测试转身换步时的重心转移。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I test how the robot shifts its weight between dance steps. In one MuJoCo experiment, a simulated Unitree G1 linked six dance sequences.'],['运动控制','Motion control']],
- arm:[['查房机器人 · 单臂垃圾拾取与投放','Room inspection robot · Single-arm litter pickup and disposal'],['我研究如何从客房图像中识别并定位垃圾，在 MuJoCo 中用两路相机核对单臂抓取、移动和投放的过程。','I study how to identify and locate litter in guest-room images. In MuJoCo, I check each grasp, transfer and release from two camera views.'],['视觉与抓取','Vision and grasping']],
+ arm:[['查房机器人 · 单臂垃圾拾取与投放','Room inspection robot · Single-arm litter pickup and disposal'],['我负责垃圾识别与定位，用 RoboTwin 评测了 19 个候选模型，随后在 MuJoCo 中接入 π0.5 和 GR00T，验证抓取、移动和投放。','I work on litter detection and localization. I evaluated 19 models in RoboTwin, then integrated π0.5 and GR00T in MuJoCo to check grasping, transport and release.'],['视觉与抓取','Vision and grasping']],
  vision:[['迎宾机器人 · 视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
  inspect:[['查房机器人 · 物品检测','Room inspection robot · Object detection'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
 }
@@ -687,9 +687,10 @@ function renderProjectGuide(entry){
   return heading+text+code+figure+examples
  }).join('')
  const reference=byId[entry.relatedArticle||(entry.project==='leak'?'pipes':entry.project)]
- const heading=reference.group==='articles'?t('相关文章','Related article'):studyIds.has(reference.id)?t('相关研究','Related research'):t('相关项目','Related project')
+ const project=entry.relatedArticle&&entry.project?byId[entry.project]:null
+ const heading=project?t('相关项目与文章','Related project and article'):reference.group==='articles'?t('相关文章','Related article'):studyIds.has(reference.id)?t('相关研究','Related research'):t('相关项目','Related project')
  return sections+`<h3>${heading}</h3>
- <div class="waveRefs"><a href="${href(reference)}">${esc(txt(reference.title))}${icon('next',16)}</a>
+ <div class="waveRefs">${project?`<a href="${href(project)}">${esc(txt(project.title))}${icon('next',16)}</a>`:''}<a href="${href(reference)}">${esc(txt(reference.title))}${icon('next',16)}</a>
  ${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`
 }
 
@@ -1164,7 +1165,7 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['vision','robotwin','arm'],arm:['robotwin','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
+ g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],spring:['karst'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi'],phd:['thesis','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
@@ -1183,7 +1184,7 @@ function projectEvidence(e){
 function projectStory(e,embedded){
  const level=embedded?3:2
  return `<div class="prose projectStory">${e.body.map((paragraph,i)=>{
-  const graphic=i===1?methodGraphic(e.id):''
+  const graphic=i===1?methodGraphic(e.id,level):''
   const section=e.projectSections[i]
   const anchor=section[2]?` id="${esc(section[2])}" tabindex="-1"`:''
   return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
@@ -1511,6 +1512,7 @@ render(true)
 function methodGraphic(id,level=2){
  const flows={
   vision:[['一次观测如何传到下游','Following a single observation'],[['视觉测试台','Vision bench'],['ROS 2 消息','ROS 2 message'],['下游接收端','Receiving service']],['逐项核对同一条观测，区分视觉识别误差与消息传递问题。','Comparing fields at each step separates recognition errors from transport issues.']],
+  arm:[['从通用评测到单臂拾取验证','From benchmark to pickup test'],[['RoboTwin 选型','RoboTwin screening'],['MuJoCo 仿真','MuJoCo simulation'],['π0.5 与 GR00T 验证','π0.5 and GR00T testing']],['以 π0.5 为例，标准场景成功 376/500 回合，随机化场景成功 263/500 回合。两者相差 22.6 个百分点。这些分数只反映基准表现，不能推算真机拾取成功率。','In RoboTwin, π0.5 succeeded in 376 of 500 standard episodes and 263 of 500 randomized episodes, a gap of 22.6 percentage points. These scores do not measure pickup success on the physical robot.']],
   robotwin:[['一轮完整评测','One complete run'],[['50 项操作任务','50 tasks'],['2 种场景','2 conditions'],['各 10 回合','10 episodes each']],['每项任务在标准场景和随机化场景中各运行 10 回合，共 1,000 回合。','Ten episodes per task in each of two settings total 1,000 episodes.']],
   pipes:[['关阀实验 · 传感器配置对比','Closed-valve test · sensor comparison'],[['仅压力 · 0.9851','Pressure · 0.9851'],['压力 + 流量 · 0.9924','Pressure + flow · 0.9924']],['增加流量信号后，F1 提高 0.0073。该对比用于评估额外传感器的部署价值。','Adding flow increased F1 by 0.0073. This comparison informed the decision on whether to install an extra sensor.']],
   inspect:[['人工标注线段的三项检查','Three checks on annotated lines'],[['轴线夹角','Angle'],['交点区间','Intersection range'],['手柄距离','Handle distance']],['分别检查手柄轴线与卡口的几何关系。没有有效标注时返回“未知”。','The test uses annotated handle and holder geometry. Without valid annotations the result is unknown.']],
