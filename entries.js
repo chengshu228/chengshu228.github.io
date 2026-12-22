@@ -14,7 +14,7 @@ const portfolio = {
    ],
    "sub": [
     "算法工程师 · 具身智能与机器人视觉",
-    "Algorithm Engineer · Embodied AI & robot vision"
+    "Algorithm Engineer · Embodied AI and robot vision"
    ],
    "location": [
     "上海市杨浦区",
@@ -139,6 +139,44 @@ const portfolio = {
       ]
      ]
     }
+   ],
+   "skills": [
+    [
+     "VLA/WAM",
+     "VLA/WAM"
+    ],
+    [
+     "π0.5",
+     "π0.5"
+    ],
+    [
+     "GR00T",
+     "GR00T"
+    ],
+    [
+     "机器人视觉",
+     "Robot vision"
+    ],
+    [
+     "运动控制",
+     "Motion control"
+    ]
+   ],
+   "outcome": [
+    [
+     "独立搭建覆盖 ",
+     "50 项操作任务",
+     "的 RoboTwin 2.0 评测环境，实测 ",
+     "19 个 VLA/WAM 模型",
+     "，并在 MuJoCo 中验证开盖和垃圾拾取场景。"
+    ],
+    [
+     "I built a RoboTwin 2.0 benchmark covering ",
+     "50 manipulation tasks",
+     ", tested ",
+     "19 VLA/WAM models",
+     " on the tasks they supported and verified lid opening and litter pickup in MuJoCo."
+    ]
    ]
   },
   {
@@ -154,8 +192,8 @@ const portfolio = {
     "HYELE Limited"
    ],
    "sub": [
-    "数据科学家（兼职）",
-    "Data Scientist (part-time)"
+    "数据科学家 · 工业故障诊断与异常检测",
+    "Data Scientist · Industrial fault diagnosis and anomaly detection"
    ],
    "location": [
     "香港沙田区",
@@ -219,6 +257,32 @@ const portfolio = {
       ]
      ]
     }
+   ],
+   "skills": [
+    [
+     "信号特征提取",
+     "Signal feature extraction"
+    ],
+    [
+     "异常检测",
+     "Anomaly detection"
+    ],
+    [
+     "故障分类",
+     "Fault classification"
+    ]
+   ],
+   "outcome": [
+    [
+     "从供水管网数据中提取故障特征，比较不同模型识别异常和区分故障类型的表现，据此",
+     "改进故障分类算法",
+     "。"
+    ],
+    [
+     "I extracted features from water network data and compared how well models detected anomalies and identified fault types. I used the results to ",
+     "refine the fault classifier",
+     "."
+    ]
    ]
   },
   {
@@ -234,8 +298,8 @@ const portfolio = {
     "The Hong Kong University of Science and Technology"
    ],
    "sub": [
-    "博士后 · 多模态算法",
-    "Postdoctoral Researcher · Multimodal learning"
+    "博士后 · 多模态感知与智能诊断",
+    "Postdoctoral Researcher · Multimodal sensing and intelligent diagnostics"
    ],
    "location": [
     "香港西贡区",
@@ -340,6 +404,40 @@ const portfolio = {
       ]
      ]
     }
+   ],
+   "skills": [
+    [
+     "1D-CNN",
+     "1D-CNN"
+    ],
+    [
+     "多传感器融合",
+     "Sensor fusion"
+    ],
+    [
+     "迁移学习",
+     "Transfer learning"
+    ],
+    [
+     "多任务学习",
+     "Multitask learning"
+    ]
+   ],
+   "outcome": [
+    [
+     "担任香港 ITF 智能管网项目",
+     "子课题负责人",
+     "，用仿真数据预训练模型，再用少量现场数据微调。高层住宅现场泄漏检测 ",
+     "F1 达到 0.94",
+     "。"
+    ],
+    [
+     "I ",
+     "led the algorithm research",
+     " for an ITF-funded water network project. After pretraining on simulated data and fine-tuning on limited field data, the model achieved ",
+     "an F1 score of 0.94",
+     " for leak detection in a high-rise field trial."
+    ]
    ]
   },
   {
@@ -355,8 +453,8 @@ const portfolio = {
     "Southern University of Science and Technology"
    ],
    "sub": [
-    "研究参与人 · 招聘文本 ESG 分类",
-    "Research Collaborator · ESG text classification"
+    "研究参与人 · 自然语言处理与大语言模型",
+    "Research Collaborator · Natural language processing and large language models"
    ],
    "location": [
     "深圳市南山区",
@@ -431,6 +529,36 @@ const portfolio = {
       ]
      ]
     }
+   ],
+   "skills": [
+    [
+     "提示词设计",
+     "Prompt design"
+    ],
+    [
+     "大模型辅助标注",
+     "LLM-assisted labeling"
+    ],
+    [
+     "FinBERT 微调",
+     "FinBERT fine-tuning"
+    ],
+    [
+     "文本分类",
+     "Text classification"
+    ]
+   ],
+   "outcome": [
+    [
+     "参与清洗",
+     "约 3 TB 原始招聘文本",
+     "，用大语言模型辅助标注，经人工复核后微调 FinBERT，自动识别环境、社会和非 ESG 三类文本。"
+    ],
+    [
+     "I helped clean ",
+     "about 3 TB of raw job postings",
+     " and fine-tuned FinBERT on human-reviewed LLM labels to classify passages as environmental, social or non-ESG."
+    ]
    ]
   },
   {
@@ -446,8 +574,8 @@ const portfolio = {
     "The Hong Kong Polytechnic University"
    ],
    "sub": [
-    "助理研究员 · 自然语言处理",
-    "Research Assistant · Natural language processing"
+    "助理研究员 · 自然语言处理与金融时间序列",
+    "Research Assistant · NLP and financial time series"
    ],
    "location": [
     "香港油尖旺区",
@@ -511,6 +639,36 @@ const portfolio = {
       ]
      ]
     }
+   ],
+   "skills": [
+    [
+     "主题建模",
+     "Topic modeling"
+    ],
+    [
+     "语义特征提取",
+     "Semantic features"
+    ],
+    [
+     "时间序列分析",
+     "Time series analysis"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ]
+   ],
+   "outcome": [
+    [
+     "作为项目核心参与人，将房地产新闻主题与同期市场数据对齐，",
+     "训练并评估 LSTM 多因子模型",
+     "，分析新闻关注点变化与股价波动的关系。"
+    ],
+    [
+     "As a core contributor, I aligned real estate news topics with market data and ",
+     "trained and evaluated a multifactor LSTM model",
+     " to study how shifts in news coverage related to stock price movements."
+    ]
    ]
   },
   {
@@ -526,8 +684,8 @@ const portfolio = {
     "Fudan University"
    ],
    "sub": [
-    "博士后 · 计算机视觉",
-    "Postdoctoral Researcher · Computer vision"
+    "博士后 · 计算机视觉与医学影像分析",
+    "Postdoctoral Researcher · Computer vision and medical image analysis"
    ],
    "location": [
     "上海市杨浦区",
@@ -607,6 +765,40 @@ const portfolio = {
       ]
      ]
     }
+   ],
+   "skills": [
+    [
+     "全视野切片",
+     "Whole-slide imaging"
+    ],
+    [
+     "视觉特征提取",
+     "Visual feature extraction"
+    ],
+    [
+     "迁移学习",
+     "Transfer learning"
+    ],
+    [
+     "图像分类",
+     "Image classification"
+    ]
+   ],
+   "outcome": [
+    [
+     "开发全视野病理切片分析系统，按中性粒细胞密度自动分级 ",
+     "5 万余个图像块",
+     "，图像块三级分类",
+     "准确率达到 96%",
+     "。"
+    ],
+    [
+     "I built a whole-slide image analysis system that graded ",
+     "over 50,000 patches",
+     " by neutrophil density. The three-class model achieved ",
+     "96% accuracy at the patch level",
+     "."
+    ]
    ]
   },
   {
@@ -623,7 +815,7 @@ const portfolio = {
    ],
    "sub": [
     "兼职讲师 · Python 与机器学习",
-    "Part-time Lecturer · Python & machine learning"
+    "Part-time Lecturer · Python and machine learning"
    ],
    "location": [
     "上海市杨浦区",
@@ -698,6 +890,36 @@ const portfolio = {
       ]
      ]
     }
+   ],
+   "skills": [
+    [
+     "Python",
+     "Python"
+    ],
+    [
+     "数据分析",
+     "Data analysis"
+    ],
+    [
+     "机器学习",
+     "Machine learning"
+    ],
+    [
+     "课程设计",
+     "Curriculum design"
+    ]
+   ],
+   "outcome": [
+    [
+     "为两所高校的 ",
+     "80 余名硕博研究生",
+     "在线授课，设计 Python 编程案例，带领学生从处理原始数据到实现机器学习算法。"
+    ],
+    [
+     "I taught ",
+     "more than 80 graduate students",
+     " at two universities and designed Python exercises that took them from preparing raw data to implementing machine learning algorithms."
+    ]
    ]
   },
   {
@@ -782,6 +1004,36 @@ const portfolio = {
      "学术成果",
      "Publications"
     ]
+   ],
+   "skills": [
+    [
+     "时空建模",
+     "Spatiotemporal modeling"
+    ],
+    [
+     "CNN",
+     "CNN"
+    ],
+    [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "支持向量回归",
+     "Support vector regression"
+    ]
+   ],
+   "outcome": [
+    [
+     "研究太阳黑子、泉流量和地震预报所需的观测历史长度，",
+     "以第一作者发表多篇论文",
+     "，并公开博士论文的 LaTeX 源码。"
+    ],
+    [
+     "I studied how much historical data models need for sunspot, spring discharge and earthquake forecasts. I ",
+     "published multiple first-author papers",
+     " and released the LaTeX source for my dissertation."
+    ]
    ]
   },
   {
@@ -797,8 +1049,8 @@ const portfolio = {
     "Chinese Academy of Sciences"
    ],
    "sub": [
-    "数据分析实习生 · 气象时间序列",
-    "Data Analyst Intern · Weather time series"
+    "数据分析实习生 · 气象时间序列预测",
+    "Data Analyst Intern · Weather forecasting with time series"
    ],
    "location": [
     "北京市朝阳区",
@@ -873,6 +1125,32 @@ const portfolio = {
       ]
      ]
     }
+   ],
+   "skills": [
+    [
+     "时空数据分析",
+     "Spatiotemporal analysis"
+    ],
+    [
+     "Holt-Winters",
+     "Holt-Winters"
+    ],
+    [
+     "季节性建模",
+     "Seasonal modeling"
+    ]
+   ],
+   "outcome": [
+    [
+     "整理多个城市 ",
+     "10 年的气象观测记录",
+     "，构建可跨城市比较的数据集，用 Holt-Winters 指数平滑法预测降雨和气温趋势。"
+    ],
+    [
+     "I organized ",
+     "10 years of weather observations",
+     " into a dataset for comparing cities and used Holt-Winters exponential smoothing to forecast rainfall and temperature trends."
+    ]
    ]
   },
   {
@@ -938,6 +1216,36 @@ const portfolio = {
      "定量分析与实证研究",
      "Quantitative and empirical research"
     ]
+   ],
+   "skills": [
+    [
+     "计量经济学",
+     "Econometrics"
+    ],
+    [
+     "概率统计",
+     "Probability and statistics"
+    ],
+    [
+     "运筹学",
+     "Operations research"
+    ],
+    [
+     "统计建模",
+     "Statistical modeling"
+    ]
+   ],
+   "outcome": [
+    [
+     "用",
+     "多因素统计模型",
+     "分析经济数据，学习把劳动经济学问题转化为可检验的数量关系，并结合观测数据解释结果。"
+    ],
+    [
+     "I used ",
+     "multivariable statistical models",
+     " to study economic data, translating labor economics questions into testable relationships and interpreting the results."
+    ]
    ]
   },
   {
@@ -1000,6 +1308,40 @@ const portfolio = {
     [
      "编程与软件开发",
      "Programming and software development"
+    ]
+   ],
+   "skills": [
+    [
+     "C / C++",
+     "C / C++"
+    ],
+    [
+     "Java",
+     "Java"
+    ],
+    [
+     "数据结构",
+     "Data structures"
+    ],
+    [
+     "计算机网络",
+     "Computer networks"
+    ],
+    [
+     "SQL / Oracle",
+     "SQL / Oracle"
+    ]
+   ],
+   "outcome": [
+    [
+     "在网络工程课程中练习程序设计与数据结构，",
+     "用 SQL 管理和查询 Oracle 数据库",
+     "，为后续软件开发与数据建模打下基础。"
+    ],
+    [
+     "I studied programming and data structures, and ",
+     "used SQL to manage and query Oracle databases",
+     ". This work prepared me for software development and data modeling."
     ]
    ]
   }
