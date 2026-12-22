@@ -53,8 +53,7 @@ const hostLabels={
  fudan:['复旦大学','Fudan University'],phd:['中国科学院大学','UCAS'],
  personal:['个人项目','Personal project']
 }
-const projectRoles={
- g1:['算法工程师 · 动作重定向与全身控制 · 优化中','Algorithm Engineer · Motion retargeting and whole-body control · In progress'],
+const studyRoles={
  pipes:['博士后研究员 · 子课题负责人','Postdoctoral Researcher · Subproject lead'],
  esg:['研究合作 · 参与人','Research collaborator'],
  finance:['独立研究项目 · 核心参与人','Independent research project · Core contributor'],
@@ -67,14 +66,18 @@ function projectOrg(e,full=false){
  const name=txt(byId[id]?.title||hostLabels[id])
  return `<span class="projectOrg" title="${esc(name)}">${esc(full?name:txt(hostLabels[id]))}</span>`
 }
-function projectByline(e,full=false){
- const role=projectHost[e.id]==='personal'?'':txt(projectRoles[e.id]||e.sub)
- return projectOrg(e,full)+(role?`<span class="subtitle">${esc(role)}</span>`:'')
+function projectRole(e,compact=false){
+ const role=txt(e.role||e.sub)
+ return `<span class="projectRole">${esc(compact?role.split(' · ')[0]:role)}</span>`
+}
+function projectByline(e){
+ const role=e.group==='projects'?projectRole(e):`<span class="subtitle">${esc(txt(studyRoles[e.id]||e.sub))}</span>`
+ return `<div class="affil projectByline">${projectOrg(e,true)}${role}</div>`
 }
 function projectSearchTerms(e){
  if(e.group!=='projects')return []
  const id=projectHost[e.id]
- return [hostLabels[id],byId[id]?.title,projectRoles[e.id]]
+ return [hostLabels[id],byId[id]?.title,e.role]
 }
 function projectPeriod(e){
  const label=e.group==='studies'?t('研究时间','Research period'):e.periodLabel?txt(e.periodLabel):t('研发时期','Development')
@@ -105,6 +108,7 @@ function armPreview(){
  <path fill="#15345b" d="M0 206H600V300H0z"/><path fill="url(#bench)" opacity=".54" d="M0 206H600V300H0z"/>
  <path stroke="#6cb5e5" opacity=".55" d="M0 206H600"/>
  <g fill="none" stroke="#5799d9" opacity=".5"><circle cx="163" cy="229" r="171" stroke-dasharray="3 6"/><path d="M163 19V249M28 109H545" stroke-dasharray="8 7"/></g>
+ <g transform="translate(50 21) scale(.84)">
  <ellipse cx="151" cy="251" rx="98" ry="12" fill="#030b1b" opacity=".7"/>
  <path d="M88 242v-11l20-11 5-32h76l5 32 20 11v11q-63 14-126 0" fill="url(#axis)" stroke="#6e9bb8"/>
  <rect x="105" y="207" width="91" height="14" rx="4" fill="#0c2237" stroke="#507891"/>
@@ -120,10 +124,14 @@ function armPreview(){
  ${joint(151,181,37)}${joint(111,91,35)}${joint(295,59,31)}${joint(407,125,24)}
  <rect x="378" y="150" width="58" height="13" rx="4" fill="#132739" stroke="#90bce3"/>
  <path d="M384 162v23l6 6m40-29v23l-6 6" fill="none" stroke="#bdd6ed" stroke-width="8"/>
- <path d="M390 180l18-8 19 8-19 8z" fill="#ffca82"/><path d="M390 180l18 8v25l-18-8z" fill="#ff8b28"/><path d="M408 188l19-8v25l-19 8z" fill="#d36419"/>
- <path d="M432 194Q491 123 522 239" stroke="#64e8fc" stroke-width="2.6" stroke-dasharray="7 6" fill="none"/>
- <ellipse cx="522" cy="241" rx="33" ry="10" stroke="#64e8fc" stroke-width="2" fill="#45cff745"/>
- <circle cx="522" cy="240" r="4" fill="#7defff"/></svg>`
+ <path d="M390 182l8-9 10 2 10-3 9 9-2 15-10 9-14-2-10-9z" fill="#ffcd83" stroke="#ffe1aa" stroke-width="1.5"/>
+ <path d="M392 182l12 5 4-12 6 10 12-4-8 11-3 13-9-8-5 5-1-11z" fill="#ea803b"/>
+ <path d="M392 193l9-3 5 7 11-6 8 5-10 9-14-2z" fill="#bc552b"/>
+ <path d="M438 184Q481 118 515 174" stroke="#64e8fc" stroke-width="2.6" stroke-dasharray="7 6" fill="none"/>
+ <path d="M507 171l10 7 1-12" stroke="#64e8fc" stroke-width="3" fill="none"/>
+ <path d="M480 195l9 54q30 10 60 0l9-54" fill="#164466" stroke="#77bbdc" stroke-width="2"/>
+ <path d="M497 203l5 41m17-40v42m21-43-5 41" stroke="#3a82a6" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="519" cy="195" rx="40" ry="9" stroke="#94dfff" stroke-width="3" fill="#0a1a2b"/></g></svg>`
 }
 function diagram(id){
  let grid='',items=''
@@ -148,7 +156,7 @@ function hero(){return `<section class="hero">
  <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Embodied AI Engineer <i></i> PhD from UCAS')}</h2>
  <p>${t('我是一名具身智能算法工程师，现于上海从事机器人算法研发。博士毕业于中国科学院大学，曾在香港科技大学、香港理工大学和复旦大学从事科学研究。','I’m an embodied AI engineer developing robotics algorithms in Shanghai. I earned my PhD at the University of Chinese Academy of Sciences and conducted research at the Hong Kong University of Science and Technology (HKUST), The Hong Kong Polytechnic University and Fudan University.')}</p>
  <p>${t('我正在为我们的迎宾机器人编排舞蹈，用 Isaac Lab 训练运动控制策略，让它在起舞、转身换步和收尾时保持平衡。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I’m choreographing dances for our reception robot. I train motion policies in Isaac Lab to help it balance as it starts, turns, changes steps and stops. In one experiment, I simulated a six-part dance on the Unitree G1 in MuJoCo.')}</p>
- <p>${t('我研究 VLA、WAM 和世界模型。为评估操作策略，我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并比较了 <span class="introMetric">19 个模型</span>的成功率、跨场景泛化能力和 GPU 需求。我还在 MuJoCo 中接入 π0.5 和 GR00T，验证马桶盖开合、垃圾拾取与投放，并通过 ROS 2 将视觉算法部署到商用机器人上。','I study vision-language-action (VLA) models, world action models (WAMs) and world models. I built a 50-task RoboTwin 2.0 benchmark to compare <span class="introMetric">19 models</span> on task success, generalization across scenes and GPU use. In MuJoCo, I tested π0.5 and GR00T on two tasks, opening and closing a toilet lid and picking up and disposing of litter. I use ROS 2 to deploy vision algorithms on commercial robots.')}</p>
+ <p>${t('我研究 VLA、WAM 和世界模型。为查房机器人的单臂垃圾拾取任务筛选策略，我搭建了覆盖 50 项通用操作任务的 RoboTwin 2.0 评测环境，按 <span class="introMetric">19 个模型</span>各自支持的任务比较成功率、跨场景表现和 GPU 需求。我在 MuJoCo 中接入 π0.5 和 GR00T，验证单臂抓取、移动和投放垃圾的过程，并通过 ROS 2 将视觉算法部署到商用机器人上。','I study vision-language-action models (VLAs), world action models (WAMs) and world models. To shortlist policies for single-arm litter pickup, I set up RoboTwin 2.0 and compared <span class="introMetric">19 models</span> on the tasks each supported in its 50-task suite. I assessed success rates, generalization and GPU use. In MuJoCo, I integrated π0.5 and GR00T to check how one arm grasps, carries and releases litter. I also deploy vision algorithms on commercial robots using ROS 2.')}</p>
  <details class="backgroundNote">
  <summary>${t('更多研究经历','More research experience')}</summary>
  <p>${t('在香港科技大学，我主导香港创新及科技基金（ITF）资助的智能管网项目的算法研究，对接政府部门和合作企业。我用水力仿真数据预训练模型，再用少量现场数据微调。高层住宅现场测试中，泄漏检测 <span class="introMetric">F1 达到 0.94</span>。','At HKUST, I led algorithm research on a smart water network project funded by Hong Kong’s Innovation and Technology Fund (ITF) and worked with government and industry partners. I pretrained a leak detector on hydraulic simulations and fine-tuned it on a small set of field observations. It achieved an <span class="introMetric">F1 score of 0.94</span> in a high-rise residential building.')}</p>
@@ -161,7 +169,7 @@ function hero(){return `<section class="hero">
  </section>`}
 const featureCopy={
  g1:[['迎宾机器人 · 舞蹈与平衡控制','Reception robot · Dance and balance'],['我为迎宾机器人编排舞蹈，测试转身换步时的重心转移。宇树 G1 的六段连跳是其中一项 MuJoCo 仿真试验。','I test how the robot shifts its weight between dance steps. In one MuJoCo experiment, a simulated Unitree G1 linked six dance sequences.'],['运动控制','Motion control']],
- arm:[['查房机器人 · 机械臂拾取与投放垃圾','Room inspection robot · Litter pickup with a robotic arm'],['我在 MuJoCo 中模拟机械臂抓取、移动和投放垃圾，接入 π0.5 和 GR00T 策略，并用两路相机画面核对动作。','In MuJoCo, I integrated π0.5 and GR00T and used two camera views to check how the arm grasps, moves and releases litter.'],['机械臂仿真','Arm simulation']],
+ arm:[['查房机器人 · 单臂垃圾拾取与投放','Room inspection robot · Single-arm litter pickup and disposal'],['我在 MuJoCo 中接入 π0.5 和 GR00T，用两路相机核对单臂抓取、移动和投放垃圾的过程。','In MuJoCo, I integrated π0.5 and GR00T and used two camera views to check how the arm grasps, moves and releases litter.'],['机械臂仿真','Arm simulation']],
  vision:[['迎宾机器人 · 视觉感知与意图判断','Reception robot · Vision and visitor intent'],['我结合访客与机器人的距离、身体朝向和停留时间，判断谁在等候服务，谁只是路过大厅。','I use distance, body orientation and time spent near the robot to distinguish guests waiting for help from people passing by.'],['机器人视觉','Robot vision']],
  inspect:[['查房机器人 · 物品检测','Room inspection robot · Object detection'],['我检查花洒是否归位、洗护用品是否配齐，并用 31 个手工标注的支架样本离线验证花洒归位规则。','I check shower head placement and toiletry counts. I tested the placement rules offline on 31 manually annotated holder samples.'],['机器人视觉','Robot vision']],
  guide:[['双臂遥操作 · 可调式引导臂设计','Adjustable leader arms for teleoperation'],['我从操作员臂长和机器人关节布局出发，设计可调式引导臂，让双臂动作更容易映射到机器人。','I designed adjustable leader arms around the operator’s reach and the robot’s joint layout to simplify mapping between the two.'],['双臂遥操作','Teleoperation']],
@@ -186,7 +194,9 @@ function tile(x,featured=false){
  return `<article class="tile">
  <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:41</span>`:''}</div>
  <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span>${projectOrg(x)}${projectPeriod(x)}</div>
- <h3>${esc(txt(title))}${icon('arrow',20)}</h3><p>${esc(txt(desc))}</p></div></a>
+ <h3>${esc(txt(title))}${icon('arrow',20)}</h3>
+ ${projectRole(x,true)}<div class="careerSkills">${x.skills?.slice(0,3).map(pair=>`<span>${esc(txt(pair))}</span>`).join('')||''}</div>
+ <p>${esc(txt(desc))}</p></div></a>
  ${!featured||resource?`<div class="tileBottom">${featured?'':tagList(x.tags,3)}${resource}</div>`:''}
  </article>`
 }
@@ -769,11 +779,12 @@ function careerRole(e){
  return `<span class="careerRole"><b>${esc(role)}</b>${focus?`<span>${esc(focus)}</span>`:''}</span>`
 }
 function careerSummary(e,full=false){
+ const byline=e.group==='projects'?projectByline(e):careerRole(e)
  const skills=e.skills?.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')
  // In the full view the metric strip already reports the numbers. Use the lead for responsibilities.
  const text=txt(full&&e.metrics.length?e.desc:e.outcome||e.desc)
  const result=Array.isArray(text)?text.map((part,i)=>i%2?`<strong>${esc(part)}</strong>`:esc(part)).join(''):esc(text)
- return `${careerRole(e)}
+ return `${byline}
  <div class="careerSkills">${skills||tagList(e.tags)}</div>
  <p class="careerOutcome">${result}</p>`
 }
@@ -862,7 +873,7 @@ let selectedRecord=null
 const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
 const allTimeline=()=>filter==='all'&&(k==='experience'||hasReader())
 function readerSummary(){
- if(k==='projects')return t('宇树 G1 机器人舞蹈与全身运动控制、机器人视觉、机械臂仿真和跨领域研究。','Unitree G1 dance and whole-body control, robot vision, arm simulation and applied research.')
+ if(k==='projects')return t('宇树 G1 舞蹈与全身控制、机器人视觉、单臂垃圾拾取和跨领域研究。','Unitree G1 dance and whole-body control, robot vision, single-arm litter pickup and applied research.')
  if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.')
  return t('程术在五所高校的科研经历，以及论文、会议报告和专利申请。','Shu Cheng’s research projects at five universities, publications, conference presentations and patent applications.')
 }
@@ -881,7 +892,7 @@ function timelineChoice(e,active){
  <span class="railContent">
  <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):note&&note!==category?`<span>${esc(note)}</span>`:''}${projectOrg(e)}</span>
  <strong>${esc(txt(e.title))}</strong>
- ${experience?`${careerRole(e)}${experienceLocation(e)}`:''}</span>
+ ${experience?`${careerRole(e)}${experienceLocation(e)}`:type==='project'?projectRole(e,true):''}</span>
  ${icon('next',16)}</button>`
 }
 function paperCitation(e){
@@ -1010,13 +1021,13 @@ function timelineRow(e){
  const symbol=experience?(job?'work':'experience'):({projects:'project',papers:'paper',articles:'article'})[e.group]
  const context=project&&kind!==label(e.area)?`<span class="experienceLocation">${icon('layers',14)}${esc(label(e.area))}</span>`:experienceLocation(e)
  const url=job?go('experience/job/'+e.id):href(e)
- const info=`<div class="infoTop"><span class="badge">${icon(symbol,15)}${esc(kind)}</span>${context}${experience?'':project?projectByline(e):`<span class="subtitle">${esc(txt(e.sub))}</span>`}</div>`
+ const info=`<div class="infoTop"><span class="badge">${icon(symbol,15)}${esc(kind)}</span>${context}${experience||project?'':`<span class="subtitle">${esc(txt(e.sub))}</span>`}</div>`
  const heading=`<h3>${esc(txt(e.title))}</h3>`
  return `<article class="timelineRow" data-type="${e.group}">
  <time>${span(e)}</time>
  <div class="track"><i></i></div>
  <a href="${url}" data-record="${e.id}" class="timelineInfo">
- ${experience?`<div class="careerHeading">${heading}${info}</div>${careerSummary(e)}`:`${info}${heading}<p>${esc(txt(e.desc))}</p>`}${icon('arrow',19)}</a>
+ ${experience||project?`<div class="careerHeading">${heading}${info}</div>${careerSummary(e)}`:`${info}${heading}<p>${esc(txt(e.desc))}</p>`}${icon('arrow',19)}</a>
  </article>`
 }
 function filtered(){
@@ -1207,9 +1218,9 @@ function detail(e,embedded=false){
  <div class="detailIntro ${visual?'paired':''}">
  <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}
- ${section?careerSummary(e,true):`<div class="affil${isProject?' projectByline':''}">${isProject?projectByline(e,true):esc(txt(e.sub))}</div>
+ ${section?careerSummary(e,true):`${isStudy?projectByline(e):isProject?careerSummary(e):`<div class="affil">${esc(txt(e.sub))}</div>`}
  ${isProject?projectRepository(e):''}
- <p class="lead">${isProject?`<span class="projectContext">${isStudy?t('研究背景','Research background'):t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${tagList(e.tags)}`}
+ <p class="lead">${isProject?`<span class="projectContext">${isStudy?t('研究背景','Research background'):t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${e.group==='projects'?'':tagList(e.tags)}`}
  ${isSchool?schoolBadges(e):''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
  ${isG?danceReplay():''}
@@ -1239,9 +1250,9 @@ function about(){
  ${motto}
  <section class="bioTopic"><h2><span class="bioNumber">01</span> ${t('具身智能基础模型与机器人学习','Foundation models for embodied AI and robot learning')}</h2>
  <p>${t('围绕视觉语言动作模型（VLA）、世界模型（World Model）及世界动作模型（WAM），开展机器人操作策略评测、模型选型与仿真验证。','I study vision-language-action (VLA) models, world models and world action models (WAMs), focusing on how to evaluate, select and validate robot manipulation policies in simulation.')}</p>
- <p>${t('独立搭建 RoboTwin 2.0 评测环境，围绕 50 项机器人操作任务，对 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM、Zero-WAM 等 19 个候选模型开展部署与评测，综合分析任务完成表现、场景适用性及 GPU 算力需求，为机器人操作模型选型提供实验依据。','I independently set up the RoboTwin 2.0 benchmark, which covers 50 manipulation tasks. I deployed and evaluated 19 candidate models, including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. To guide model selection, I compared task performance, suitability for different scenarios and GPU requirements.')}</p>
- <p>${t('基于 MuJoCo 搭建机械臂物理仿真环境，完成开关马桶、垃圾拾取与投放等典型操作场景的建模、物理交互及双相机渲染验证，并接入控制器与 π0.5、GROOT 等操作策略。','I built a MuJoCo simulation of a robotic arm opening and closing a toilet lid and picking up and disposing of trash. I verified the physical interactions and rendering from two cameras, then integrated a controller and manipulation policies including π0.5 and GROOT.')}</p>
- <div class="resources"><a class="more" href="${href(byId['robotwin'])}">${t('阅读 RoboTwin 双臂操作模型评测','Read the RoboTwin evaluation')}${icon('next',17)}</a>${exampleLink(byId.robotwin)}</div></section>
+ <p>${t('为查房机器人的单臂垃圾拾取任务筛选操作策略，我独立搭建 RoboTwin 2.0 评测环境，围绕 50 项机器人操作任务，对 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM、Zero-WAM 等 19 个候选模型开展部署与评测，综合分析任务完成表现、场景适用性及 GPU 算力需求，为机器人操作模型选型提供实验依据。','To shortlist policies for single-arm litter pickup, I set up the RoboTwin 2.0 benchmark, which covers 50 manipulation tasks. I deployed and evaluated 19 candidate models, including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. To guide model selection, I compared task performance, suitability for different scenarios and GPU requirements.')}</p>
+ <p>${t('在 MuJoCo 中搭建单臂垃圾拾取与投放场景，接入控制器和 π0.5、GR00T 两种策略。对照两路相机画面与物体运动，逐步核对抓取、移动和释放，交付可复用的仿真代码、场景配置和操作文档。','I built a single-arm litter pickup and disposal scene in MuJoCo and integrated a controller, π0.5 and GR00T. I compared two camera views with object motion during grasping, transport and release, then delivered reusable code, scene settings and instructions.')}</p>
+ <div class="resources"><a class="more" href="${href(byId['robotwin'])}">${t('查看单臂垃圾拾取策略的筛选方法','How I shortlisted policies for single-arm litter pickup')}${icon('next',17)}</a>${exampleLink(byId.robotwin)}</div></section>
  <section class="bioTopic"><h2><span class="bioNumber">02</span> ${t('人形机器人运动控制与强化学习','Humanoid motion control and reinforcement learning')}</h2>
  <p>${t('我正在为我们的迎宾机器人编排舞蹈，研究如何让它平稳起舞，在转身和换步时转移重心，并在收尾时重新站稳。','I’m preparing dance routines for our reception robot. I study how it can start dancing from a standing position, shift its weight as it turns and switches feet, and come to a stable stop.')}</p>
  <p>${t('宇树 G1 的六段连跳是其中一项仿真试验。我把单目视频中的人体动作映射到 G1 的 29 个关节，在 Isaac Lab 中用强化学习训练动作跟踪策略，优化舞步之间的过渡。随后将策略导出为 ONNX，在 MuJoCo 中进行 Sim-to-Sim 验证，评估动作跟踪精度和外部扰动下的稳定性。','One experiment was a simulated six-part dance on the Unitree G1. I mapped human motion from monocular video to the G1’s 29 joints and trained a motion-tracking policy with reinforcement learning in Isaac Lab. I refined the transitions between steps, exported the policy to ONNX and tested it in MuJoCo to evaluate tracking accuracy and stability under external disturbances.')}</p>
