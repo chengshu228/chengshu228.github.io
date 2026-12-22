@@ -851,12 +851,12 @@ function years(e){
  return Array.from({length:end-start+1},(_,i)=>String(end-i))
 }
 function tools(page){
+ if(page==='projects')return ''
  const list=allFor(page)
  const writing=page==='articles'
- const searchLabel=writing?t('搜索技术文章','Search articles'):page==='projects'?t('搜索项目','Search projects'):t('搜索记录','Search records')
- const placeholder=writing?t('文章、领域或关键词','Article, field or keyword'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('学术成果或关键词','Publication or keyword'):page==='experience'?t('单位、岗位或算法','Employer, role or skill'):t('搜索项目或机构','Project or org')
+ const searchLabel=writing?t('搜索技术文章','Search articles'):t('搜索记录','Search records')
+ const placeholder=writing?t('文章、领域或关键词','Article, field or keyword'):page==='home'?t('搜索全部记录','Search all records'):page==='papers'?t('学术成果或关键词','Publication or keyword'):t('单位、岗位或算法','Employer, role or skill')
  const lookup=`<div class="lookup${writing&&filter!=='all'?' articleLookup':''}"><span id="count" role="status"></span><label class="search">${icon('search',16)}<input id="search" aria-label="${searchLabel}" type="search" value="${esc(q)}" placeholder="${placeholder}"></label></div>`
- if(page==='projects')return lookup
  // Category totals stay stable while the result count reflects search and year.
  const categoriesHtml=categories(page).map(c=>{
   const total=list.filter(e=>match(e,c)).length
@@ -1065,7 +1065,8 @@ function recordReader(list){
  const panel=recordPanel(active)
  const choices=list.map(e=>timelineChoice(e,active)+(mobile&&active===e?panel:'')).join('')
  const group=k==='home'?t('选择时间轴记录','Select a timeline entry'):k==='articles'?t('选择技术文章','Select an article'):k==='papers'?t('选择研究成果','Select research'):t('选择工程项目','Select a project')
- return `<div class="projectReader" data-section="${k}">
+ const back=k==='projects'?`<button class="more" type="button" data-project-list>${icon('back',16)}${t('返回列表','Back to list')}</button>`:''
+ return `${back}<div class="projectReader" data-section="${k}">
  <div class="projectChoices dateRail" role="group" aria-label="${group}">${choices}</div>
  ${mobile&&active?'':panel}</div>`
 }
@@ -1146,6 +1147,7 @@ function timelineRow(e){
  </article>`
 }
 function filtered(){
+ if(k==='projects')return projects.slice().sort((a,b)=>projectOrder.indexOf(a.id)-projectOrder.indexOf(b.id))
  const query=q.toLowerCase().trim().replace(/\s+/g,' ').replace(/\bgroot\b/g,'gr00t')
  // Keep multiword place names like “Sha Tin” together in the search.
  const place=query.includes(' ')&&experience.some(e=>e.location?.some(name=>name.toLowerCase().includes(query)))
@@ -1153,7 +1155,6 @@ function filtered(){
  const host=Object.keys(hostLabels).find(id=>[...hostLabels[id],...(byId[id]?.title||[])].some(name=>name.toLowerCase()===query))
  const terms=place||host?[query]:query.split(' ')
  const chosen=allFor(k).filter(e=>(!host||e.group!=='projects'||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.skills,e.outcome?.map(parts=>parts.join('')),projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.keywords,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
- if(k==='projects')return chosen.sort((a,b)=>projectOrder.indexOf(a.id)-projectOrder.indexOf(b.id))
  // Reverse the editorial order as well when articles share a publication month.
  if(k==='articles'&&reverse)chosen.reverse()
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
@@ -1163,19 +1164,15 @@ function result(){
  const out=$('#results')
  if(!out)return
  const list=filtered()
- if(k==='projects'&&selectedRecord&&!list.some(e=>e.id===selectedRecord)){
-  selectedRecord=null
-  syncRecordLink()
- }
- $('#count').textContent=k==='articles'?t(`共 ${list.length} 篇文章`,`${list.length} ${list.length===1?'article':'articles'}`):t(`共 ${list.length} ${k==='projects'?'个项目':'条记录'}`,`${list.length} ${k==='projects'?(list.length===1?'project':'projects'):(list.length===1?'record':'records')}`)
- if(k==='projects'&&selectedRecord)$('#count').innerHTML=`<button class="more" type="button" data-project-list>${icon('back',16)}${t('返回列表','Back to list')}</button>`
+ const count=$('#count')
+ if(count)count.textContent=k==='articles'?t(`共 ${list.length} 篇文章`,`${list.length} ${list.length===1?'article':'articles'}`):t(`共 ${list.length} 条记录`,`${list.length} ${list.length===1?'record':'records'}`)
  if(!list.length){
   if(k==='home')selectedRecord=null
   if(hasReader()){selectedRecord=null;syncRecordLink()}
   if(k==='experience'&&filter==='job')syncWorkLink(null)
   const emptyArea=k==='articles'&&filter!=='all'&&!articles.some(e=>match(e,filter))
   const message=emptyArea?t(`「${label(filter)}」领域暂无文章。`,`No articles in ${label(filter)} yet.`):k==='articles'?t('没有匹配的文章。','No matching articles.'):t('没有匹配的记录。','No matching records.')
-  out.innerHTML=`<div class="empty"><p>${message}</p><button class="more" data-reset>${emptyArea?t('查看全部文章','View all articles'):k==='projects'?t('清空搜索','Clear search'):t('清除筛选条件','Clear filters')}</button></div>`;return}
+  out.innerHTML=`<div class="empty"><p>${message}</p><button class="more" data-reset>${emptyArea?t('查看全部文章','View all articles'):t('清除筛选条件','Clear filters')}</button></div>`;return}
  if(allTimeline()){
   if(hasReader()&&selectedRecord!==null){selectedRecord=null;syncRecordLink()}
   out.innerHTML=`<div class="timeline">${list.map(timelineRow).join('')}</div>`
@@ -1193,7 +1190,6 @@ function setFilters(reset=false){
  if(!$('#results'))return
  const old=$('.controls')
  if(old){$('.lookup').remove();old.outerHTML=tools(k)}
- else if(k==='projects')$('#search').value=q
  result()
  revealTimelineStart()
 }
