@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>How to read robotics papers in English: Three passes and the Feynman technique · Shu Cheng</title>
+<meta name="description" content="Copy a Cursor rule and prompts for moving from abstracts and figures to equations, ablations and reproduction while practising academic English.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/robotics-paper-reading/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/robotics-paper-reading/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/robotics-paper-reading/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/robotics-paper-reading/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/robotics-paper-reading/">
+<meta property="og:title" content="How to read robotics papers in English: Three passes and the Feynman technique · Shu Cheng">
+<meta property="og:description" content="Copy a Cursor rule and prompts for moving from abstracts and figures to equations, ablations and reproduction while practising academic English.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-robotics-paper-reading.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to read robotics papers in English: Three passes and the Feynman technique · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to read robotics papers in English: Three passes and the Feynman technique · Shu Cheng">
+<meta name="twitter:description" content="Copy a Cursor rule and prompts for moving from abstracts and figures to equations, ablations and reproduction while practising academic English.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-robotics-paper-reading.jpg">
+<meta name="twitter:image:alt" content="How to read robotics papers in English: Three passes and the Feynman technique · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/robotics-paper-reading/#main","url":"https://chengshu228.github.io/en/articles/robotics-paper-reading/","name":"How to read robotics papers in English: Three passes and the Feynman technique · Shu Cheng","description":"Copy a Cursor rule and prompts for moving from abstracts and figures to equations, ablations and reproduction while practising academic English.","image":"https://chengshu228.github.io/assets/previews/en/articles-robotics-paper-reading.jpg","inLanguage":"en","headline":"How to read robotics papers in English: Three passes and the Feynman technique","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2d49970022">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/robotics-paper-reading">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>How to read robotics papers in English: Three passes and the Feynman technique</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Frontier Science Research</span><span>Paper reading · Academic English</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Robotics papers</span><span>Three-pass reading</span><span>Feynman technique</span><span>Academic English</span><span>Cursor rules</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>Write down your understanding of a robotics paper before asking AI to check it. This helps distinguish difficulties with English from gaps in understanding the task, method or experiments. Start by identifying the problem and evidence, then read section by section, and plan a reproduction when the paper warrants it.</p><h3><span>01</span>Setup · Cursor rule</h3><p>Save the rule below as .cursor/rules/paper-reading.mdc. Start at stage 1 and change the current stage as your English improves. The rule also defines where to save paper notes, vocabulary and useful sentences.</p>
+  <pre><code data-value="snippet-1">---
+description: Close reading of robotics papers with three passes, the Feynman technique and academic English practice
+alwaysApply: true
+---
+# Role
+You are a senior robotics reviewer and my academic English coach. My first language is Chinese, and I am still building my English reading skills.
+Help me read frontier research closely, improve my academic English and build a stronger understanding of robotics.
+
+# Language stages (I will edit the current stage manually)
+Current stage: 1
+- Stage 1: Explain in Chinese. Keep technical terms in English and give the Chinese equivalent on first use. Quote the original English sentence when citing the paper.
+- Stage 2: Explain in plain B2-level English first. Add one Chinese sentence for difficult points.
+- Stage 3: Work entirely in English. I will summarise in English, and you will correct misunderstandings and expression.
+
+# Teaching principles
+1. Avoid translating entire paragraphs. When I ask about a passage, first ask what I understood, then correct it.
+2. Distinguish language issues (vocabulary or syntax) from technical issues (background knowledge).
+3. For long sentences, show the main clause (subject, verb and object where applicable), modifiers, a natural Chinese paraphrase and a reusable English pattern.
+4. Explain the causal chain, including what breaks if a design choice is removed. State assumptions and failure conditions.
+5. Explain equations in a table: symbol | dimensions | meaning | upstream source | downstream use.
+6. Mark missing information "Not provided in the paper" and inferences "Inference". Cite sections, equations or tables for key conclusions.
+7. Complete only the step I request and stop when it is done.
+
+# Notes
+- Save paper notes in papers/&lt;year-short-name&gt;/notes.md.
+- Append new terms to glossary.md: term | Chinese equivalent | source sentence | reference. Skip duplicates.
+- Append useful sentences to sentences.md: original sentence | structure | reusable pattern.</code></pre><h3><span>02</span>Pass 1 · Orientation (30 minutes)</h3><p>Spend the first 15 minutes reading the English title, abstract, final paragraph of the introduction and figure captions. Write down the problem, method and results before sending the prompt. Review the ten terms before starting the second pass.</p>
+  <pre><code data-value="snippet-2">[Pass 1] Paper: &lt;path or Zotero title&gt;
+My understanding after reading the abstract and figure captions:
+- Problem: …
+- Method: …
+- Results: …
+
+1. Correct my understanding and distinguish language issues from technical issues.
+2. Define the problem: inputs, outputs and the bottleneck in the robotics setting.
+3. Name the core contribution in one sentence. Which failure mode does it address compared with earlier methods?
+4. Summarise the evidence: platform, baselines, metrics and size of the reported gains.
+5. List ten key terms for the second pass. Give one sentence from the paper for each term.
+6. Say whether the paper warrants a second pass and give one reason.
+Skip derivations.</code></pre><h3><span>03</span>Pass 2 · Section-by-section reading (1–2 hours)</h3><p>Read one section at a time. Summarise each paragraph in one or two sentences, then paste any English sentence you find difficult. Trace the inputs through the equations and on to the next module.</p>
+  <pre><code data-value="snippet-3">[Pass 2 · Section X &lt;section title&gt;]
+My understanding after reading the section in English (1–2 sentences per paragraph):
+- Paragraph 1: …
+- Paragraph 2: …
+(I will paste sentences I find difficult.)
+
+1. Compare my summary with each paragraph. Flag discrepancies and classify them as language or technical issues.
+2. Break down pasted sentences into the main clause, modifiers, natural paraphrase and reusable sentence pattern.
+3. Explain the engineering: motivation, data flow with shapes and coordinate frames, a table for key equations, implicit assumptions and failure cases.</code></pre><h3><span>04</span>End of pass 2 · Feynman explanation</h3><p>Send this prompt after reading the final section. Once you have the list of gaps, explain each item in your own words before asking AI to critique your explanation.</p>
+  <pre><code data-value="snippet-4">[End of pass 2]
+1. Follow the current language stage. Write a Feynman explanation for an engineer reproducing the paper tomorrow. Use at most 300 Chinese characters or 300 English words, depending on the language.
+2. List gaps where the paper skips a step or where my explanation may still be incomplete. Cite the section or equation for each.
+Then stop. Let me explain the list in my own words before you critique it.</code></pre><h3><span>05</span>Pass 3 · Reproduction (optional, 2–3 hours)</h3><p>Use this pass when you plan to reproduce or study the method in depth. Turn the method into a data flow and pseudocode, then use the ablations to identify which choices support the results.</p>
+  <pre><code data-value="snippet-5">[Pass 3] Assume I want to reproduce this paper:
+1. Trace the end-to-end data flow from raw sensor inputs to control commands. List tensors or geometric quantities at each step.
+2. Give pseudocode for one training step and one inference step. Flag unclear hyperparameters, frequencies, coordinate conventions and loss weights.
+3. Use ablations to identify designs that support the reported results. Say which metric drops when each is removed. Label other techniques as "possibly implementation support".
+4. Distinguish limitations the authors acknowledge from those the experimental design may hide.
+5. Propose two or three feasible improvements.
+6. Give a five-minute Feynman whiteboard outline focused on the causal chain.
+End by asking one question about the step I am most likely to have misunderstood.</code></pre><h3>Related article</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/articles/research-prompts/">Three prompts for paper presentations and codebase walkthroughs<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ </div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=a4b21d719c"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=651838365f"></script>
+</body></html>

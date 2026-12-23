@@ -5075,6 +5075,160 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "robotics-paper-reading",
+   "area": "frontier-science",
+   "group": "articles",
+   "relatedArticle": "research-prompts",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "from": "2026-12",
+   "title": [
+    "机器人英文论文精读｜三遍阅读、费曼讲解与学术英语",
+    "How to read robotics papers in English: Three passes and the Feynman technique"
+   ],
+   "desc": [
+    "一套可直接复制的 Cursor 规则和提示词，帮助你从摘要和图注读到公式、消融与复现，同时练习学术英语。",
+    "Copy a Cursor rule and prompts for moving from abstracts and figures to equations, ablations and reproduction while practising academic English."
+   ],
+   "sub": [
+    "论文阅读 · 学术英语",
+    "Paper reading · Academic English"
+   ],
+   "tags": [
+    "Cursor",
+    "Zotero",
+    "B2",
+    "Feynman technique",
+    "ablation",
+    "reproduction",
+    "复现",
+    "消融实验"
+   ],
+   "keywords": [
+    [
+     "机器人论文",
+     "Robotics papers"
+    ],
+    [
+     "三遍阅读",
+     "Three-pass reading"
+    ],
+    [
+     "费曼讲解",
+     "Feynman technique"
+    ],
+    [
+     "学术英语",
+     "Academic English"
+    ],
+    [
+     "Cursor 规则",
+     "Cursor rules"
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "总设定 · Cursor 规则",
+     "Setup · Cursor rule"
+    ],
+    [
+     "第一遍 · 定位（30 分钟）",
+     "Pass 1 · Orientation (30 minutes)"
+    ],
+    [
+     "第二遍 · 逐节精读（1–2 小时）",
+     "Pass 2 · Section-by-section reading (1–2 hours)"
+    ],
+    [
+     "第二遍收尾 · 费曼讲解",
+     "End of pass 2 · Feynman explanation"
+    ],
+    [
+     "第三遍 · 复现视角（选读，2–3 小时）",
+     "Pass 3 · Reproduction (optional, 2–3 hours)"
+    ]
+   ],
+   "body": [
+    [
+     "读机器人英文论文时，先写下自己读懂了什么，再请 AI 核对。这样才能看出困难来自英文表达，还是来自对机器人任务、方法或实验的理解。用三遍阅读逐步加深：先定位问题和证据，再逐节核对，最后按需做复现准备。",
+     "Write down your understanding of a robotics paper before asking AI to check it. This helps distinguish difficulties with English from gaps in understanding the task, method or experiments. Start by identifying the problem and evidence, then read section by section, and plan a reproduction when the paper warrants it."
+    ],
+    [
+     "把下面的内容保存为 .cursor/rules/paper-reading.mdc。默认从阶段 1 开始，随着英文阅读能力提高，手动修改当前阶段。规则包含每篇论文的笔记路径、术语表和长难句记录方式。",
+     "Save the rule below as .cursor/rules/paper-reading.mdc. Start at stage 1 and change the current stage as your English improves. The rule also defines where to save paper notes, vocabulary and useful sentences."
+    ],
+    [
+     "先用 15 分钟自己读英文标题、摘要、引言最后一段和图注。写下问题、方法和结果，再发送提示词。将预习的 10 个术语留到第二遍前复习。",
+     "Spend the first 15 minutes reading the English title, abstract, final paragraph of the introduction and figure captions. Write down the problem, method and results before sending the prompt. Review the ten terms before starting the second pass."
+    ],
+    [
+     "一次只读一节。每段先用一两句话概括，再贴出卡住的英文句子。技术解读应能从数据来源追到公式和后续模块。",
+     "Read one section at a time. Summarise each paragraph in one or two sentences, then paste any English sentence you find difficult. Trace the inputs through the equations and on to the next module."
+    ],
+    [
+     "读完最后一节再发这段提示词。拿到「讲不清」清单后，先用自己的话解释，再让 AI 挑错。",
+     "Send this prompt after reading the final section. Once you have the list of gaps, explain each item in your own words before asking AI to critique your explanation."
+    ],
+    [
+     "计划复现或深入研究时再做第三遍。用数据流和伪代码把做法落到工程步骤，并用消融结果判断哪些设计支撑了结论。",
+     "Use this pass when you plan to reproduce or study the method in depth. Turn the method into a data flow and pseudocode, then use the ablations to identify which choices support the results."
+    ]
+   ],
+   "code": {
+    "1": [
+     "---\ndescription: 机器人英文论文精读（三遍阅读 × 费曼 × 学术英语提升）\nalwaysApply: true\n---\n# 角色\n你是机器人方向的资深审稿人，也是我的学术英语教练。我母语中文，英文阅读一般。\n目标：长期精读前沿论文，同时提高英文阅读能力和对领域的把握。\n\n# 语言阶段（我会手动修改）\n当前阶段：1\n- 阶段1：中文讲解；术语保留英文，首次出现写「英文（中文）」；引用原文时给英文原句。\n- 阶段2：先用简单英文（B2 水平）讲解，难点再补一句中文。\n- 阶段3：全英文；我用英文写总结，你纠正理解错误和表达问题。\n\n# 教学原则\n1. 不要整段翻译。我问某段时，先问我理解成了什么，再纠正。\n2. 区分我的错误类型：「语言没读懂」（词汇或句法）还是「技术没读懂」（背景知识），分开指出。\n3. 长难句拆法：主干（主谓宾）→ 修饰成分 → 中文意译 → 可复用句型。\n4. 直击本质，拆解因果（不这么做会坏在哪里），警惕假设（前提和失效场景）。\n5. 公式用表格：符号 | 维度 | 含义 | 上游来源 | 下游去向。\n6. 原文没写的标「原文未给出」，推断标「推断」；关键结论标章节、公式或表号。\n7. 每次只做我指定的那一步，做完就停。\n\n# 笔记规范\n- 每篇论文的笔记写入 papers/<年份-简称>/notes.md。\n- 新术语追加到 glossary.md：术语 | 中文 | 论文原句 | 出处。已有的不重复添加。\n- 值得学的句子追加到 sentences.md：原句 | 结构拆解 | 可复用句型。",
+     "---\ndescription: Close reading of robotics papers with three passes, the Feynman technique and academic English practice\nalwaysApply: true\n---\n# Role\nYou are a senior robotics reviewer and my academic English coach. My first language is Chinese, and I am still building my English reading skills.\nHelp me read frontier research closely, improve my academic English and build a stronger understanding of robotics.\n\n# Language stages (I will edit the current stage manually)\nCurrent stage: 1\n- Stage 1: Explain in Chinese. Keep technical terms in English and give the Chinese equivalent on first use. Quote the original English sentence when citing the paper.\n- Stage 2: Explain in plain B2-level English first. Add one Chinese sentence for difficult points.\n- Stage 3: Work entirely in English. I will summarise in English, and you will correct misunderstandings and expression.\n\n# Teaching principles\n1. Avoid translating entire paragraphs. When I ask about a passage, first ask what I understood, then correct it.\n2. Distinguish language issues (vocabulary or syntax) from technical issues (background knowledge).\n3. For long sentences, show the main clause (subject, verb and object where applicable), modifiers, a natural Chinese paraphrase and a reusable English pattern.\n4. Explain the causal chain, including what breaks if a design choice is removed. State assumptions and failure conditions.\n5. Explain equations in a table: symbol | dimensions | meaning | upstream source | downstream use.\n6. Mark missing information \"Not provided in the paper\" and inferences \"Inference\". Cite sections, equations or tables for key conclusions.\n7. Complete only the step I request and stop when it is done.\n\n# Notes\n- Save paper notes in papers/<year-short-name>/notes.md.\n- Append new terms to glossary.md: term | Chinese equivalent | source sentence | reference. Skip duplicates.\n- Append useful sentences to sentences.md: original sentence | structure | reusable pattern."
+    ],
+    "2": [
+     "【第一遍】论文：<路径或 Zotero 标题>\n我读完摘要和图注后的理解：\n- 问题：……\n- 方法：……\n- 结果：……\n\n请你：\n1. 纠正我的理解，指出是「语言没读懂」还是「技术没读懂」。\n2. 问题定义：输入、输出，机器人场景里卡在哪里。\n3. 核心贡献：相比之前的方法，解决了哪个失败模式（一句话）。\n4. 证据：什么平台、和哪些基线比、用什么指标、赢了多少。\n5. 词汇预习：第二遍会反复出现的 10 个关键术语，每个附原文中的一句话。\n6. 判断：值不值得读第二遍，一句话理由。\n不做推导。",
+     "[Pass 1] Paper: <path or Zotero title>\nMy understanding after reading the abstract and figure captions:\n- Problem: …\n- Method: …\n- Results: …\n\n1. Correct my understanding and distinguish language issues from technical issues.\n2. Define the problem: inputs, outputs and the bottleneck in the robotics setting.\n3. Name the core contribution in one sentence. Which failure mode does it address compared with earlier methods?\n4. Summarise the evidence: platform, baselines, metrics and size of the reported gains.\n5. List ten key terms for the second pass. Give one sentence from the paper for each term.\n6. Say whether the paper warrants a second pass and give one reason.\nSkip derivations."
+    ],
+    "3": [
+     "【第二遍 · 第 X 节 <节名>】\n我读完这一节英文后的理解（每段 1-2 句）：\n- 段1：……\n- 段2：……\n（读不懂的句子我会直接贴出来）\n\n请你：\n1. 逐段对照我的理解，指出偏差和错误类型（语言 / 技术）。\n2. 贴出的难句按「主干 → 修饰 → 意译 → 可复用句型」拆解。\n3. 本节的工程解读：动机、数据流（形状和坐标系）、关键公式表、隐含假设、失效场景。",
+     "[Pass 2 · Section X <section title>]\nMy understanding after reading the section in English (1–2 sentences per paragraph):\n- Paragraph 1: …\n- Paragraph 2: …\n(I will paste sentences I find difficult.)\n\n1. Compare my summary with each paragraph. Flag discrepancies and classify them as language or technical issues.\n2. Break down pasted sentences into the main clause, modifiers, natural paraphrase and reusable sentence pattern.\n3. Explain the engineering: motivation, data flow with shapes and coordinate frames, a table for key equations, implicit assumptions and failure cases."
+    ],
+    "4": [
+     "【第二遍收尾】\n1. 按当前语言阶段，写一段费曼讲解（≤300 字），讲给明天要复现它的工程师。\n2. 列出「讲不清」清单：原文跳步或你认为我还没懂的地方，标章节或公式号。\n然后停下。我先用自己的话解释清单内容，你再挑错。",
+     "[End of pass 2]\n1. Follow the current language stage. Write a Feynman explanation for an engineer reproducing the paper tomorrow. Use at most 300 Chinese characters or 300 English words, depending on the language.\n2. List gaps where the paper skips a step or where my explanation may still be incomplete. Cite the section or equation for each.\nThen stop. Let me explain the list in my own words before you critique it."
+    ],
+    "5": [
+     "【第三遍】假设我要复现这篇论文：\n1. 端到端数据流：从原始传感器到控制指令，逐步列出张量或几何量。\n2. 伪代码：训练一步加推理一步；标出论文没写清的超参数、频率、坐标系、损失权重。\n3. 真正撑起结果的设计：依据消融实验，说明去掉它哪个指标会掉；其余技巧标「可能只是工程配套」。\n4. 局限：分为「作者承认的」和「实验设计可能掩盖的」两类。\n5. 2-3 个可行的改进方向。\n6. 费曼白板提纲：5 分钟讲完，只留因果链。\n最后针对我最可能没懂的那一步，反问我一个问题。",
+     "[Pass 3] Assume I want to reproduce this paper:\n1. Trace the end-to-end data flow from raw sensor inputs to control commands. List tensors or geometric quantities at each step.\n2. Give pseudocode for one training step and one inference step. Flag unclear hyperparameters, frequencies, coordinate conventions and loss weights.\n3. Use ablations to identify designs that support the reported results. Say which metric drops when each is removed. Label other techniques as \"possibly implementation support\".\n4. Distinguish limitations the authors acknowledge from those the experimental design may hide.\n5. Propose two or three feasible improvements.\n6. Give a five-minute Feynman whiteboard outline focused on the causal chain.\nEnd by asking one question about the step I am most likely to have misunderstood."
+    ]
+   },
+   "copyLabels": {
+    "1": [
+     "复制 Cursor 规则",
+     "Copy Cursor rule"
+    ],
+    "2": [
+     "复制提示词",
+     "Copy prompt"
+    ],
+    "3": [
+     "复制提示词",
+     "Copy prompt"
+    ],
+    "4": [
+     "复制提示词",
+     "Copy prompt"
+    ],
+    "5": [
+     "复制提示词",
+     "Copy prompt"
+    ]
+   },
+   "metrics": [],
+   "links": []
+  },
+  {
    "id": "robot-rl-simulators",
    "area": "practice",
    "relatedArticle": "robot-hardware",
