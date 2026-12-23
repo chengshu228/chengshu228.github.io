@@ -5075,7 +5075,151 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "research-prompts",
+   "area": "llm",
+   "relatedArticle": "object-segmentation",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "from": "2026-12",
+   "title": [
+    "论文汇报与代码库解读｜三组可直接复制的提示词",
+    "Three prompts for paper presentations and codebase walkthroughs"
+   ],
+   "desc": [
+    "把同一篇论文讲成 5、15 或 30 分钟的报告，按六个部分梳理代码库，再以 π0.5 为例，给大型项目制定分批阅读计划。每组提示词都可以独立复制。",
+    "Prepare a 5-, 15- or 30-minute paper talk, document a repository in six sections, or plan a staged review of a large codebase such as π0.5. Copy each prompt separately."
+   ],
+   "sub": [
+    "论文汇报 · 代码阅读 · 分批规划",
+    "Paper talks · Code reading · Review plans"
+   ],
+   "tags": [
+    "提示词",
+    "Prompt",
+    "Prompt Engineering",
+    "论文汇报",
+    "论文汇报稿",
+    "PPT",
+    "组会",
+    "逐页讲稿",
+    "答辩",
+    "代码库解读",
+    "代码阅读指南",
+    "源码阅读",
+    "代码分析",
+    "项目架构",
+    "先计划",
+    "训练",
+    "推理",
+    "数据 pipeline",
+    "模型结构",
+    "π0.5",
+    "pi0.5",
+    "pi0",
+    "CODEBASE_MAP.md",
+    "Mermaid",
+    "paper presentation",
+    "lab meeting",
+    "speaker notes",
+    "repository",
+    "codebase walkthrough",
+    "reading plan",
+    "LLM"
+   ],
+   "keywords": [
+    [
+     "提示词设计",
+     "Prompt design"
+    ],
+    [
+     "论文汇报",
+     "Paper presentations"
+    ],
+    [
+     "代码库解读",
+     "Codebase analysis"
+    ],
+    [
+     "π0.5",
+     "π0.5"
+    ],
+    [
+     "Mermaid",
+     "Mermaid"
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "准备一份论文汇报稿",
+     "Prepare a paper presentation"
+    ],
+    [
+     "用六个部分解读代码库",
+     "Document a codebase in six sections"
+    ],
+    [
+     "大项目先做阅读计划，再分批读代码",
+     "Plan a large review before opening files"
+    ],
+    [
+     "模型开始通读项目时，怎样叫停？",
+     "How to stop an overbroad review"
+    ]
+   ],
+   "body": [
+    [
+     "一只静止的篮子为什么和正在移动的苹果一样，权重都是 255？在五分钟的论文汇报里，我会先用一帧画面讲清楚“任务重要度”和“运动速度”的区别。读代码时，我会先追问两个细节。谁给篮子分配了目标角色？哪一行把这个角色转成了 255？\n\n同一个问题，汇报需要一张能支持结论的图，读代码需要一条能追溯到实现的调用链。下面三组提示词可以分开用。准备组会用第一组，梳理范围明确的仓库用第二组。遇到 π0.5 这类大项目，先用第三组限定阅读范围。复制后，把方括号里的内容换成自己的材料。",
+     "Why do a stationary basket and a moving apple both get a weight of 255? In a five-minute talk, I would show one frame and explain how task importance differs from speed. When reading the code, I would ask which function assigns the basket its role and which line turns that role into 255.\n\nA talk needs a figure that supports the claim. A code review needs a trace back to the implementation. Use the first prompt for a lab meeting and the second for a repository with a clear scope. For a large project such as π0.5, start with the third. Replace the bracketed fields with your own material."
+    ],
+    [
+     "先确定听众和时长。五分钟只讲一个关键结果，十五分钟留出时间说明基线是否可比，三十分钟再展开方法细节和消融实验。试讲时，把每页的预计用时加起来，最容易发现哪一部分讲得太长。",
+     "Choose the audience and time limit first. Five minutes gives you room for one key result. In fifteen, explain whether the baselines make a fair comparison. In thirty, go deeper into the method and ablations. Add up the time per slide before rehearsing to spot sections that run long."
+    ],
+    [
+     "给模型一个具体的运行场景，能把分散的文件串起来。以物品识别为例，可以把范围限定为“读入一段视频，追踪第 60 帧的物体权重如何写进输出矩阵”。这样，读者既知道先打开哪个入口，也能找到检查结果的位置。",
+     "Give the model one concrete run to trace across files. For object recognition, ask it to follow a video from input to the moment the object weights for frame 60 are written into the output matrix. That gives a new reader both a starting point and a place to check the result."
+    ],
+    [
+     "比如想弄清 π0.5 的训练和推理是否共用同一套数据变换，可以先把问题缩小到一条样本。图像在哪一步变成张量？动作何时归一化？推理输出又在哪里还原？让模型先列出为回答这些问题需要看的文件，确认范围后再逐段验证。\n\n下面的模板把目录发现和源码阅读分开。前两条命令只列路径，tree 限制目录深度。rg -n 会读取匹配行，因此把它留到确认范围后执行。",
+     "To check whether π0.5 shares data transforms between training and inference, follow one sample. Where does an image become a tensor? When are actions normalized? Where does inference undo that transform? Ask for candidate files first, then verify each step within the agreed scope.\n\nThis template separates file discovery from source inspection. The first two commands list paths and tree limits directory depth. Since rg -n reads matching lines, save that search until the scope is approved."
+    ],
+    [
+     "如果你还没确认第一批文件，模型就开始逐个打开源码，可以直接发下面这句话。收到新计划时，先看第一批能否回答一个具体问题，例如“训练入口到底选用了哪份配置”。",
+     "If the model starts opening source files before you approve the first batch, send the line below. Check whether the revised first batch answers a specific question such as “Which configuration does the training entry point actually select?”"
+    ]
+   ],
+   "code": {
+    "1": [
+     "请根据我提供的论文准备一份可以直接口头讲述的汇报稿。\n\n论文材料：[上传 PDF，或粘贴论文标题、摘要、方法和实验结果]\n听众：[同方向研究者 / 跨方向同学 / 工程团队]\n汇报时长：[5 分钟快速汇报 / 15 分钟组会 / 30 分钟详细讲解 / 三个版本都要]\n我最想讲清楚的问题：[填写一个具体问题]\n\n按我选择的时长分别组织内容。\n- 5 分钟快速汇报版：用一个例子讲清研究问题、核心方法、最有说服力的结果和一项局限。\n- 15 分钟组会版：补充研究背景、已有方法的不足、方法流程、对照实验和一个值得讨论的问题。\n- 30 分钟详细讲解版：进一步解释关键公式、模型结构、训练与推理、消融实验、失败案例和复现条件。只展开论文实际涉及的内容。\n\n每个版本都请交付以下内容。\n1. 一句话概括论文的贡献，并给出开场白。\n2. PPT 逐页大纲。按“页码｜标题｜本页结论｜建议图表及出处｜用时”列成表格，用时之和等于所选时长。\n3. 每页讲稿。按页码写成自然口语，说明图表应该怎么看、它能支持什么结论，以及怎样过渡到下一页。最后给出收尾总结。\n4. 可能被问的问题和回答。至少覆盖方法假设、基线公平性、指标含义、局限与复现难点。每个问题先给简短回答，再列依据。\n\n所有关键数字都要保留数据集、实验条件、指标和单位，标注原文页码、图表号或章节。区分作者结论与自己的推断。材料不足时标 TODO 并说明缺什么，不要编造结果或引用。",
+     "Use the supplied paper to write a presentation I can deliver aloud.\n\nSource material: [attach the PDF or paste the title, abstract, method and results]\nAudience: [specialists / colleagues from another field / engineers]\nDuration: [5-minute briefing / 15-minute lab meeting / 30-minute deep dive / all three]\nQuestion I want the audience to understand: [one specific question]\n\nCreate a separate version for each selected duration.\n- 5 minutes. Use one example to explain the problem, the core method, the strongest result and one limitation.\n- 15 minutes. Add the motivation, gaps in prior work, the method, controlled comparisons and a question for discussion.\n- 30 minutes. Explain key equations, architecture, training, inference, ablations, failure cases and reproduction requirements where the paper covers them.\n\nFor every version, provide the following.\n1. A one-sentence contribution and an opening I can say aloud.\n2. A slide-by-slide PPT outline. Use the columns “Slide | Title | Takeaway | Suggested visual and source | Time”. The times must add up to the selected duration.\n3. Speaker notes for every slide, in natural spoken language. Explain how to read each figure, which claim it supports and how to transition to the next slide. End with a closing summary.\n4. Likely questions and answers about assumptions, baseline fairness, metrics, limitations and reproducibility. Give a short answer followed by supporting evidence for each question.\n\nFor each key number, keep the dataset, experimental conditions, metric and units. Cite the page, figure, table or section. Distinguish the authors’ findings from your interpretation. Mark missing evidence TODO and say what is needed. Never invent a result or citation."
+    ],
+    "2": [
+     "请以熟悉多模态、机器人控制和后端架构的资深算法工程师身份，梳理下面的代码库并撰写技术文档。\n\n仓库与版本：[仓库地址或本地路径、分支或提交号]\n重点场景：[启动命令、输入样例、期望输出]\n分析范围：[整个小型项目，或明确指定的目录与模块]\n\n正文严格按以下六个部分输出。\n\n① 项目概述\n说明项目用途、解决的问题、依赖环境和运行前提。列出实际需要的 GPU、显存、CUDA、ROS / ROS 2、传感器或其他硬件。区分必需依赖与可选组件。\n\n② 目录与模块拆解\n说明范围内每个文件夹的职责、主要文件和模块依赖。画出模块调用关系的文本框图，标清调用方向以及跨模块传递的数据。\n\n③ 核心执行流程\n从启动命令出发，按实际时序追踪程序启动 → 数据加载 → 模型推理 → 后处理 → 结果输出。指出入口、各步调用的函数、关键数据变换、分支与异常处理。若有异步任务，说明进程、线程或消息队列之间如何交接。\n\n④ 核心实体\n逐项列出重要 Class 和关键函数，说明职责、参数含义、输入输出、核心逻辑、上游调用者和下游依赖。涉及张量时标出 shape、dtype、device 和各维含义。给出至少一条端到端调用链，关键节点附文件路径与行号。\n\n⑤ 配置文件说明\n按“配置项｜定义位置｜默认值｜覆盖方式｜生效位置｜影响”制表。区分超参数、模型路径、设备配置和运行选项。指出哪些参数会显著改变推理结果、延迟或显存占用，并说明依据。\n\n⑥ 问题与优化建议\n检查代码坏味道、潜在 bug、缺失的边界处理，以及性能、可读性、可扩展性、显存、并发和硬件兼容性风险。每项给出触发条件、证据位置、影响、优先级、改进方案和验证方法。区分已确认的问题与待验证的风险。\n\n在第六部分末尾附上【代码阅读指南】。给出适合新手的阅读顺序，每一步列出优先看的文件、关键符号和读完应能回答的问题。\n\n保留代码中的原始命名和大小写，不省略关键逻辑。无法确认的内容标 TODO。如果材料过长，请指定我下一批应粘贴的文件路径、函数或行号范围，并说明原因。不要要求一次粘贴整个项目。",
+     "Act as a senior algorithm and backend architecture engineer experienced in multimodal systems and robot control. Analyze the following repository and write technical documentation.\n\nRepository and revision: [URL or local path, branch or commit]\nScenario: [launch command, sample input and expected output]\nScope: [an entire small project or specific directories and modules]\n\nUse exactly six top-level sections.\n\n1. Project overview\nExplain the purpose, problem, dependencies and runtime prerequisites. Identify actual requirements for GPU, VRAM, CUDA, ROS / ROS 2, sensors and other hardware. Separate required and optional components.\n\n2. Directories and modules\nExplain each in-scope directory, its main files and its dependencies. Draw a plain-text box diagram with arrows showing calls and the data passed between modules.\n\n3. Execution flow\nStart at the launch command. Trace startup → data loading → model inference → postprocessing → output in execution order. Identify entry points, functions, data transformations, branches and error handling. For asynchronous paths, describe handoffs across processes, threads or queues.\n\n4. Core entities\nFor important classes and functions, document responsibilities, parameters, inputs, outputs, key logic, callers and downstream dependencies. For tensors, include shape, dtype, device and the meaning of each dimension. Trace at least one end-to-end call chain with file paths and line numbers at key steps.\n\n5. Configuration\nUse the columns “Setting | Defined at | Default | Overrides | Applied at | Effect”. Separate hyperparameters, model paths, device settings and runtime options. Identify settings with a substantial impact on predictions, latency or VRAM and provide evidence.\n\n6. Issues and improvements\nCheck for code smells, potential bugs, missing edge cases, performance, readability, extensibility, VRAM use, concurrency and hardware compatibility. For each finding, give the trigger, evidence location, impact, priority, proposed fix and verification method. Distinguish confirmed problems from risks to test.\n\nEnd section 6 with a Code Reading Guide for beginners. Give an ordered list of files to open first, the symbols to inspect and a question the reader should be able to answer at each step.\n\nKeep identifiers and capitalization exactly as written in the code. Preserve essential logic. Mark unknowns TODO. If the code is too long, specify which paths, functions or line ranges to paste next and why. Do not ask me to paste the whole project at once."
+    ],
+    "3": [
+     "我要梳理 π0.5（pi0.5）项目的训练、推理、数据 pipeline 和模型结构。请先制定阅读计划，等我确认后再分批阅读。\n\n项目与版本：[仓库路径及分支或提交号]\n本次重点：[训练 / 推理 / 数据 pipeline / 模型结构，可多选]\n允许查看的范围：[目录或路径]\n\n第一阶段只做只读发现。不要通读项目，不打开文件正文，不用 cat 输出大文件。只在指定范围内按需使用以下命令列出路径。\n- git ls-files -- <指定目录>\n- rg --files <指定目录>\n- tree -L 2 <指定目录>\n\n现在只输出以下内容。\n1. 候选入口和核心模块。注明哪些是根据路径推测的，哪些还需验证。\n2. 建议优先阅读的文件清单，说明排序依据。\n3. 分批阅读计划。每批最多 5 个文件，每个文件只读相关的 100–200 行。相关片段更短时只读所需部分。\n4. 每批要回答的具体问题，以及回答它们需要的证据。\n5. 暂时不读哪些文件，为什么。\n\n输出计划后停止，等我确认再读第一批。确认后，只在本批获准文件内按需定位符号，匹配行也计入阅读范围。\nrg -n \"class|def forward|def train|Dataset|collate|Config|policy|pi0\" <本批获准文件>\n\n每批输出必须包含以下信息。\n- 模块职责，关键类和函数，保持源码命名。\n- 输入与输出，标出 tensor shape、dtype、device 和各维含义。\n- 模块依赖、调用链、配置项及其生效位置。\n- 风险、不确定点和下一步验证方法。\n- 每项关键判断对应的文件路径与行号。\n\n不确定的地方标 TODO，不要编造文件名、行号、张量尺寸或运行结果。不要修改代码，不要让我一次性粘贴整个项目。如果无法访问仓库，先告诉我需要哪些目录清单。每批结束后列出下一批范围，等待确认。\n\n所有批次完成后，再按 CODEBASE_MAP.md 的格式输出完整 Markdown 内容。用 Mermaid 展示模块关系，用表格对齐配置和张量变化，列出训练与推理的关键调用链、数据流和待验证事项。\n\n现在只输出阅读计划和候选文件清单，不要读文件内容。",
+     "I want to understand training, inference, the data pipeline and model architecture in π0.5 (pi0.5). Plan the review first. Wait for my confirmation before reading the source in batches.\n\nProject and revision: [repository path and branch or commit]\nFocus: [training / inference / data pipeline / model architecture, select any]\nAllowed scope: [directories or paths]\n\nStage 1 is read-only discovery. Do not read the project end to end, open file contents or dump large files with cat. Use only the following commands as needed to list paths within the specified scope.\n- git ls-files -- <directory>\n- rg --files <directory>\n- tree -L 2 <directory>\n\nFor now, return only the following.\n1. Candidate entry points and core modules. Label hypotheses based on paths and identify what needs verification.\n2. Files to read first, in priority order, with reasons.\n3. A batch plan. At most 5 files per batch. Read only the relevant 100–200 lines per file, or fewer if a shorter excerpt suffices.\n4. The questions each batch should answer and what evidence is needed.\n5. Files to defer and why.\n\nStop after the plan. Wait for my confirmation before reading batch one. Once approved, locate symbols only in the files authorized for that batch. Count matching lines toward the reading budget.\nrg -n \"class|def forward|def train|Dataset|collate|Config|policy|pi0\" <approved-files>\n\nEvery batch report must include the following.\n- Module responsibilities, key classes and functions using the original identifiers.\n- Inputs and outputs, including tensor shape, dtype, device and the meaning of each dimension.\n- Dependencies, call chains, configuration and where each setting takes effect.\n- Risks, uncertainties and how to verify them.\n- File paths and line numbers for every key finding.\n\nMark unknowns TODO. Never invent filenames, line numbers, tensor dimensions or execution results. Do not modify code or ask me to paste the entire project. If you cannot access the repository, first specify which directory listings you need. At the end of each batch, propose the next scope and wait for confirmation.\n\nOnly after all batches are complete, return the full Markdown content for CODEBASE_MAP.md. Include a Mermaid module diagram, tables of settings and tensor transformations, the key training and inference call chains, data flow and unresolved questions.\n\nFor now, return only the reading plan and candidate files. Do not read file contents."
+    ],
+    "4": [
+     "停，不要继续读文件。先只输出阅读计划和候选文件清单，等我确认。",
+     "Stop reading files. Return only the reading plan and the list of candidate files, then wait for my confirmation."
+    ]
+   },
+   "metrics": [],
+   "links": []
+  },
+  {
    "id": "object-segmentation",
+   "relatedArticle": "research-prompts",
    "area": "cv",
    "project": "arm",
    "group": "articles",

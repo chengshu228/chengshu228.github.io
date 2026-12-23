@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>Three prompts for paper presentations and codebase walkthroughs · Shu Cheng</title>
+<meta name="description" content="Prepare a 5-, 15- or 30-minute paper talk, document a repository in six sections, or plan a staged review of a large codebase such as π0.5. Copy each prompt separately.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/research-prompts/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/research-prompts/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/research-prompts/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/research-prompts/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/research-prompts/">
+<meta property="og:title" content="Three prompts for paper presentations and codebase walkthroughs · Shu Cheng">
+<meta property="og:description" content="Prepare a 5-, 15- or 30-minute paper talk, document a repository in six sections, or plan a staged review of a large codebase such as π0.5. Copy each prompt separately.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-research-prompts.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three prompts for paper presentations and codebase walkthroughs · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three prompts for paper presentations and codebase walkthroughs · Shu Cheng">
+<meta name="twitter:description" content="Prepare a 5-, 15- or 30-minute paper talk, document a repository in six sections, or plan a staged review of a large codebase such as π0.5. Copy each prompt separately.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-research-prompts.jpg">
+<meta name="twitter:image:alt" content="Three prompts for paper presentations and codebase walkthroughs · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/research-prompts/#main","url":"https://chengshu228.github.io/en/articles/research-prompts/","name":"Three prompts for paper presentations and codebase walkthroughs · Shu Cheng","description":"Prepare a 5-, 15- or 30-minute paper talk, document a repository in six sections, or plan a staged review of a large codebase such as π0.5. Copy each prompt separately.","image":"https://chengshu228.github.io/assets/previews/en/articles-research-prompts.jpg","inLanguage":"en","headline":"Three prompts for paper presentations and codebase walkthroughs","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/research-prompts">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>Three prompts for paper presentations and codebase walkthroughs</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Large Language Models</span><span>Paper talks · Code reading · Review plans</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Prompt design</span><span>Paper presentations</span><span>Codebase analysis</span><span>π0.5</span><span>Mermaid</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>Why do a stationary basket and a moving apple both get a weight of 255? In a five-minute talk, I would show one frame and explain how task importance differs from speed. When reading the code, I would ask which function assigns the basket its role and which line turns that role into 255.</p><p>A talk needs a figure that supports the claim. A code review needs a trace back to the implementation. Use the first prompt for a lab meeting and the second for a repository with a clear scope. For a large project such as π0.5, start with the third. Replace the bracketed fields with your own material.</p><h3><span>01</span>Prepare a paper presentation</h3><p>Choose the audience and time limit first. Five minutes gives you room for one key result. In fifteen, explain whether the baselines make a fair comparison. In thirty, go deeper into the method and ablations. Add up the time per slide before rehearsing to spot sections that run long.</p>
+  <pre class="promptText"><code data-value="snippet-1">Use the supplied paper to write a presentation I can deliver aloud.
+
+Source material: [attach the PDF or paste the title, abstract, method and results]
+Audience: [specialists / colleagues from another field / engineers]
+Duration: [5-minute briefing / 15-minute lab meeting / 30-minute deep dive / all three]
+Question I want the audience to understand: [one specific question]
+
+Create a separate version for each selected duration.
+- 5 minutes. Use one example to explain the problem, the core method, the strongest result and one limitation.
+- 15 minutes. Add the motivation, gaps in prior work, the method, controlled comparisons and a question for discussion.
+- 30 minutes. Explain key equations, architecture, training, inference, ablations, failure cases and reproduction requirements where the paper covers them.
+
+For every version, provide the following.
+1. A one-sentence contribution and an opening I can say aloud.
+2. A slide-by-slide PPT outline. Use the columns “Slide | Title | Takeaway | Suggested visual and source | Time”. The times must add up to the selected duration.
+3. Speaker notes for every slide, in natural spoken language. Explain how to read each figure, which claim it supports and how to transition to the next slide. End with a closing summary.
+4. Likely questions and answers about assumptions, baseline fairness, metrics, limitations and reproducibility. Give a short answer followed by supporting evidence for each question.
+
+For each key number, keep the dataset, experimental conditions, metric and units. Cite the page, figure, table or section. Distinguish the authors’ findings from your interpretation. Mark missing evidence TODO and say what is needed. Never invent a result or citation.</code></pre><h3><span>02</span>Document a codebase in six sections</h3><p>Give the model one concrete run to trace across files. For object recognition, ask it to follow a video from input to the moment the object weights for frame 60 are written into the output matrix. That gives a new reader both a starting point and a place to check the result.</p>
+  <pre class="promptText"><code data-value="snippet-2">Act as a senior algorithm and backend architecture engineer experienced in multimodal systems and robot control. Analyze the following repository and write technical documentation.
+
+Repository and revision: [URL or local path, branch or commit]
+Scenario: [launch command, sample input and expected output]
+Scope: [an entire small project or specific directories and modules]
+
+Use exactly six top-level sections.
+
+1. Project overview
+Explain the purpose, problem, dependencies and runtime prerequisites. Identify actual requirements for GPU, VRAM, CUDA, ROS / ROS 2, sensors and other hardware. Separate required and optional components.
+
+2. Directories and modules
+Explain each in-scope directory, its main files and its dependencies. Draw a plain-text box diagram with arrows showing calls and the data passed between modules.
+
+3. Execution flow
+Start at the launch command. Trace startup → data loading → model inference → postprocessing → output in execution order. Identify entry points, functions, data transformations, branches and error handling. For asynchronous paths, describe handoffs across processes, threads or queues.
+
+4. Core entities
+For important classes and functions, document responsibilities, parameters, inputs, outputs, key logic, callers and downstream dependencies. For tensors, include shape, dtype, device and the meaning of each dimension. Trace at least one end-to-end call chain with file paths and line numbers at key steps.
+
+5. Configuration
+Use the columns “Setting | Defined at | Default | Overrides | Applied at | Effect”. Separate hyperparameters, model paths, device settings and runtime options. Identify settings with a substantial impact on predictions, latency or VRAM and provide evidence.
+
+6. Issues and improvements
+Check for code smells, potential bugs, missing edge cases, performance, readability, extensibility, VRAM use, concurrency and hardware compatibility. For each finding, give the trigger, evidence location, impact, priority, proposed fix and verification method. Distinguish confirmed problems from risks to test.
+
+End section 6 with a Code Reading Guide for beginners. Give an ordered list of files to open first, the symbols to inspect and a question the reader should be able to answer at each step.
+
+Keep identifiers and capitalization exactly as written in the code. Preserve essential logic. Mark unknowns TODO. If the code is too long, specify which paths, functions or line ranges to paste next and why. Do not ask me to paste the whole project at once.</code></pre><h3><span>03</span>Plan a large review before opening files</h3><p>To check whether π0.5 shares data transforms between training and inference, follow one sample. Where does an image become a tensor? When are actions normalized? Where does inference undo that transform? Ask for candidate files first, then verify each step within the agreed scope.</p><p>This template separates file discovery from source inspection. The first two commands list paths and tree limits directory depth. Since rg -n reads matching lines, save that search until the scope is approved.</p>
+  <pre class="promptText"><code data-value="snippet-3">I want to understand training, inference, the data pipeline and model architecture in π0.5 (pi0.5). Plan the review first. Wait for my confirmation before reading the source in batches.
+
+Project and revision: [repository path and branch or commit]
+Focus: [training / inference / data pipeline / model architecture, select any]
+Allowed scope: [directories or paths]
+
+Stage 1 is read-only discovery. Do not read the project end to end, open file contents or dump large files with cat. Use only the following commands as needed to list paths within the specified scope.
+- git ls-files -- &lt;directory&gt;
+- rg --files &lt;directory&gt;
+- tree -L 2 &lt;directory&gt;
+
+For now, return only the following.
+1. Candidate entry points and core modules. Label hypotheses based on paths and identify what needs verification.
+2. Files to read first, in priority order, with reasons.
+3. A batch plan. At most 5 files per batch. Read only the relevant 100–200 lines per file, or fewer if a shorter excerpt suffices.
+4. The questions each batch should answer and what evidence is needed.
+5. Files to defer and why.
+
+Stop after the plan. Wait for my confirmation before reading batch one. Once approved, locate symbols only in the files authorized for that batch. Count matching lines toward the reading budget.
+rg -n "class|def forward|def train|Dataset|collate|Config|policy|pi0" &lt;approved-files&gt;
+
+Every batch report must include the following.
+- Module responsibilities, key classes and functions using the original identifiers.
+- Inputs and outputs, including tensor shape, dtype, device and the meaning of each dimension.
+- Dependencies, call chains, configuration and where each setting takes effect.
+- Risks, uncertainties and how to verify them.
+- File paths and line numbers for every key finding.
+
+Mark unknowns TODO. Never invent filenames, line numbers, tensor dimensions or execution results. Do not modify code or ask me to paste the entire project. If you cannot access the repository, first specify which directory listings you need. At the end of each batch, propose the next scope and wait for confirmation.
+
+Only after all batches are complete, return the full Markdown content for CODEBASE_MAP.md. Include a Mermaid module diagram, tables of settings and tensor transformations, the key training and inference call chains, data flow and unresolved questions.
+
+For now, return only the reading plan and candidate files. Do not read file contents.</code></pre><h3><span>04</span>How to stop an overbroad review</h3><p>If the model starts opening source files before you approve the first batch, send the line below. Check whether the revised first batch answers a specific question such as “Which configuration does the training entry point actually select?”</p>
+  <pre class="promptText"><code data-value="snippet-4">Stop reading files. Return only the reading plan and the list of candidate files, then wait for my confirmation.</code></pre><h3>Related article</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/articles/object-segmentation/">Object recognition and segmentation · Why does a stationary basket get 255?<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ </div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b247048d03"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=5ed04eb200"></script>
+</body></html>

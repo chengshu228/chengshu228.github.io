@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>论文汇报与代码库解读｜三组可直接复制的提示词 · 程术 Shu Cheng</title>
+<meta name="description" content="把同一篇论文讲成 5、15 或 30 分钟的报告，按六个部分梳理代码库，再以 π0.5 为例，给大型项目制定分批阅读计划。每组提示词都可以独立复制。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/research-prompts/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/research-prompts/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/research-prompts/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/research-prompts/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/research-prompts/">
+<meta property="og:title" content="论文汇报与代码库解读｜三组可直接复制的提示词 · 程术 Shu Cheng">
+<meta property="og:description" content="把同一篇论文讲成 5、15 或 30 分钟的报告，按六个部分梳理代码库，再以 π0.5 为例，给大型项目制定分批阅读计划。每组提示词都可以独立复制。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-research-prompts.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="论文汇报与代码库解读｜三组可直接复制的提示词 · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="论文汇报与代码库解读｜三组可直接复制的提示词 · 程术 Shu Cheng">
+<meta name="twitter:description" content="把同一篇论文讲成 5、15 或 30 分钟的报告，按六个部分梳理代码库，再以 π0.5 为例，给大型项目制定分批阅读计划。每组提示词都可以独立复制。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-research-prompts.jpg">
+<meta name="twitter:image:alt" content="论文汇报与代码库解读｜三组可直接复制的提示词 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/research-prompts/#main","url":"https://chengshu228.github.io/articles/research-prompts/","name":"论文汇报与代码库解读｜三组可直接复制的提示词 · 程术 Shu Cheng","description":"把同一篇论文讲成 5、15 或 30 分钟的报告，按六个部分梳理代码库，再以 π0.5 为例，给大型项目制定分批阅读计划。每组提示词都可以独立复制。","image":"https://chengshu228.github.io/assets/previews/zh/articles-research-prompts.jpg","inLanguage":"zh-CN","headline":"论文汇报与代码库解读｜三组可直接复制的提示词","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/research-prompts">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>论文汇报与代码库解读｜三组可直接复制的提示词</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">大语言模型</span><span>论文汇报 · 代码阅读 · 分批规划</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="关键词"><span>提示词设计</span><span>论文汇报</span><span>代码库解读</span><span>π0.5</span><span>Mermaid</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>一只静止的篮子为什么和正在移动的苹果一样，权重都是 255？在五分钟的论文汇报里，我会先用一帧画面讲清楚“任务重要度”和“运动速度”的区别。读代码时，我会先追问两个细节。谁给篮子分配了目标角色？哪一行把这个角色转成了 255？</p><p>同一个问题，汇报需要一张能支持结论的图，读代码需要一条能追溯到实现的调用链。下面三组提示词可以分开用。准备组会用第一组，梳理范围明确的仓库用第二组。遇到 π0.5 这类大项目，先用第三组限定阅读范围。复制后，把方括号里的内容换成自己的材料。</p><h3><span>01</span>准备一份论文汇报稿</h3><p>先确定听众和时长。五分钟只讲一个关键结果，十五分钟留出时间说明基线是否可比，三十分钟再展开方法细节和消融实验。试讲时，把每页的预计用时加起来，最容易发现哪一部分讲得太长。</p>
+  <pre class="promptText"><code data-value="snippet-1">请根据我提供的论文准备一份可以直接口头讲述的汇报稿。
+
+论文材料：[上传 PDF，或粘贴论文标题、摘要、方法和实验结果]
+听众：[同方向研究者 / 跨方向同学 / 工程团队]
+汇报时长：[5 分钟快速汇报 / 15 分钟组会 / 30 分钟详细讲解 / 三个版本都要]
+我最想讲清楚的问题：[填写一个具体问题]
+
+按我选择的时长分别组织内容。
+- 5 分钟快速汇报版：用一个例子讲清研究问题、核心方法、最有说服力的结果和一项局限。
+- 15 分钟组会版：补充研究背景、已有方法的不足、方法流程、对照实验和一个值得讨论的问题。
+- 30 分钟详细讲解版：进一步解释关键公式、模型结构、训练与推理、消融实验、失败案例和复现条件。只展开论文实际涉及的内容。
+
+每个版本都请交付以下内容。
+1. 一句话概括论文的贡献，并给出开场白。
+2. PPT 逐页大纲。按“页码｜标题｜本页结论｜建议图表及出处｜用时”列成表格，用时之和等于所选时长。
+3. 每页讲稿。按页码写成自然口语，说明图表应该怎么看、它能支持什么结论，以及怎样过渡到下一页。最后给出收尾总结。
+4. 可能被问的问题和回答。至少覆盖方法假设、基线公平性、指标含义、局限与复现难点。每个问题先给简短回答，再列依据。
+
+所有关键数字都要保留数据集、实验条件、指标和单位，标注原文页码、图表号或章节。区分作者结论与自己的推断。材料不足时标 TODO 并说明缺什么，不要编造结果或引用。</code></pre><h3><span>02</span>用六个部分解读代码库</h3><p>给模型一个具体的运行场景，能把分散的文件串起来。以物品识别为例，可以把范围限定为“读入一段视频，追踪第 60 帧的物体权重如何写进输出矩阵”。这样，读者既知道先打开哪个入口，也能找到检查结果的位置。</p>
+  <pre class="promptText"><code data-value="snippet-2">请以熟悉多模态、机器人控制和后端架构的资深算法工程师身份，梳理下面的代码库并撰写技术文档。
+
+仓库与版本：[仓库地址或本地路径、分支或提交号]
+重点场景：[启动命令、输入样例、期望输出]
+分析范围：[整个小型项目，或明确指定的目录与模块]
+
+正文严格按以下六个部分输出。
+
+① 项目概述
+说明项目用途、解决的问题、依赖环境和运行前提。列出实际需要的 GPU、显存、CUDA、ROS / ROS 2、传感器或其他硬件。区分必需依赖与可选组件。
+
+② 目录与模块拆解
+说明范围内每个文件夹的职责、主要文件和模块依赖。画出模块调用关系的文本框图，标清调用方向以及跨模块传递的数据。
+
+③ 核心执行流程
+从启动命令出发，按实际时序追踪程序启动 → 数据加载 → 模型推理 → 后处理 → 结果输出。指出入口、各步调用的函数、关键数据变换、分支与异常处理。若有异步任务，说明进程、线程或消息队列之间如何交接。
+
+④ 核心实体
+逐项列出重要 Class 和关键函数，说明职责、参数含义、输入输出、核心逻辑、上游调用者和下游依赖。涉及张量时标出 shape、dtype、device 和各维含义。给出至少一条端到端调用链，关键节点附文件路径与行号。
+
+⑤ 配置文件说明
+按“配置项｜定义位置｜默认值｜覆盖方式｜生效位置｜影响”制表。区分超参数、模型路径、设备配置和运行选项。指出哪些参数会显著改变推理结果、延迟或显存占用，并说明依据。
+
+⑥ 问题与优化建议
+检查代码坏味道、潜在 bug、缺失的边界处理，以及性能、可读性、可扩展性、显存、并发和硬件兼容性风险。每项给出触发条件、证据位置、影响、优先级、改进方案和验证方法。区分已确认的问题与待验证的风险。
+
+在第六部分末尾附上【代码阅读指南】。给出适合新手的阅读顺序，每一步列出优先看的文件、关键符号和读完应能回答的问题。
+
+保留代码中的原始命名和大小写，不省略关键逻辑。无法确认的内容标 TODO。如果材料过长，请指定我下一批应粘贴的文件路径、函数或行号范围，并说明原因。不要要求一次粘贴整个项目。</code></pre><h3><span>03</span>大项目先做阅读计划，再分批读代码</h3><p>比如想弄清 π0.5 的训练和推理是否共用同一套数据变换，可以先把问题缩小到一条样本。图像在哪一步变成张量？动作何时归一化？推理输出又在哪里还原？让模型先列出为回答这些问题需要看的文件，确认范围后再逐段验证。</p><p>下面的模板把目录发现和源码阅读分开。前两条命令只列路径，tree 限制目录深度。rg -n 会读取匹配行，因此把它留到确认范围后执行。</p>
+  <pre class="promptText"><code data-value="snippet-3">我要梳理 π0.5（pi0.5）项目的训练、推理、数据 pipeline 和模型结构。请先制定阅读计划，等我确认后再分批阅读。
+
+项目与版本：[仓库路径及分支或提交号]
+本次重点：[训练 / 推理 / 数据 pipeline / 模型结构，可多选]
+允许查看的范围：[目录或路径]
+
+第一阶段只做只读发现。不要通读项目，不打开文件正文，不用 cat 输出大文件。只在指定范围内按需使用以下命令列出路径。
+- git ls-files -- &lt;指定目录&gt;
+- rg --files &lt;指定目录&gt;
+- tree -L 2 &lt;指定目录&gt;
+
+现在只输出以下内容。
+1. 候选入口和核心模块。注明哪些是根据路径推测的，哪些还需验证。
+2. 建议优先阅读的文件清单，说明排序依据。
+3. 分批阅读计划。每批最多 5 个文件，每个文件只读相关的 100–200 行。相关片段更短时只读所需部分。
+4. 每批要回答的具体问题，以及回答它们需要的证据。
+5. 暂时不读哪些文件，为什么。
+
+输出计划后停止，等我确认再读第一批。确认后，只在本批获准文件内按需定位符号，匹配行也计入阅读范围。
+rg -n "class|def forward|def train|Dataset|collate|Config|policy|pi0" &lt;本批获准文件&gt;
+
+每批输出必须包含以下信息。
+- 模块职责，关键类和函数，保持源码命名。
+- 输入与输出，标出 tensor shape、dtype、device 和各维含义。
+- 模块依赖、调用链、配置项及其生效位置。
+- 风险、不确定点和下一步验证方法。
+- 每项关键判断对应的文件路径与行号。
+
+不确定的地方标 TODO，不要编造文件名、行号、张量尺寸或运行结果。不要修改代码，不要让我一次性粘贴整个项目。如果无法访问仓库，先告诉我需要哪些目录清单。每批结束后列出下一批范围，等待确认。
+
+所有批次完成后，再按 CODEBASE_MAP.md 的格式输出完整 Markdown 内容。用 Mermaid 展示模块关系，用表格对齐配置和张量变化，列出训练与推理的关键调用链、数据流和待验证事项。
+
+现在只输出阅读计划和候选文件清单，不要读文件内容。</code></pre><h3><span>04</span>模型开始通读项目时，怎样叫停？</h3><p>如果你还没确认第一批文件，模型就开始逐个打开源码，可以直接发下面这句话。收到新计划时，先看第一批能否回答一个具体问题，例如“训练入口到底选用了哪份配置”。</p>
+  <pre class="promptText"><code data-value="snippet-4">停，不要继续读文件。先只输出阅读计划和候选文件清单，等我确认。</code></pre><h3>相关文章</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/articles/object-segmentation/">物品识别与分割｜篮子没动，为什么权重也是 255？<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ </div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b247048d03"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=5ed04eb200"></script>
+</body></html>
