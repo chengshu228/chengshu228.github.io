@@ -311,7 +311,7 @@ const portfolio = {
    ],
    "sub": [
     "博士后 · 多模态感知与智能诊断",
-    "Postdoctoral Researcher · Multimodal sensing and intelligent diagnostics"
+    "Postdoc · Multimodal sensing and intelligent diagnostics"
    ],
    "location": [
     "香港西贡区",
@@ -335,8 +335,8 @@ const portfolio = {
      "I built a multimodal convolutional network to compare pressure, vibration and flow signals separately and in combination. I also investigated how hydraulic constraints could guide leak localization and estimation of leak size."
     ],
     [
-     "在关阀实验中，仅用压力信号的分类准确率为 97.53%，F1 为 0.9851。加入流量信号后，F1 升至 0.9924。两者相差 0.0073，为评估额外传感器的部署成本与检测收益提供了依据。",
-     "With the valve closed, pressure alone yielded 97.53% classification accuracy and an F1 score of 0.9851. Adding flow measurements raised F1 to 0.9924. The gain of 0.0073 helped the team weigh the benefit against the cost of another sensor."
+     "在关阀实验中，仅用压力信号的分类准确率为 97.53%，F1 为 0.9851。加入流量信号后，F1 升至 0.9924。我结合检测效果与部署成本，评估是否需要加装流量传感器。",
+     "With the valve closed, pressure alone yielded 97.53% classification accuracy and an F1 score of 0.9851. Adding flow measurements raised F1 to 0.9924. I considered both detection performance and deployment costs when assessing whether to add a flow sensor."
     ],
     [
      "在覆盖 4 层、12 户的住宅管网仿真中，使用多任务模型同时预测泄漏楼层、住户和具体位置。无噪声条件下，三项全部正确的比例为 95.33%，并进一步测试了不同噪声水平下的稳定性。",
@@ -731,7 +731,7 @@ const portfolio = {
    ],
    "sub": [
     "博士后 · 计算机视觉、医学影像分析与质谱建模",
-    "Postdoctoral Researcher · Computer vision, medical imaging and mass spectral modeling"
+    "Postdoc · Computer vision, medical imaging and mass spectral modeling"
    ],
    "location": [
     "上海市杨浦区",
@@ -2125,8 +2125,8 @@ const portfolio = {
       "Sensor fusion"
      ],
      [
-      "我用多模态卷积神经网络（MCNN）比较压力、振动和流量信号的不同组合。在另一组关阀实验中，仅用压力信号时，分类准确率为 **97.53%**，F1 为 **0.9851**。加入流量信号后，F1 升至 **0.9924**。我据此权衡 F1 的绝对增量（**+0.0073**）与加装流量传感器的成本。",
-      "I compared combinations of pressure, vibration and flow signals using a multimodal convolutional neural network (MCNN). In a separate closed-valve experiment, pressure alone achieved **97.53%** classification accuracy and an F1 score of **0.9851**. Adding flow raised F1 to **0.9924**. I weighed the absolute F1 gain (**+0.0073**) against the cost of installing a flow sensor."
+      "我用多模态卷积神经网络（MCNN）比较压力、振动和流量信号的不同组合。在另一组关阀实验中，仅用压力信号时，分类准确率为 **97.53%**，F1 为 **0.9851**。加入流量信号后，F1 升至 **0.9924**。我结合检测效果与部署成本，评估是否需要加装流量传感器。",
+      "I compared combinations of pressure, vibration and flow signals using a multimodal convolutional neural network (MCNN). In a separate closed-valve experiment, pressure alone achieved **97.53%** classification accuracy and an F1 score of **0.9851**. Adding flow raised F1 to **0.9924**. I considered both detection performance and deployment costs when assessing whether to add a flow sensor."
      ]
     ],
     [
@@ -2202,8 +2202,8 @@ const portfolio = {
      ]
     ],
     "sub": [
-     "香港科技大学 · 博士后研究员 · 主导算法研究与合作对接",
-     "HKUST · Postdoctoral Researcher · Algorithm lead and partner liaison"
+     "香港科技大学 · 博士后 · 主导算法研究与合作对接",
+     "HKUST · Postdoc · Algorithm lead and partner liaison"
     ],
     "desc": [
      "香港创新及科技基金（ITF）资助的 Smart Pipes for Sustainable Buildings 项目研究高层住宅供水监测。现场泄漏样本稀少，建筑运行条件多变，每增加一种传感器都会带来部署成本。项目需要回答怎样检测泄漏、定位到户，以及额外传感器能带来多少收益。",
@@ -2219,8 +2219,8 @@ const portfolio = {
       "I pretrained a one-dimensional convolutional network (1D-CNN) on hydraulic simulations and fine-tuned it with a small labelled field dataset. Leak detection reached an F1 score of 0.94 in a high-rise residential field trial."
      ],
      [
-      "我构建多模态卷积网络，比较压力、振动和流量的不同组合。关阀实验中，仅使用压力信号时，分类准确率为 97.53%，F1 为 0.9851。融合流量后 F1 达到 0.9924，绝对增量为 0.0073，可据此权衡加装流量传感器的成本。",
-      "I compared combinations of pressure, vibration and flow with a multimodal convolutional network. In the closed-valve experiment, pressure alone achieved 97.53% classification accuracy and 0.9851 F1. Adding flow raised F1 to 0.9924. The absolute gain of 0.0073 provided a basis for weighing the cost of a flow sensor."
+      "我构建多模态卷积网络，比较压力、振动和流量的不同组合。关阀实验中，仅使用压力信号时，分类准确率为 97.53%，F1 为 0.9851。加入流量信号后，F1 为 0.9924。",
+      "I compared combinations of pressure, vibration and flow with a multimodal convolutional network. In the closed-valve experiment, pressure alone achieved 97.53% classification accuracy and 0.9851 F1. With both pressure and flow signals, the F1 score was 0.9924."
      ],
      [
       "在覆盖 4 层、12 户的住宅供水管网仿真中，我用多任务模型同时预测楼层、住户和具体泄漏点。无噪声测试中，三项全部判对的样本占 95.33%。我还评估了噪声对定位的影响，并探索引入水力学约束。",
@@ -2623,8 +2623,8 @@ const portfolio = {
      "Grading image patches from whole-slide scans"
     ],
     "sub": [
-     "复旦大学 · 博士后研究员 · 计算机视觉",
-     "Fudan University · Postdoctoral Researcher · Computer vision"
+     "复旦大学 · 博士后 · 计算机视觉",
+     "Fudan University · Postdoc · Computer vision"
     ],
     "desc": [
      "一张全视野病理切片（WSI）中，不同区域的中性粒细胞密度可能差异很大。复旦大学的医学影像研究需要保留这种局部差异，并对大量图像块进行一致分级。",
@@ -2723,8 +2723,8 @@ const portfolio = {
       "A mass spectrum records peaks produced by a molecule. A SMILES string describes its structure. I studied how to generate candidate SMILES strings from a sequence of spectral peaks."
      ],
      "sub": [
-      "博士后研究员 · 质谱序列建模",
-      "Postdoctoral Researcher · Mass spectral sequence modeling"
+      "博士后 · 质谱序列建模",
+      "Postdoc · Mass spectral sequence modeling"
      ],
      "kind": [
       "博士后研究",
@@ -3796,11 +3796,6 @@ const portfolio = {
      "0.9924",
      "关阀 · 压力与流量 F1",
      "Pressure + flow F1, valve closed"
-    ],
-    [
-     "+0.0073",
-     "F1 绝对增量",
-     "Absolute F1 gain"
     ]
    ],
    "repositoryUrl": null,
@@ -3828,8 +3823,8 @@ const portfolio = {
     "Convolutional networks processed pressure, vibration and flow measurements individually and in combination. The experiments compared classification accuracy and leak-detection F1 under matching operating conditions."
    ],
    "findings": [
-    "关阀时，单压力模型准确率为 97.53%，F1 为 0.9851。加入流量信号后 F1 提高至 0.9924，绝对增量为 0.0073。这个差值只反映关阀实验。",
-    "With the valve closed, pressure alone yielded 97.53% accuracy and an F1 of 0.9851. Adding flow raised F1 to 0.9924, an absolute gain of 0.0073 in this setting."
+    "关阀实验中，仅用压力信号时，分类准确率为 97.53%，F1 为 0.9851。加入流量信号后，F1 为 0.9924。",
+    "With the valve closed, pressure alone yielded 97.53% classification accuracy and an F1 score of 0.9851. With both pressure and flow signals, the F1 score was 0.9924."
    ],
    "availability": [
     "稿件在审，暂无可核实的 DOI 或公开全文。引用时请注明在审状态。",
