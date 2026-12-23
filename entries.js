@@ -21,8 +21,8 @@ const portfolio = {
     "Yangpu District, Shanghai"
    ],
    "desc": [
-    "我在中露研发酒店服务机器人的视觉感知与操作算法。围绕大厅迎宾和客房巡检，我负责具身智能模型选型、机械臂仿真和 ROS 2 系统联调，并将视觉识别结果用于访客行为判断和客房物品检查。",
-    "I develop perception and manipulation algorithms for hotel service robots at Zhonglu. My work spans model selection, robot arm simulation and ROS 2 integration, with applications in recognizing when visitors need assistance and checking whether guest-room items are in place."
+    "我为酒店迎宾机器人开发并部署了 ROS 2 视觉模块，用于估计访客年龄、识别儿童、分析面部表情和着装。机器人结合距离、朝向和停留时间，判断访客是否在等候服务。我还在 Isaac Lab 中训练迎宾舞蹈的控制策略，在 MuJoCo 中测试宇树 G1 转身换步时的平衡。\n\n在查房机器人项目中，我负责物品检测与归位判断，以及垃圾识别与定位。例如，我根据花洒手柄与支架卡口的相对位置和角度判断花洒是否放好。为筛选单臂拾取策略，我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，按 19 个 VLA/WAM 模型各自支持的任务比较成功率和 GPU 需求。随后，我在 MuJoCo 中对比了 π0.5 和 GR00T 控制机械臂抓取、移动和投放垃圾的表现。",
+    "For our hotel reception robot, I developed and deployed ROS 2 vision modules to estimate visitors’ ages, detect children and recognize facial expressions and clothing. The robot uses distance, body orientation and dwell time to tell who is waiting for assistance. I also trained a dance policy in Isaac Lab and tested the Unitree G1’s balance during turns and step changes in MuJoCo.\n\nFor our room inspection robot, I work on detecting items, checking their placement and locating litter. One check uses the angle and position of a shower head’s handle to tell whether it sits correctly in its holder. To select a single-arm pickup policy, I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and compared success rates and GPU requirements for 19 VLA/WAM models on the tasks each supported. In MuJoCo, I compared how π0.5 and GR00T controlled the arm as it grasped, moved and released litter."
    ],
    "body": [
     [
@@ -154,8 +154,8 @@ const portfolio = {
      "GR00T"
     ],
     [
-     "机器人视觉",
-     "Robot vision"
+     "机器人视觉感知",
+     "Robot visual perception"
     ],
     [
      "运动控制",
@@ -164,10 +164,6 @@ const portfolio = {
     [
      "机械臂",
      "Robotic arms"
-    ],
-    [
-     "视觉感知",
-     "Visual perception"
     ],
     [
      "物理仿真",
@@ -180,18 +176,18 @@ const portfolio = {
    ],
    "outcome": [
     [
-     "独立搭建覆盖 ",
+     "我为迎宾机器人开发访客属性识别和等候意图判断算法，并在仿真中测试舞步切换时的平衡。在查房机器人项目中，我负责物品检测、归位判断和垃圾定位。为筛选单臂拾取策略，我搭建了覆盖 ",
      "50 项操作任务",
      "的 RoboTwin 2.0 评测环境，实测 ",
      "19 个 VLA/WAM 模型",
-     "，并在 MuJoCo 中验证单臂垃圾拾取与投放流程。"
+     "，并在 MuJoCo 中对比 π0.5 和 GR00T 的垃圾拾取与投放表现。"
     ],
     [
-     "I built a RoboTwin 2.0 benchmark covering ",
+     "I developed visitor attribute and intent recognition for a reception robot and tested its dance transitions in simulation. My room inspection work covers item detection, placement checks and litter localization. To select a single-arm pickup policy, I built a RoboTwin 2.0 benchmark covering ",
      "50 manipulation tasks",
-     ", tested ",
+     ", evaluated ",
      "19 VLA/WAM models",
-     " on the tasks they supported and checked single-arm litter pickup and disposal in MuJoCo."
+     " on the tasks each supported and compared π0.5 and GR00T in MuJoCo."
     ]
    ]
   },
