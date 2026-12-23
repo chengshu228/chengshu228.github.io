@@ -114,7 +114,7 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 @media(max-width:430px){.featured .sectionHead small{display:none}}
 @media(max-width:365px){.slideArrow{width:40px;height:40px}.slideToggle{width:28px}.featured .sectionHead h2{font-size:19px}}
 .expertise{padding-block:32px 34px}
-.expertise dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,2vw,32px)}
+.expertise dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,2vw,32px)}
 .expertise dl>div{min-width:0}
 @supports(grid-template-rows:subgrid){
  .expertise dl>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
@@ -126,6 +126,7 @@ html[lang=en] .intro p{max-width:min(660px,55%);line-height:1.62}
 .expertise .tags span{white-space:nowrap;font-size:12.5px;font-weight:480;padding:4px 8px;border-radius:5px}
 @media(max-width:1050px){
  .expertise dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+ .expertise dl>div:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media(max-width:730px){
  .expertise{padding-block:26px 28px}
