@@ -96,7 +96,7 @@ function projectPeriod(e){
 function entryKeywords(e){
  if(!e.keywords?.length)return ''
  const words=e.keywords.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')
- return `<span class="entryKeywords"><small>${t('关键词','Keywords')}</small>${words}</span>`
+ return `<span class="entryKeywords" role="group" aria-label="${t('关键词','Keywords')}">${words}</span>`
 }
 function tagList(tags,max=20){return `<div class="tags">${tags.slice(0,max).map(a=>`<span>${esc(en?tr[a]||a:a)}</span>`).join('')}</div>`}
 function cover(x,high=false){
