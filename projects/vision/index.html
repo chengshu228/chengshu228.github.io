@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>迎宾机器人｜视觉感知与意图判断 · 程术 Shu Cheng</title>
-<meta name="description" content="酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要判断谁在等候服务，并把同一位访客的位置、姿态和停留时间准确传给交互模块。">
+<meta name="description" content="酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要识别每位访客的基本信息，判断谁在等候服务，并将同一位访客的位置、姿态和停留时间准确传给交互模块。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="迎宾机器人｜视觉感知与意图判断 · 程术 Shu Cheng">
-<meta property="og:description" content="酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要判断谁在等候服务，并把同一位访客的位置、姿态和停留时间准确传给交互模块。">
+<meta property="og:description" content="酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要识别每位访客的基本信息，判断谁在等候服务，并将同一位访客的位置、姿态和停留时间准确传给交互模块。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-1.webp">
 <meta property="og:url" content="https://chengshu228.github.io/projects/vision/">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,14 +28,14 @@
 <main id="main" tabindex="-1"><div class="wrap page"><h1>迎宾机器人｜视觉感知与意图判断</h1>
 <p>研发时期 · 2026.11 – 至今</p>
 <div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="projectRole">算法工程师 · 视觉感知与意图判断</span></div>
-<div class="careerSkills"><span>相机标定</span><span>地面投影测距</span><span>人体朝向判断</span><span>停留时间分析</span><span>等候意图判断</span></div>
-<p class="careerOutcome">结合访客的距离、朝向和停留时间区分路过与等候，并在<strong>视觉测试台、ROS 2 消息和接收端</strong>逐项核对同一次观测。</p>
+<div class="careerSkills"><span>访客属性识别</span><span>相机标定</span><span>地面投影测距</span><span>朝向与停留时间</span><span>等候意图判断</span></div>
+<p class="careerOutcome">我为迎宾机器人开发了<strong>访客属性识别</strong>模块，用于估计访客年龄、识别儿童，并分析面部表情和着装。机器人结合距离、身体朝向和停留时间，判断访客是路过还是在等候服务。</p>
 <details lang="en"><summary>Read in English</summary>
 <h2>Reception robot · Vision and visitor intent</h2>
 <div class="affil projectByline"><span class="projectOrg" title="Shanghai Zhonglu Technology Group">Shanghai Zhonglu Technology Group</span><span class="projectRole">Algorithm Engineer · Vision and visitor intent</span></div>
-<div class="careerSkills"><span>Camera calibration</span><span>Ground-plane ranging</span><span>Body orientation</span><span>Dwell time analysis</span><span>Waiting vs. passing</span></div>
-<p class="careerOutcome">I used distance, orientation and dwell time to identify waiting visitors, then checked each observation across <strong>the vision test bench, ROS 2 messages and receiving service</strong>.</p>
-<p class="lead"><span class="projectContext">Background</span>In a hotel lobby, several people may approach, pause or walk past at once. The robot needs to identify who is waiting for service and pass each guest’s position, posture and waiting time to the interaction software.</p>
+<div class="careerSkills"><span>Visitor attributes</span><span>Camera calibration</span><span>Ground-plane ranging</span><span>Orientation and dwell time</span><span>Waiting vs. passing</span></div>
+<p class="careerOutcome">I built vision modules to <strong>estimate visitors’ ages, detect children and recognize facial expressions and clothing</strong>. The robot uses distance, body orientation and dwell time to distinguish passersby from visitors waiting for assistance.</p>
+<p class="lead"><span class="projectContext">Background</span>In a hotel lobby, several people may approach, pause or walk past at once. The robot needs to recognize each visitor’s basic attributes, determine who is waiting for service and pass the correct position, posture and dwell time for each person to the interaction software.</p>
 <dl class="metrics"><div><dt>Observation zone</dt><dd>1.5–2.5 m</dd></div><div><dt>Dwell threshold</dt><dd>&gt;3 s</dd></div><div><dt>Data checkpoints</dt><dd>3</dd></div></dl>
 <div class="prose projectStory">
 <section class="projectStep"><h3>My role</h3><p>I calibrated the cameras’ intrinsic and extrinsic parameters and developed modules for age estimation, child detection, personal attributes, facial expression, clothing and animal recognition. I contributed to multi-person observation, pose and distance estimation, and designed approaches to detect wheelchairs, strollers and luggage.</p></section>
@@ -45,7 +45,7 @@
 </div>
 </details>
 <div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">项目代码链接待核实</span></div></div>
-<p class="lead"><span class="projectContext">项目背景</span>酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要判断谁在等候服务，并把同一位访客的位置、姿态和停留时间准确传给交互模块。</p>
+<p class="lead"><span class="projectContext">项目背景</span>酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要识别每位访客的基本信息，判断谁在等候服务，并将同一位访客的位置、姿态和停留时间准确传给交互模块。</p>
 <dl class="metrics"><div><dt>远场观察区</dt><dd>1.5–2.5 m</dd></div><div><dt>连续停留阈值</dt><dd>&gt;3 s</dd></div><div><dt>观测数据核验环节</dt><dd>3</dd></div></dl>
 <div class="prose projectStory">
 <section class="projectStep"><h2>个人职责</h2><p>我负责相机内外参标定，开发年龄估计、儿童识别、人物属性、表情、着装和动物识别模块。参与多人观察、姿态和距离判断，并设计轮椅、儿童车和行李的检测方案。</p></section>
@@ -55,5 +55,5 @@
 </div></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=caa3987b42"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=b91886b3a4"></script>
+<script src="entries.js?v=e191ec1c6a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=b91886b3a4"></script>
 </body></html>
