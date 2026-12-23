@@ -990,7 +990,8 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .studyResources .projectAccess{margin:0}
 .studyResources>.resources+.projectAccess{margin-top:6px}
 .studyResources .resources a:first-child{padding:0;background:none}
-.studyResources .projectAccess .affil,.studyResources .paperPending .affil{font-size:12px;color:var(--quiet)}
+.studyResources .repositoryReference{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 8px;max-width:100%}
+.studyResources .affil{font-size:12px;color:var(--quiet);line-height:1.5}
 .paperAvailability{margin:0 0 12px;font-size:14px;color:var(--quiet);line-height:1.7}
 .studyResources+.paperAvailability{margin-top:-6px}
 .studyResources.paperAccess .paperPending{gap:2px 12px}
