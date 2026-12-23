@@ -357,7 +357,7 @@ const technologyTopics=[
   ['focus','机器人视觉感知','Robot vision',['Object Detection','YOLO','Instance Segmentation','Pose Estimation'],'vision'],
   ['layers','多模态感知与理解','Multimodal perception & understanding',['Qwen3-VL','SAM 2.1','Sensor Fusion'],'vision'],
   ['project','物理仿真与迁移学习','Physics simulation & transfer learning',['Isaac Lab','MuJoCo','Sim-to-Real','Transfer Learning'],'pipes'],
-  ['terminal','机器人系统与部署','Robotic systems & deployment',['ROS 2','DDS','ONNX','Linux'],'g1-wave']
+  ['terminal','机器人系统与部署','Robotic systems & deployment',['ROS 2','ONNX','Linux'],'g1-wave']
  ]
 function coreTechnologies(){
  return `<section id="expertise" class="wrap expertise">
