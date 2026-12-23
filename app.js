@@ -1,10 +1,11 @@
 const {experience,research,articles}=portfolio
 // Research owns these records. Also recognize older cached catalogs that filed them under projects.
 const studies=portfolio.researchProjects||[]
-const studyDetails=studies.flatMap(study=>{
+function studyTopics(study){
  const detail=study.detail||{...portfolio.projects.find(p=>p.id===study.project),group:'studies'}
  return [...(study.dissertation?[study.dissertation]:[]),...(study.doctoralStudies||[]),detail,...(study.additionalStudies||[])]
-})
+}
+const studyDetails=studies.flatMap(studyTopics)
 const studyIds=new Set(studyDetails.map(x=>x.id))
 const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide','spring','page'].includes(x.id))
 const pages={experience,projects,papers:research,articles}
@@ -387,51 +388,88 @@ function titleBlock(k){return `<div class="pageHead"><span class="kicker">${({pr
 function studyText(s){
  return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
 }
-function dissertationSummary(e,school){
- const [zh,eng,url]=e.links.find(link=>link[2].endsWith('/phd-thesis'))
- const spring=e.links.find(link=>link[2].endsWith('/Spring_LSTM'))
- const caseLinks=spring&&e.projectSections.some(section=>section[2]==='spring')?`<a href="${href(e)}/spring">${t('龙子祠泉研究','Longzici Spring study')}${icon('arrow',14)}</a>${linkOut(spring[2],t(spring[0],spring[1]))}`:''
- return `<div class="studyContext"><span class="studySchool">${esc(txt(school.title))}</span><span class="studyRole">${esc(txt(e.role))}</span><span class="studyType">${t('固体地球物理学','Solid Earth Geophysics')}</span></div>
-  <h3 id="study-${e.id}" tabindex="-1">${esc(txt(e.title))}</h3>
-  ${entryKeywords(e)}
-  <dl>${studyPoints(e.points)}</dl>
-  <div class="studyLinks" style="margin-bottom:18px"><a href="${href(e)}">${t('论文详情与引用','Dissertation and citation')}${icon('arrow',14)}</a>${linkOut(url,t(zh,eng))}${caseLinks}</div>`
-}
 function studyPoints(points){
  return points.map(([name,copy])=>`<div><dt>${esc(txt(name))}</dt><dd>${studyText(txt(copy))}</dd></div>`).join('')
 }
-function studySummary(e,context){
- const links=e.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
- return `<div class="studyContext"><span class="studySchool">${esc(context)}</span><span class="studyType">${esc(txt(e.periodLabel))} · ${span(e)}</span></div>
-  <h3 id="study-${e.id}" tabindex="-1">${esc(txt(e.title))}</h3>
-  ${entryKeywords(e)}
-  <dl>${studyPoints(e.points)}</dl>
-  <div class="studyLinks" style="margin-bottom:18px"><a href="${href(e)}">${t('研究详情','Research details')}${icon('arrow',14)}</a>${links}</div>`
+// One reader for both layouts. Move the same article below its button on small screens.
+let activeStudy=null
+const studyBookmarks=new Map()
+function studyGroup(group){
+ const school=byId[projectHost[group.project]]
+ const period=group.dissertation||byId[group.project]
+ const topics=studyTopics(group)
+ return `<section class="studyGroup" aria-labelledby="school-${school.id}">
+  <div class="studySchool"><time datetime="${period.from}">${span(period)}</time>
+   <h3 id="school-${school.id}"><label for="study-${topics[0].id}">${esc(txt(school.title))}</label></h3></div>
+  ${topics.map(e=>`<button type="button" class="studyChoice" data-study="${e.id}" id="study-${e.id}" aria-labelledby="school-${school.id} topic-${e.id}" aria-controls="studyPanel" aria-expanded="${activeStudy===e.id}">
+   <span id="topic-${e.id}">${esc(txt(e.title))}</span>${icon('next',16)}</button>`).join('')}
+ </section>`
 }
-function studyEntry(study){
- const project=byId[study.project],school=byId[projectHost[project.id]]
- const period=study.dissertation||project
- const sources=[...(study.sources||[]),...project.links]
- const links=[[t('研究详情','Research details'),href(project)],...sources.filter((x,i)=>sources.findIndex(y=>x[2]===y[2])===i).map(([zh,eng,url])=>[t(zh,eng),url])]
- const figure=methodGraphic(project.id,4)
- const visual=project.id==='wsi'?`<div class="art" role="img" aria-label="${t('切片局部取样示意图','Sampling a region of a pathology slide')}">${cover(project)}</div>`:''
- return `<article class="studyRow" data-study="${project.id}" aria-labelledby="study-${period.id}">
- <div class="studyPeriod"><time datetime="${period.from}">${date(period.from)}</time> – <time datetime="${period.to}">${date(period.to)}</time></div>
- <div class="track" aria-hidden="true"><i></i></div>
- <div class="studyBody">
-  ${study.dissertation?dissertationSummary(study.dissertation,school):''}
-  ${(study.doctoralStudies||[]).map(e=>studySummary(e,t('博士期间研究','Doctoral research'))).join('')}
-  <div class="studyContext"><span class="studySchool">${study.dissertation?span(project):esc(txt(school.title))}</span><span class="studyRole">${esc(txt(study.role))}</span><span class="studyType">${t('项目类别','Category')} · ${esc(txt(study.category))}</span></div>
-  <h3 id="study-${project.id}" tabindex="-1">${esc(txt(study.title))}</h3>
-  ${entryKeywords(project)}
-  <dl>${studyPoints(study.points)}</dl>
-  <details class="studyEvidence">
-   <summary>${icon('down',16)}${figure||visual?t('实验数据与技术图表','Results and figures'):t('研究数据与方法','Data and methods')}</summary>
-   ${metricsList(project)}${figure}${visual}
-  </details>
-  <div class="studyLinks"${study.additionalStudies?.length?' style="margin-bottom:18px"':''}>${links.map(([name,url])=>`<a href="${esc(url)}" ${url.startsWith('https:')?ln:''}>${esc(name)}${icon('arrow',14)}</a>`).join('')}</div>
-  ${(study.additionalStudies||[]).map(e=>studySummary(e,txt(school.title)+' · '+txt(e.kind))).join('')}
- </div></article>`
+function studyReader(){
+ return `<div class="studyTimeline">
+  <div class="studyRail" role="group" aria-label="${t('按学校和时间选择研究课题','Choose a topic by institution and date')}">${studies.map(studyGroup).join('')}</div>
+  <article id="studyPanel" class="detail" aria-labelledby="studyTitle" hidden></article>
+ </div>`
+}
+function studyContent(e){
+ const group=studies.find(s=>s.project===e.id)
+ const points=group?.points||e.points
+ const links=[...(group?.sources||[]),...e.links].filter((link,i,all)=>link[3]!=='code'&&all.findIndex(x=>x[2]===link[2])===i)
+ const jump=e.projectSections.find(section=>section[2])
+ const relatedLinks=relatedEntries(e).filter(x=>!links.some(link=>link[2].replace(/index.html$/,'')===href(x).replace(/index.html$/,'')))
+ const summary=group?.title||e.kind
+ return `<div class="detailIntro">
+  <div class="meta"><span>${esc(txt(e.kind))}</span>${projectPeriod(e)}
+  <button class="more" data-copy data-share-study="${e.id}">${icon('link',16)}${t('复制链接','Copy link')}</button></div>
+  <h2 id="studyTitle" tabindex="-1">${esc(txt(e.title))}</h2>
+  ${projectByline(e)}${entryKeywords(e)}
+  <p class="lead">${esc(txt(e.desc))}</p>
+ </div>
+ ${metricsList(e)}
+ ${points?.length?`<details class="studyHighlights"><summary>${icon('down',16)}${t('研究要点','Research highlights')}</summary>
+  <h3>${esc(txt(summary))}</h3>${e.id==='wsi'?'':`<div class="art">${cover(e)}</div>`}<dl>${studyPoints(points)}</dl></details>`:''}
+ ${jump?`<a class="more studyJump" href="${href(e)}/${jump[2]}" data-study-jump="${jump[2]}">${esc(txt(jump))}${icon('down',15)}</a>`:''}
+ ${projectRepository(e)}
+ ${e.id==='wsi'?`<div class="art" role="img" aria-label="${t('切片局部取样示意图','Sampling a region of a pathology slide')}">${cover(e,true)}</div>`:''}
+ ${projectStory(e,true)}
+ ${e.citation&&e.availability?`<p class="byline">${esc(txt(e.availability))}</p>`:''}
+ ${links.length?`<div class="resources">${links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
+ ${paperCitation(e)}
+ ${relatedLinks.length?`<section class="related"><h3>${t('延伸阅读','Related work')}</h3>${relatedLinks.map(x=>linkOut(href(x),txt(x.title))).join('')}</section>`:''}
+ <button type="button" class="more studyCollapse" data-close-study>${icon('up',16)}${t('收起详情','Collapse details')}</button>`
+}
+function placeStudy(){
+ const panel=$('#studyPanel'),rail=$('.studyRail')
+ const choice=$('.studyChoice[aria-expanded=true]')
+ if(!panel)return
+ if(compactExperience.matches&&choice)choice.after(panel)
+ else rail.after(panel)
+}
+function showStudy(){
+ const panel=$('#studyPanel')
+ const entry=byId[activeStudy]
+ for(const button of document.querySelectorAll('.studyChoice'))button.setAttribute('aria-expanded',String(button.dataset.study===activeStudy))
+ panel.hidden=!entry
+ panel.innerHTML=entry?studyContent(entry):''
+ placeStudy()
+}
+function revealStudyChoice(){
+ const rail=$('.studyRail'),button=$('.studyChoice[aria-expanded=true]')
+ if(!button||compactExperience.matches)return
+ const row=button.getBoundingClientRect(),box=rail.getBoundingClientRect()
+ const lower=Math.min(box.bottom,innerHeight)
+ if(row.top<box.top)rail.scrollTop+=row.top-box.top-8
+ else if(row.bottom>lower)rail.scrollTop+=row.bottom-lower+8
+}
+function studyMetadata(){
+ const entry=byId[activeStudy]
+ document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(entry?txt(entry.title):label('papers'))
+ $('meta[property="og:title"]').content=document.title
+ $('meta[property="og:url"]').content=location.href
+ $('meta[property="og:image"]').content=entry?new URL('assets/scene-'+entry.image+'.webp',document.baseURI).href:defaultPreview
+ const summary=entry?txt(entry.desc):readerSummary()
+ $('meta[name="description"]').content=summary
+ $('meta[property="og:description"]').content=summary
 }
 function researchPage(publications){
  const sections=[
@@ -447,46 +485,87 @@ function researchPage(publications){
  return `<section id="researchOverview" class="wrap page researchPage">${titleBlock('papers')}
  <section aria-labelledby="researchProjects">
   ${heading('researchProjects')}
-  <div class="studyTimeline">${studies.map(studyEntry).join('')}</div>
+  ${studyReader()}
  </section>
  <section id="academicOutputs" aria-labelledby="publications">
   ${heading('publications')}
   ${publications}
  </section></section>`
 }
-function studyStart(target){
- const row=target?.closest('.studyRow')
- return row?.getAttribute('aria-labelledby')===target?.id?row:target?.previousElementSibling
+// Anchor the visible paragraph, rather than a pixel offset from the top of the page.
+// A translated heading, a taller figure or a new column width can change that offset.
+const researchBlocks={
+ detail:'#studyPanel .meta,#studyTitle,#studyPanel .lead,#studyPanel>.metrics,#studyPanel .studyHighlights,#studyPanel .studyHighlights dl>div,#studyPanel .projectAccess,#studyPanel>.art,#studyPanel .projectStep,#studyPanel .pathway,#studyPanel>.resources,#studyPanel .paperCitation,#studyPanel .related',
+ list:'.studySchool,.studyChoice',
+ outputs:'#academicOutputs .researchHeading,#academicOutputs .controls,#academicOutputs .timelineRow,#academicOutputs .detailIntro,#academicOutputs .paperSection'
 }
 function researchPosition(){
- const anchor=location.hash.match(/^#papers\/at\/(thesis|fault|nlp|lattice|spectra)$/)?.[1]
- const heading=anchor&&'#study-'+anchor
- const row=heading&&$(heading)?.closest('.studyRow')?.getBoundingClientRect()
- if(row&&row.top<innerHeight&&row.bottom>0){
-  return ()=>studyStart($(heading))?.scrollIntoView({block:'start',behavior:'instant'})
+ const rail=$('.studyRail'),panel=$('#studyPanel')
+ if(!rail)return
+ const edge=$('body>header').getBoundingClientRect().bottom+12
+ const area=$('.studyTimeline').getBoundingClientRect().bottom<=edge?'outputs':
+  !panel.hidden&&panel.getBoundingClientRect().top<=edge+2&&panel.getBoundingClientRect().bottom>edge?'detail':
+  compactExperience.matches?'list':null
+ const blocks=area?[...document.querySelectorAll(researchBlocks[area])]:[]
+ const index=blocks.findLastIndex(b=>b.getBoundingClientRect().height&&b.getBoundingClientRect().top<=edge+3)
+ const rect=blocks[index]?.getBoundingClientRect()
+ return {active:activeStudy,area,index,offset:rect?(edge-rect.top)/rect.height:0,y:scrollY,rail:rail.scrollTop,
+  open:[...panel.querySelectorAll('details')].map(d=>d.open)}
+}
+function restoreResearch(mark,restoreRail=true){
+ const rail=$('.studyRail')
+ if(!rail||!mark)return
+ if(restoreRail)rail.scrollTop=mark.rail
+ if(mark.active===activeStudy)document.querySelectorAll('#studyPanel details').forEach((d,i)=>d.open=!!mark.open[i])
+ const block=mark.area&&document.querySelectorAll(researchBlocks[mark.area])[mark.index]
+ const rect=block&&block.getBoundingClientRect()
+ const edge=$('body>header').getBoundingClientRect().bottom+12
+ const top=rect?scrollY+rect.top+rect.height*mark.offset-edge:mark.y
+ scrollTo({top,behavior:'instant'})
+}
+function saveResearch(){
+ if(k!=='papers'||!$('.studyRail'))return
+ const reading=researchPosition()
+ history.replaceState({...history.state,reading},'')
+ if(activeStudy&&reading.area!=='outputs')studyBookmarks.set(activeStudy,reading)
+}
+function studyTarget(button){
+ return button.previousElementSibling?.classList.contains('studySchool')?button.previousElementSibling:button
+}
+function selectStudy(id,close=false){
+ const mobile=compactExperience.matches
+ const button=$('#study-'+id)
+ const previous=activeStudy
+ const collapse=mobile&&(close||previous===id)
+ const priorTop=button.getBoundingClientRect().top
+ if(previous!==id||collapse){
+  saveResearch()
+  activeStudy=collapse?null:id
+  showStudy()
+  history.pushState(null,'',go(activeStudy?'papers/study/'+id:'papers'))
+  studyMetadata()
  }
- const edge=$('body>header').getBoundingClientRect().bottom+34
- const spring=$('.detail #spring')?.getBoundingClientRect()
- if(spring&&spring.top<innerHeight&&spring.bottom>edge){
-  return ()=>$('#spring')?.scrollIntoView({block:'start',behavior:'instant'})
+ button.focus({preventScroll:true})
+ revealStudyChoice()
+ const edge=$('body>header').getBoundingClientRect().bottom+12
+ const mark=studyBookmarks.get(id)
+ if(collapse){
+  if(close||priorTop<edge)studyTarget(button).scrollIntoView({block:'start',behavior:'instant'})
+  else scrollBy({top:button.getBoundingClientRect().top-priorTop,behavior:'instant'})
+ }else if(previous!==id&&mark?.area==='detail'&&mark.index>1){
+  restoreResearch(mark,false)
+ }else if(mobile){
+  studyTarget(button).scrollIntoView({block:'start',behavior:'instant'})
+ }else if($('#studyPanel').getBoundingClientRect().top<edge){
+  $('#studyPanel').scrollIntoView({block:'start',behavior:'instant'})
  }
- const review=$('.detail #review')?.getBoundingClientRect()
- if(review&&review.top>=edge-34&&review.top<innerHeight){
-  return ()=>requestAnimationFrame(()=>$('#review')?.scrollIntoView({block:'start',behavior:'instant'}))
- }
- const outputTop=$('#academicOutputs')?.getBoundingClientRect().top
- if(location.hash==='#papers/publications'&&outputTop>=-10&&outputTop<innerHeight){
-  return ()=>requestAnimationFrame(()=>$('#academicOutputs')?.scrollIntoView({block:'start',behavior:'instant'}))
- }
- const selector='.studyRow,.studyBody dl>div,#academicOutputs,#academicOutputs .timelineRow,#academicOutputs #projectPanel'
- const blocks=[...document.querySelectorAll(selector)]
- const index=blocks.findLastIndex(el=>el.getBoundingClientRect().top<=edge)
- if(index<0)return
- const before=blocks[index].getBoundingClientRect().top
- return ()=>{
-  const next=document.querySelectorAll(selector)[index]
-  if(next)scrollBy(0,next.getBoundingClientRect().top-before)
- }
+ saveResearch()
+}
+function studyAnchor(id){
+ const section=document.getElementById(id)
+ if(!section)return
+ section.scrollIntoView({block:'start',behavior:'instant'})
+ section.focus({preventScroll:true})
 }
 function listPage(k){
  const body=tools(k)+'<div id="results"></div>'
@@ -882,6 +961,15 @@ function chooseExperience(id){
  if(rect.top<header||rect.top>innerHeight*.55||compactExperience.matches&&!close)target.scrollIntoView({block:'start',behavior:'instant'})
 }
 compactExperience.addEventListener('change',()=>{
+ if($('.studyRail')){
+  const pos=researchPosition()
+  if(!activeStudy&&!compactExperience.matches){
+   activeStudy=studyDetails[0]?.id
+   showStudy()
+  }else placeStudy()
+  revealStudyChoice()
+  restoreResearch(pos,false)
+ }
  if(!$('.experienceReader,.projectReader'))return
  const inTimeline=k==='home'&&$('#history').getBoundingClientRect().top<=$('header').getBoundingClientRect().bottom+32
  result()
@@ -1078,7 +1166,7 @@ function filtered(){
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
  return chosen
 }
-function result(){
+function result(sync=true){
  const out=$('#results')
  if(!out)return
  const list=filtered()
@@ -1086,18 +1174,18 @@ function result(){
  if(count)count.textContent=k==='articles'?t(`共 ${list.length} 篇文章`,`${list.length} ${list.length===1?'article':'articles'}`):t(`共 ${list.length} 条记录`,`${list.length} ${list.length===1?'record':'records'}`)
  if(!list.length){
   if(k==='home')selectedRecord=null
-  if(hasReader()){selectedRecord=null;syncRecordLink()}
+  if(hasReader()){selectedRecord=null;if(sync)syncRecordLink()}
   if(k==='experience'&&filter==='job')syncWorkLink(null)
   const emptyArea=k==='articles'&&filter!=='all'&&!articles.some(e=>match(e,filter))
   const message=emptyArea?t(`「${label(filter)}」领域暂无文章。`,`No articles in ${label(filter)} yet.`):k==='articles'?t('没有匹配的文章。','No matching articles.'):t('没有匹配的记录。','No matching records.')
   out.innerHTML=`<div class="empty"><p>${message}</p><button class="more" data-reset>${emptyArea?t('查看全部文章','View all articles'):t('清除筛选条件','Clear filters')}</button></div>`;return}
  if(allTimeline()){
-  if(hasReader()&&selectedRecord!==null){selectedRecord=null;syncRecordLink()}
+  if(hasReader()&&selectedRecord!==null){selectedRecord=null;if(sync)syncRecordLink()}
   out.innerHTML=`<div class="timeline">${list.map(timelineRow).join('')}</div>`
   return
  }
  showReader(out,list,k==='experience')
- if(hasReader())syncRecordLink()
+ if(sync&&hasReader())syncRecordLink()
 }
 function setFilters(reset=false){
  if(k==='home')selectedRecord=null
@@ -1223,7 +1311,7 @@ function projectStory(e,embedded){
   const graphic=i===1?methodGraphic(e.id,level):''
   const section=e.projectSections[i]
   const anchor=section[2]?` id="${esc(section[2])}" tabindex="-1"`:''
-  const paper=section[2]==='spring'?`<a class="more" href="${href(byId.karst)}">${t('龙子祠泉研究论文与引用','Longzici Spring paper and citation')}${icon('next',16)}</a>`:''
+  const paper=section[2]==='spring'?`<a class="more" ${ln} href="${href(byId.karst)}">${t('龙子祠泉研究论文与引用','Longzici Spring paper and citation')}${icon('next',16)}</a>`:''
   return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p>${paper}</section>${graphic}`
  }).join('')}</div>`
 }
@@ -1346,7 +1434,7 @@ function render(reset=false){
   route='about/site'
   history.replaceState(history.state,'',go(route))
  }
- const reviewLink=route==='projects/leak'||(direct==='projects/pipes'&&route==='review')
+ const reviewLink=route==='papers/study/pipes/review'||route==='projects/leak'||(direct==='projects/pipes'&&route==='review')
  const springLink=route==='projects/spring'||route==='papers/study/thesis/spring'||(direct==='projects/thesis'&&route==='spring')
  let [page,id,recordId]=(springLink?'projects/thesis':reviewLink?'projects/pipes':route).split('/')
  // Keep published /projects/... pages, bookmarks and old hash links working.
@@ -1357,7 +1445,11 @@ function render(reset=false){
  if(articles.some(e=>e.id===page)){id=page;page='articles'}
 
  k=navKeys.includes(page)?page:'home'
- item=study&&id==='study'?study:hasReader()?null:pages[k]?.find(x=>x.id===id)
+ item=hasReader()?null:pages[k]?.find(x=>x.id===id)
+ const reading=reset&&k==='papers'?history.state?.reading:null
+ if(k==='papers'&&reset){
+  activeStudy=study?.id||(reading?reading.active:compactExperience.matches?null:studyDetails[0]?.id)
+ }
  if(reset){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
   if(k==='home')selectedRecord=null
@@ -1393,18 +1485,20 @@ function render(reset=false){
  theme()
  $('main').innerHTML=item?detail(item):k==='home'?home():k==='about'?about():listPage(k)
  if(!item&&k==='home')setupShowcase()
- if(!item)result()
- if(reset&&(reviewLink||springLink)&&study){
+ if(k==='papers'&&studies.length){
+  showStudy()
+  if(study)studyMetadata()
+ }
+ if(!item)result(!study)
+ if(reading){
+  requestAnimationFrame(()=>restoreResearch(reading))
+ }else if(reset&&study){
   requestAnimationFrame(()=>{
-   const section=document.getElementById(springLink?'spring':'review')
-   section?.scrollIntoView({block:'start',behavior:'instant'})
-   section?.focus({preventScroll:true})
-  })
- }else if(reset&&study&&id==='at'){
-  requestAnimationFrame(()=>{
-   const target=document.getElementById('study-'+study.id)
-   studyStart(target)?.scrollIntoView({block:'start',behavior:'instant'})
-   target?.focus({preventScroll:true})
+   revealStudyChoice()
+   if(reviewLink||springLink){studyAnchor(springLink?'spring':'review');return}
+   const target=compactExperience.matches?studyTarget($('#study-'+study.id)):$('.studyTimeline')
+   target?.scrollIntoView({block:'start',behavior:'instant'})
+   $('#study-'+study.id)?.focus({preventScroll:true})
   })
  }else if(reset&&route==='papers/publications'){
   requestAnimationFrame(()=>{
@@ -1463,7 +1557,8 @@ $('#language').onclick=()=>{
  try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}
  render()
  document.querySelectorAll('main details').forEach((d,i)=>{d.open=!!openNotes[i]})
- restore?.()
+ if(k==='papers')restoreResearch(restore)
+ else restore?.()
 }
 $('#theme').onclick=()=>{dark=!dark;try{localStorage.setItem('shu-technical-theme',dark?'dark':'light')}catch{}theme()}
 $('#toplink').onclick=()=>{scrollTo(0,0);$('.brand').focus()}
@@ -1473,9 +1568,30 @@ demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.cl
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button,a')
  if(!el)return
- if(el.dataset.researchJump&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey&&el.hash===location.hash){
+ if(el.dataset.study){selectStudy(el.dataset.study);return}
+ if(el.hasAttribute('data-close-study')){selectStudy(activeStudy,true);return}
+ if(el.dataset.studyJump&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){
   ev.preventDefault()
-  document.getElementById(el.dataset.researchJump)?.scrollIntoView({block:'start',behavior:'instant'})
+  saveResearch()
+  history.pushState(null,'',el.href)
+  studyAnchor(el.dataset.studyJump)
+  saveResearch()
+  return
+ }
+ if(el.dataset.researchJump&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){
+  ev.preventDefault()
+  const returning=el.dataset.researchJump==='researchOverview'
+  const target=returning&&activeStudy?new URL(href(byId[activeStudy]),document.baseURI).href:el.href
+  if(location.href!==target)history.pushState(null,'',target)
+  if(returning&&activeStudy){
+   studyMetadata()
+   revealStudyChoice()
+   const mark=studyBookmarks.get(activeStudy)
+   if(mark?.area==='detail')restoreResearch(mark)
+   else if(compactExperience.matches)studyTarget($('#study-'+activeStudy)).scrollIntoView({block:'start',behavior:'instant'})
+   else $('#researchOverview').scrollIntoView({block:'start',behavior:'instant'})
+  }else document.getElementById(el.dataset.researchJump)?.scrollIntoView({block:'start',behavior:'instant'})
+  saveResearch()
   return
  }
  if(el.hasAttribute('data-reader-top')){
@@ -1535,7 +1651,8 @@ document.addEventListener('click',async ev=>{
   return
  }
  if(el.hasAttribute('data-copy')){
-  const shareURL=(k==='home'||hasReader())&&selectedRecord?new URL(href(byId[selectedRecord]),document.baseURI).href:location.href
+  const shareURL=el.dataset.shareStudy?new URL('index.html#papers/study/'+el.dataset.shareStudy,document.baseURI).href:
+   (k==='home'||hasReader())&&selectedRecord?new URL(href(byId[selectedRecord]),document.baseURI).href:location.href
   try{await navigator.clipboard.writeText(shareURL);el.innerHTML=icon('check',17)+t('已复制','Copied')}
   catch{let field=document.createElement('input');field.className='linkField';field.readOnly=true;field.value=shareURL;field.ariaLabel=t('分享链接','Share link');el.replaceWith(field);field.select()}
  }
@@ -1560,7 +1677,19 @@ document.addEventListener('input',e=>{
  if(e.target.id==='extraWins')e.target.nextElementSibling.value=coverageResult(e.target.valueAsNumber)
  if(e.target.id==='search'){q=e.target.value;if(k==='home')selectedRecord=null;result()}
 })
-window.addEventListener('hashchange',()=>{if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
+// Store positions on individual browser entries, never in the URL sent to another reader.
+let studyScrollTimer
+window.addEventListener('scroll',()=>{
+ if(k!=='papers')return
+ const current=location.href
+ clearTimeout(studyScrollTimer)
+ studyScrollTimer=setTimeout(()=>{if(location.href===current)saveResearch()},120)
+},{passive:true})
+document.addEventListener('click',event=>{
+ if(k==='papers'&&event.target.closest('a[href]'))saveResearch()
+},true)
+window.addEventListener('pagehide',saveResearch)
+window.addEventListener('hashchange',()=>{clearTimeout(studyScrollTimer);if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
 window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
 render(true)
 function methodGraphic(id,level=2){
