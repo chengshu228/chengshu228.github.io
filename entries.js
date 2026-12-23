@@ -318,8 +318,8 @@ const portfolio = {
     "Sai Kung District, Hong Kong"
    ],
    "desc": [
-    "作为香港创新及科技基金（ITF）智能管网项目的子课题负责人，我主导高层住宅供水管网泄漏检测与定位的算法研究，协调政府、企业与高校的实验需求。",
-    "I led the algorithm workstream for Smart Pipes for Sustainable Buildings, supported by Hong Kong’s Innovation and Technology Fund (ITF). I coordinated government, industry and university partners on leak detection and localization experiments in high-rise housing."
+    "我在香港创新及科技基金（ITF）资助的智能管网项目中担任子课题负责人，主导高层住宅供水管网的泄漏检测与定位研究。我与政府部门、企业和高校共同设计实验，比较压力、振动和流量信号的不同组合，权衡检测效果与传感器部署成本。针对真实泄漏样本稀缺的问题，我用水力仿真数据预训练 1D-CNN，再用少量现场标注数据微调。",
+    "I led the leak detection and localization subproject for Smart Pipes for Sustainable Buildings, funded by Hong Kong’s Innovation and Technology Fund (ITF). Working with government, industry and university partners, I compared pressure, vibration and flow sensor combinations to weigh detection performance against installation costs in high-rise housing. Because labeled examples of real leaks were scarce, I pretrained a 1D-CNN on hydraulic simulations and fine-tuned it on a small set of field measurements."
    ],
    "body": [
     [
@@ -350,6 +350,8 @@ const portfolio = {
    "tags": [
     "Sim-to-Real",
     "1D-CNN",
+    "LSTM",
+    "Transformer",
     "Sensor fusion",
     "Multi-task learning",
     "Physics-informed learning"
@@ -423,6 +425,14 @@ const portfolio = {
      "1D-CNN"
     ],
     [
+     "LSTM",
+     "LSTM"
+    ],
+    [
+     "Transformer",
+     "Transformer"
+    ],
+    [
      "多传感器融合",
      "Sensor fusion"
     ],
@@ -437,18 +447,18 @@ const portfolio = {
    ],
    "outcome": [
     [
-     "担任香港 ITF 智能管网项目",
+     "作为香港 ITF 智能管网项目的",
      "子课题负责人",
-     "，用仿真数据预训练模型，再用少量现场数据微调。高层住宅现场泄漏检测 ",
+     "，我主导高层住宅供水管网的泄漏检测与定位研究。为解决真实泄漏样本不足的问题，我用水力仿真数据预训练 1D-CNN，再用少量现场标注数据微调。模型在高层住宅现场测试中的泄漏检测 ",
      "F1 达到 0.94",
      "。"
     ],
     [
      "I ",
-     "led the algorithm research",
-     " for an ITF-funded water network project. After pretraining on simulated data and fine-tuning on limited field data, the model achieved ",
+     "led a subproject",
+     " on detecting and locating leaks in high-rise residential buildings as part of Hong Kong’s ITF-funded Smart Pipes project. Because labeled examples were scarce, I pretrained a 1D-CNN on hydraulic simulations and fine-tuned it on a small set of labeled field measurements. In field testing, the model achieved ",
      "an F1 score of 0.94",
-     " for leak detection in a high-rise field trial."
+     " for leak detection."
     ]
    ]
   },
