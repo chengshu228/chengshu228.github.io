@@ -5075,6 +5075,408 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "embodied-data",
+   "area": "vla-wam",
+   "project": "arm",
+   "relatedArticle": "action-clock",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 4,
+   "from": "2026-12",
+   "title": [
+    "具身智能数据采集｜路线、方法与规模化思考",
+    "Collecting data for embodied AI at scale"
+   ],
+   "desc": [
+    "纸杯已经夹住，为什么提起后还会滑落？从单臂拾取出发，对照四条数据路线和七种采集方法，算一算每小时能留下多少条可用轨迹。",
+    "A gripper closes on a cup, but the cup slips during the lift. Compare four data sources and seven collection methods, then estimate how many usable episodes an hour of work can produce."
+   ],
+   "sub": [
+    "阅读笔记 · 单臂拾取",
+    "Reading notes · Single-arm picking"
+   ],
+   "tags": [
+    "具身智能",
+    "机器人学习",
+    "数据采集",
+    "遥操作",
+    "数据金字塔",
+    "第一视角视频",
+    "动捕手套",
+    "外骨骼",
+    "跨本体",
+    "仿真合成",
+    "示教",
+    "夹爪",
+    "单臂拾取",
+    "多阶段训练",
+    "VLA",
+    "WAM",
+    "UMI",
+    "RT-X",
+    "ALOHA",
+    "GR-2",
+    "DexCap",
+    "DexUMI",
+    "AirExo",
+    "EgoScale",
+    "GraspVLA",
+    "DexonomySim",
+    "Sim2Real",
+    "embodied AI",
+    "robot learning",
+    "data collection",
+    "demonstrations",
+    "teleoperation",
+    "egocentric video",
+    "cross-embodiment transfer",
+    "data quality",
+    "qihao",
+    "黄奇浩"
+   ],
+   "keywords": [
+    [
+     "具身数据采集",
+     "Embodied data collection"
+    ],
+    [
+     "真机遥操作",
+     "Teleoperation"
+    ],
+    [
+     "手持夹爪 UMI",
+     "Handheld UMI"
+    ],
+    [
+     "仿真到真机",
+     "Sim-to-real"
+    ],
+    [
+     "跨本体迁移",
+     "Cross-embodiment transfer"
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "训练到哪一步，缺的信号就不同",
+     "What each training stage needs"
+    ],
+    [
+     "四条采集路线分别能回答什么",
+     "Four ways to collect evidence"
+    ],
+    [
+     "真机示教的两种操作方式",
+     "Two ways to drive the robot"
+    ],
+    [
+     "从人手到夹爪，保留哪些动作",
+     "What survives the move from hand to gripper?"
+    ],
+    [
+     "第一视角视频和仿真怎样补足长尾场景",
+     "Covering rare cases with video and simulation"
+    ],
+    [
+     "一小时能留下多少条可用轨迹？",
+     "How many usable episodes fit in an hour?"
+    ],
+    [
+     "下一批该采什么",
+     "Choosing the next batch"
+    ]
+   ],
+   "body": [
+    [
+     "查房机器人要把一个空纸杯从桌上捡起，放进垃圾桶。夹爪对准杯身并合拢。纸杯刚离开桌面几厘米，就滑了下来。如果采集记录里只有一段俯视视频和一个“失败”标签，下一轮该多拍几个角度，还是多录几次夹爪闭合？\n\n先把画面停在纸杯刚刚下滑的那一刻。夹爪收到的闭合指令、实际开度、手腕抬升速度，分别是多少？如果这三条记录能与视频对齐，就有机会区分夹爪还没合拢、杯壁被挤瘪和抬升过快三种情况。只有画面，很难把它们分开。\n\n本文根据黄奇浩（qihao）2026 年 3 月的同题文章整理。下文沿用原文的四条采集路线与七种方法，结合单臂拾取做推演。纸杯情境和工时算例用于说明采集设计，文献中的数据另列出处。",
+     "A room-inspection robot has to pick up an empty paper cup and drop it into a bin. The jaws close around the cup. It rises a few centimetres, then slips. If the log contains only an overhead video and a “failed” label, what should the next session capture? Another camera angle, or a better record of the grasp?\n\nFreeze the video at the first sign of slip. What closing command did the gripper receive? How far apart were the jaws? How fast was the wrist rising? Align those signals with the image and you can start to distinguish a late closure from a crushed cup wall or a lift that began too abruptly.\n\nThese reading notes draw on Qihao Huang’s March 2026 article about data collection for embodied AI. They follow its four routes and seven methods. The cup and the time budget are worked examples. Links below identify the sources of published results."
+    ],
+    [
+     "视觉语言动作模型（VLA）要把“把空纸杯丢进桶里”变成一连串控制指令。视频里看得出杯子应当去哪里，却未必看得出电机何时收到命令。把训练拆成三段，能在采购设备或录制视频之前，先确定每段数据要教会模型什么。三个阶段可以交叠，具体做法取决于模型和任务。",
+     "A vision-language-action model (VLA) must turn “put the empty cup in the bin” into a sequence of commands. A video can show where the cup should go while revealing little about when a motor received a command. A three-stage view helps define the signals to collect before committing to equipment. The stages can overlap."
+    ],
+    [
+     "同一次拾取，可以从四种来源获得数据。区分它们的一个实用办法是写下能直接测到的量，再圈出需要估计、重建或在真机上补测的量。\n\n扩大规模有三个维度。增加示教次数，能覆盖更多起始姿态。扩大模型容量，可以检验同一批数据还能学到多少。增加机器人本体，则要检验一种夹爪学到的抓法能否迁移到另一种夹爪。做对照时一次只改一项，才能看清是哪项变化带来了收益。",
+     "The same pick can be recorded in four ways. For each route, list what the sensors measure directly, then mark what has to be inferred, reconstructed or checked on the target robot.\n\nScale has three dimensions. More demonstrations can cover more starting poses. A larger model tests how much more can be learned from the same examples. More robot embodiments let us test whether a grasp transfers to another gripper. Vary one dimension at a time to isolate its effect."
+    ],
+    [
+     "方法 1　主从机械臂。ALOHA 用主臂带动从臂。做模仿学习时，主臂的关节位置可作为动作标签，从臂的实测关节状态和图像用于描述当时的观测。两条曲线要分别保存。若只留下从臂位置，很难判断操作者要求它做什么、它实际慢了多少。\n\n方法 2　VR 遥操作。操作者通过头显观察机器人视角，控制器给出目标位姿，逆运动学（IK）再把它映射到关节。手被遮挡时跟踪可能丢失，手腕靠近工作空间边界时目标也可能无解。建议同时记录跟踪有效标记、目标位姿和实际位姿，回放时才能看出偏差来自哪里。",
+     "Method 1 · Leader–follower arms. In ALOHA, the leader drives the follower. Leader joint positions can serve as action labels, while measured follower positions and images describe the observation. Keep both streams. Follower positions alone make it hard to reconstruct what the operator asked for or how far the arm lagged behind.\n\nMethod 2 · VR teleoperation. The operator looks through the robot’s cameras. A controller supplies a target pose and inverse kinematics (IK) maps it to joint commands. Occlusion can interrupt tracking, and a target near the edge of the workspace can be unreachable. Log tracking validity, target pose and measured pose so a replay can distinguish these failures."
+    ],
+    [
+     "方法 3　动捕手套与第一视角视频。DexCap 同时跟踪手腕、手指和周围场景。把人的动作重定向到机械手时，先检查接触点。例如，人能用拇指和食指捏住侧倒纸杯的杯沿，平行夹爪照搬这个动作却可能撞到桌面。\n\n方法 4　外骨骼。AirExo 记录双臂运动，DexUMI 用手部外骨骼限制示教者的动作，让它更接近目标机械手能做的动作。人能感觉到杯壁开始变形。若训练也需要这条信号，就得另外记录力或触觉数据。\n\n方法 5　UMI 手持夹爪。采集者直接用带腕部相机的夹爪拿杯子。原始 UMI 利用视频和惯性测量重建运动，从画面估计开度，使用相对末端位姿表达动作。它适合轻装进入多个房间采集。遇到需要指间换握或独立手指控制的任务，平行夹爪就会丢掉关键自由度。",
+     "Method 3 · Motion-capture gloves and first-person video. DexCap tracks the wrist, fingers and surrounding scene. Check contact points when retargeting human motion. A person can pinch the rim of a cup lying on its side, while a parallel gripper copying that approach may collide with the table.\n\nMethod 4 · Exoskeletons. AirExo captures arm motion. DexUMI constrains the demonstrator’s fingers to motions closer to those of the target robot hand. The operator may feel a cup wall begin to buckle. A learning system needs an instrumented force or tactile channel to observe that sensation.\n\nMethod 5 · A handheld UMI gripper. The operator picks up the cup with a camera-equipped gripper. The original UMI reconstructs motion using video and inertial measurements, estimates jaw width visually and expresses actions as relative end-effector poses. It travels easily between rooms. A parallel gripper loses important degrees of freedom when a task requires independent fingers or an in-hand regrasp."
+    ],
+    [
+     "方法 6　第一视角人类视频。换房间、换杯子、换操作者，能补充不同的观察角度和动作顺序。EgoScale 使用了超过 2 万小时带动作标注的第一视角人类视频。论文中的对数线性关系描述的是人类动作预测的验证损失随数据量的变化。要知道机器人能否把纸杯稳稳放进桶里，还得单独做真机测试。\n\n方法 7　仿真合成。可以在 MuJoCo 中固定夹爪路径，逐次改变摩擦、质量或接触时的速度，找到最容易滑落的组合。若仿真把纸杯当作刚体，它就解释不了杯壁被夹瘪后为何脱手。此时应回到真机，补拍接触过程并记录夹爪反馈。\n\n比较数据规模前，先对齐计量单位。下面三组数字回答的是不同问题。",
+     "Method 6 · Egocentric human video. Changing rooms, cups and operators adds viewpoints and variations in action order. EgoScale used over 20,000 hours of action-labelled first-person human video. Its log-linear result concerns validation loss for human action prediction as data volume grows. Whether a robot can reliably drop the cup into a bin requires a separate hardware test.\n\nMethod 7 · Synthetic demonstrations. In MuJoCo, hold the gripper path fixed and vary friction, mass or speed at contact one at a time. Look for combinations that cause slipping. A rigid cup model cannot explain a failure caused by the wall buckling. Record that contact on hardware and capture gripper feedback.\n\nThe following datasets illustrate why a scale comparison needs units."
+    ],
+    [
+     "原文用“数据金字塔”解释采集成本。底层用视频和仿真扩充物体与场景，中层用遥操作、UMI 和外骨骼补齐动作，顶层把昂贵的力觉、触觉和高精度位姿记录留给最难解释的接触瞬间。各层的比例取决于任务。纸杯总在提起时滑落，就值得把更多预算放到最后这一层。\n\n假设一台相机每轮只录制 20 秒，复位和质检另用 40 秒。每小时可以做 60 轮。若 80% 的记录通过同步、画面完整性和标签检查，预计能留下 48 条。动作失败但记录完整的轨迹，仍可用来分析失败或训练恢复动作。\n\n把帧率从 30 调到 60，画面从 36,000 帧增加到 72,000 帧，可用轨迹仍是 48 条。每轮复位和质检若能缩短到 20 秒，合格率保持 80%，预计就有 72 条。若关键问题是相机错过了滑落瞬间，更高的帧率仍然有价值。",
+     "Huang uses a data pyramid to compare collection costs. At the base, video and simulation broaden scene and object coverage. In the middle, teleoperation, UMI and exoskeletons add actions. At the top, reserve expensive force, touch and precise pose measurements for hard-to-explain contact events. Repeated slips during lifting justify spending more at the top.\n\nSuppose one camera records 20 seconds per attempt. Reset and review take another 40 seconds. That allows 60 attempts per hour. If 80% pass checks for timing, complete images and correct labels, expect 48 usable episodes. A failed pick with a complete log can still support failure analysis or recovery training.\n\nRaise the frame rate from 30 to 60 and the frame count doubles from 36,000 to 72,000. The expected yield stays at 48 episodes. Cut reset and review to 20 seconds while keeping the pass rate at 80% and the yield rises to 72. Higher frame rates can still be valuable when the camera misses the onset of slip."
+    ],
+    [
+     "先留出一组从未参与训练的房间和杯子。每轮都检查接近、闭合、提起、移动、释放五个事件，并记录最早出错的环节。这样，即使两次实验的最终成功率相近，也能看出模型是否真的学会了稳定提起。\n\n再做一次小规模对照。保持模型、训练步数和测试集不变，一组增加常规成功示教，另一组用同样的采集工时补齐最常见的失败场景及其纠正示教。把失败段和纠正段分开标记，避免把滑落动作当作模仿目标。比较每组成功投放数、总尝试数、杯壁损坏次数，以及每小时多覆盖了几类失败。\n\n回到开头的纸杯。若回放显示手腕在夹爪闭合前已经开始上抬，下一批最有用的数据可能只是一组把闭合和抬升时序分开控制的真机示教。先验证这个判断，再决定是否扩大采集。",
+     "Hold out rooms and cups that never appear in training. For each attempt, check approach, closure, lift, transport and release. Label the first stage that went wrong. Two policies with similar end-to-end success rates may differ substantially in how often they lift a cup securely.\n\nRun a small comparison with the same model, training steps and test set. Spend one collection budget on routine successful demonstrations. Spend an equal amount of operator time on frequent failure conditions and corrective demonstrations. Label the failed and corrective segments separately so the policy is not trained to imitate a slip. Compare successful deposits out of all attempts, damaged cups and new failure types covered per hour.\n\nReturn to the cup. If the replay shows the wrist rising before the jaws finish closing, the most informative next batch may be a few hardware demonstrations that vary closure and lift timing independently. Test that hypothesis before scaling collection."
+    ]
+   ],
+   "examples": {
+    "1": [
+     [
+      [
+       "预训练",
+       "Pretraining"
+      ],
+      [
+       "从大量视频中学习物体、动作顺序和常见结果。例如，杯子通常要先离开桌面，才会移向桶口。GR-2 用约 3,800 万段互联网视频做预训练，随后用机器人数据微调。",
+       "Learn objects, action order and likely outcomes. A cup usually clears the table before moving towards the bin. GR-2 pretrained on about 38 million web video clips and then fine-tuned on robot data."
+      ]
+     ],
+     [
+      [
+       "中间训练",
+       "Mid-training"
+      ],
+      [
+       "把人手、不同机械臂和仿真中的“拿起”对齐。先约定坐标系、动作单位、控制周期和夹爪开合方向，再判断哪些示教能放在一起训练。",
+       "Align what “pick up” means across human hands, robots and simulators. Agree on reference frames, units, control periods and the sign of the gripper command before pooling demonstrations."
+      ]
+     ],
+     [
+      [
+       "后训练",
+       "Post-training"
+      ],
+      [
+       "换到目标机械臂、相机和夹爪，记录接触、抬升、移动与释放。在真机上验证薄壁杯会不会被压瘪，抓空后能否安全重试。",
+       "Use the target arm, cameras and gripper to record contact, lift, transport and release. Test whether the robot can avoid crushing thin cups and recover safely after a missed grasp."
+      ]
+     ]
+    ],
+    "5": [
+     [
+      [
+       "Open X-Embodiment",
+       "Open X-Embodiment"
+      ],
+      [
+       "超过 100 万条真实机器人轨迹，来自 22 种机器人本体。轨迹记录动作随时间的变化，合并前要检查动作定义。",
+       "Over one million real-robot trajectories across 22 embodiments. Each trajectory records a sequence over time. Check how actions are defined before combining them."
+      ]
+     ],
+     [
+      [
+       "GraspVLA",
+       "GraspVLA"
+      ],
+      [
+       "SynGrasp-1B 约有 10 亿帧合成抓取数据。一次抓取会产生许多连续帧。",
+       "SynGrasp-1B contains about one billion simulated grasping frames. A single grasp generates many consecutive frames."
+      ]
+     ],
+     [
+      [
+       "DexonomySim",
+       "DexonomySim"
+      ],
+      [
+       "超过 950 万个抓取姿态，涵盖 31 种抓握类型。一个姿态能说明手怎样握住物体，却没有记录从接近到放下的全过程。",
+       "Over 9.5 million grasp poses spanning 31 grasp types. A pose describes how the hand holds the object. It leaves out the approach and release."
+      ]
+     ]
+    ],
+    "7": [
+     [
+      [
+       "看错目标",
+       "Wrong object"
+      ],
+      [
+       "更换背景和光照，加入相似杯子与遮挡物。同步保留指令和目标标注。",
+       "Change the background and lighting. Include similar cups and occlusions, and keep the instruction paired with the target label."
+      ]
+     ],
+     [
+      [
+       "提起时滑落",
+       "Slip during lift"
+      ],
+      [
+       "对齐闭合指令、实际开度和抬升速度。有条件时加入接触力，比较空杯、厚壁杯和易变形杯。",
+       "Align the close command, measured jaw width and lift speed. Add contact force if available and compare empty, thick-walled and deformable cups."
+      ]
+     ],
+     [
+      [
+       "桶口外松手",
+       "Release outside the bin"
+      ],
+      [
+       "同时保留腕部和外部视角，记录松手指令与实际释放时刻，先排查桶口定位和执行延迟。",
+       "Keep both wrist and external views. Log commanded and actual release times to separate errors in bin location from actuator delay."
+      ]
+     ]
+    ]
+   },
+   "sectionLinks": {
+    "0": [
+     [
+      "黄奇浩（qihao）· 2026 年 3 月原文",
+      "Qihao Huang · Original article in Chinese, March 2026",
+      "https://qihao-huang.github.io/manuscripts/embodied-intelligence-data-collection.html"
+     ]
+    ],
+    "1": [
+     [
+      "GR-2 · 视频预训练",
+      "GR-2 · Video pretraining",
+      "https://arxiv.org/abs/2410.06158"
+     ],
+     [
+      "Open X-Embodiment 与 RT-X",
+      "Open X-Embodiment and RT-X",
+      "https://robotics-transformer-x.github.io/"
+     ]
+    ],
+    "3": [
+     [
+      "ALOHA · 主从示教与 ACT",
+      "ALOHA · Demonstrations and ACT",
+      "https://arxiv.org/abs/2304.13705"
+     ]
+    ],
+    "4": [
+     [
+      "DexCap",
+      "DexCap",
+      "https://dex-cap.github.io/"
+     ],
+     [
+      "AirExo",
+      "AirExo",
+      "https://airexo.tech/airexo1/index.html"
+     ],
+     [
+      "DexUMI",
+      "DexUMI",
+      "https://dex-umi.github.io/"
+     ],
+     [
+      "UMI 原论文",
+      "UMI paper",
+      "https://arxiv.org/abs/2402.10329"
+     ]
+    ],
+    "5": [
+     [
+      "EgoScale",
+      "EgoScale",
+      "https://arxiv.org/abs/2602.16710"
+     ],
+     [
+      "GraspVLA",
+      "GraspVLA",
+      "https://arxiv.org/abs/2505.03233"
+     ],
+     [
+      "DexonomySim · 数据集说明",
+      "DexonomySim · Dataset release",
+      "https://www.nda.gov.cn/sjj/zhuanti/ztdsjblh/ztxwfb/0830/20250830210718845158123_pc.html"
+     ]
+    ]
+   },
+   "metrics": [],
+   "links": [],
+   "figureAt": 6,
+   "tables": {
+    "2": {
+     "title": [
+      "以拾取纸杯为例",
+      "Comparing sources for a cup pick"
+     ],
+     "headers": [
+      [
+       "采集路线",
+       "Source"
+      ],
+      [
+       "可记录的信号",
+       "Recorded signals"
+      ],
+      [
+       "用途与限制",
+       "Uses and limits"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "真机遥操作",
+        "Robot teleoperation"
+       ],
+       [
+        "目标指令、实测关节与图像",
+        "Commanded and measured joint states, images"
+       ],
+       [
+        "能同时记录目标机器人的指令和响应。要判断夹爪是否跟上指令，优先用它。代价是占用机器人，失败后还得复位。",
+        "Record commands and responses on the target robot. This is a good way to test whether the jaws kept up with the command. It takes robot time and requires a reset after each trial."
+       ]
+      ],
+      [
+       [
+        "仿真合成",
+        "Simulation"
+       ],
+       [
+        "物体状态、接触与动作真值",
+        "Simulated states, contacts and actions"
+       ],
+       [
+        "能控制杯子位置、摩擦系数和相机遮挡，反复制造相近的失败。接触参数、杯壁形变和控制延迟仍需实测校准。",
+        "Vary position, friction and occlusion to reproduce similar failures. Contact parameters, cup deformation and control latency still need calibration against real measurements."
+       ]
+      ],
+      [
+       [
+        "人类视频",
+        "Human video"
+       ],
+       [
+        "场景变化、手部动作与任务顺序",
+        "Scenes, hand movements and task order"
+       ],
+       [
+        "能看到不同房间里的人怎样接近杯子、避开杂物和选择抓取点。普通视频没有机器人关节指令，也很难恢复接触力。",
+        "Observe how people approach a cup, avoid clutter and choose a grasp in different rooms. Ordinary video lacks robot commands and rarely reveals contact forces."
+       ]
+      ],
+      [
+       [
+        "手持夹爪 UMI",
+        "Handheld UMI"
+       ],
+       [
+        "腕部视频、惯性信号与夹爪开度",
+        "Wrist video, inertial signals and jaw width"
+       ],
+       [
+        "操作者带着夹爪到现场示教，重建末端轨迹和夹爪开度。换到目标机械臂后，仍要检查轨迹是否可达，夹爪与相机的时延是否匹配。",
+        "An operator brings a gripper to the scene. Its motion and jaw opening can be reconstructed. On the target arm, check reachability and the timing of camera and gripper signals."
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
    "id": "robot-hardware",
    "area": "practice",
    "project": "arm",

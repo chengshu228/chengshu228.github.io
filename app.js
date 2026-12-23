@@ -895,7 +895,33 @@ function updateArmDemo(controls){
  controls.querySelector('output').value=load.reading
 }
 
-const guideFigures={'robot-hardware':armDemo,'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
+// One hour of operator time, with video recorded only during the 20-second task.
+const collectionPlan={fps:30,reset:40,quality:80}
+function collectionYield(){
+ const {fps,reset,quality}=collectionPlan
+ const attempts=Math.floor(3600/(20+reset))
+ const format=n=>n.toLocaleString(en?'en-US':'zh-CN',{maximumFractionDigits:1})
+ const stat=(name,n)=>`<span><strong>${format(n)}</strong>${name}</span>`
+ return stat(t('录制帧数','Frames recorded'),attempts*20*fps)+
+  stat(t('完整尝试','Full attempts'),attempts)+
+  stat(t('预计可用轨迹','Expected usable episodes'),attempts*quality/100)
+}
+function collectionCalculator(){
+ const slider=(key,name,unit,min,max,step)=>{
+  const value=collectionPlan[key]
+  return `<label><span>${name}</span><b><span data-current>${value}</span>${unit}</b>
+   <input type="range" data-collection-input="${key}" aria-label="${name}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`
+ }
+ return `<figure class="collectionCalc">
+  <figcaption>${t('一小时采集预算 · 每轮录制 20 秒','One hour of collection · 20 seconds of video per attempt')}</figcaption>
+  ${slider('fps',t('相机帧率','Camera frame rate'),' fps',15,60,15)}
+  ${slider('reset',t('每轮复位和质检','Reset and review per attempt'),t(' 秒',' s'),0,100,5)}
+  ${slider('quality',t('记录合格率','Recording pass rate'),'%',0,100,5)}
+  <output aria-live="polite" aria-atomic="true">${collectionYield()}</output>
+  <small>${t('按整轮计算，复位期间不录像。可用轨迹是估算值，合格率只衡量数据质量。','Only full attempts count. Recording stops during resets. The pass rate measures data quality, so usable episodes are an estimate.')}</small>
+ </figure>`
+}
+const guideFigures={'embodied-data':collectionCalculator,'robot-hardware':armDemo,'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
   const number=entry.id==='robotwin'&&i>entry.figureAt?i+2:i
@@ -909,7 +935,9 @@ function renderProjectGuide(entry){
   const rows=entry.examples?.[i]?.map(row=>row.map(value=>esc(txt(value))))
   const examples=rows?(entry.area==='llm'?guideQuestions(rows):guideChecks(rows)):''
   const figure=entry.figureAt===i?guideFigures[entry.id]?.(entry)||'':''
-  return heading+text+(table?articleTable(table):'')+code+figure+examples
+  const refs=entry.sectionLinks?.[i]
+  const sources=refs?.length?`<div class="waveRefs">${refs.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''
+  return heading+text+(table?articleTable(table):'')+code+figure+examples+sources
  }).join('')
  const reference=byId[entry.relatedArticle||(entry.project==='leak'?'pipes':entry.project)]
  const project=entry.relatedArticle&&entry.project?byId[entry.project]:null
@@ -1854,6 +1882,12 @@ document.addEventListener('change',e=>{
 })
 document.addEventListener('input',e=>{
  if(e.target.matches('[data-arm-controls] input'))updateArmDemo(e.target.closest('[data-arm-controls]'))
+ const key=e.target.dataset.collectionInput
+ if(key&&Object.hasOwn(collectionPlan,key)){
+  collectionPlan[key]=e.target.valueAsNumber
+  e.target.closest('label').querySelector('[data-current]').textContent=collectionPlan[key]
+  e.target.closest('.collectionCalc').querySelector('output').innerHTML=collectionYield()
+ }
  if(e.target.id==='extraWins')e.target.nextElementSibling.value=coverageResult(e.target.valueAsNumber)
  if(e.target.id==='search'){q=e.target.value;if(k==='home')selectedRecord=null;result()}
 })

@@ -817,6 +817,19 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .chapterPicker option{color:var(--ink);background:var(--card)}
 .chapterPicker svg{position:absolute;left:10px;pointer-events:none}
 .chapterPicker svg:last-child{left:auto;right:10px}
+.articleBody .collectionCalc{margin:24px 0;padding:clamp(14px,3cqw,24px);background:var(--bg);border:1px solid var(--line);border-radius:14px;color:var(--text);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.collectionCalc figcaption{font-size:16px;font-weight:650;color:var(--ink)}
+.collectionCalc label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;margin-top:14px}
+.collectionCalc b{color:var(--ink)}
+.collectionCalc input{grid-column:1/-1;accent-color:var(--brand);margin:0;width:100%;height:28px;cursor:pointer}
+.collectionCalc output{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--line);padding:14px 0;margin-top:14px;font-size:14px}
+.collectionCalc strong{display:block;font-size:clamp(20px,3.6cqw,26px);color:var(--brand)}
+.collectionCalc small{display:block;color:var(--quiet);font-size:13px}
+@container (max-width:460px){
+ .collectionCalc output{grid-template-columns:1fr;gap:6px}
+ .collectionCalc output span{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .collectionCalc strong{order:1;font-size:19px}
+}
 .articleBody .roomFlow{margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:15px;line-height:1.6;text-align:center}
 .roomFlow figcaption,.articleTable caption{color:var(--ink);font-size:16px;font-weight:650}
 .articleBody .roomFlow ol{list-style:none;margin:15px auto 0;padding:0;max-width:590px}
