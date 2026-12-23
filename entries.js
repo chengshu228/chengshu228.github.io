@@ -343,8 +343,8 @@ const portfolio = {
      "I trained a multitask model to predict the floor, household and leak point in a simulated four-storey building with 12 households. All three predictions were correct in 95.33% of noise-free cases. I also tested sensitivity to noise."
     ],
     [
-     "撰写技术报告及多篇第一作者英文论文，参与住宅楼供水管网泄漏检测发明专利申请，并在新加坡和巴西的 IAHR 国际会议上报告研究成果。",
-     "I wrote technical reports and several first-author manuscripts, contributed to an invention patent application for residential water leak detection and presented the research at IAHR meetings in Singapore and Brazil."
+     "撰写技术报告及多篇第一作者英文论文，在新加坡和巴西的 IAHR 国际会议上报告研究成果。我是住宅楼供水管网泄漏检测系统及方法的共同发明人，该成果已获中国发明专利授权。",
+     "I wrote technical reports and several first-author manuscripts and presented the research at IAHR meetings in Singapore and Brazil. I am a co-inventor on a granted Chinese patent for a system and method for detecting leaks in residential water networks."
     ]
    ],
    "tags": [
@@ -413,8 +413,8 @@ const portfolio = {
        "Locating the floor, household and leak point"
       ],
       [
-       "论文、专利申请与国际交流",
-       "Papers, patent application and conference presentations"
+       "论文、授权专利与国际交流",
+       "Papers, granted patent and conference presentations"
       ]
      ]
     }
@@ -2172,8 +2172,8 @@ const portfolio = {
      "papers/iahr-br/"
     ],
     [
-     "中国发明专利申请",
-     "Chinese patent application",
+     "中国发明专利（已授权）",
+     "Granted Chinese patent",
      "papers/patent/"
     ]
    ],
@@ -2227,8 +2227,8 @@ const portfolio = {
       "I trained a multitask model to identify the floor, household and leak point in a simulated four-storey network serving 12 households. All three predictions were correct in 95.33% of noise-free test cases. I also evaluated sensitivity to noise and explored hydraulic constraints."
      ],
      [
-      "相关成果形成第一作者论文和技术报告。我参与了住宅供水管网泄漏检测发明专利申请，并在新加坡和巴西举办的 IAHR 国际会议上报告研究进展。",
-      "I prepared first-author manuscripts and technical reports, contributed to an invention patent application for residential leak detection, and presented findings at IAHR meetings in Singapore and Brazil."
+      "我与团队共同研发的住宅楼供水管网泄漏检测系统及方法已获中国发明专利授权。我还撰写了第一作者论文和技术报告，并在新加坡和巴西的 IAHR 国际会议上报告研究进展。",
+      "The system and method my team and I developed for detecting leaks in residential water networks received a Chinese invention patent. I also wrote first-author manuscripts and technical reports and presented the findings at IAHR meetings in Singapore and Brazil."
      ],
      [
       "作为第一作者，我系统梳理了 179 篇同行评议研究。能发出泄漏警报的模型，能否进一步指出哪一段管道需要检修？我按泄漏检测、区域定位、漏点精确定位和漏损特征估计四类任务，分别比较水力仿真、实验管网和实际供水系统中的传感器配置、样本来源与验证条件。2026 年 6 月，我公开了 8 张文献附表（S1–S8），按模型类型整理了从支持向量机、树模型到神经网络的研究，并单列物理信息神经网络和迁移学习，方便读者在相近工况下比较结果。",
@@ -3890,25 +3890,25 @@ const portfolio = {
    "id": "patent",
    "from": "2026",
    "kind": [
-    "专利申请",
-    "Patent application"
+    "授权专利",
+    "Granted patent"
    ],
    "title": [
     "用于检测住宅楼供水管网泄漏的系统及方法",
     "System and method for detecting leaks in the water supply network of a residential building"
    ],
    "sub": [
-    "中国发明专利申请（已受理） · 202610610104.7",
-    "Chinese invention patent application (accepted for filing) · 202610610104.7"
+    "中国发明专利 · 申请号 202610610104.7",
+    "Chinese invention patent · Application No. 202610610104.7"
    ],
    "desc": [
-    "参与研发融合物理仿真、深度神经网络与迁移学习的住宅楼供水管网异常识别系统。",
-    "I helped develop a leak detection system combining physical simulation, deep neural networks and transfer learning."
+    "我参与研发的住宅楼供水管网泄漏检测系统及方法已获中国发明专利授权。系统结合水力仿真与迁移学习，用楼宇实测数据校准检测模型。",
+    "I co-invented a patented system and method for detecting leaks in residential water networks. The system uses transfer learning to adapt a model trained on hydraulic simulations to field measurements."
    ],
    "body": [
     [
-     "这项申请描述了如何用仿真数据预训练网络，再借助现场实测数据微调模型，以适应住宅建筑中的供水环境。",
-     "The application describes pretraining a network on simulated data and adapting it to residential water networks with field measurements."
+     "这项专利介绍了如何用仿真数据预训练网络，再借助现场实测数据微调模型，使其适应住宅楼的供水条件。",
+     "The patent describes pretraining a network on simulated data and adapting it to residential water networks with field measurements."
     ]
    ],
    "tags": [
@@ -3923,8 +3923,8 @@ const portfolio = {
     ],
     [
      "1",
-     "发明专利申请",
-     "Invention patent application"
+     "已授权发明专利",
+     "Granted invention patent"
     ]
    ],
    "links": [],
@@ -3936,16 +3936,16 @@ const portfolio = {
     "How can a leak detector be adapted to a residential building when few real leaks have been recorded?"
    ],
    "abstract": [
-    "这项发明专利申请提出用物理仿真生成住宅楼供水管网的训练样本，先训练深度神经网络，再用实测数据微调，使模型适应现场供水条件。",
-    "The application describes generating training examples with a physical model of a residential water network, pretraining a deep neural network and fine-tuning it on measurements from the building."
+    "这项专利用物理仿真生成住宅楼供水管网的训练样本，先训练深度神经网络，再用实测数据微调，使模型适应现场供水条件。",
+    "The patent describes generating training examples with a physical model of a residential water network, pretraining a deep neural network and fine-tuning it on measurements from the building."
    ],
    "findings": [
-    "这项发明专利申请（申请号 202610610104.7）已获受理，涵盖住宅楼供水管网泄漏检测系统及其使用方法。",
-    "Invention patent application No. 202610610104.7 has been accepted for filing. It covers a system and method for detecting leaks in residential water supply networks."
+    "这项中国发明专利已获授权，涵盖住宅楼供水管网泄漏检测系统及其使用方法。申请号为 202610610104.7。",
+    "China granted an invention patent for the system and method for detecting leaks in residential water supply networks (application No. 202610610104.7)."
    ],
    "availability": [
-    "香港科技大学于 2026 年 5 月 6 日提出申请，国家知识产权局同日发出《专利申请受理通知书》。",
-    "The Hong Kong University of Science and Technology filed the application on May 6, 2026. The China National Intellectual Property Administration issued a notice of acceptance the same day."
+    "香港科技大学于 2026 年 5 月 6 日提出申请。该专利现已获授权。",
+    "The Hong Kong University of Science and Technology filed the application on May 6, 2026. The patent has since been granted."
    ],
    "background": [
     "同一类泄漏在不同楼宇中的压力响应可能不同。新楼宇投用时，通常缺少足够的真实故障样本来单独训练模型。",
@@ -3969,8 +3969,8 @@ const portfolio = {
    ],
    "applicationNumber": "202610610104.7",
    "citation": {
-    "apa": "Louati, M., Choura, O., Cheng, S., & Li, S. (2026). System and method for detecting leaks in the water supply network of a residential building (Chinese patent application No. 202610610104.7). The Hong Kong University of Science and Technology.",
-    "bib": "@misc{Louati2026Residential,\n  author = {Louati, Moez and Choura, Oussama and Cheng, Shu and Li, Sen},\n  title = {{System and method for detecting leaks in the water supply network of a residential building}},\n  year = {2026},\n  howpublished = {Chinese invention patent application No. 202610610104.7},\n  note = {Filed May 6, 2026 by The Hong Kong University of Science and Technology}\n}",
+    "apa": "Louati, M., Choura, O., Cheng, S., & Li, S. (2026). System and method for detecting leaks in the water supply network of a residential building (Granted Chinese invention patent, application No. 202610610104.7). The Hong Kong University of Science and Technology.",
+    "bib": "@misc{Louati2026Residential,\n  author = {Louati, Moez and Choura, Oussama and Cheng, Shu and Li, Sen},\n  title = {{System and method for detecting leaks in the water supply network of a residential building}},\n  year = {2026},\n  howpublished = {Granted Chinese invention patent, application No. 202610610104.7},\n  note = {Filed May 6, 2026 by The Hong Kong University of Science and Technology}\n}",
     "journal": "System and method for detecting leaks in the water supply network of a residential building"
    },
    "sections": [
@@ -3980,8 +3980,8 @@ const portfolio = {
       "From simulated examples to building monitoring"
      ],
      "text": [
-      "仿真阶段提供已知运行状态的样本，现场阶段用楼宇自身的数据调整模型。申请涵盖这套处理流程及其配套系统，申请号用于追踪审查进度。",
-      "Simulations supply examples with known operating states. Measurements from the target building then calibrate the model. The application covers both the workflow and the system that implements it. The application number identifies the filing."
+      "仿真阶段提供已知运行状态的样本，现场阶段用楼宇自身的数据调整模型。校准后的模型持续监测楼宇供水管网，识别可能的泄漏。",
+      "Simulations supply examples with known operating states. Measurements from the target building then calibrate the model. The calibrated model then monitors the building’s water network for signs of a leak."
      ]
     }
    ],
