@@ -2242,11 +2242,6 @@ const portfolio = {
     "repositoryUrl": null,
     "links": [
      [
-      "综述论文与引用",
-      "Review paper and citation",
-      "papers/review/"
-     ],
-     [
       "综述附表 S1–S8",
       "Review tables S1–S8",
       "https://github.com/chengshu228/Challenges-in-Leak-Detection"
@@ -3568,7 +3563,8 @@ const portfolio = {
      "传感器噪声",
      "Sensor noise"
     ]
-   ]
+   ],
+   "publicationsOnly": true
   },
   {
    "id": "transfer",
@@ -5403,11 +5399,6 @@ const portfolio = {
    },
    "metrics": [],
    "links": [
-    [
-     "综述论文与引用",
-     "Review paper and citation",
-     "papers/review/"
-    ],
     [
      "综述附表 S8 · 迁移学习",
      "Table S8 · Transfer learning",
