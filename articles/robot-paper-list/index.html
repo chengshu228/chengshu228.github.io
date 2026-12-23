@@ -31,7 +31,7 @@
 <meta name="twitter:image:alt" content="Robot Paper List · 程术 Shu Cheng">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/robot-paper-list/#main","url":"https://chengshu228.github.io/articles/robot-paper-list/","name":"Robot Paper List · 程术 Shu Cheng","description":"持续更新的机器人论文笔记。Signal 02 对照两篇 Genie Sim 论文，分析合成数据的真机迁移与仿真评测误差。Signal 01 关注人类示范中的触觉和力。","image":"https://chengshu228.github.io/assets/previews/zh/articles-robot-paper-list.jpg","inLanguage":"zh-CN","headline":"Robot Paper List","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=653e60429f">
+<link rel="stylesheet" href="style.css?v=846f2bb84e">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -47,7 +47,7 @@
 
  <span class="entryKeywords" role="group" aria-label="关键词"><span>机器人论文</span><span>仿真到真机</span><span>系统辨识</span><span>合成数据</span><span>触觉监督</span><span>接触力</span></span>
 
- <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>这份论文清单持续更新，按主题整理机器人研究与项目资料。每一期记录方法、实验设置和结果，便于回到原文核对。</p>
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><section class="paperIndex"><h3>论文索引</h3><div class="paperIndexGroups"><div><h4>VLA 基础模型与推理</h4><ul><li><a href="https://chengshu228.github.io/articles/paper-pi0/">π₀｜用流匹配生成连续机器人动作</a></li><li><a href="https://chengshu228.github.io/articles/paper-pi05/">π₀.₅｜把已学到的操作迁移到陌生环境</a></li><li><a href="https://chengshu228.github.io/articles/paper-halo/">HALO｜把文字推理、视觉子目标和动作接起来</a></li></ul></div><div><h4>在线强化学习与经验学习</h4><ul><li><a href="https://chengshu228.github.io/articles/paper-pi-rl/">πRL｜给流匹配 VLA 做在线强化学习</a></li><li><a href="https://chengshu228.github.io/articles/paper-pi06/">π₀.₆*｜让 VLA 从真机执行经验中学习</a></li></ul></div><div><h4>轻量模型与高效推理</h4><ul><li><a href="https://chengshu228.github.io/articles/paper-smolvla/">SmolVLA｜小型 VLA 的训练与异步推理</a></li><li><a href="https://chengshu228.github.io/articles/paper-tinyvla/">TinyVLA｜用轻量多模态主干做机器人操作</a></li></ul></div><div><h4>跨本体学习与数据对齐</h4><ul><li><a href="https://chengshu228.github.io/articles/paper-rdt2/">RDT2｜用 UMI 示范研究跨本体泛化</a></li><li><a href="https://chengshu228.github.io/articles/paper-vlact/">VLAct｜用持续预训练改善视觉与动作表征</a></li><li><a href="https://chengshu228.github.io/articles/paper-qwen-robotmanip/">Qwen-RobotManip｜如何对齐多来源操作数据</a></li></ul></div><div><h4>仿真数据、评测与真机迁移</h4><ul><li><a href="https://chengshu228.github.io/articles/paper-robotwin-2/">RoboTwin 2.0｜双臂操作的数据生成与评测基准</a></li><li><a href="https://chengshu228.github.io/articles/paper-doorman/">DoorMan｜人形机器人怎样从仿真学会开门？</a></li><li><a href="https://chengshu228.github.io/articles/paper-viral/">VIRAL｜从仿真视觉训练到 G1 真机全身操作</a></li></ul></div><div><h4>世界动作模型与移动操作</h4><ul><li><a href="https://chengshu228.github.io/articles/paper-uniwam/">UniWAM｜让移动机器人停在合适的操作位置</a></li></ul></div></div></section><p>这份论文清单持续更新，按主题整理机器人研究与项目资料。每一期记录方法、实验设置和结果，便于回到原文核对。</p>
 <h3>Signal 02｜仿真能教会机器人，也能替真机打分吗？</h3>
 <p>同一个抓取任务，可以把实验方向倒过来做。先用仿真数据训练，在真机上验收，研究的是<strong>学到的动作能否迁移</strong>。再把真机数据训练的策略放回仿真，对照同一布局下的得分，研究的是<strong>仿真评测能否反映真机表现</strong>。下面两篇论文分别检验这两个问题。</p>
 <h4 class="paperListHeading">01　Genie Sim 3.0｜增加合成示范，真机抓取能提高多少？</h4>
@@ -89,5 +89,5 @@
  </article></article></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=3f5d2357ce"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=ef1f4bc151"></script>
+<script src="entries.js?v=5753ed8a99"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=95cb84e1e9"></script>
 </body></html>

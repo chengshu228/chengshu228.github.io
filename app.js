@@ -1032,8 +1032,18 @@ function annotationError(){
 }
 
 const guideFigures={'annotation-error':annotationError,'pico-g1-teleoperation':xrArchitecture,'embodied-data':collectionCalculator,'robot-hardware':armDemo,'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
+function renderPaperIndex(groups){
+ const sections=groups.map(group=>{
+  const links=group.papers.map(id=>{
+   const paper=byId[id]
+   return `<li><a href="${href(paper)}">${esc(txt(paper.title))}</a></li>`
+  }).join('')
+  return `<div><h4>${esc(txt(group.title))}</h4><ul>${links}</ul></div>`
+ }).join('')
+ return `<section class="paperIndex"><h3>${t('论文索引','Paper index')}</h3><div class="paperIndexGroups">${sections}</div></section>`
+}
 function renderProjectGuide(entry){
- if(entry.richBody)return txt(entry.richBody)+renderArticleReferences(entry)
+ if(entry.richBody)return (entry.paperIndex?renderPaperIndex(entry.paperIndex):'')+txt(entry.richBody)+renderArticleReferences(entry)
  const sections=entry.body.map((pair,i)=>{
   const number=entry.id==='robotwin'&&i>entry.figureAt?i+2:i
   const heading=i?guideHeading(number,...entry.headings[i]):''

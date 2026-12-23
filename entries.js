@@ -8366,6 +8366,70 @@ const portfolio = {
   },
   {
    "id": "robot-paper-list",
+   "paperIndex": [
+    {
+     "title": [
+      "VLA 基础模型与推理",
+      "VLA foundations and reasoning"
+     ],
+     "papers": [
+      "paper-pi0",
+      "paper-pi05",
+      "paper-halo"
+     ]
+    },
+    {
+     "title": [
+      "在线强化学习与经验学习",
+      "Online RL and learning from experience"
+     ],
+     "papers": [
+      "paper-pi-rl",
+      "paper-pi06"
+     ]
+    },
+    {
+     "title": [
+      "轻量模型与高效推理",
+      "Compact models and efficient inference"
+     ],
+     "papers": [
+      "paper-smolvla",
+      "paper-tinyvla"
+     ]
+    },
+    {
+     "title": [
+      "跨本体学习与数据对齐",
+      "Cross-embodiment learning and data alignment"
+     ],
+     "papers": [
+      "paper-rdt2",
+      "paper-vlact",
+      "paper-qwen-robotmanip"
+     ]
+    },
+    {
+     "title": [
+      "仿真数据、评测与真机迁移",
+      "Simulation data, evaluation and Sim-to-Real"
+     ],
+     "papers": [
+      "paper-robotwin-2",
+      "paper-doorman",
+      "paper-viral"
+     ]
+    },
+    {
+     "title": [
+      "世界动作模型与移动操作",
+      "World-action models and mobile manipulation"
+     ],
+     "papers": [
+      "paper-uniwam"
+     ]
+    }
+   ],
    "area": "frontier-science",
    "relatedArticle": "embodied-data",
    "group": "articles",
