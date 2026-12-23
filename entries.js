@@ -605,7 +605,7 @@ const portfolio = {
    ],
    "sub": [
     "助理研究员 · 自然语言处理与金融时间序列",
-    "Research Assistant · NLP and financial time series"
+    "Research Associate · NLP and financial time series"
    ],
    "location": [
     "香港油尖旺区",
