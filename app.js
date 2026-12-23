@@ -419,9 +419,9 @@ function studyMaterials(e){
  const links=[...(group?.sources||[]),...e.links].filter((link,i,all)=>
   !codeUrls.has(link[2])&&all.findIndex(x=>x[2]===link[2])===i)
  const relatedLinks=relatedEntries(e).filter(x=>!links.some(link=>link[2].replace(/index.html$/,'')===href(x).replace(/index.html$/,'')))
- const sources=links.length?`<div class="resources">${links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''
- const repo=projectRepository(e)
- const html=sources||repo?`<div class="studyResources" role="group" aria-label="${t('科研资料','Research resources')}">${sources}${repo}</div>`:''
+ const sources=links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
+ const repo=repositoryLinks(e)
+ const html=sources||repo?`<div class="studyResources" role="group" aria-label="${t('科研资料','Research resources')}"><div class="resources">${sources}${repo}</div></div>`:''
  return {group,relatedLinks,html}
 }
 function studyContent(e){
@@ -834,7 +834,7 @@ function categories(page){
  if(page==='experience')return ['all','job','education']
  if(page==='projects')return []
  if(page==='articles')return ['all',...Object.keys(articleAreas)]
- return ['all','已发表','已录用','在审','会议','专利申请'].filter(c=>c==='all'||research.some(x=>x.kind[0]===c))
+ return ['all','已发表','已录用','在审','会议',...new Set(research.filter(x=>x.applicationNumber).map(x=>x.kind[0]))].filter(c=>c==='all'||research.some(x=>x.kind[0]===c))
 }
 function groupName(name){
  if(labels[name])return label(name)
@@ -994,7 +994,7 @@ const allTimeline=()=>k==='projects'?!selectedRecord:filter==='all'&&(k==='exper
 function readerSummary(){
  if(k==='projects')return t('迎宾机器人舞蹈与平衡控制、查房机器人单臂垃圾拾取与投放、迎宾机器人视觉感知与意图判断、查房机器人物品检测。','Reception robot dance and balance, single-arm litter pickup and disposal, visitor intent recognition, and object detection for room inspections.')
  if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.')
- return t('程术在五所高校的科研经历，以及论文、会议报告和专利申请。','Shu Cheng’s research projects at five universities, publications, conference presentations and patent applications.')
+ return t('程术在五所高校的科研经历，以及论文、会议报告和授权专利。','Shu Cheng’s research projects at five universities, publications, conference presentations and granted patents.')
 }
 function timelineChoice(e,active){
  const experience=e.group==='experience',school=experience&&experienceCategory(e)==='education'
@@ -1002,7 +1002,7 @@ function timelineChoice(e,active){
  const panel=(home?active?.group:e.group)==='experience'?'experiencePanel':'projectPanel'
  const action=home?`data-history="${e.id}"`:experience?`class="experienceButton" data-record="${e.id}"`:`data-project="${e.id}"`
  const type=experience?(school?'experience':'work'):({papers:'paper',articles:'article',projects:'project'})[group]
- const role=e.group==='papers'&&e.kind[0]!=='专利申请'?txt(e.sub).split(' · ')[0]:''
+ const role=e.group==='papers'&&!e.applicationNumber?txt(e.sub).split(' · ')[0]:''
  const category=home&&!school?label(group):type==='article'?label(e.area):txt(e.kind)
  const note=e.study?label('studies'):type==='article'?(home?label(e.area):txt(e.sub)):e.periodLabel?txt(e.periodLabel):home?txt(e.kind):role
  return `<button type="button" ${action} data-type="${group}" aria-controls="${panel}" aria-expanded="${active===e}">
@@ -1018,7 +1018,7 @@ function paperCitation(e){
  if(!e.citation)return ''
  const copy=(key,name)=>`<button type="button" class="more" data-reference="${key}" aria-live="polite">${icon('link',15)}${t('复制 ','Copy ')}${name}</button>`
  return `<section class="paperSection paperCitation">
- <h3>${t('引用格式',e.id==='patent'?'Cite this application':e.id==='thesis'?'Cite this dissertation':'Cite this paper')}</h3>
+ <h3>${t('引用格式',e.id==='patent'?'Cite this patent':e.id==='thesis'?'Cite this dissertation':'Cite this paper')}</h3>
  <div class="referenceActions">${copy('apa','APA')}${copy('bib','BibTeX')}${e.doi?copy('doi','DOI'):e.applicationNumber?copy('application',t('申请号','application number')):''}</div>
  <p data-value="apa">${esc(e.citation.apa).replace(esc(e.citation.journal),j=>'<em>'+j+'</em>')}</p>
  <details><summary>${t('查看 BibTeX','View BibTeX')}</summary><pre data-value="bib">${esc(e.citation.bib)}</pre></details>
@@ -1047,7 +1047,7 @@ function paperMaterials(e){
 }
 function paperDetail(e){
  const other=relatedEntries(e)
- const abstract=e.kind[0]==='会议'?t('会议摘要','Presentation summary'):e.kind[0]==='专利申请'?t('申请概要','Application summary'):t('论文摘要','Abstract')
+ const abstract=e.kind[0]==='会议'?t('会议摘要','Presentation summary'):e.applicationNumber?t('专利概要','Patent summary'):t('论文摘要','Abstract')
  return `<article id="projectPanel" class="detail paperDetail" aria-labelledby="projectTitle">
  <div class="detailIntro"><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>
  <button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
@@ -1056,14 +1056,14 @@ function paperDetail(e){
  ${paperMaterials(e)}
  ${e.availability?`<p class="paperAvailability">${esc(txt(e.availability))}</p>`:''}
  ${e.citation&&!en&&e.title[0]!==e.title[1]?`<p class="paperOriginal" lang="en">${esc(e.title[1])}</p>`:''}
- <div class="affil">${e.applicationNumber?esc(txt(e.sub).split(' · ')[0])+' · <span data-value="application">'+esc(e.applicationNumber)+'</span>':esc(txt(e.sub))}</div>
+ <div class="affil">${e.applicationNumber?esc(txt(e.sub)).replace(esc(e.applicationNumber),'<span data-value="application">'+esc(e.applicationNumber)+'</span>'):esc(txt(e.sub))}</div>
  ${e.authors?`<p class="byline">${esc(txt(e.authors)).replace(/程术|\bShu Cheng\b/g,'<strong>$&</strong>')}</p>`:''}
  <div class="paperBackground" data-research="background"><h3>${t('研究背景','Research background')}</h3><p>${esc(txt(e.background))} ${esc(txt(e.question))}</p></div></div>
  ${metricsList(e)}
  <section class="paperSection" data-research="contribution"><h3>${t('个人贡献','My contribution')}</h3><p>${esc(txt(e.contribution))}</p></section>
  <section class="paperSection" data-research="method"><h3>${t('技术方法','Methods')}</h3><p>${esc(txt(e.method))}</p></section>
  <section class="paperSection" data-research="innovation"><h3>${t('创新点','What was new')}</h3><p>${esc(txt(e.innovation))}</p></section>
- <section class="paperSection" data-research="findings"><h3>${e.id==='patent'?t('申请成果','Application status'):e.id==='review'?t('研究成果与现场部署难点','Findings and field challenges'):t('研究成果','Findings')}</h3><p>${esc(txt(e.findings))}</p></section>
+ <section class="paperSection" data-research="findings"><h3>${e.id==='patent'?t('专利授权','Patent grant'):e.id==='review'?t('研究成果与现场部署难点','Findings and field challenges'):t('研究成果','Findings')}</h3><p>${esc(txt(e.findings))}</p></section>
  <section class="paperSection paperAbstract" data-research="abstract"><h3>${abstract}</h3><p>${esc(txt(e.abstract))}</p></section>
  ${(e.sections||[]).map(s=>`<section class="paperSection"><h3>${esc(txt(s.heading))}</h3><p>${esc(txt(s.text))}</p></section>`).join('')}
  ${paperCitation(e)}
@@ -1332,7 +1332,7 @@ function projectStory(e,embedded){
   return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p>${paper}</section>${graphic}`
  }).join('')}</div>`
 }
-function projectRepository(e){
+function repositoryLinks(e){
  const anchors=(e.links||[]).filter(link=>link[3]==='code')
  const example=exampleLink(e,true)
  const code=(url,name)=>`<a ${ln} href="${esc(url)}">${icon('github',16)}${esc(name)}${icon('arrow',15)}</a>`
@@ -1340,10 +1340,16 @@ function projectRepository(e){
  if(example)links.push(example)
  if(e.repositoryUrl)links.push(code(e.repositoryUrl,t('GitHub 代码库','GitHub repository')))
  if(e.repositoryUrl===null){
-  const note=example?t('完整项目代码待核实','Full project link pending verification'):t('项目代码链接待核实','Project link pending verification')
-  links.push(code(github+'?tab=repositories',t('GitHub 仓库列表','GitHub repositories')),`<span class="affil">${note}</span>`)
+  const note=example?t('完整项目代码待核实','Full project link pending verification'):t('项目代码链接待核实','Code link unverified')
+  const repos=code(github+'?tab=repositories',t('GitHub 仓库列表','GitHub repositories'))
+  const reference=`${repos}<span class="affil">${note}</span>`
+  links.push(e.group==='studies'?`<span class="repositoryReference">${reference}</span>`:reference)
  }
- return links.length?`<div class="paperSources paperAccess projectAccess"><div class="resources">${links.join('')}</div></div>`:''
+ return links.join('')
+}
+function projectRepository(e){
+ const links=repositoryLinks(e)
+ return links?`<div class="paperSources paperAccess projectAccess"><div class="resources">${links}</div></div>`:''
 }
 function detail(e,embedded=false){
 
