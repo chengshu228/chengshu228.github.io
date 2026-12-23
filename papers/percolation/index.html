@@ -40,11 +40,11 @@
   <div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2101.08928">预印本</a><a class="paperRepository" target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/Percolation_Model_ML">GitHub · 渗流模型</a><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.48550/arXiv.2101.08928"><span>预印本 DOI <span data-value="doi">10.48550/arXiv.2101.08928</span></span></a><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=%22Machine%20Learning%20Percolation%20Model%22">Google 学术检索</a><a target="_blank" rel="noopener noreferrer" href="https://commons.datacite.org/doi.org/10.48550/arxiv.2101.08928">DataCite 记录</a></div>
  </div>
 <p class="paperAvailability">所列 DOI 和引文对应 2021 年 1 月 22 日公开的 arXiv 预印本。2026 年在审稿尚无可核实的期刊 DOI。</p>
-<p lang="en">Machine Learning Percolation Model</p><p>在审 · 2026 · 共同第一作者 · 2021 年公开预印本</p><p><strong>程术</strong>（<strong>Shu Cheng</strong>）、Fei He、Huai Zhang、Ka-Di Zhu、Yaolin Shi</p><h2>研究背景</h2><p>二维格点上，局部簇会随占据概率增加而逐渐连成贯穿系统的结构。仅仅估计有多少格点被占据，还不足以判断这些格点是否整体连通。神经网络能否仅凭二维格点图像识别局部连通转变为整体贯通的临界点？</p>
+<p lang="en">Machine Learning Percolation Model</p><p>在审 · 2026 · 共同第一作者 · 2026 年在审稿 · 2021 年 arXiv 预印本</p><p><strong>程术</strong>（<strong>Shu Cheng</strong>）、Fei He、Huai Zhang、Ka-Di Zhu、Yaolin Shi</p><h2>研究背景</h2><p>二维格点上，局部簇会随占据概率增加而逐渐连成贯穿系统的结构。仅仅估计有多少格点被占据，还不足以判断这些格点是否整体连通。神经网络能否仅凭二维格点图像识别局部连通转变为整体贯通的临界点？</p>
 <h2>个人贡献</h2><p>作为共同第一作者，我参与构建蒙特卡洛模拟数据集，比较 4 种卷积网络，利用两种变分自编码器生成扰动样本，并分析模型在有无标签时能识别哪些物理量。</p>
 <h2>技术方法</h2><p>用卷积网络回归物理量并进行阈值分类，用 VAE 和卷积 VAE 生成新构型以检验抗噪与外推能力。无标签实验则使用主成分分析（PCA）和 K-means 探索格点结构。</p>
 <h2>创新点</h2><p>通过改变分类阈值，检验网络是否在临界区附近学到了连通结构。再把结果与无监督表示对照，区分恢复整体占据水平与识别相变这两种能力。</p>
-<h2>研究成果</h2><p>前三种卷积网络能够估计论文考察的物理量，第四种网络通过阈值分类定位临界区间。PCA 提取了与渗透率相关的信息，但未能恢复序参量。预印本与代码分别于 2021 年和 2022 年公开。</p>
+<h2>研究成果</h2><p>前三种卷积网络能够估计论文考察的物理量，第四种网络通过阈值分类定位临界区间。第一主成分与渗流参数 p 呈显著线性相关，与两个序参量均未呈现显著线性相关性。预印本与代码分别于 2021 年和 2022 年公开。</p>
 <h2>论文摘要</h2><p>用蒙特卡洛模拟生成二维渗流样本，比较 4 种卷积网络对物理参数和临界状态的识别能力。通过变分自编码器构造扰动样本，检查外推和抗噪表现，并用主成分分析探索无监督识别。</p>
 <h2>识别占据比例还是贯通结构？</h2><p>两张格点图可以有相同的占据比例，却只有一张存在贯穿格点的路径。把回归、阈值分类和无监督降维放在同一组构型上比较，能看清哪些方法只学到局部统计量，哪些方法还保留了临界转变的信息。</p>
 <section class="paperCitation"><h2>引用格式</h2><p data-value="apa" lang="en">Cheng, S., He, F., Zhang, H., Zhu, K.-D., &amp; Shi, Y. (2021). <em>Machine learning percolation model</em> [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2101.08928</p><details><summary>查看 BibTeX</summary><pre data-value="bib">@misc{Cheng2021Percolation,
@@ -58,5 +58,5 @@
 }</pre></details></section></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=fe5ca8f046"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9ed1df8646"></script>
+<script src="entries.js?v=361742aab2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=74b3462e19"></script>
 </body></html>
