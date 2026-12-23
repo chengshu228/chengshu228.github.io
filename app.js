@@ -23,7 +23,7 @@ const labels={
   ...articleAreas,
   studies:['科研经历','Research Projects'],
   home:['首页','Home'],experience:['个人经历','Experience'],projects:['工程项目','Projects'],papers:['学术研究','Research'],articles:['技术文章','Articles'],about:['关于我','About'],
-  ssh:['通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'],all:['全部','All'],education:['教育','Education'],job:['工作与合作','Work & research'],
+  all:['全部','All'],education:['教育','Education'],job:['工作与合作','Work & research'],
   robot:['机器人','Robotics'],science:['科学智能','AI for science'],ml:['视觉与语言','Vision & NLP'],misc:['其他','Other'],
   featured:['代表项目','Selected projects'],expertise:['核心技术','Core technologies'],history:['时间轴','Timeline']
 }
@@ -502,60 +502,6 @@ function guideChecks(rows){
 function guideQuestions(rows){
  return rows.map(([question,answer])=>`<details class="guideQuestion"><summary>${question}</summary><p>${answer}</p></details>`).join('')
 }
-function renderSshGuide(entry){
- const cmd=s=>`<pre><code>${esc(s)}</code></pre>`
- return `<div class="guideHead"><p>${esc(txt(entry.body[0]))}</p>
- <p>${t('这里把要登录的 Ubuntu 电脑称为服务端，把手边的电脑称为客户端。准备好获准使用的远端账号，以及一条能独立核对主机指纹的可信渠道。','The Ubuntu machine is the server. The computer in front of you is the client. You need an authorized account on the server and a trusted way to check its fingerprint independently.')}</p></div>
- ${guideHeading(1,'实现原理 · 登录前的三道检查','How it works · three checks before login')}
- ${guideChecks([
-  [t('网络可达','Reachability'),t('客户端要能连接服务端的 TCP 端口。ping 只测试 ICMP，无法确认 SSH 是否正在监听。','The client must reach the TCP port. A ping tests ICMP and cannot tell you whether SSH is listening.')],
-  [t('确认主机','Host identity'),t('服务端用主机密钥证明身份。客户端首次连接时要独立核对指纹，后续会与本地保存的主机记录比较。','The server proves its identity with a host key. Verify the fingerprint independently the first time. The client compares later connections against its saved record.')],
-  [t('验证账号','User identity'),t('公钥认证时，客户端用私钥签名，服务端用该账号已授权的公钥验证。私钥留在客户端。若服务端允许密码认证，使用远端账号的密码。','For public-key authentication the client signs with its private key and the server verifies the signature with an authorized public key for that account. Keep the private key on the client. If password login is enabled, use the remote account password.')]
- ])}
- ${guideHeading(2,'操作步骤 · 在 Ubuntu 上确认连接信息','Steps · check the Ubuntu server')}
- <p>${t('通过本机控制台或现有可信会话执行。确认当前用户是否就是获准登录的账号，选择客户端能到达的网卡地址。示例使用默认端口 22，自定义端口请同步替换。','Use a local console or an existing trusted session. Confirm the intended account and choose an interface address reachable from the client. Replace the default port 22 throughout if yours differs.')}</p>
- ${cmd(`whoami
-ip -br addr
-ss -ltn 'sport = :22'
-systemctl status ssh.socket ssh.service --no-pager`)}
- <p>${t('查找 <code>LISTEN</code> 及其绑定地址。仅监听回环地址时，其他电脑无法直接接入。使用套接字激活时，<code>ssh.socket</code> 可以先监听，<code>ssh.service</code> 在连接到达后启动。','Look for <code>LISTEN</code> and the bound address. A loopback-only listener cannot accept direct remote connections. With socket activation, <code>ssh.socket</code> can listen before a connection starts <code>ssh.service</code>.')}</p>
- <details><summary>${t('新装的 Ubuntu 没有 SSH 服务怎么办？','What if a new Ubuntu host has no SSH server?')}</summary>
- <p>${t('若已获管理员授权，在目标主机的控制台安装 OpenSSH 服务端，再重做上面的检查。网络放行范围应限于获准的来源。','With administrator approval, install the OpenSSH server at the target console and repeat the checks. Restrict network access to approved sources.')}</p>
- ${cmd('sudo apt update\nsudo apt install openssh-server')}</details>
- <p>${t('在可信控制台读取主机公钥的指纹。下面以 ED25519 为例。如果客户端显示其他算法，请向管理员核对同一算法的指纹。','Read the host public key fingerprint on the trusted console. This example uses ED25519. If the client presents a different algorithm, ask for the fingerprint of that specific key.')}</p>
- ${cmd('ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub')}
- ${guideHeading(3,'从客户端连接并核对身份','Connect from the client and verify identity')}
- <p>${t('在 Windows PowerShell、macOS 或 Linux 终端中运行 <code>ssh -V</code> 确认客户端可用。将 USER、HOST 和 PORT 换成远端账号、地址和端口。默认端口用第一行，自定义端口用第二行，指定已获授权的私钥用第三行。只选一条执行。','Run <code>ssh -V</code> in Windows PowerShell or a macOS or Linux terminal. Replace USER, HOST and PORT with the remote account, address and port. Choose one line for the default port, a custom port or an explicitly authorized identity file. Replace KEY_FILE with its local path.')}</p>
- ${cmd(`ssh USER@HOST
-ssh -p PORT USER@HOST
-ssh -p PORT -o IdentitiesOnly=yes -i "KEY_FILE" USER@HOST`)}
- <p>${t('第三行的 KEY_FILE 是客户端私钥路径。首次连接时逐字核对算法和完整的 SHA256 指纹，一致后才输入 <code>yes</code>。输入密码或私钥口令时，终端通常不显示字符。','For a first connection, compare the algorithm and the entire SHA256 fingerprint before entering <code>yes</code>. Passwords and key passphrases usually produce no visible characters while you type.')}</p>
- <p>${t('登录后执行前两条命令，确认主机和账号均符合预期。最后一条命令结束远端会话，提示符应恢复成本机的样子。','After login, verify both the host and account with the first two commands. The last command ends the remote session and returns you to the local prompt.')}</p>
- ${cmd('hostname\nwhoami\nexit')}
- ${guideHeading(4,'实验结果 · 只改变一个条件','Results · change one condition at a time')}
- <p>${t('在 Linux 本机回环接口上启动独立的 OpenSSH 服务，使用临时主机密钥、用户密钥和独立的主机记录文件。三次均开启严格的主机密钥检查，关闭密码回退。','I ran an isolated OpenSSH server on Linux loopback with temporary host and client keys and a separate known-hosts file. All three trials enforced strict host-key checks and disabled password fallback.')}</p>
- ${guideChecks([
-  [t('基准连接','Baseline'),t('指纹一致，用户密钥已授权。登录成功，账号和主机名均与预期一致，退出码为 0。','With a matching host key and authorized client key, the account and hostname matched expectations. Exit code 0.')],
-  [t('更换主机记录','Wrong host key'),t('保留已授权的用户密钥，仅更换本地预存的主机公钥。客户端报主机身份变化，终止连接。','With the authorized client key unchanged, replacing only the saved host key produced a host identification warning and stopped the connection.')],
-  [t('更换用户密钥','Wrong user key'),t('恢复正确的主机记录，改用未授权的用户密钥。主机校验通过，账号认证返回 <code>Permission denied</code>。','After I restored the correct host record, host verification succeeded. The server rejected the unlisted user key with <code>Permission denied</code>.')]
- ])}
- <p class="waveNote">${t('3 项结果均符合预期。测试只覆盖本机认证流程，未验证跨网段、VPN 或 Windows、macOS 客户端。','All three outcomes matched expectations. These local tests did not exercise routing between subnets, VPNs, or Windows and macOS clients.')}</p>
- ${guideHeading(5,'常见问题 · 从报错决定下一步','FAQ · diagnose the error message')}
- ${guideQuestions([
-  ['Connection timed out',t('确认服务器在线且地址未变，核对 VPN 路由、目标端口和获准的网络访问规则。保留现有远程会话，避免改动唯一的登录路径。','Confirm the host is online at its current address. Check VPN routes, the destination port and access rules. Keep any existing session open while diagnosing your access path.')],
-  ['Connection refused',t('回到服务端检查监听地址和端口，并确认客户端的 <code>-p</code> 参数。网络设备主动拒绝连接也可能出现同样提示。','Check the server listener and port against the client’s <code>-p</code> argument. An active rejection by a network device can look similar.')],
-  ['Permission denied',t('核对远端用户名、允许的认证方式及该账号授权的公钥。使用第三条连接命令指定正确的私钥。切勿把私钥内容贴到日志或聊天中。','Check the remote username, allowed methods and the public key authorized for that account. Select the intended key with the third command above. Never paste private keys into logs or chat.')],
-  ['REMOTE HOST IDENTIFICATION HAS CHANGED',t('立即暂停。通过可信控制台或管理员确认是否重装、换机或轮换了密钥。核实新指纹后再按管理流程更新对应记录，保留严格校验。','Stop and independently verify any rebuild, replacement or key rotation with the administrator or console. Update only the affected record after confirming the new fingerprint. Keep strict checking enabled.')]
- ])}
- <aside><strong>${t('分享排障记录前','Before sharing diagnostics')}</strong>${t('保留报错和操作顺序。将账号、主机名、地址和文件路径换成占位符，移除指纹、密钥、口令和完整调试日志。','Keep the error and sequence of checks. Replace account names, hosts, addresses and paths with placeholders. Omit fingerprints, keys, passwords and full debug logs.')}</aside>
- <h3>${t('官方文档','Official references')}</h3>
- <div class="waveRefs">
- <a ${ln} href="https://documentation.ubuntu.com/server/how-to/security/openssh-server/">Ubuntu · OpenSSH ${icon('arrow',15)}</a>
- <a ${ln} href="https://man.openbsd.org/ssh">ssh(1) ${icon('arrow',15)}</a>
- <a ${ln} href="https://man.openbsd.org/ssh-keygen">ssh-keygen(1) ${icon('arrow',15)}</a>
- </div>`
-}
-
 function renderAgentGuide(entry){
  const intro=i=>esc(txt(entry.body[i]))
  const map=(left,leftText,outbound,middle,inbound,right,rightText)=>`<figure class="waveMap">
@@ -762,8 +708,7 @@ function articleDetail(entry){
  const guides={
   'agent-loop':['waveGuide agentGuide',renderAgentGuide],
   'robot-updates':['waveGuide releaseGuide',renderReleaseGuide],
-  'g1-wave':['waveGuide',renderWaveGuide],
-  ssh:['waveGuide sshGuide',renderSshGuide]
+  'g1-wave':['waveGuide',renderWaveGuide]
  }
  const [kind,body]=guides[entry.id]||['waveGuide',renderProjectGuide]
  return `<article id="projectPanel" class="tutorial articleDetail ${kind}" aria-labelledby="projectTitle">
