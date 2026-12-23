@@ -412,29 +412,37 @@ function studyReader(){
   <article id="studyPanel" class="detail" aria-labelledby="studyTitle" hidden></article>
  </div>`
 }
-function studyContent(e){
+// Share the same ordered resource list between research and the home timeline.
+function studyMaterials(e){
  const group=studies.find(s=>s.project===e.id)
- const points=group?.points||e.points
- const links=[...(group?.sources||[]),...e.links].filter((link,i,all)=>link[3]!=='code'&&all.findIndex(x=>x[2]===link[2])===i)
- const jump=e.projectSections.find(section=>section[2])
+ const codeUrls=new Set(e.links.filter(link=>link[3]==='code').map(link=>link[2]))
+ const links=[...(group?.sources||[]),...e.links].filter((link,i,all)=>
+  !codeUrls.has(link[2])&&all.findIndex(x=>x[2]===link[2])===i)
  const relatedLinks=relatedEntries(e).filter(x=>!links.some(link=>link[2].replace(/index.html$/,'')===href(x).replace(/index.html$/,'')))
+ const sources=links.length?`<div class="resources">${links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''
+ const repo=projectRepository(e)
+ const html=sources||repo?`<div class="studyResources" role="group" aria-label="${t('科研资料','Research resources')}">${sources}${repo}</div>`:''
+ return {group,relatedLinks,html}
+}
+function studyContent(e){
+ const {group,relatedLinks,html:materials}=studyMaterials(e)
+ const points=group?.points||e.points
+ const jump=e.projectSections.find(section=>section[2])
  const summary=group?.title||e.kind
  return `<div class="detailIntro">
   <div class="meta"><span>${esc(txt(e.kind))}</span>${projectPeriod(e)}
   <button class="more" data-copy data-share-study="${e.id}">${icon('link',16)}${t('复制链接','Copy link')}</button></div>
   <h2 id="studyTitle" tabindex="-1">${esc(txt(e.title))}</h2>
-  ${projectByline(e,group)}${entryKeywords(e)}
+  ${projectByline(e,group)}${entryKeywords(e)}${materials}
   <p class="lead">${esc(txt(e.desc))}</p>
  </div>
  ${metricsList(e)}
  ${points?.length?`<details class="studyHighlights"><summary>${icon('down',16)}${t('研究要点','Research highlights')}</summary>
   <h3>${esc(txt(summary))}</h3>${e.id==='wsi'?'':`<div class="art">${cover(e)}</div>`}<dl>${studyPoints(points)}</dl></details>`:''}
  ${jump?`<a class="more studyJump" href="${href(e)}/${jump[2]}" data-study-jump="${jump[2]}">${esc(txt(jump))}${icon('down',15)}</a>`:''}
- ${projectRepository(e)}
  ${e.id==='wsi'?`<div class="art" role="img" aria-label="${t('切片局部取样示意图','Sampling a region of a pathology slide')}">${cover(e,true)}</div>`:''}
  ${projectStory(e,true)}
  ${e.citation&&e.availability?`<p class="byline">${esc(txt(e.availability))}</p>`:''}
- ${links.length?`<div class="resources">${links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${paperCitation(e)}
  ${relatedLinks.length?`<section class="related"><h3>${t('延伸阅读','Related work')}</h3>${relatedLinks.map(x=>linkOut(href(x),txt(x.title))).join('')}</section>`:''}
  <button type="button" class="more studyCollapse" data-close-study>${icon('up',16)}${t('收起详情','Collapse details')}</button>`
@@ -496,7 +504,7 @@ function researchPage(publications){
 // Anchor the visible paragraph, rather than a pixel offset from the top of the page.
 // A translated heading, a taller figure or a new column width can change that offset.
 const researchBlocks={
- detail:'#studyPanel .meta,#studyTitle,#studyPanel .lead,#studyPanel>.metrics,#studyPanel .studyHighlights,#studyPanel .studyHighlights dl>div,#studyPanel .projectAccess,#studyPanel>.art,#studyPanel .projectStep,#studyPanel .pathway,#studyPanel>.resources,#studyPanel .paperCitation,#studyPanel .related',
+ detail:'#studyPanel .meta,#studyTitle,#studyPanel .studyResources,#studyPanel .lead,#studyPanel>.metrics,#studyPanel .studyHighlights,#studyPanel .studyHighlights dl>div,#studyPanel>.art,#studyPanel .projectStep,#studyPanel .pathway,#studyPanel .paperCitation,#studyPanel .related',
  list:'.studySchool,.studyChoice',
  outputs:'#academicOutputs .researchHeading,#academicOutputs .controls,#academicOutputs .timelineRow,#academicOutputs .detailIntro,#academicOutputs .paperSection'
 }
@@ -1331,10 +1339,11 @@ function projectRepository(e){
 }
 function detail(e,embedded=false){
 
- const other=relatedEntries(e)
  const isStudy=e.group==='studies'
+ const materials=isStudy?studyMaterials(e):null
+ const other=materials?.relatedLinks||relatedEntries(e)
  const isProject=isStudy||e.group==='projects'
- const resources=isProject?e.links.filter((link,i)=>link[3]!=='code'&&!(i===0&&exampleTitles[e.id])):e.links
+ const resources=isStudy?[]:isProject?e.links.filter((link,i)=>link[3]!=='code'&&!(i===0&&exampleTitles[e.id])):e.links
  const section=e.group==='experience'?experienceCategory(e):null
  const isSchool=!!e.headings,isG=e.id==='g1',visual=isProject&&!isG
  const copy=`<button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button>`
@@ -1346,7 +1355,7 @@ function detail(e,embedded=false){
  ${embedded&&isStudy?`<a class="more" href="${href(e)}">${t('研究详情','Research details')}${icon('arrow',15)}</a>`:''}${embedded?copy:''}</div>
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}
  ${section?careerSummary(e,true):`${isStudy?projectByline(e)+entryKeywords(e):isProject?careerSummary(e):`<div class="affil">${esc(txt(e.sub))}</div>`}
- ${isProject?projectRepository(e):''}
+ ${isStudy?materials.html:isProject?projectRepository(e):''}
  <p class="lead">${isProject?`<span class="projectContext">${isStudy?t('研究背景','Research background'):t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${isProject?'':tagList(e.tags)}`}
  ${isSchool?schoolBadges(e):''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>
