@@ -5992,8 +5992,8 @@ const portfolio = {
    "image": 2,
    "from": "2026-12",
    "title": [
-    "查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？",
-    "Room inspection robots · Why start with 12 object classes for 87 checks?"
+    "查房机器人｜基于 X-AnyLabeling 的 AI 辅助标注与 YOLO11s 模型训练",
+    "Room inspection robot · AI-assisted annotation with X-AnyLabeling and YOLO11s model training"
    ],
    "desc": [
     "从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。",

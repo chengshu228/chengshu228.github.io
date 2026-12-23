@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
-<title>查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？ · 程术 Shu Cheng</title>
+<title>查房机器人｜基于 X-AnyLabeling 的 AI 辅助标注与 YOLO11s 模型训练 · 程术 Shu Cheng</title>
 <meta name="description" content="从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。">
 <meta name="theme-color" content="#070e1a">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -17,19 +17,19 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://chengshu228.github.io/articles/room-annotation/">
-<meta property="og:title" content="查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？ · 程术 Shu Cheng">
+<meta property="og:title" content="查房机器人｜基于 X-AnyLabeling 的 AI 辅助标注与 YOLO11s 模型训练 · 程术 Shu Cheng">
 <meta property="og:description" content="从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？ · 程术 Shu Cheng">
+<meta property="og:image:alt" content="查房机器人｜基于 X-AnyLabeling 的 AI 辅助标注与 YOLO11s 模型训练 · 程术 Shu Cheng">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？ · 程术 Shu Cheng">
+<meta name="twitter:title" content="查房机器人｜基于 X-AnyLabeling 的 AI 辅助标注与 YOLO11s 模型训练 · 程术 Shu Cheng">
 <meta name="twitter:description" content="从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。">
 <meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg">
-<meta name="twitter:image:alt" content="查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？ · 程术 Shu Cheng">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/room-annotation/#main","url":"https://chengshu228.github.io/articles/room-annotation/","name":"查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？ · 程术 Shu Cheng","description":"从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。","image":"https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg","inLanguage":"zh-CN","headline":"查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<meta name="twitter:image:alt" content="查房机器人｜基于 X-AnyLabeling 的 AI 辅助标注与 YOLO11s 模型训练 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/room-annotation/#main","url":"https://chengshu228.github.io/articles/room-annotation/","name":"查房机器人｜基于 X-AnyLabeling 的 AI 辅助标注与 YOLO11s 模型训练 · 程术 Shu Cheng","description":"从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。","image":"https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg","inLanguage":"zh-CN","headline":"查房机器人｜基于 X-AnyLabeling 的 AI 辅助标注与 YOLO11s 模型训练","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=2d49970022">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
@@ -41,7 +41,7 @@
 <nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
-<main id="main" tabindex="-1"><article class="wrap page"><h1>查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+<main id="main" tabindex="-1"><article class="wrap page"><h1>查房机器人｜基于 X-AnyLabeling 的 AI 辅助标注与 YOLO11s 模型训练</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
  <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">计算机视觉</span><span>客房图像 · AI 辅助标注</span>
  </div>
 
@@ -94,5 +94,5 @@
  </article></article></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=87b6a1af6f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=50ef96a92a"></script>
+<script src="entries.js?v=751bcef170"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=ac5a071212"></script>
 </body></html>
