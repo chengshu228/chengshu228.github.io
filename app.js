@@ -86,7 +86,7 @@ function projectRole(e,compact=false){
 }
 function projectByline(e,study){
  const role=e.group==='projects'?projectRole(e):`<span class="subtitle">${esc(txt(studyRoles[e.id]||e.sub))}</span>`
- const category=study?.showCategory?`<span class="projectCategory">${t('项目类别','Category')} · ${esc(txt(study.category))}</span>`:''
+ const category=study?.showCategory?`<span class="projectCategory">${esc(txt(study.category))}</span>`:''
  return `<div class="affil projectByline">${projectOrg(e,true)}${role}${category}</div>`
 }
 function projectSearchTerms(e){
