@@ -70,7 +70,7 @@ function projectOrg(e,full=false){
  return `<span class="projectOrg" title="${esc(name)}">${esc(full?name:txt(hostLabels[id]))}</span>`
 }
 function projectRole(e,compact=false){
- const role=txt(e.role||e.sub)
+ const role=txt(e.role||studyRoles[e.id]||e.sub)
  return `<span class="projectRole">${esc(compact?role.split(' · ')[0]:role)}</span>`
 }
 function projectByline(e){
@@ -151,13 +151,14 @@ function exampleLink(e,compact=false){
 }
 function tile(x,featured=false){
  const {title,kind}=x
+ const skills=x.skills||x.keywords||[]
  const example=exampleLink(x,true)
  const resource=example||(x.links.length&&!featured?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):'')
  return `<article class="tile">
  <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:41</span>`:''}</div>
  <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span>${projectOrg(x)}${projectPeriod(x)}</div>
  <h3>${esc(txt(title))}${icon('arrow',20)}</h3>
- ${projectRole(x,true)}<div class="careerSkills">${x.skills?.slice(0,3).map(pair=>`<span>${esc(txt(pair))}</span>`).join('')||''}</div>
+ ${projectRole(x,x.group!=='studies')}<div class="careerSkills">${skills.slice(0,3).map(pair=>`<span>${esc(txt(pair))}</span>`).join('')}</div>
  <p>${featured?outcomeText(x):esc(txt(x.desc))}</p></div></a>
  ${!featured||resource?`<div class="tileBottom">${featured?'':tagList(x.tags,3)}${resource}</div>`:''}
  </article>`
@@ -165,9 +166,9 @@ function tile(x,featured=false){
 function sectionHead(key,enTitle,target=''){
  return `<div class="sectionHead"><h2>${label(key)}${en?'':`<small>${enTitle}</small>`}</h2>${target?`<a class="more" href="${go(target)}">${t('全部项目','All projects')}${icon('next',17)}</a>`:''}</div>`
 }
-const featuredIds=['g1','arm','vision','inspect']
-// Keep the project directory in carousel order. Append any future unfeatured work.
-const projectOrder=[...new Set([...featuredIds,...projects.map(e=>e.id)])]
+const featuredIds=['g1','arm','pipes','vision','inspect']
+// Research cards link to their studies without adding them to the engineering directory.
+const projectOrder=[...new Set([...featuredIds.filter(id=>!studyIds.has(id)),...projects.map(e=>e.id)])]
 function selectedProjects(){
  const arrow=(n,name,svg)=>`<button type="button" class="slideArrow" data-step="${n}" aria-label="${name}" aria-controls="projectRail">${icon(svg,21)}</button>`
  return `<section class="wrap featured" aria-label="${label('featured')}" aria-roledescription="${t('轮播','carousel')}">
@@ -219,7 +220,7 @@ function setupShowcase(){
  }
  // Keep a real card to the left of the viewport, rotating offscreen nodes after each step.
  // When only one card is offscreen, mirror it at the far right for forward swipes.
- // Keep the four real cards as the only links, focus targets and SVG definitions.
+ // Keep the real cards as the only links, focus targets and SVG definitions.
  let buffer=null
  function center(i){
   clearTimeout(settle)

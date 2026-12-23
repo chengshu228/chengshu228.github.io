@@ -2040,6 +2040,18 @@ const portfolio = {
      "香港 ITF 智能管道项目｜多模态感知与泄漏诊断",
      "Hong Kong ITF Smart Pipes · Multimodal sensing and leak diagnosis"
     ],
+    "outcome": [
+     [
+      "我用水力仿真数据预训练 1D-CNN，再用少量现场数据微调。模型在高层住宅现场测试中的泄漏检测 ",
+      "F1 达到 0.94",
+      "。"
+     ],
+     [
+      "I pretrained a 1D CNN on hydraulic simulations and fine-tuned it with a small field dataset. It detected leaks in a high-rise residential building with an ",
+      "F1 score of 0.94",
+      "."
+     ]
+    ],
     "sub": [
      "香港科技大学 · 博士后研究员 · 主导算法研究与合作对接",
      "HKUST · Postdoctoral Researcher · Algorithm lead and partner liaison"
