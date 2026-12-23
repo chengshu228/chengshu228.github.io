@@ -12,7 +12,7 @@ const pages={experience,projects,papers:research,articles}
 const byId=Object.fromEntries([...projects,...experience,...research,...articles,...studyDetails].map(x=>[x.id,x]))
 // Show one entry per research project. The dissertation and related studies stay in the research section.
 const timelineStudies=studies.map(study=>({...byId[study.project],study}))
-const records=[...projects,...experience,...timelineStudies,...research,...articles]
+const records=[...projects,...experience,...timelineStudies,...research.filter(e=>!e.publicationsOnly),...articles]
 const timelineGroup=e=>e.group==='studies'?'papers':e.group
 const navKeys=['home','experience','projects','papers','articles','about']
 const englishMonths='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
@@ -1300,7 +1300,7 @@ const related={
  pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi','spectra'],phd:['thesis','fault','nlp','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
- return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
+ return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(x=>x&&!x.publicationsOnly)
 }
 function projectEvidence(e){
  if(e.id==='g1')return `${danceResults()}
