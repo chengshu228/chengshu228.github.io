@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>具身智能数据采集｜路线、方法与规模化思考 · 程术 Shu Cheng</title>
-<meta name="description" content="纸杯已经夹住，为什么提起后还会滑落？从单臂拾取出发，对照四条数据路线和七种采集方法，算一算每小时能留下多少条可用轨迹。">
+<meta name="description" content="从单臂拾取出发，对照具身数据采集路线，并用 RoboTwin 回合记录和失败回放说明下一批轨迹该补什么。">
 <meta name="theme-color" content="#070e1a">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://chengshu228.github.io/articles/embodied-data/">
@@ -18,7 +18,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://chengshu228.github.io/articles/embodied-data/">
 <meta property="og:title" content="具身智能数据采集｜路线、方法与规模化思考 · 程术 Shu Cheng">
-<meta property="og:description" content="纸杯已经夹住，为什么提起后还会滑落？从单臂拾取出发，对照四条数据路线和七种采集方法，算一算每小时能留下多少条可用轨迹。">
+<meta property="og:description" content="从单臂拾取出发，对照具身数据采集路线，并用 RoboTwin 回合记录和失败回放说明下一批轨迹该补什么。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-embodied-data.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -26,10 +26,10 @@
 <meta property="og:image:alt" content="具身智能数据采集｜路线、方法与规模化思考 · 程术 Shu Cheng">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="具身智能数据采集｜路线、方法与规模化思考 · 程术 Shu Cheng">
-<meta name="twitter:description" content="纸杯已经夹住，为什么提起后还会滑落？从单臂拾取出发，对照四条数据路线和七种采集方法，算一算每小时能留下多少条可用轨迹。">
+<meta name="twitter:description" content="从单臂拾取出发，对照具身数据采集路线，并用 RoboTwin 回合记录和失败回放说明下一批轨迹该补什么。">
 <meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-embodied-data.jpg">
 <meta name="twitter:image:alt" content="具身智能数据采集｜路线、方法与规模化思考 · 程术 Shu Cheng">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/embodied-data/#main","url":"https://chengshu228.github.io/articles/embodied-data/","name":"具身智能数据采集｜路线、方法与规模化思考 · 程术 Shu Cheng","description":"纸杯已经夹住，为什么提起后还会滑落？从单臂拾取出发，对照四条数据路线和七种采集方法，算一算每小时能留下多少条可用轨迹。","image":"https://chengshu228.github.io/assets/previews/zh/articles-embodied-data.jpg","inLanguage":"zh-CN","headline":"具身智能数据采集｜路线、方法与规模化思考","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/embodied-data/#main","url":"https://chengshu228.github.io/articles/embodied-data/","name":"具身智能数据采集｜路线、方法与规模化思考 · 程术 Shu Cheng","description":"从单臂拾取出发，对照具身数据采集路线，并用 RoboTwin 回合记录和失败回放说明下一批轨迹该补什么。","image":"https://chengshu228.github.io/assets/previews/zh/articles-embodied-data.jpg","inLanguage":"zh-CN","headline":"具身智能数据采集｜路线、方法与规模化思考","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=0b08ce71d1">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
@@ -60,12 +60,15 @@
    </label>
   <output aria-live="polite" aria-atomic="true"><span><strong>36,000</strong>录制帧数</span><span><strong>60</strong>完整尝试</span><span><strong>48</strong>预计可用轨迹</span></output>
   <small>按整轮计算，复位期间不录像。可用轨迹是估算值，合格率只衡量数据质量。</small>
- </figure><h3><span>07</span>下一批该采什么</h3><p>先留出一组从未参与训练的房间和杯子。每轮都检查接近、闭合、提起、移动、释放五个事件，并记录最早出错的环节。这样，即使两次实验的最终成功率相近，也能看出模型是否真的学会了稳定提起。</p><p>再做一次小规模对照。保持模型、训练步数和测试集不变，一组增加常规成功示教，另一组用同样的采集工时补齐最常见的失败场景及其纠正示教。把失败段和纠正段分开标记，避免把滑落动作当作模仿目标。比较每组成功投放数、总尝试数、杯壁损坏次数，以及每小时多覆盖了几类失败。</p><p>回到开头的纸杯。若回放显示手腕在夹爪闭合前已经开始上抬，下一批最有用的数据可能只是一组把闭合和抬升时序分开控制的真机示教。先验证这个判断，再决定是否扩大采集。</p><dl class="guideChecks"><div><dt>看错目标</dt><dd>更换背景和光照，加入相似杯子与遮挡物。同步保留指令和目标标注。</dd></div><div><dt>提起时滑落</dt><dd>对齐闭合指令、实际开度和抬升速度。有条件时加入接触力，比较空杯、厚壁杯和易变形杯。</dd></div><div><dt>桶口外松手</dt><dd>同时保留腕部和外部视角，记录松手指令与实际释放时刻，先排查桶口定位和执行延迟。</dd></div></dl><h3>相关项目与文章</h3>
+ </figure><h3><span>07</span>用 RoboTwin 评测定位采集缺口</h3><p>《RoboTwin 全量评测》记录的常用协议是 50 项任务，标准场景（demo_clean）和随机化场景（demo_randomized）各做 10 回合。两种场景均跑完时，每个模型共 1,000 回合。下面选取同一回合预算下的六个模型和三个与拾取、搬运、投放相关的仿真任务。每格依次列出标准场景和随机化场景的成功回合数。</p><p>G0.5 在全量评测中成功 938/1,000 回合，物体入篮在标准场景是 5/10。Motus 全量得分为 802/1,000，空杯摆放是 20/20，瓶子入桶是 7/20。同一模型在不同操作上的结果可以相差很大。每个场景的单任务计数以 10 个百分点为一级，适合用来选择下一轮要复核的失败场景。LingBot-VLA 2.0 使用每任务、每场景 100 回合，另计 9,244/10,000，不放入这张同预算对照表。</p><table class="articleTable compare">
+  <caption>RoboTwin 2.0 三项相关任务 · 标准 / 随机化</caption>
+  <thead><tr><th scope="col">模型</th><th scope="col">place_empty_cup</th><th scope="col">place_object_basket</th><th scope="col">put_bottles_dustbin</th></tr></thead>
+  <tbody><tr><th scope="row">OpenWAM</th><td data-label="place_empty_cup">10/10 · 10/10</td><td data-label="place_object_basket">10/10 · 10/10</td><td data-label="put_bottles_dustbin">9/10 · 10/10</td></tr><tr><th scope="row">π0.5</th><td data-label="place_empty_cup">9/10 · 8/10</td><td data-label="place_object_basket">9/10 · 5/10</td><td data-label="put_bottles_dustbin">9/10 · 6/10</td></tr><tr><th scope="row">VLAct</th><td data-label="place_empty_cup">10/10 · 10/10</td><td data-label="place_object_basket">8/10 · 10/10</td><td data-label="put_bottles_dustbin">10/10 · 10/10</td></tr><tr><th scope="row">FastWAM</th><td data-label="place_empty_cup">10/10 · 10/10</td><td data-label="place_object_basket">9/10 · 10/10</td><td data-label="put_bottles_dustbin">7/10 · 7/10</td></tr><tr><th scope="row">G0.5</th><td data-label="place_empty_cup">10/10 · 10/10</td><td data-label="place_object_basket">5/10 · 9/10</td><td data-label="put_bottles_dustbin">9/10 · 9/10</td></tr><tr><th scope="row">LingBot-VA</th><td data-label="place_empty_cup">10/10 · 10/10</td><td data-label="place_object_basket">9/10 · 10/10</td><td data-label="put_bottles_dustbin">6/10 · 6/10</td></tr></tbody></table><div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://chengshu228.github.io/articles/robotwin/">RoboTwin 策略评测与逐任务对照<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://chengshu228.github.io/articles/robotwin-coverage/">怎样比较任务覆盖不同的模型<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><h3><span>08</span>回放失败后决定补采什么</h3><p>LingBot-VA 的 1,000 个仿真回合中有 89 次失败。挂杯、拨开关、瓶子入桶和开微波炉合计占 42 次。报告对 6 项标准场景失败各抽查了一段视频，随机化场景的 50 个失败回合尚未逐段复核。瓶子入桶的抽查只看到瓶子从桌边掉落后离开画面，现有画面不足以定位失败发生在搬运、释放还是更早的接触阶段。</p><p>对照单臂查房机器人的采集方案，可以先补录同步侧视图和腕部视频，同时保存物体轨迹、夹爪目标与实测开度。将闭合、抬升、搬运、释放和物体离开画面的时刻分别标注。随机化同时涉及背景、杂物、光照和桌高。下一轮可先单独改变一项并记录种子。回合日志另列观测时间、模型请求与返回时间、动作块实际执行步数和提前终止原因，便于把控制延迟和抓取失败分开复核。</p><h3><span>09</span>下一批该采什么</h3><p>先留出一组从未参与训练的房间和杯子。每轮都检查接近、闭合、提起、移动、释放五个事件，并记录最早出错的环节。这样，即使两次实验的最终成功率相近，也能看出模型是否真的学会了稳定提起。</p><p>再做一次小规模对照。保持模型、训练步数和测试集不变，一组增加常规成功示教，另一组用同样的采集工时补齐最常见的失败场景及其纠正示教。把失败段和纠正段分开标记，避免把滑落动作当作模仿目标。比较每组成功投放数、总尝试数、杯壁损坏次数，以及每小时多覆盖了几类失败。</p><p>回到开头的纸杯。若回放显示手腕在夹爪闭合前已经开始上抬，下一批最有用的数据可能只是一组把闭合和抬升时序分开控制的真机示教。先验证这个判断，再决定是否扩大采集。</p><dl class="guideChecks"><div><dt>看错目标</dt><dd>更换背景和光照，加入相似杯子与遮挡物。同步保留指令和目标标注。</dd></div><div><dt>提起时滑落</dt><dd>对齐闭合指令、实际开度和抬升速度。有条件时加入接触力，比较空杯、厚壁杯和易变形杯。</dd></div><div><dt>桶口外松手</dt><dd>同时保留腕部和外部视角，记录松手指令与实际释放时刻，先排查桶口定位和执行延迟。</dd></div></dl><h3>相关项目与文章</h3>
  <div class="waveRefs"><a href="https://chengshu228.github.io/projects/arm/">查房机器人｜垃圾识别与定位、单臂拾取与投放<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a><a href="https://chengshu228.github.io/articles/action-clock/">在 MuJoCo 里，VLA 的一段动作该跑多久？<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
  </div></div>
 
  </article></article></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=f9f69a46e2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=86edc1404d"></script>
+<script src="entries.js?v=6c41e9aa41"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=86edc1404d"></script>
 </body></html>

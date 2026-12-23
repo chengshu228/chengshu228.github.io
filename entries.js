@@ -6309,8 +6309,8 @@ const portfolio = {
     "Collecting data for embodied AI at scale"
    ],
    "desc": [
-    "纸杯已经夹住，为什么提起后还会滑落？从单臂拾取出发，对照四条数据路线和七种采集方法，算一算每小时能留下多少条可用轨迹。",
-    "A gripper closes on a cup, but the cup slips during the lift. Compare four data sources and seven collection methods, then estimate how many usable episodes an hour of work can produce."
+    "从单臂拾取出发，对照具身数据采集路线，并用 RoboTwin 回合记录和失败回放说明下一批轨迹该补什么。",
+    "Compare embodied data sources for single-arm picking and use RoboTwin episode counts and failure replays to decide what to record next."
    ],
    "sub": [
     "阅读笔记 · 单臂拾取",
@@ -6353,7 +6353,16 @@ const portfolio = {
     "cross-embodiment transfer",
     "data quality",
     "qihao",
-    "黄奇浩"
+    "黄奇浩",
+    "RoboTwin 2.0",
+    "LingBot-VA",
+    "OpenWAM",
+    "VLAct",
+    "demo_clean",
+    "demo_randomized",
+    "place_empty_cup",
+    "place_object_basket",
+    "put_bottles_dustbin"
    ],
    "keywords": [
     [
@@ -6407,6 +6416,14 @@ const portfolio = {
      "How many usable episodes fit in an hour?"
     ],
     [
+     "用 RoboTwin 评测定位采集缺口",
+     "Using RoboTwin to target gaps in the data"
+    ],
+    [
+     "回放失败后决定补采什么",
+     "Choosing what to collect after reviewing failures"
+    ],
+    [
      "下一批该采什么",
      "Choosing the next batch"
     ]
@@ -6439,6 +6456,14 @@ const portfolio = {
     [
      "原文用“数据金字塔”解释采集成本。底层用视频和仿真扩充物体与场景，中层用遥操作、UMI 和外骨骼补齐动作，顶层把昂贵的力觉、触觉和高精度位姿记录留给最难解释的接触瞬间。各层的比例取决于任务。纸杯总在提起时滑落，就值得把更多预算放到最后这一层。\n\n假设一台相机每轮只录制 20 秒，复位和质检另用 40 秒。每小时可以做 60 轮。若 80% 的记录通过同步、画面完整性和标签检查，预计能留下 48 条。动作失败但记录完整的轨迹，仍可用来分析失败或训练恢复动作。\n\n把帧率从 30 调到 60，画面从 36,000 帧增加到 72,000 帧，可用轨迹仍是 48 条。每轮复位和质检若能缩短到 20 秒，合格率保持 80%，预计就有 72 条。若关键问题是相机错过了滑落瞬间，更高的帧率仍然有价值。",
      "Huang uses a data pyramid to compare collection costs. At the base, video and simulation broaden scene and object coverage. In the middle, teleoperation, UMI and exoskeletons add actions. At the top, reserve expensive force, touch and precise pose measurements for hard-to-explain contact events. Repeated slips during lifting justify spending more at the top.\n\nSuppose one camera records 20 seconds per attempt. Reset and review take another 40 seconds. That allows 60 attempts per hour. If 80% pass checks for timing, complete images and correct labels, expect 48 usable episodes. A failed pick with a complete log can still support failure analysis or recovery training.\n\nRaise the frame rate from 30 to 60 and the frame count doubles from 36,000 to 72,000. The expected yield stays at 48 episodes. Cut reset and review to 20 seconds while keeping the pass rate at 80% and the yield rises to 72. Higher frame rates can still be valuable when the camera misses the onset of slip."
+    ],
+    [
+     "《RoboTwin 全量评测》记录的常用协议是 50 项任务，标准场景（demo_clean）和随机化场景（demo_randomized）各做 10 回合。两种场景均跑完时，每个模型共 1,000 回合。下面选取同一回合预算下的六个模型和三个与拾取、搬运、投放相关的仿真任务。每格依次列出标准场景和随机化场景的成功回合数。\n\nG0.5 在全量评测中成功 938/1,000 回合，物体入篮在标准场景是 5/10。Motus 全量得分为 802/1,000，空杯摆放是 20/20，瓶子入桶是 7/20。同一模型在不同操作上的结果可以相差很大。每个场景的单任务计数以 10 个百分点为一级，适合用来选择下一轮要复核的失败场景。LingBot-VLA 2.0 使用每任务、每场景 100 回合，另计 9,244/10,000，不放入这张同预算对照表。",
+     "The full RoboTwin report uses 50 tasks with ten episodes per task in each of the clean and randomised settings, giving 1,000 episodes for a complete run. The table shows six policies evaluated with that budget on three simulation tasks related to picking, transport and placement. Each cell gives the clean count followed by the randomised count.\n\nG0.5 succeeded in 938 of 1,000 episodes overall and in five of ten clean episodes on object-to-basket placement. Motus scored 802/1,000 overall, including 20/20 on empty-cup placement and 7/20 on bottle disposal. Performance varied substantially by task. With ten episodes per setting, one outcome moves a task score by ten percentage points. Use those counts to choose failures for follow-up. LingBot-VLA 2.0 used 100 episodes per task per setting and achieved 9,244/10,000, so it is reported separately."
+    ],
+    [
+     "LingBot-VA 的 1,000 个仿真回合中有 89 次失败。挂杯、拨开关、瓶子入桶和开微波炉合计占 42 次。报告对 6 项标准场景失败各抽查了一段视频，随机化场景的 50 个失败回合尚未逐段复核。瓶子入桶的抽查只看到瓶子从桌边掉落后离开画面，现有画面不足以定位失败发生在搬运、释放还是更早的接触阶段。\n\n对照单臂查房机器人的采集方案，可以先补录同步侧视图和腕部视频，同时保存物体轨迹、夹爪目标与实测开度。将闭合、抬升、搬运、释放和物体离开画面的时刻分别标注。随机化同时涉及背景、杂物、光照和桌高。下一轮可先单独改变一项并记录种子。回合日志另列观测时间、模型请求与返回时间、动作块实际执行步数和提前终止原因，便于把控制延迟和抓取失败分开复核。",
+     "LingBot-VA had 89 failures across 1,000 simulation episodes. Hanging a mug, turning a switch, putting bottles in a dustbin and opening a microwave accounted for 42. The report sampled one video for each of six failed clean-setting tasks. Its 50 failed randomised episodes had yet to undergo individual review. In the sampled dustbin clip, the bottle fell off the table and disappeared from view. The available images could not distinguish transport, release or earlier contact as the point of failure.\n\nFor the single-arm room-inspection robot, start with synchronised side and wrist views, object trajectories, and commanded and measured gripper widths. Label closure, lift, transport, release and the moment the object leaves the frame. Randomisation changes background, clutter, lighting and table height together. Vary one factor at a time in follow-up trials and record the seeds. Log observation, request and response times, executed steps per action chunk and any early stop reason so timing and grasp failures can be investigated separately."
     ],
     [
      "先留出一组从未参与训练的房间和杯子。每轮都检查接近、闭合、提起、移动、释放五个事件，并记录最早出错的环节。这样，即使两次实验的最终成功率相近，也能看出模型是否真的学会了稳定提起。\n\n再做一次小规模对照。保持模型、训练步数和测试集不变，一组增加常规成功示教，另一组用同样的采集工时补齐最常见的失败场景及其纠正示教。把失败段和纠正段分开标记，避免把滑落动作当作模仿目标。比较每组成功投放数、总尝试数、杯壁损坏次数，以及每小时多覆盖了几类失败。\n\n回到开头的纸杯。若回放显示手腕在夹爪闭合前已经开始上抬，下一批最有用的数据可能只是一组把闭合和抬升时序分开控制的真机示教。先验证这个判断，再决定是否扩大采集。",
@@ -6510,7 +6535,7 @@ const portfolio = {
       ]
      ]
     ],
-    "7": [
+    "9": [
      [
       [
        "看错目标",
@@ -6608,6 +6633,18 @@ const portfolio = {
       "DexonomySim · Dataset release",
       "https://www.nda.gov.cn/sjj/zhuanti/ztdsjblh/ztxwfb/0830/20250830210718845158123_pc.html"
      ]
+    ],
+    "7": [
+     [
+      "RoboTwin 策略评测与逐任务对照",
+      "RoboTwin benchmark and per-task results",
+      "articles/robotwin/"
+     ],
+     [
+      "怎样比较任务覆盖不同的模型",
+      "Comparing policies with different task coverage",
+      "articles/robotwin-coverage/"
+     ]
     ]
    },
    "metrics": [],
@@ -6689,6 +6726,59 @@ const portfolio = {
         "操作者带着夹爪到现场示教，重建末端轨迹和夹爪开度。换到目标机械臂后，仍要检查轨迹是否可达，夹爪与相机的时延是否匹配。",
         "An operator brings a gripper to the scene. Its motion and jaw opening can be reconstructed. On the target arm, check reachability and the timing of camera and gripper signals."
        ]
+      ]
+     ]
+    },
+    "7": {
+     "title": [
+      "RoboTwin 2.0 三项相关任务 · 标准 / 随机化",
+      "Three RoboTwin 2.0 tasks · Clean / randomised"
+     ],
+     "headers": [
+      [
+       "模型",
+       "Policy"
+      ],
+      "place_empty_cup",
+      "place_object_basket",
+      "put_bottles_dustbin"
+     ],
+     "rows": [
+      [
+       "OpenWAM",
+       "10/10 · 10/10",
+       "10/10 · 10/10",
+       "9/10 · 10/10"
+      ],
+      [
+       "π0.5",
+       "9/10 · 8/10",
+       "9/10 · 5/10",
+       "9/10 · 6/10"
+      ],
+      [
+       "VLAct",
+       "10/10 · 10/10",
+       "8/10 · 10/10",
+       "10/10 · 10/10"
+      ],
+      [
+       "FastWAM",
+       "10/10 · 10/10",
+       "9/10 · 10/10",
+       "7/10 · 7/10"
+      ],
+      [
+       "G0.5",
+       "10/10 · 10/10",
+       "5/10 · 9/10",
+       "9/10 · 9/10"
+      ],
+      [
+       "LingBot-VA",
+       "10/10 · 10/10",
+       "9/10 · 10/10",
+       "6/10 · 6/10"
       ]
      ]
     }
