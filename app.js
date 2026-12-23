@@ -1037,7 +1037,7 @@ function paperDetail(e){
  ${titleLinks?`<div class="paperSources paperAccess" role="group" aria-label="${t('原文与代码','Paper and code')}"><div class="resources">${titleLinks}</div></div>`:''}
  ${e.citation&&!en&&e.title[0]!==e.title[1]?`<p class="paperOriginal" lang="en">${esc(e.title[1])}</p>`:''}
  <div class="affil">${e.applicationNumber?esc(txt(e.sub).split(' · ')[0])+' · <span data-value="application">'+esc(e.applicationNumber)+'</span>':esc(txt(e.sub))}</div>
- ${e.authors?`<p class="byline">${esc(txt(e.authors))}</p>`:''}
+ ${e.authors?`<p class="byline">${esc(txt(e.authors)).replace(/程术|\bShu Cheng\b/g,'<strong>$&</strong>')}</p>`:''}
  ${e.doi?`<p class="byline">${e.id==='percolation'?t('预印本 DOI','Preprint DOI'):'DOI'} <a ${ln} data-value="doi" href="https://doi.org/${esc(e.doi)}">${esc(e.doi)}</a></p>`:''}
  <div class="paperBackground" data-research="background"><h3>${t('研究背景','Research background')}</h3><p>${esc(txt(e.background))} ${esc(txt(e.question))}</p></div></div>
  ${e.availability||sources?`<section class="paperSources" aria-label="${t('原文与资料','Paper and resources')}">
