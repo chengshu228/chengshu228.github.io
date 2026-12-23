@@ -863,7 +863,7 @@ function careerSummary(e,full=false){
  const skills=e.skills?.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')
  return `${byline}
  <div class="careerSkills">${skills||tagList(e.tags)}</div>
- <p class="careerOutcome">${outcomeText(e,full)}</p>`
+ ${outcomeText(e,full).split('\n\n').map(p=>`<p class="careerOutcome">${p}</p>`).join('')}`
 }
 function schoolBadges(e){
  return e.distinctions?.length?`<span class="schoolBadges">${e.distinctions.map(pair=>`<span>${txt(pair)}</span>`).join('')}</span>`:''
