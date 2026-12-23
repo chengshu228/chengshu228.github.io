@@ -47,7 +47,13 @@ function date(d){
  const [year,month]=d.split('-')
  return month?t(year+'.'+month,englishMonths[+month-1]+' '+year):year
 }
-function span(x){return date(x.from)+(x.to?' – '+date(x.to):'')}
+function span(x){
+ if(x.applicationNumber&&x.from.includes('-'))return t(date(x.from)+' 申请','Filed '+date(x.from))
+ return date(x.from)+(x.to?' – '+date(x.to):'')
+}
+function studyFullTitle(e){
+ return txt((e.study||studies.find(s=>s.project===e.id))?.title||e.title)
+}
 // Project affiliations are explicit. A repository date alone does not identify a host.
 const projectHost={
  g1:'zhonglu',vision:'zhonglu',arm:'zhonglu',inspect:'zhonglu',
@@ -63,7 +69,7 @@ const hostLabels={
 }
 const studyRoles={
  pipes:['博士后 · 子课题负责人','Postdoc · Subproject lead'],
- esg:['研究合作 · 参与人','Research collaborator'],
+ esg:['研究参与人','Research Collaborator'],
  finance:['独立研究项目 · 核心参与人','Independent research project · Core contributor'],
  wsi:['博士后 · 国家级项目参与人','Postdoc · Contributor to a national research project'],
  lattice:['核心参与人','Core contributor'],thesis:['博士研究生 · 固体地球物理学','PhD student · Solid Earth Geophysics']
@@ -86,7 +92,7 @@ function projectByline(e,study){
 function projectSearchTerms(e){
  if(!['projects','studies'].includes(e.group))return []
  const id=projectHost[e.id],terms=[hostLabels[id],byId[id]?.title,e.role]
- if(e.study)terms.push(labels.studies,labels.papers,e.study.title,e.study.role,e.study.category,e.study.points)
+ if(e.study)terms.push(labels.studies,labels.papers,e.study.title,e.study.role,e.study.category||[],e.study.points)
  return terms
 }
 function projectPeriod(e){
@@ -428,17 +434,16 @@ function studyContent(e){
  const {group,relatedLinks,html:materials}=studyMaterials(e)
  const points=group?.points||e.points
  const jump=e.projectSections.find(section=>section[2])
- const summary=group?.title||e.kind
  return `<div class="detailIntro">
   <div class="meta"><span>${esc(txt(e.kind))}</span>${projectPeriod(e)}
   <button class="more" data-copy data-share-study="${e.id}">${icon('link',16)}${t('复制链接','Copy link')}</button></div>
-  <h2 id="studyTitle" tabindex="-1">${esc(txt(e.title))}</h2>
+  <h2 id="studyTitle" tabindex="-1">${esc(studyFullTitle(e))}</h2>
   ${projectByline(e,group)}${entryKeywords(e)}${materials}
   <p class="lead">${esc(txt(e.desc))}</p>
  </div>
  ${metricsList(e)}
  ${points?.length?`<details class="studyHighlights"><summary>${icon('down',16)}${t('研究要点','Research highlights')}</summary>
-  <h3>${esc(txt(summary))}</h3>${e.id==='wsi'?'':`<div class="art">${cover(e)}</div>`}<dl>${studyPoints(points)}</dl></details>`:''}
+  ${group?'':`<h3>${esc(txt(e.kind))}</h3>`}${e.id==='wsi'?'':`<div class="art">${cover(e)}</div>`}<dl>${studyPoints(points)}</dl></details>`:''}
  ${jump?`<a class="more studyJump" href="${href(e)}/${jump[2]}" data-study-jump="${jump[2]}">${esc(txt(jump))}${icon('down',15)}</a>`:''}
  ${e.id==='wsi'?`<div class="art" role="img" aria-label="${t('切片局部取样示意图','Sampling a region of a pathology slide')}">${cover(e,true)}</div>`:''}
  ${projectStory(e,true)}
@@ -451,6 +456,13 @@ function placeStudy(){
  const panel=$('#studyPanel'),rail=$('.studyRail')
  const choice=$('.studyChoice[aria-expanded=true]')
  if(!panel)return
+ // On phones the expanded button serves as the visible project heading.
+ for(const button of rail.querySelectorAll('.studyChoice')){
+  const entry=byId[button.dataset.study]
+  const name=compactExperience.matches&&button===choice?studyFullTitle(entry):txt(entry.title)
+  const topic=button.querySelector('span')
+  if(topic.textContent!==name)topic.textContent=name
+ }
  if(compactExperience.matches&&choice)choice.after(panel)
  else rail.after(panel)
 }
@@ -472,7 +484,7 @@ function revealStudyChoice(){
 }
 function studyMetadata(){
  const entry=byId[activeStudy]
- document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(entry?txt(entry.title):label('papers'))
+ document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(entry?studyFullTitle(entry):label('papers'))
  $('meta[property="og:title"]').content=document.title
  $('meta[property="og:url"]').content=location.href
  $('meta[property="og:image"]').content=entry?new URL('assets/scene-'+entry.image+'.webp',document.baseURI).href:defaultPreview
@@ -1002,9 +1014,9 @@ function timelineChoice(e,active){
  const panel=(home?active?.group:e.group)==='experience'?'experiencePanel':'projectPanel'
  const action=home?`data-history="${e.id}"`:experience?`class="experienceButton" data-record="${e.id}"`:`data-project="${e.id}"`
  const type=experience?(school?'experience':'work'):({papers:'paper',articles:'article',projects:'project'})[group]
- const role=e.group==='papers'&&!e.applicationNumber?txt(e.sub).split(' · ')[0]:''
+ const role=e.group==='papers'?txt(e.sub).split(' · ')[0]:''
  const category=home&&!school?label(group):type==='article'?label(e.area):txt(e.kind)
- const note=e.study?label('studies'):type==='article'?(home?label(e.area):txt(e.sub)):e.periodLabel?txt(e.periodLabel):home?txt(e.kind):role
+ const note=e.applicationNumber?t('申请 · 共同发明人','Filed · Co-inventor'):e.study?label('studies'):type==='article'?(home?label(e.area):txt(e.sub)):e.periodLabel?txt(e.periodLabel):home?txt(e.kind):role
  return `<button type="button" ${action} data-type="${group}" aria-controls="${panel}" aria-expanded="${active===e}">
  <span class="railDate"><time datetime="${e.from}">${date(e.from)}</time>${e.to?`<time>${date(e.to)}</time>`:''}</span>
  <span class="railTrack" aria-hidden="true"></span>
@@ -1047,7 +1059,7 @@ function paperMaterials(e){
 }
 function paperDetail(e){
  const other=relatedEntries(e)
- const abstract=e.kind[0]==='会议'?t('会议摘要','Presentation summary'):e.applicationNumber?t('专利概要','Patent summary'):t('论文摘要','Abstract')
+ const abstract=e.id==='iahr-br'?t('会议论文摘要','Conference paper abstract'):e.kind[0]==='会议'?t('海报摘要','Poster abstract'):e.applicationNumber?t('专利概要','Patent summary'):t('论文摘要','Abstract')
  return `<article id="projectPanel" class="detail paperDetail" aria-labelledby="projectTitle">
  <div class="detailIntro"><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>
  <button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
@@ -1361,7 +1373,7 @@ function detail(e,embedded=false){
  const section=e.group==='experience'?experienceCategory(e):null
  const isSchool=!!e.headings,isG=e.id==='g1',visual=isProject&&!isG
  const copy=`<button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button>`
- const title=esc(txt(e.title))
+ const title=esc(isStudy?studyFullTitle(e):txt(e.title))
  return `<article ${embedded?'id="projectPanel" class="detail" aria-labelledby="projectTitle"':'class="wrap page detail"'}>
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(isStudy?'papers/at/'+e.id:section?'experience/'+section:e.group)}">${icon('back',17)}${isStudy?t('科研经历','Research projects'):label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
@@ -1485,7 +1497,7 @@ function render(reset=false){
   }
   year='all';q='';reverse=false
  }
- const chosen=item?[txt(item.title),item.outcome&&txt(item.sub)].filter(Boolean).join(' · '):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
+ const chosen=item?[item.group==='studies'?studyFullTitle(item):txt(item.title),item.outcome&&txt(item.sub)].filter(Boolean).join(' · '):k==='home'?t('具身智能与机器人','Robotics & Embodied AI'):label(k)
  document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+chosen
  document.documentElement.lang=t('zh-CN','en')
  const summary=item?.outcome?txt(item.outcome).join(''):item?txt(item.desc):hasReader()?readerSummary():({
