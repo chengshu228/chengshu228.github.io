@@ -5264,7 +5264,13 @@ const portfolio = {
     "Genesis",
     "MuJoCo Playground",
     "Newton",
-    "robot reinforcement learning"
+    "robot reinforcement learning",
+    "Genie Studio",
+    "Genie Sim",
+    "genie_sim",
+    "RLinf",
+    "仿真数采",
+    "策略评测"
    ],
    "keywords": [
     [
@@ -5302,6 +5308,14 @@ const portfolio = {
      "A dual-backend setup for RobotsFan"
     ],
     [
+     "Genie Studio 与 Genie Sim 有什么区别",
+     "Genie Studio and Genie Sim"
+    ],
+    [
+     "Genie Sim、mjlab 与 Isaac Lab 在 RobotsFan 中怎么分工",
+     "Roles of Genie Sim, mjlab and Isaac Lab in RobotsFan"
+    ],
+    [
      "怎样做可复现的对比实验",
      "How to run a reproducible comparison"
     ],
@@ -5312,8 +5326,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "本文面向一台 17 自由度的 RobotsFan 轮式迎宾机器人，讨论关节动作、底盘和视觉任务该怎样选择仿真平台。主方案是用 mjlab 跑本体状态驱动的动作训练，用 Isaac Lab 验证相同任务并加入场景感知。第三个平台等双后端基线稳定后再接入。\n\n比较依据为官方文档、仓库和论文。以下是针对这台机器人的任务设计与评测方案。训练吞吐、显存和迁移表现需要在相同条件下实测。",
-     "This review considers joint motions, base control and perception for a 17-DoF wheeled RobotsFan receptionist. Start with mjlab for motion training from proprioception, then reproduce the tasks in Isaac Lab and add scene perception. Consider a third platform once the two baselines are stable.\n\nThe comparison draws on project documentation, repositories and papers. The tasks and protocol below are proposed for this robot. Throughput, memory use and transfer performance require matched experiments."
+     "本文面向一台 17 自由度的 RobotsFan 轮式迎宾机器人，讨论关节动作、底盘和视觉任务该怎样选择仿真平台。主方案是用 mjlab 跑本体状态驱动的动作训练，用 Isaac Lab 验证相同任务并加入场景感知。两套基线稳定后，可用 Genie Sim 补充场景复现、仿真数采和策略评测。\n\n比较依据为官方文档、仓库和论文。以下是针对这台机器人的任务设计与评测方案。训练吞吐、显存和迁移表现需要在相同条件下实测。",
+     "This review considers joint motions, base control and perception for a 17-DoF wheeled RobotsFan receptionist. Start with mjlab for motion training from proprioception, then reproduce the tasks in Isaac Lab and add scene perception. Once both baselines are stable, Genie Sim can add scene reconstruction, simulated data collection and policy evaluation.\n\nThe comparison draws on project documentation, repositories and papers. The tasks and protocol below are proposed for this robot. Throughput, memory use and transfer performance require matched experiments."
     ],
     [
      "物理引擎负责推进动力学，训练框架负责观测、动作、奖励、重置、环境并行和训练器接口。mjlab、Isaac Lab 和 MuJoCo Playground 提供机器人学习环境。Genesis 提供仿真平台及任务示例。Newton 提供 Warp 上的物理引擎与多个求解器，可以由训练框架集成。\n\n需要复现旧结果时，核对软件版本。RSS 2025 的 MuJoCo Playground 论文对应 JAX、MJX 和 Brax 工作流，官方仓库目前还描述了基于 reaf-sim、MuJoCo 和 MuJoCo Warp 的工作流。Isaac Lab 也支持多种后端，实验记录应指明使用的求解器与渲染器。",
@@ -5328,12 +5342,20 @@ const portfolio = {
      "First train waving, bowing and short dance sequences with the base stationary. Feed joint positions, velocities, reference poses and motion phase to a policy that outputs bounded joint targets. Use the same tracking error, smoothness and joint-limit criteria. Then add base velocity tracking and check starts, stops, turns and slip. Use the robot documentation to identify the actual base layout and controlled axes, and mark passive and fixed joints explicitly.\n\nIn Isaac Lab, add a reception scene. Test approaching a target pose, turning and stopping using ground truth first, then replace it with camera or range observations. Evaluate perception, interaction state and motion triggers separately so that collisions, docking errors and missed observations can be diagnosed.\n\nShare joint naming and order, zero positions, units, wheel radius, control period, action scaling and limits, reward and termination rules. If maintaining MJCF and USD assets, replay the same open-loop commands to check coordinate frames, inertial properties, collisions, drive limits, joint travel, latency and wheel-ground friction. Run these checks before comparing learning or transfer across engines."
     ],
     [
+     "Genie Studio 是智元的具身智能开发和运营平台。其 2.0 版本把模型迭代、任务编排和集群运维分别放在 Flywheel、Agent 和 Monitor 中。Flywheel 可以用 Genie Sim 生成仿真数据，并用 Genie Sim Benchmark 测试训练后的策略，再把真机执行和异常数据纳入下一轮迭代。\n\nGenie Sim 是智元公开的仿真工具链，可从 GitHub 独立部署。它覆盖场景重建、任务与资产配置、遥操作和数据采集、策略回放与自动评测。官方仓库也提供 RLinf 的后训练接入。不同任务可以使用不同的仿真运行时，复现实验时需要记录仓库版本、任务配置、物理后端和渲染器。Genie Sim 与前文的 Genesis 是两个独立项目。",
+     "Genie Studio is AgiBot’s platform for developing and operating embodied AI applications. Version 2.0 covers model iteration through Flywheel, task orchestration through Agent and fleet operations through Monitor. Flywheel can use Genie Sim to generate simulated data and Genie Sim Benchmark to evaluate trained policies. Hardware performance and failure records can feed the next iteration.\n\nGenie Sim is AgiBot’s open simulation toolchain and can be deployed independently from its public repository. It supports scene reconstruction, assets and tasks, teleoperation and collection, policy replay and automated evaluation. The repository also documents RLinf post-training integration. Tasks can use different runtimes, so log the repository revision, task configuration, physics backend and renderer. Genie Sim and Genesis are separate projects."
+    ],
+    [
+     "可以先用一个迎宾回合验证三者能否衔接。mjlab 训练并导出挥手与底盘速度跟踪策略。Isaac Lab 用一致的动作接口复现基线，再测靠近访客、避开障碍、停靠和发出挥手指令的整段流程。Genie Sim 把这个流程做成可重复回放的场景任务，固定初始位姿、障碍和访客轨迹，采集示范或回放失败案例，再批量统计停靠成功率、碰撞率和挥手触发时机。\n\n接入前，先验证 RobotsFan 的机器人描述、受控关节、轮式底盘指令、时间戳和相机观测能否映射到 Genie Sim，并用同一段指令做开环回放。迎宾评测指标按本项目定义，智元的公开任务可以用来参考评测流程。Genie Sim 若与 Isaac Lab 共用 Isaac Sim／PhysX，成绩差异主要用来定位场景、传感器、接口或任务实现的影响。要做独立的物理后端对照，需要选定并核实不同的求解器，同时对齐其余配置。\n\n如果项目还需要把导航、访客检测、挥手和异常恢复编排成任务，并跟踪多台真机的运行状态，可以再评估 Genie Studio。部署前要核对 RobotsFan 的控制、传感器和部署接口是否适配。这里的分工与接入步骤是工程设计，适配结果需在项目中验证。",
+     "Start with one full reception episode. Train waving and base velocity tracking in mjlab and export the policies. Reproduce the baseline in Isaac Lab with the shared action interface, then test the sequence of approaching a visitor, avoiding obstacles, stopping and triggering the wave. Use Genie Sim to turn that sequence into a replayable scenario with fixed starting poses, obstacles and visitor trajectories. Record demonstrations or replay failures, then batch-evaluate docking success, collisions and wave trigger timing.\n\nBefore integration, map the RobotsFan robot description, controlled joints, base commands, timestamps and camera observations into Genie Sim. Replay the same open-loop command sequence in each tool. Define reception metrics for this robot and use AgiBot’s public tasks as workflow references. If Genie Sim and Isaac Lab share Isaac Sim/PhysX, compare the results to diagnose differences in scenes, sensors, interfaces and task implementation. For an independent physics comparison, select and verify a different solver and match the remaining settings.\n\nEvaluate Genie Studio if the project needs to orchestrate navigation, visitor detection, waving and recovery as one workflow and monitor a fleet of physical robots. Check compatibility with RobotsFan’s control, sensing and deployment interfaces first. These roles and integration steps are proposed for the project and require validation."
+    ],
+    [
      "在同一台服务器固定 GPU、驱动、软件版本、资产版本、并行环境数、物理步长和控制周期。固定策略网络、训练器版本、PPO 超参数、每轮采样步数、总环境步数和随机种子列表。每组建议至少做 3 个种子，算力允许时扩到 5 个，逐个保留曲线并汇总波动。渲染关闭的状态任务和开启同等传感器的任务分开计时。记录预热和编译耗时，稳态统计采用同一计时窗口。\n\n先固定环境交互预算比较策略质量，再用墙钟时间比较达到同一阈值的成本。报告训练端到端吞吐、峰值显存、成功率及失效类型。上线前先约定任务判据，例如停靠回合要满足目标位置和朝向误差阈值、全程无碰撞，并在时限内完成。计时统一从发出目标指令开始。评测集固定场景、动作命令和回合预算，并补做两方向的零微调跨后端测试。若只有一端支持相同传感器配置，单列工程结果和缺项。\n\n部署前按实测范围校准电机响应、摩擦、延迟和轮径，随机化围绕这些范围展开。真机验收先用受控环境下的低速、限幅动作验证，再逐步扩大动作与场景范围。",
      "On one server, fix the GPU, driver, software and asset versions, environment count, physics step and control period. Hold the network, learner, PPO settings, rollout length, total environment steps and seed list fixed. Start with at least three training seeds per setting and use five when resources permit. Retain individual curves and report variation. Time state-only and matched sensor configurations separately. Record warm-up and compilation, then use the same steady-state timing window.\n\nCompare quality under a fixed interaction budget and wall-clock time to reach the same criterion. Report end-to-end throughput, peak VRAM, success rates and failure modes. Define success before testing. For example, docking succeeds if the robot reaches the position and heading tolerances within the time limit and incurs no collision. Start timing when the goal is issued. Fix scenarios, commands and episode budgets during evaluation, and test zero-finetuning transfer in both directions. Report unmatched sensor configurations separately with the missing coverage indicated.\n\nBefore deployment, measure actuator response, friction, delay and wheel radius. Set randomisation ranges from those measurements. Begin real-world acceptance tests with bounded, low-speed actions in a controlled setting, then expand motion and scene coverage."
     ],
     [
-     "当两套基线已经能复用同一任务、同一机器人资产规范和同一日志格式，可以把 Genesis 作为第三个实测平台。优先移植一个有明确验收指标的任务，比如轮地接触或底盘与上身的协同控制，测新增平台能否解释现有结果的差异，以及维护要多花多少成本。\n\nMuJoCo Playground 适合复现公开任务或对照算法和真机迁移流程。Newton 适合求解器、碰撞或多物理耦合研究，可先通过现有集成接入。对于这台机器人，当前投入顺序是 mjlab 动作基线、Isaac Lab 同任务复现与场景感知，最后根据实测差异决定是否引入第三个平台。",
-     "Once both baselines share a task specification, asset conventions and logging, evaluate Genesis as a third platform. Start with one task that has a clear acceptance test, such as wheel contact or coordinated base and upper-body control. Check whether it explains an observed discrepancy and quantify the added maintenance cost.\n\nMuJoCo Playground is useful for reproducing public tasks and comparing learning or transfer workflows. Newton suits solver, collision and multiphysics studies and can be adopted through an existing integration. For RobotsFan, the proposed order is an mjlab motion baseline, Isaac Lab replication and scene perception, then a third platform if the measured differences justify it."
+     "当两套基线已经能复用同一任务、同一机器人资产规范和同一日志格式，可以把 Genesis 作为第三个实测平台。优先移植一个有明确验收指标的任务，比如轮地接触或底盘与上身的协同控制，测新增平台能否解释现有结果的差异，以及维护要多花多少成本。\n\nMuJoCo Playground 适合复现公开任务或对照算法和真机迁移流程。Newton 适合求解器、碰撞或多物理耦合研究，可先通过现有集成接入。对于这台机器人，当前投入顺序是 mjlab 动作基线、Isaac Lab 同任务复现与场景感知，随后按数采和场景评测需要接入 Genie Sim。若还有轮地接触或求解器对照问题，再评估 Genesis 或 Newton。",
+     "Once both baselines share a task specification, asset conventions and logging, evaluate Genesis as a third platform. Start with one task that has a clear acceptance test, such as wheel contact or coordinated base and upper-body control. Check whether it explains an observed discrepancy and quantify the added maintenance cost.\n\nMuJoCo Playground is useful for reproducing public tasks and comparing learning or transfer workflows. Newton suits solver, collision and multiphysics studies and can be adopted through an existing integration. For RobotsFan, the proposed order is an mjlab motion baseline, Isaac Lab replication and scene perception, followed by Genie Sim when scene evaluation or simulated data collection is needed. Evaluate Genesis or Newton for any remaining wheel-contact or solver questions."
     ]
    ],
    "metrics": [],
@@ -5525,6 +5547,120 @@ const portfolio = {
     },
     "4": {
      "title": [
+      "智元的开发平台与仿真工具链",
+      "AgiBot’s development platform and simulation toolchain"
+     ],
+     "headers": [
+      [
+       "产品",
+       "Product"
+      ],
+      [
+       "覆盖范围",
+       "Scope"
+      ],
+      [
+       "在项目里产出什么",
+       "Project outputs"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "Genie Studio",
+        "Genie Studio"
+       ],
+       [
+        "采集、训练、评测、编排、部署与运维",
+        "Collection, training, evaluation, orchestration, deployment and operations"
+       ],
+       [
+        "应用工作流、模型和部署版本、运行及异常记录",
+        "Application workflows, model and deployment versions, operation and incident records"
+       ]
+      ],
+      [
+       [
+        "Genie Sim",
+        "Genie Sim"
+       ],
+       [
+        "仿真场景、遥操作、数采、回放及评测，支持接入后训练",
+        "Scenes, teleoperation, collection, replay, evaluation and post-training integration"
+       ],
+       [
+        "可复现的场景与任务、示范轨迹、评测结果",
+        "Reproducible scenes and tasks, demonstration trajectories and evaluation results"
+       ]
+      ]
+     ]
+    },
+    "5": {
+     "title": [
+      "RobotsFan 的三种工具分工",
+      "Three tools, three roles in RobotsFan"
+     ],
+     "headers": [
+      [
+       "工具",
+       "Tool"
+      ],
+      [
+       "负责的任务",
+       "Responsibility"
+      ],
+      [
+       "用于交接的结果",
+       "Handoff"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "mjlab",
+        "mjlab"
+       ],
+       [
+        "训练纯状态关节动作和底盘速度跟踪",
+        "Train state-only joint motion and base velocity tracking"
+       ],
+       [
+        "策略权重、观测定义和动作接口",
+        "Policy weights, observation definitions and action interfaces"
+       ]
+      ],
+      [
+       [
+        "Isaac Lab",
+        "Isaac Lab"
+       ],
+       [
+        "复现动作基线，加入相机、障碍和停靠任务",
+        "Reproduce the motion baseline and add cameras, obstacles and docking"
+       ],
+       [
+        "感知配置、场景条件和系统级测试结果",
+        "Sensor configurations, scene conditions and system-level test results"
+       ]
+      ],
+      [
+       [
+        "Genie Sim",
+        "Genie Sim"
+       ],
+       [
+        "场景复现、遥操作数采、失败回放与批量评测",
+        "Scene reconstruction, teleoperation, data collection, failure replay and batch evaluation"
+       ],
+       [
+        "场景任务配置、示范轨迹和逐回合指标",
+        "Scenario configurations, demonstrations and per-episode metrics"
+       ]
+      ]
+     ]
+    },
+    "6": {
+     "title": [
       "可复用的评测记录表",
       "Reusable evaluation checklist"
      ],
@@ -5628,6 +5764,21 @@ const portfolio = {
      "MuJoCo Playground 论文",
      "MuJoCo Playground paper",
      "https://arxiv.org/abs/2502.08844"
+    ],
+    [
+     "Genie Studio 官方产品页",
+     "Genie Studio product page",
+     "https://genie.agibot.com/geniestudio"
+    ],
+    [
+     "Genie Sim 官方 GitHub 仓库",
+     "Genie Sim repository",
+     "https://github.com/AgibotTech/genie_sim"
+    ],
+    [
+     "智元 Genie Studio 2.0 官方说明",
+     "AgiBot Genie Studio 2.0 announcement",
+     "https://www.agibot.com/news/newsroom/post-130"
     ]
    ]
   },
