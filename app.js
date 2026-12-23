@@ -152,7 +152,7 @@ function exampleLink(e,compact=false){
 function tile(x,featured=false){
  const {title,kind}=x
  const skills=x.skills||x.keywords||[]
- const example=exampleLink(x,true)
+ const example=featured&&x.id==='g1'?'':exampleLink(x,true)
  const resource=example||(x.links.length&&!featured?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):'')
  return `<article class="tile">
  <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:41</span>`:''}</div>
