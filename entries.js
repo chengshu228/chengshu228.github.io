@@ -5075,6 +5075,409 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "robot-rl-simulators",
+   "area": "practice",
+   "relatedArticle": "robot-hardware",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 4,
+   "title": [
+    "机器人强化学习仿真平台综述｜以轮式迎宾机器人为例",
+    "Robot RL simulators for a wheeled receptionist"
+   ],
+   "desc": [
+    "比较 mjlab、Isaac Lab、Genesis、MuJoCo Playground 和 Newton，并为 RobotsFan 17 自由度轮式迎宾机器人设计双后端训练、评测和迁移方案。",
+    "A comparison of mjlab, Isaac Lab, Genesis, MuJoCo Playground and Newton, with a dual-backend evaluation plan for the 17-DoF RobotsFan wheeled robot."
+   ],
+   "sub": [
+    "平台选型 · 双后端评测",
+    "Simulator selection · Dual-backend evaluation"
+   ],
+   "tags": [
+    "强化学习",
+    "机器人仿真",
+    "轮式迎宾机器人",
+    "RobotsFan",
+    "PPO",
+    "Sim-to-Real",
+    "MuJoCo Warp",
+    "PhysX",
+    "mjlab",
+    "Isaac Lab",
+    "Genesis",
+    "MuJoCo Playground",
+    "Newton",
+    "robot reinforcement learning"
+   ],
+   "keywords": [
+    [
+     "机器人强化学习",
+     "Robot reinforcement learning"
+    ],
+    [
+     "物理仿真",
+     "Physics simulation"
+    ],
+    [
+     "双后端评测",
+     "Dual-backend evaluation"
+    ],
+    [
+     "仿真到真机",
+     "Sim-to-real"
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "五个平台处在训练栈的哪一层",
+     "Where the five platforms fit in the training stack"
+    ],
+    [
+     "mjlab 与 Isaac Lab 的取舍",
+     "Trade-offs between mjlab and Isaac Lab"
+    ],
+    [
+     "RobotsFan 的双后端方案",
+     "A dual-backend setup for RobotsFan"
+    ],
+    [
+     "怎样做可复现的对比实验",
+     "How to run a reproducible comparison"
+    ],
+    [
+     "何时增加 Genesis 或 Newton",
+     "When to add Genesis or Newton"
+    ]
+   ],
+   "body": [
+    [
+     "本文面向一台 17 自由度的 RobotsFan 轮式迎宾机器人，讨论关节动作、底盘和视觉任务该怎样选择仿真平台。主方案是用 mjlab 跑本体状态驱动的动作训练，用 Isaac Lab 验证相同任务并加入场景感知。第三个平台等双后端基线稳定后再接入。\n\n比较依据为官方文档、仓库和论文。以下是针对这台机器人的任务设计与评测方案。训练吞吐、显存和迁移表现需要在相同条件下实测。",
+     "This review considers joint motions, base control and perception for a 17-DoF wheeled RobotsFan receptionist. Start with mjlab for motion training from proprioception, then reproduce the tasks in Isaac Lab and add scene perception. Consider a third platform once the two baselines are stable.\n\nThe comparison draws on project documentation, repositories and papers. The tasks and protocol below are proposed for this robot. Throughput, memory use and transfer performance require matched experiments."
+    ],
+    [
+     "物理引擎负责推进动力学，训练框架负责观测、动作、奖励、重置、环境并行和训练器接口。mjlab、Isaac Lab 和 MuJoCo Playground 提供机器人学习环境。Genesis 提供仿真平台及任务示例。Newton 提供 Warp 上的物理引擎与多个求解器，可以由训练框架集成。\n\n需要复现旧结果时，核对软件版本。RSS 2025 的 MuJoCo Playground 论文对应 JAX、MJX 和 Brax 工作流，官方仓库目前还描述了基于 reaf-sim、MuJoCo 和 MuJoCo Warp 的工作流。Isaac Lab 也支持多种后端，实验记录应指明使用的求解器与渲染器。",
+     "A physics engine advances the dynamics. A training framework defines observations, actions, rewards, resets, parallel environments and learner interfaces. mjlab, Isaac Lab and MuJoCo Playground provide robot learning environments. Genesis provides a simulator and task examples. Newton supplies a Warp-based physics engine and multiple solvers that a learning framework can integrate.\n\nPin versions when reproducing older results. The RSS 2025 MuJoCo Playground paper covers the JAX, MJX and Brax workflow. The current repository also describes a workflow using reaf-sim, MuJoCo and MuJoCo Warp. Isaac Lab supports several backends, so record the chosen solver and renderer."
+    ],
+    [
+     "两套框架都能并行训练关节控制任务。我会先选择一个纯状态任务，用 mjlab 和 Isaac Lab 的 Isaac Sim／PhysX 配置跑通，再加入相机。这样能把物理、训练器和渲染的成本分开记录。若需要激光雷达，还要区分几何射线距离和包含材质响应的传感器模拟。",
+     "Both frameworks can train joint control across parallel environments. Start with a state-only task in mjlab and Isaac Lab configured with Isaac Sim and PhysX, then add cameras. Record physics, learning and rendering costs separately. For lidar, identify whether the task needs geometric ray distances or a sensor model that accounts for material response."
+    ],
+    [
+     "第一阶段先固定底盘训练挥手、鞠躬和舞蹈片段。策略读取关节位置、速度、参考姿态与动作相位，输出经过限幅的关节目标。跟踪误差、动作平滑度和关节限位统一按同一口径计分。再加入底盘速度跟踪，核对低速起停、转向和地面打滑。底盘形态及受控轴以机器人资料为准，模型中的被动关节和固定关节分别标明。\n\n第二阶段在 Isaac Lab 搭建迎宾场景。让底盘在给定目标位姿下接近、转向和停车，先用真值跑通，再用约定的相机或测距观测替代。人物识别、交互状态机和动作触发可以分开评测，方便定位碰撞、停靠误差或观测丢失来自哪里。\n\n两个后端共享训练任务的关节名称与顺序、零位、单位、轮半径、控制周期、动作缩放和限幅，以及奖励与终止定义。若维护 MJCF 和 USD 两套资产，先用同一段开环指令回放，核对坐标系、质量与惯量、碰撞几何、驱动器限制、行程、延迟及轮地摩擦。开环回放核对通过后，再比较学习表现和跨后端迁移。",
+     "First train waving, bowing and short dance sequences with the base stationary. Feed joint positions, velocities, reference poses and motion phase to a policy that outputs bounded joint targets. Use the same tracking error, smoothness and joint-limit criteria. Then add base velocity tracking and check starts, stops, turns and slip. Use the robot documentation to identify the actual base layout and controlled axes, and mark passive and fixed joints explicitly.\n\nIn Isaac Lab, add a reception scene. Test approaching a target pose, turning and stopping using ground truth first, then replace it with camera or range observations. Evaluate perception, interaction state and motion triggers separately so that collisions, docking errors and missed observations can be diagnosed.\n\nShare joint naming and order, zero positions, units, wheel radius, control period, action scaling and limits, reward and termination rules. If maintaining MJCF and USD assets, replay the same open-loop commands to check coordinate frames, inertial properties, collisions, drive limits, joint travel, latency and wheel-ground friction. Run these checks before comparing learning or transfer across engines."
+    ],
+    [
+     "在同一台服务器固定 GPU、驱动、软件版本、资产版本、并行环境数、物理步长和控制周期。固定策略网络、训练器版本、PPO 超参数、每轮采样步数、总环境步数和随机种子列表。每组建议至少做 3 个种子，算力允许时扩到 5 个，逐个保留曲线并汇总波动。渲染关闭的状态任务和开启同等传感器的任务分开计时。记录预热和编译耗时，稳态统计采用同一计时窗口。\n\n先固定环境交互预算比较策略质量，再用墙钟时间比较达到同一阈值的成本。报告训练端到端吞吐、峰值显存、成功率及失效类型。上线前先约定任务判据，例如停靠回合要满足目标位置和朝向误差阈值、全程无碰撞，并在时限内完成。计时统一从发出目标指令开始。评测集固定场景、动作命令和回合预算，并补做两方向的零微调跨后端测试。若只有一端支持相同传感器配置，单列工程结果和缺项。\n\n部署前按实测范围校准电机响应、摩擦、延迟和轮径，随机化围绕这些范围展开。真机验收先用受控环境下的低速、限幅动作验证，再逐步扩大动作与场景范围。",
+     "On one server, fix the GPU, driver, software and asset versions, environment count, physics step and control period. Hold the network, learner, PPO settings, rollout length, total environment steps and seed list fixed. Start with at least three training seeds per setting and use five when resources permit. Retain individual curves and report variation. Time state-only and matched sensor configurations separately. Record warm-up and compilation, then use the same steady-state timing window.\n\nCompare quality under a fixed interaction budget and wall-clock time to reach the same criterion. Report end-to-end throughput, peak VRAM, success rates and failure modes. Define success before testing. For example, docking succeeds if the robot reaches the position and heading tolerances within the time limit and incurs no collision. Start timing when the goal is issued. Fix scenarios, commands and episode budgets during evaluation, and test zero-finetuning transfer in both directions. Report unmatched sensor configurations separately with the missing coverage indicated.\n\nBefore deployment, measure actuator response, friction, delay and wheel radius. Set randomisation ranges from those measurements. Begin real-world acceptance tests with bounded, low-speed actions in a controlled setting, then expand motion and scene coverage."
+    ],
+    [
+     "当两套基线已经能复用同一任务、同一机器人资产规范和同一日志格式，可以把 Genesis 作为第三个实测平台。优先移植一个有明确验收指标的任务，比如轮地接触或底盘与上身的协同控制，测新增平台能否解释现有结果的差异，以及维护要多花多少成本。\n\nMuJoCo Playground 适合复现公开任务或对照算法和真机迁移流程。Newton 适合求解器、碰撞或多物理耦合研究，可先通过现有集成接入。对于这台机器人，当前投入顺序是 mjlab 动作基线、Isaac Lab 同任务复现与场景感知，最后根据实测差异决定是否引入第三个平台。",
+     "Once both baselines share a task specification, asset conventions and logging, evaluate Genesis as a third platform. Start with one task that has a clear acceptance test, such as wheel contact or coordinated base and upper-body control. Check whether it explains an observed discrepancy and quantify the added maintenance cost.\n\nMuJoCo Playground is useful for reproducing public tasks and comparing learning or transfer workflows. Newton suits solver, collision and multiphysics studies and can be adopted through an existing integration. For RobotsFan, the proposed order is an mjlab motion baseline, Isaac Lab replication and scene perception, then a third platform if the measured differences justify it."
+    ]
+   ],
+   "metrics": [],
+   "from": "2026-12",
+   "tables": {
+    "1": {
+     "title": [
+      "五个平台与适用任务",
+      "Platforms and suitable tasks"
+     ],
+     "headers": [
+      [
+       "平台",
+       "Platform"
+      ],
+      [
+       "技术基础",
+       "Technical basis"
+      ],
+      [
+       "优先使用场景",
+       "Where to use it"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "mjlab",
+        "mjlab"
+       ],
+       [
+        "MuJoCo Warp 与管理器式任务 API",
+        "MuJoCo Warp and manager-based task API"
+       ],
+       [
+        "首选动作基线。适合大量并行的关节控制、轨迹跟踪和快速排查。",
+        "First choice for the motion baseline. Parallel joint control, tracking and quick iteration."
+       ]
+      ],
+      [
+       [
+        "Isaac Lab",
+        "Isaac Lab"
+       ],
+       [
+        "可切换的物理与渲染后端，含 Isaac Sim／PhysX 配置",
+        "Multiple physics and rendering backends, including an Isaac Sim/PhysX setup"
+       ],
+       [
+        "首选场景验证。适合相机、深度、障碍和人机交互环境。",
+        "First choice for scene tests with cameras, depth, obstacles and human interaction."
+       ]
+      ],
+      [
+       [
+        "Genesis",
+        "Genesis"
+       ],
+       [
+        "GPU 并行仿真与多物理求解器",
+        "GPU parallel simulation and multiple physics solvers"
+       ],
+       [
+        "第三平台候选。适合接触或多物理对照，需移植任务。",
+        "Third-platform candidate for contact or multiphysics comparisons. Tasks need porting."
+       ]
+      ],
+      [
+       [
+        "MuJoCo Playground",
+        "MuJoCo Playground"
+       ],
+       [
+        "MuJoCo 系列任务库与真机工作流，依版本选用相应栈",
+        "MuJoCo task library and hardware workflows, with version-specific stacks"
+       ],
+       [
+        "用公开任务复现算法或迁移流程，再评估自定义轮式机器人接入。",
+        "Reproduce published tasks or transfer workflows before porting the wheeled robot."
+       ]
+      ],
+      [
+       [
+        "Newton",
+        "Newton"
+       ],
+       [
+        "NVIDIA Warp 上的 GPU 物理引擎，集成多个求解器",
+        "GPU physics on NVIDIA Warp with several solvers"
+       ],
+       [
+        "研究求解器和动力学。接入训练框架后再比较策略效果。",
+        "Study solvers and dynamics. Integrate with a learner to compare policies."
+       ]
+      ]
+     ]
+    },
+    "2": {
+     "title": [
+      "mjlab 和 Isaac Lab 的任务比较",
+      "Task-level comparison"
+     ],
+     "headers": [
+      [
+       "维度",
+       "Dimension"
+      ],
+      [
+       "mjlab",
+       "mjlab"
+      ],
+      [
+       "Isaac Lab",
+       "Isaac Lab"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "部署与资源",
+        "Setup and resources"
+       ],
+       [
+        "依赖较少，可评估无渲染状态任务的训练成本。",
+        "Fewer dependencies. Measure the cost of headless state tasks."
+       ],
+       [
+        "固定后端、渲染器、传感器和分辨率，记录显存与耗时。",
+        "Pin backend, renderer, sensors and resolution, then measure VRAM and time."
+       ]
+      ],
+      [
+       [
+        "并行关节控制",
+        "Parallel joint control"
+       ],
+       [
+        "适合挥手、鞠躬和舞蹈的轨迹跟踪基线。",
+        "Suitable for tracking baselines for waving, bowing and dance."
+       ],
+       [
+        "复现动作任务，并测试不同求解器下的跟踪。",
+        "Replicate motion tasks and check tracking across solvers."
+       ]
+      ],
+      [
+       [
+        "相机、深度与测距",
+        "Camera, depth and ranging"
+       ],
+       [
+        "按固定版本确认所需的渲染和射线传感器。",
+        "Confirm rendering and ray sensor support on the pinned version."
+       ],
+       [
+        "可配置 RGB、深度、接触和射线等传感器，按后端核对支持。",
+        "Configure RGB, depth, contact and ray sensors where supported by the chosen backend."
+       ]
+      ],
+      [
+       [
+        "底盘与场景",
+        "Base and scene"
+       ],
+       [
+        "从轮速、转向、摩擦和简单几何场景入手。",
+        "Start with wheel speed, steering, friction and simple geometry."
+       ],
+       [
+        "加入场景资产、遮挡、光照和导航障碍。",
+        "Add scene assets, occlusion, lighting and navigation obstacles."
+       ]
+      ],
+      [
+       [
+        "真机迁移",
+        "Hardware transfer"
+       ],
+       [
+        "统一动作接口与校准参数，测实机跟踪误差。",
+        "Align the action interface and calibration, then measure hardware tracking error."
+       ],
+       [
+        "在统一接口上验证动作和传感器误差。",
+        "Validate motion and sensor discrepancies using the shared interface."
+       ]
+      ]
+     ]
+    },
+    "4": {
+     "title": [
+      "可复用的评测记录表",
+      "Reusable evaluation checklist"
+     ],
+     "headers": [
+      [
+       "实验组",
+       "Experiment"
+      ],
+      [
+       "记录指标",
+       "Metrics"
+      ],
+      [
+       "控制条件",
+       "Controls"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "A · 仅本体状态",
+        "A · Proprioception only"
+       ],
+       [
+        "环境步/秒、峰值显存、跟踪误差、到达阈值时间。",
+        "Env steps/s, peak VRAM, tracking error and time to threshold."
+       ],
+       [
+        "同一命令与关节轨迹，无渲染。吞吐分母包含采样与优化时间。",
+        "Same commands and reference motion, renderer off. Include sampling and optimisation in throughput."
+       ]
+      ],
+      [
+       [
+        "B · 感知与停靠",
+        "B · Perception and docking"
+       ],
+       [
+        "成功率、停车位置／朝向误差、碰撞率、传感器延迟。",
+        "Success rate, stopping position and heading error, collision rate and sensor latency."
+       ],
+       [
+        "固定地图、传感器输出、分辨率、更新率和回合时限。",
+        "Match maps, sensor outputs, resolution, update rate and episode limits."
+       ]
+      ],
+      [
+       [
+        "C · 跨后端迁移",
+        "C · Cross-backend transfer"
+       ],
+       [
+        "mjlab→Isaac Lab 和 Isaac Lab→mjlab 的零微调成绩，与各自同后端基线的差值。",
+        "Zero-tuning scores in both simulator directions and the gap from each in-backend baseline."
+       ],
+       [
+        "复用策略权重、观测归一化和动作限幅，统一评测任务。",
+        "Reuse weights, observation normalisation and action bounds with matched tasks."
+       ]
+      ]
+     ]
+    }
+   },
+   "links": [
+    [
+     "mjlab 官方仓库",
+     "mjlab repository",
+     "https://github.com/mujocolab/mjlab"
+    ],
+    [
+     "Isaac Lab 官方仓库",
+     "Isaac Lab repository",
+     "https://github.com/isaac-sim/IsaacLab"
+    ],
+    [
+     "Genesis 官方仓库",
+     "Genesis repository",
+     "https://github.com/Genesis-Embodied-AI/genesis-world"
+    ],
+    [
+     "MuJoCo Playground 官方仓库",
+     "MuJoCo Playground repository",
+     "https://github.com/google-deepmind/mujoco_playground"
+    ],
+    [
+     "Newton 官方仓库",
+     "Newton repository",
+     "https://github.com/newton-physics/newton"
+    ],
+    [
+     "mjlab 论文",
+     "mjlab paper",
+     "https://arxiv.org/abs/2601.22074"
+    ],
+    [
+     "Isaac Lab 论文",
+     "Isaac Lab paper",
+     "https://arxiv.org/abs/2511.04831"
+    ],
+    [
+     "MuJoCo Playground 论文",
+     "MuJoCo Playground paper",
+     "https://arxiv.org/abs/2502.08844"
+    ]
+   ]
+  },
+  {
    "id": "embodied-data",
    "area": "vla-wam",
    "project": "arm",

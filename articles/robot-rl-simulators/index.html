@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>机器人强化学习仿真平台综述｜以轮式迎宾机器人为例 · 程术 Shu Cheng</title>
+<meta name="description" content="比较 mjlab、Isaac Lab、Genesis、MuJoCo Playground 和 Newton，并为 RobotsFan 17 自由度轮式迎宾机器人设计双后端训练、评测和迁移方案。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/robot-rl-simulators/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/robot-rl-simulators/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/robot-rl-simulators/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/robot-rl-simulators/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/robot-rl-simulators/">
+<meta property="og:title" content="机器人强化学习仿真平台综述｜以轮式迎宾机器人为例 · 程术 Shu Cheng">
+<meta property="og:description" content="比较 mjlab、Isaac Lab、Genesis、MuJoCo Playground 和 Newton，并为 RobotsFan 17 自由度轮式迎宾机器人设计双后端训练、评测和迁移方案。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-robot-rl-simulators.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="机器人强化学习仿真平台综述｜以轮式迎宾机器人为例 · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="机器人强化学习仿真平台综述｜以轮式迎宾机器人为例 · 程术 Shu Cheng">
+<meta name="twitter:description" content="比较 mjlab、Isaac Lab、Genesis、MuJoCo Playground 和 Newton，并为 RobotsFan 17 自由度轮式迎宾机器人设计双后端训练、评测和迁移方案。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-robot-rl-simulators.jpg">
+<meta name="twitter:image:alt" content="机器人强化学习仿真平台综述｜以轮式迎宾机器人为例 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/robot-rl-simulators/#main","url":"https://chengshu228.github.io/articles/robot-rl-simulators/","name":"机器人强化学习仿真平台综述｜以轮式迎宾机器人为例 · 程术 Shu Cheng","description":"比较 mjlab、Isaac Lab、Genesis、MuJoCo Playground 和 Newton，并为 RobotsFan 17 自由度轮式迎宾机器人设计双后端训练、评测和迁移方案。","image":"https://chengshu228.github.io/assets/previews/zh/articles-robot-rl-simulators.jpg","inLanguage":"zh-CN","headline":"机器人强化学习仿真平台综述｜以轮式迎宾机器人为例","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2d49970022">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/robot-rl-simulators">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>机器人强化学习仿真平台综述｜以轮式迎宾机器人为例</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">工程实践</span><span>平台选型 · 双后端评测</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="关键词"><span>机器人强化学习</span><span>物理仿真</span><span>双后端评测</span><span>仿真到真机</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>本文面向一台 17 自由度的 RobotsFan 轮式迎宾机器人，讨论关节动作、底盘和视觉任务该怎样选择仿真平台。主方案是用 mjlab 跑本体状态驱动的动作训练，用 Isaac Lab 验证相同任务并加入场景感知。第三个平台等双后端基线稳定后再接入。</p><p>比较依据为官方文档、仓库和论文。以下是针对这台机器人的任务设计与评测方案。训练吞吐、显存和迁移表现需要在相同条件下实测。</p><h3><span>01</span>五个平台处在训练栈的哪一层</h3><p>物理引擎负责推进动力学，训练框架负责观测、动作、奖励、重置、环境并行和训练器接口。mjlab、Isaac Lab 和 MuJoCo Playground 提供机器人学习环境。Genesis 提供仿真平台及任务示例。Newton 提供 Warp 上的物理引擎与多个求解器，可以由训练框架集成。</p><p>需要复现旧结果时，核对软件版本。RSS 2025 的 MuJoCo Playground 论文对应 JAX、MJX 和 Brax 工作流，官方仓库目前还描述了基于 reaf-sim、MuJoCo 和 MuJoCo Warp 的工作流。Isaac Lab 也支持多种后端，实验记录应指明使用的求解器与渲染器。</p><table class="articleTable compare">
+  <caption>五个平台与适用任务</caption>
+  <thead><tr><th scope="col">平台</th><th scope="col">技术基础</th><th scope="col">优先使用场景</th></tr></thead>
+  <tbody><tr><th scope="row">mjlab</th><td data-label="技术基础">MuJoCo Warp 与管理器式任务 API</td><td data-label="优先使用场景">首选动作基线。适合大量并行的关节控制、轨迹跟踪和快速排查。</td></tr><tr><th scope="row">Isaac Lab</th><td data-label="技术基础">可切换的物理与渲染后端，含 Isaac Sim／PhysX 配置</td><td data-label="优先使用场景">首选场景验证。适合相机、深度、障碍和人机交互环境。</td></tr><tr><th scope="row">Genesis</th><td data-label="技术基础">GPU 并行仿真与多物理求解器</td><td data-label="优先使用场景">第三平台候选。适合接触或多物理对照，需移植任务。</td></tr><tr><th scope="row">MuJoCo Playground</th><td data-label="技术基础">MuJoCo 系列任务库与真机工作流，依版本选用相应栈</td><td data-label="优先使用场景">用公开任务复现算法或迁移流程，再评估自定义轮式机器人接入。</td></tr><tr><th scope="row">Newton</th><td data-label="技术基础">NVIDIA Warp 上的 GPU 物理引擎，集成多个求解器</td><td data-label="优先使用场景">研究求解器和动力学。接入训练框架后再比较策略效果。</td></tr></tbody></table><h3><span>02</span>mjlab 与 Isaac Lab 的取舍</h3><p>两套框架都能并行训练关节控制任务。我会先选择一个纯状态任务，用 mjlab 和 Isaac Lab 的 Isaac Sim／PhysX 配置跑通，再加入相机。这样能把物理、训练器和渲染的成本分开记录。若需要激光雷达，还要区分几何射线距离和包含材质响应的传感器模拟。</p><table class="articleTable compare">
+  <caption>mjlab 和 Isaac Lab 的任务比较</caption>
+  <thead><tr><th scope="col">维度</th><th scope="col">mjlab</th><th scope="col">Isaac Lab</th></tr></thead>
+  <tbody><tr><th scope="row">部署与资源</th><td data-label="mjlab">依赖较少，可评估无渲染状态任务的训练成本。</td><td data-label="Isaac Lab">固定后端、渲染器、传感器和分辨率，记录显存与耗时。</td></tr><tr><th scope="row">并行关节控制</th><td data-label="mjlab">适合挥手、鞠躬和舞蹈的轨迹跟踪基线。</td><td data-label="Isaac Lab">复现动作任务，并测试不同求解器下的跟踪。</td></tr><tr><th scope="row">相机、深度与测距</th><td data-label="mjlab">按固定版本确认所需的渲染和射线传感器。</td><td data-label="Isaac Lab">可配置 RGB、深度、接触和射线等传感器，按后端核对支持。</td></tr><tr><th scope="row">底盘与场景</th><td data-label="mjlab">从轮速、转向、摩擦和简单几何场景入手。</td><td data-label="Isaac Lab">加入场景资产、遮挡、光照和导航障碍。</td></tr><tr><th scope="row">真机迁移</th><td data-label="mjlab">统一动作接口与校准参数，测实机跟踪误差。</td><td data-label="Isaac Lab">在统一接口上验证动作和传感器误差。</td></tr></tbody></table><h3><span>03</span>RobotsFan 的双后端方案</h3><p>第一阶段先固定底盘训练挥手、鞠躬和舞蹈片段。策略读取关节位置、速度、参考姿态与动作相位，输出经过限幅的关节目标。跟踪误差、动作平滑度和关节限位统一按同一口径计分。再加入底盘速度跟踪，核对低速起停、转向和地面打滑。底盘形态及受控轴以机器人资料为准，模型中的被动关节和固定关节分别标明。</p><p>第二阶段在 Isaac Lab 搭建迎宾场景。让底盘在给定目标位姿下接近、转向和停车，先用真值跑通，再用约定的相机或测距观测替代。人物识别、交互状态机和动作触发可以分开评测，方便定位碰撞、停靠误差或观测丢失来自哪里。</p><p>两个后端共享训练任务的关节名称与顺序、零位、单位、轮半径、控制周期、动作缩放和限幅，以及奖励与终止定义。若维护 MJCF 和 USD 两套资产，先用同一段开环指令回放，核对坐标系、质量与惯量、碰撞几何、驱动器限制、行程、延迟及轮地摩擦。开环回放核对通过后，再比较学习表现和跨后端迁移。</p><h3><span>04</span>怎样做可复现的对比实验</h3><p>在同一台服务器固定 GPU、驱动、软件版本、资产版本、并行环境数、物理步长和控制周期。固定策略网络、训练器版本、PPO 超参数、每轮采样步数、总环境步数和随机种子列表。每组建议至少做 3 个种子，算力允许时扩到 5 个，逐个保留曲线并汇总波动。渲染关闭的状态任务和开启同等传感器的任务分开计时。记录预热和编译耗时，稳态统计采用同一计时窗口。</p><p>先固定环境交互预算比较策略质量，再用墙钟时间比较达到同一阈值的成本。报告训练端到端吞吐、峰值显存、成功率及失效类型。上线前先约定任务判据，例如停靠回合要满足目标位置和朝向误差阈值、全程无碰撞，并在时限内完成。计时统一从发出目标指令开始。评测集固定场景、动作命令和回合预算，并补做两方向的零微调跨后端测试。若只有一端支持相同传感器配置，单列工程结果和缺项。</p><p>部署前按实测范围校准电机响应、摩擦、延迟和轮径，随机化围绕这些范围展开。真机验收先用受控环境下的低速、限幅动作验证，再逐步扩大动作与场景范围。</p><table class="articleTable compare">
+  <caption>可复用的评测记录表</caption>
+  <thead><tr><th scope="col">实验组</th><th scope="col">记录指标</th><th scope="col">控制条件</th></tr></thead>
+  <tbody><tr><th scope="row">A · 仅本体状态</th><td data-label="记录指标">环境步/秒、峰值显存、跟踪误差、到达阈值时间。</td><td data-label="控制条件">同一命令与关节轨迹，无渲染。吞吐分母包含采样与优化时间。</td></tr><tr><th scope="row">B · 感知与停靠</th><td data-label="记录指标">成功率、停车位置／朝向误差、碰撞率、传感器延迟。</td><td data-label="控制条件">固定地图、传感器输出、分辨率、更新率和回合时限。</td></tr><tr><th scope="row">C · 跨后端迁移</th><td data-label="记录指标">mjlab→Isaac Lab 和 Isaac Lab→mjlab 的零微调成绩，与各自同后端基线的差值。</td><td data-label="控制条件">复用策略权重、观测归一化和动作限幅，统一评测任务。</td></tr></tbody></table><h3><span>05</span>何时增加 Genesis 或 Newton</h3><p>当两套基线已经能复用同一任务、同一机器人资产规范和同一日志格式，可以把 Genesis 作为第三个实测平台。优先移植一个有明确验收指标的任务，比如轮地接触或底盘与上身的协同控制，测新增平台能否解释现有结果的差异，以及维护要多花多少成本。</p><p>MuJoCo Playground 适合复现公开任务或对照算法和真机迁移流程。Newton 适合求解器、碰撞或多物理耦合研究，可先通过现有集成接入。对于这台机器人，当前投入顺序是 mjlab 动作基线、Isaac Lab 同任务复现与场景感知，最后根据实测差异决定是否引入第三个平台。</p><h3>相关文章</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/articles/robot-hardware/">机器人硬件概览｜以机械臂抓取为例<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/mujocolab/mjlab">mjlab 官方仓库<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/isaac-sim/IsaacLab">Isaac Lab 官方仓库<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Genesis-Embodied-AI/genesis-world">Genesis 官方仓库<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/google-deepmind/mujoco_playground">MuJoCo Playground 官方仓库<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/newton-physics/newton">Newton 官方仓库<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2601.22074">mjlab 论文<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2511.04831">Isaac Lab 论文<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2502.08844">MuJoCo Playground 论文<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=5eacbfbcad"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=651838365f"></script>
+</body></html>
