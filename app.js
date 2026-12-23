@@ -1481,9 +1481,13 @@ function render(reset=false){
   route='about/site'
   history.replaceState(history.state,'',go(route))
  }
- const reviewLink=route==='papers/study/pipes/review'||route==='projects/leak'||(direct==='projects/pipes'&&route==='review')
+ // Old review bookmarks now open the parent study.
+ if(route==='papers/study/pipes/review'||route==='projects/leak'||(direct==='projects/pipes'&&route==='review')){
+  route='papers/study/pipes'
+  history.replaceState(history.state,'',direct==='projects/pipes'?location.pathname+location.search:go(route))
+ }
  const springLink=route==='projects/spring'||route==='papers/study/thesis/spring'||(direct==='projects/thesis'&&route==='spring')
- let [page,id,recordId]=(springLink?'projects/thesis':reviewLink?'projects/pipes':route).split('/')
+ let [page,id,recordId]=(springLink?'projects/thesis':route).split('/')
  // Keep published /projects/... pages, bookmarks and old hash links working.
  if(page==='projects'&&studyIds.has(id)){recordId=id;id='study';page='papers'}
  const study=page==='papers'&&studyIds.has(recordId)?byId[recordId]:null
@@ -1542,7 +1546,7 @@ function render(reset=false){
  }else if(reset&&study){
   requestAnimationFrame(()=>{
    revealStudyChoice()
-   if(reviewLink||springLink){studyAnchor(springLink?'spring':'review');return}
+   if(springLink){studyAnchor('spring');return}
    const target=compactExperience.matches?studyTarget($('#study-'+study.id)):$('.studyTimeline')
    target?.scrollIntoView({block:'start',behavior:'instant'})
    $('#study-'+study.id)?.focus({preventScroll:true})
