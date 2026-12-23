@@ -869,7 +869,7 @@ function schoolBadges(e){
  return e.distinctions?.length?`<span class="schoolBadges">${e.distinctions.map(pair=>`<span>${txt(pair)}</span>`).join('')}</span>`:''
 }
 function schoolBody(e){
- return e.body.map((pair,i)=>`<section><h3>${txt(e.headings[i])}</h3><p>${esc(txt(pair))}</p></section>`).join('')
+ return e.body.map((pair,i)=>`<section><h3>${txt(e.headings[i])}</h3><p>${studyText(txt(pair))}</p></section>`).join('')
 }
 function metricsList(e){
  return e.metrics.length?`<dl class="metrics">${e.metrics.map(([v,zh,eng])=>`<div><dt>${esc(t(zh,eng))}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''
