@@ -1508,24 +1508,24 @@ const portfolio = {
    ],
    "skills": [
     [
+     "宇树 G1",
+     "Unitree G1"
+    ],
+    [
      "动作重定向",
      "Motion retargeting"
     ],
     [
-     "PPO",
-     "PPO"
+     "PPO 强化学习",
+     "PPO training"
     ],
     [
-     "全身跟踪",
+     "全身动作跟踪",
      "Whole-body tracking"
     ],
     [
-     "Isaac Lab",
-     "Isaac Lab"
-    ],
-    [
-     "MuJoCo",
-     "MuJoCo"
+     "重心转移",
+     "Weight transfer"
     ]
    ],
    "outcome": [
@@ -1639,20 +1639,20 @@ const portfolio = {
      "Camera calibration"
     ],
     [
-     "地面投影",
-     "Ground-plane projection"
+     "地面投影测距",
+     "Ground-plane ranging"
     ],
     [
-     "OpenCV DNN",
-     "OpenCV DNN"
+     "人体朝向判断",
+     "Body orientation"
     ],
     [
-     "ONNX",
-     "ONNX"
+     "停留时间分析",
+     "Dwell time analysis"
     ],
     [
-     "ROS 2",
-     "ROS 2"
+     "等候意图判断",
+     "Waiting vs. passing"
     ]
    ],
    "outcome": [
@@ -1785,28 +1785,20 @@ const portfolio = {
    ],
    "skills": [
     [
-     "RoboTwin 2.0",
-     "RoboTwin 2.0"
-    ],
-    [
-     "VLA/WAM",
-     "VLA/WAM"
-    ],
-    [
-     "MuJoCo",
-     "MuJoCo"
-    ],
-    [
-     "π0.5",
-     "π0.5"
-    ],
-    [
-     "GR00T",
-     "GR00T"
-    ],
-    [
      "垃圾识别与定位",
      "Litter detection and localization"
+    ],
+    [
+     "VLA/WAM 评测",
+     "VLA/WAM evaluation"
+    ],
+    [
+     "单臂抓取",
+     "Single-arm grasping"
+    ],
+    [
+     "夹爪接触建模",
+     "Gripper contact modeling"
     ],
     [
      "双相机验证",
@@ -1920,20 +1912,24 @@ const portfolio = {
    ],
    "skills": [
     [
-     "目标检测",
-     "Object detection"
+     "花洒归位",
+     "Shower head placement"
+    ],
+    [
+     "洗护用品清点",
+     "Toiletry counts"
     ],
     [
      "几何判定",
      "Geometric checks"
     ],
     [
-     "VLM",
-     "VLM"
+     "ROS 2 服务",
+     "ROS 2 service"
     ],
     [
-     "ROS 2",
-     "ROS 2"
+     "离线回放",
+     "Offline replay"
     ]
    ],
    "outcome": [
@@ -2154,20 +2150,24 @@ const portfolio = {
     ],
     "keywords": [
      [
-      "高层住宅供水",
-      "High-rise water supply"
-     ],
-     [
-      "泄漏诊断",
-      "Leak diagnosis"
+      "水力仿真",
+      "Hydraulic simulation"
      ],
      [
       "多传感器融合",
       "Sensor fusion"
      ],
      [
-      "多任务学习",
-      "Multitask learning"
+      "Sim-to-Real 迁移",
+      "Sim-to-real transfer"
+     ],
+     [
+      "1D-CNN 检漏",
+      "1D-CNN leak detection"
+     ],
+     [
+      "多任务漏点定位",
+      "Multitask leak localization"
      ]
     ]
    }
