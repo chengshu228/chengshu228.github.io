@@ -55,7 +55,6 @@
 <li><strong>VLA</strong></li>
 <li><strong>Benchmark</strong>
 <ul>
-<li>MuJoCo</li>
 <li>LIBERO</li>
 <li>LIBERO-Plus / PRO</li>
 <li>RoboTwin 2.0</li>
@@ -75,13 +74,22 @@
 <li><strong>数据</strong>
 <ul>
 <li>遥操作</li>
-<li>仿真</li>
+<li>仿真与合成数据 · MuJoCo、Isaac Sim、Genie Sim</li>
 <li>UMI</li>
 <li>Ego</li>
 </ul>
 </li>
 </ul>
 <p>评测时要区分物理仿真器、环境接口、任务基准和模型评估器。MuJoCo 是物理引擎，Gymnasium 是环境接口。记录任务版本、检查点、回合数、复位条件，并注明是否通过真机验证成功。</p>
+<h3>仿真平台怎么选？从同一个抓取任务开始</h3>
+<p>先让夹爪把纸杯从桌面放进桶里。根据你要验证的问题选择工具，第一轮只需要搭起能复现失败的最小场景。</p>
+<ul>
+<li><strong><a href="https://developer.nvidia.com/isaac/sim/" target="_blank" rel="noopener noreferrer">Isaac Sim</a></strong> 用来搭建机器人、桌面和相机，模拟夹爪接触，输出图像与物体真值。先用固定轨迹检查抓取点和接触时刻。</li>
+<li><strong><a href="https://arxiv.org/abs/2511.04831" target="_blank" rel="noopener noreferrer">Isaac Lab</a></strong> 用来定义观测、动作、奖励和复位。需要训练策略时，可以在并行环境里改变杯子的位置，观察策略能否适应。</li>
+<li><strong><a href="https://arxiv.org/html/2601.02078v1#S3.F2" target="_blank" rel="noopener noreferrer">Genie Sim</a></strong> 用来扩展场景和回放评测。论文图 2 展示了如何把任务描述和资产组合成可在 Isaac Sim 中运行的场景。</li>
+<li><strong><a href="https://www.agibot.com/news/newsroom/post-130" target="_blank" rel="noopener noreferrer">Genie Studio</a></strong> 是智元的具身智能开发平台。团队可以用它管理采集、训练、评测和部署版本，追溯某次掉杯用的是哪批数据和哪个模型。</li>
+</ul>
+<p>继续练习可以参考<a href="https://chengshu228.github.io/articles/embodied-data/" target="_blank" rel="noopener noreferrer">纸杯滑落的对照实验</a>和<a href="https://chengshu228.github.io/articles/robot-rl-simulators/" target="_blank" rel="noopener noreferrer">机器人仿真平台综述</a>。</p>
 <p>你已有大模型基础，缺口不在 Transformer，而在「数据怎么进机器人、动作怎么接到关节」。按这个缺口排优先级。</p>
 <p><strong>先做这四块，否则模型落不了地</strong></p>
 <ol>
@@ -1097,5 +1105,5 @@ WhynotTV、TianxingChen（陈天行）、穆尧_YaoMarkMu、许华哲 Harry、�
  </article></article></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=7fa2543800"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=8ee1cbb1b4"></script>
+<script src="entries.js?v=3f6d348db2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=8ee1cbb1b4"></script>
 </body></html>

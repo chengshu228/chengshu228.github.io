@@ -55,7 +55,6 @@
 <li><strong>VLA</strong></li>
 <li><strong>Benchmark</strong>
 <ul>
-<li>Mujoco</li>
 <li>LIBERO</li>
 <li>LIBERO-Plus / PRO</li>
 <li>RoboTwin 2.0</li>
@@ -75,13 +74,22 @@
 <li><strong>Data</strong>
 <ul>
 <li>Teleoperation</li>
-<li>Simulation</li>
+<li>Simulation and synthetic data · MuJoCo, Isaac Sim, Genie Sim</li>
 <li>UMI</li>
 <li>Ego</li>
 </ul>
 </li>
 </ul>
 <p>For evaluation, separate physics simulators and environment APIs from task suites and learned evaluators. MuJoCo is a physics engine, while Gymnasium is an environment API. Record the task version, checkpoint, number of episodes, reset conditions and whether success was verified on hardware.</p>
+<h3>Choosing simulation tools for one grasping task</h3>
+<p>Start with a gripper moving a paper cup from a table to a bin. Build the smallest scene that reproduces a failure and choose the next tool based on the question you need to answer.</p>
+<ul>
+<li><strong><a href="https://developer.nvidia.com/isaac/sim/" target="_blank" rel="noopener noreferrer">Isaac Sim</a></strong> models the robot, table, cameras and contacts. Replay a fixed trajectory and compare the grasp point and contact time with images and ground truth.</li>
+<li><strong><a href="https://arxiv.org/abs/2511.04831" target="_blank" rel="noopener noreferrer">Isaac Lab</a></strong> defines observations, actions, rewards and resets. Train across parallel environments with different cup positions to test adaptation.</li>
+<li><strong><a href="https://arxiv.org/html/2601.02078v1#S3.F2" target="_blank" rel="noopener noreferrer">Genie Sim</a></strong> expands scenes and replays evaluations. Figure 2 of the paper shows how a task description and assets become a scene for Isaac Sim.</li>
+<li><strong><a href="https://www.agibot.com/news/newsroom/post-130" target="_blank" rel="noopener noreferrer">Genie Studio</a></strong> is AgiBot’s development platform for embodied AI. It helps a team trace a dropped cup back to a dataset and model version across collection, training, evaluation and deployment.</li>
+</ul>
+<p>Try the <a href="https://chengshu228.github.io/en/articles/embodied-data/" target="_blank" rel="noopener noreferrer">cup-slip experiment</a> or compare the tools in the <a href="https://chengshu228.github.io/en/articles/robot-rl-simulators/" target="_blank" rel="noopener noreferrer">simulation review</a>.</p>
 <p>If you know large language models, focus on getting observations into the robot and connecting policy outputs to joint control.</p>
 <p><strong>Four priorities for getting a policy to run</strong></p>
 <ol>
@@ -1091,5 +1099,5 @@ WhynotTV, TianxingChen (陈天行), 穆尧_YaoMarkMu, 许华哲 Harry, 周博宇
  </article></article></main>
 <footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=7fa2543800"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=8ee1cbb1b4"></script>
+<script src="entries.js?v=3f6d348db2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=8ee1cbb1b4"></script>
 </body></html>
