@@ -467,8 +467,8 @@ const portfolio = {
    "from": "2024-04",
    "to": "2024-08",
    "kind": [
-    "研究合作",
-    "Research collaboration"
+    "研究合作（兼职）",
+    "Part-time research collaboration"
    ],
    "title": [
     "南方科技大学",
