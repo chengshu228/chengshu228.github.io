@@ -706,17 +706,6 @@ if __name__ == "__main__":
  <div class="waveRefs">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`
 }
 
-function holderDiagram(){
- const caption=t('蓝线表示卡口，绿线表示可见手柄，虚线表示延长线，圆点标出交点。','Blue marks the opening and green the visible handle. Dashed lines extend the segments to the marked intersection.')
- return `<figure class="holderFigure"><svg viewBox="0 0 360 119" role="img" aria-label="${caption}">
- ${[50,98,50].map((x,i)=>`<g transform="translate(${120*i+6},5)">
- <path d="M20 60H80" stroke="var(--brand)" stroke-width="5" stroke-linecap="round"/>
- <path d="M${x} ${i===2?'5v10':'25v60'}" stroke="var(--mint)" stroke-width="5" stroke-linecap="round"/>
- ${i?`<path d="${i===1?'M80 60H98':'M50 15V60'}" stroke="var(--quiet)" stroke-width="1.5" stroke-dasharray="3 3"/>`:''}
- <circle cx="${x}" cy="60" r="4" fill="var(--card)" stroke="var(--ink)" stroke-width="1.7"/>
- <text x="50" y="106" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">${'ABC'[i]}</text></g>`).join('')}
- </svg><figcaption class="waveNote">${caption}</figcaption></figure>`
-}
 function coverageResult(wins){
  const rank=wins<2?t('低于','below'):wins===2?t('追平','tied with'):t('超过','above')
  return t(`补跑成功 ${wins} 次，Jade 最终为 ${5+wins}/10（${50+wins*10}%），${rank} Amber 的 70%。`,
@@ -774,7 +763,7 @@ function benchmarkResults(entry){
  <caption>${t('12 个模型的实测结果，每种场景各 500 回合','12 models, 500 episodes each in clean and randomized scenes')}</caption>
  <thead><tr>${headers.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${modelResults()}${taskResults()}`
 }
-const guideFigures={robotwin:benchmarkResults,'shower-geometry':holderDiagram,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
+const guideFigures={robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
   const number=entry.id==='robotwin'&&i>entry.figureAt?i+2:i
@@ -837,7 +826,7 @@ function categories(page){
  if(page==='home')return ['all','experience','projects','papers','articles']
  if(page==='experience')return ['all','job','education']
  if(page==='projects')return []
- if(page==='articles')return ['all',...Object.keys(articleAreas)]
+ if(page==='articles')return ['all',...Object.keys(articleAreas).filter(area=>articles.some(entry=>entry.area===area))]
  return ['all','已发表','已录用','在审','会议',...new Set(research.filter(x=>x.applicationNumber).map(x=>x.kind[0]))].filter(c=>c==='all'||research.some(x=>x.kind[0]===c))
 }
 function groupName(name){
@@ -997,7 +986,7 @@ const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
 const allTimeline=()=>k==='projects'?!selectedRecord:filter==='all'&&(k==='experience'||hasReader())
 function readerSummary(){
  if(k==='projects')return t('迎宾机器人舞蹈与平衡控制、查房机器人单臂垃圾拾取与投放、迎宾机器人视觉感知与意图判断、查房机器人物品检测。','Reception robot dance and balance, single-arm litter pickup and disposal, visitor intent recognition, and object detection for room inspections.')
- if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.')
+ if(k==='articles')return t('大语言模型、VLA/WAM、Agent 与工程实践。','Large language models, VLA/WAM, agents and engineering practice.')
  return t('程术在五所高校的科研经历，以及论文、会议报告和授权专利。','Shu Cheng’s research projects at five universities, publications, conference presentations and granted patents.')
 }
 function timelineChoice(e,active){
@@ -1315,7 +1304,7 @@ function setupDance(){
 }
 const related={
  g1:['g1-wave','vision','robotwin','arm'],arm:['robotwin','action-clock','robotwin-coverage','inspect'],
- vision:['greeting-agent','g1','inspect','zhonglu'],inspect:['shower-geometry','robotwin','arm','vision'],
+ vision:['greeting-agent','g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],
  pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi','spectra'],phd:['thesis','fault','nlp','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
@@ -1358,7 +1347,6 @@ function repositoryLinks(e,exampleSource=e){
 const guideLabels={
  'g1-wave':['G1 远程挥手教程','Remote waving on G1'],
  'greeting-agent':['迎宾 Agent 防重复问候','Avoiding repeat greetings'],
- 'shower-geometry':['花洒归位判定','Shower head placement'],
  robotwin:['RoboTwin 策略评测','RoboTwin evaluation'],
  'action-clock':['VLA 动作执行时长','VLA action timing'],
  'robotwin-coverage':['评测覆盖率与成功率','Coverage and success rates']
