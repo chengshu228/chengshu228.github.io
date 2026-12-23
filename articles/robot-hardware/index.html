@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>机器人硬件概览｜以机械臂抓取为例 · 程术 Shu Cheng</title>
+<meta name="description" content="一只机械臂要抓起 0.5 kg 的物体，关节需要多大力矩？用可调示意图算清负载与姿态的影响，再逐项选择传动、执行器、传感器、计算平台、电源、总线和夹爪。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/robot-hardware/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/robot-hardware/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/robot-hardware/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/robot-hardware/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/robot-hardware/">
+<meta property="og:title" content="机器人硬件概览｜以机械臂抓取为例 · 程术 Shu Cheng">
+<meta property="og:description" content="一只机械臂要抓起 0.5 kg 的物体，关节需要多大力矩？用可调示意图算清负载与姿态的影响，再逐项选择传动、执行器、传感器、计算平台、电源、总线和夹爪。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-robot-hardware.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="机器人硬件概览｜以机械臂抓取为例 · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="机器人硬件概览｜以机械臂抓取为例 · 程术 Shu Cheng">
+<meta name="twitter:description" content="一只机械臂要抓起 0.5 kg 的物体，关节需要多大力矩？用可调示意图算清负载与姿态的影响，再逐项选择传动、执行器、传感器、计算平台、电源、总线和夹爪。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-robot-hardware.jpg">
+<meta name="twitter:image:alt" content="机器人硬件概览｜以机械臂抓取为例 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/robot-hardware/#main","url":"https://chengshu228.github.io/articles/robot-hardware/","name":"机器人硬件概览｜以机械臂抓取为例 · 程术 Shu Cheng","description":"一只机械臂要抓起 0.5 kg 的物体，关节需要多大力矩？用可调示意图算清负载与姿态的影响，再逐项选择传动、执行器、传感器、计算平台、电源、总线和夹爪。","image":"https://chengshu228.github.io/assets/previews/zh/articles-robot-hardware.jpg","inLanguage":"zh-CN","headline":"机器人硬件概览｜以机械臂抓取为例","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=38fe742da6">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/robot-hardware">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>机器人硬件概览｜以机械臂抓取为例</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">工程实践</span><span>机械臂抓取 · 硬件选型</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="关键词"><span>关节力矩</span><span>执行器选型</span><span>传感器</span><span>供电与通信</span><span>末端执行器</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>机械臂在桌边能提起一只水瓶，伸到桌子中央却抬不起来。水瓶还是那一只，为什么同一个关节就吃力了？</p><p>先把机械臂简化成一根绕肩关节俯仰的刚性连杆，用它抓取一个质量为 0.50 kg 的物体。下面的尺寸、功耗和效率都是教学假设，方便逐步核算。真实机器还需要用整条运动轨迹和实测数据验证。</p><h3><span>01</span>机械结构决定力臂有多长</h3><p>重力竖直向下，决定力矩的是关节轴到重力作用线的水平距离。假设连杆、夹爪和物体的重心都在臂的轴线上。连杆质量为 0.60 kg，重心距关节 0.20 m。夹爪质量为 0.20 kg，重心距关节 0.40 m。物体重心距关节 0.45 m。</p><p>水平伸直时，单算物体只有 0.50 × 9.81 × 0.45 ≈ 2.21 N·m。把连杆和夹爪也算进去，关节要平衡的重力矩为 9.81 × (0.60 × 0.20 + 0.20 × 0.40 + 0.50 × 0.45) ≈ 4.17 N·m。</p><p>在下图中把抬臂角度 θ 从 0° 调到 60°。各重心的水平力臂都变为原来的 cos θ 倍，因此重力矩正好减半。再把物体质量调到零，看看空爪水平伸直时关节还要承担多少力矩。</p><figure class="holderFigure">
+  <div data-arm-view=""><svg viewBox="0 0 348 260" role="img" aria-label="负载 0.50 kg，抬臂 0°，负载水平力臂 45.0 cm，关节重力矩 4.17 N·m">
+  <path d="M48 24A180 180 0 0 1 228 204M48 24V204H314" stroke="var(--quiet)" stroke-dasharray="3 5" fill="none" opacity=".6"></path>
+  <g text-anchor="end" fill="var(--text)" font-size="12">
+   <text x="330" y="29">关节重力矩</text>
+   <text x="330" y="57" font-size="23" fill="var(--ink)" font-weight="650">4.17 N·m</text>
+   <text x="330" y="84">负载水平力臂</text>
+   <text x="330" y="104" font-size="16" font-weight="600" fill="var(--mint)">45.0 cm</text>
+  </g>
+  <g stroke="var(--quiet)" fill="var(--card)" stroke-width="2">
+   <path d="M23 230L35 204H61L73 230Z"></path><rect x="14" y="230" width="68" height="8" rx="3"></rect>
+  </g>
+  <path d="M48 248H228 M48 243v10M228 243v10" stroke="var(--mint)" stroke-width="2"></path>
+  <path d="M228 204V243" stroke="var(--mint)" stroke-dasharray="3 4"></path>
+  <g transform="translate(48 204) rotate(0)">
+   <rect x="0" y="-10" width="160" height="20" rx="10" fill="var(--brand)" fill-opacity=".25" stroke="var(--brand)" stroke-width="2"></rect>
+   <path d="M16 0H150" stroke="var(--brand)" stroke-width="3"></path>
+   <circle cx="80" r="4" fill="var(--ink)"></circle>
+   <path d="M160 -14V14M160 -12H185M160 12H185" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"></path>
+   <rect x="170" y="-10" width="20" height="20" rx="3" fill="var(--mint)" opacity="1"></rect>
+   <circle r="15" fill="var(--card)" stroke="var(--brand)" stroke-width="4"></circle><circle r="5" fill="var(--ink)"></circle>
+  </g>
+  <g transform="translate(228 204)" fill="var(--ink)">
+   <path d="M0 0V29" stroke="var(--ink)" stroke-width="2"></path><path d="M-4 25H4L0 33Z"></path>
+   <text x="9" y="29" font-size="12" font-weight="600">mg</text></g>
+ </svg></div>
+  <aside class="coverageDemo" data-arm-controls="">
+   <label>物体质量 <b data-kg="">0.50 kg</b></label>
+   <label>从水平向上抬起 <b data-degrees="">0°</b></label>
+   <output>力矩 4.17 N·m · 力臂 45.0 cm</output>
+  </aside>
+  <figcaption class="waveNote">绿线表示负载的水平力臂，箭头表示物体所受的重力。空爪水平伸直时仍需约 1.96 N·m。竖直时，三个重心恰好在关节轴正上方，重力矩为零。关节加速或抵抗扰动仍需要力矩。</figcaption>
+ </figure><dl class="guideChecks"><div><dt>构型</dt><dd>轮式底盘适合平整地面，履带和足式底盘可应对不同地形。双足、四足、人形和无人机还要考虑平衡或飞行能耗。串联臂便于扩大工作空间，SCARA 常用于平面装配，Delta 是常见的并联高速分拣机构。</dd></div><div><dt>材料</dt><dd>铝合金便于加工，碳纤维复合材料可以减轻长连杆，工程塑料适合外壳和部分轻载件。3D 打印件还要检查层间强度、蠕变和安装孔受力。</dd></div><div><dt>传动</dt><dd>齿轮、行星减速器和谐波减速器要比较回差、刚度和效率。同步带可以把电机移近机身，丝杠把旋转变成直线运动，连杆机构可以改变运动路径和机械增益。</dd></div></dl><h3><span>02</span>执行器要同时满足力矩和转速</h3><p>“无刷”和“伺服”描述的是两个不同属性。无刷直流电机（BLDC）采用电子换向。伺服系统利用反馈调节位置、速度或力矩。一台无刷电机配上编码器和合适的驱动器，就可以构成伺服系统。</p><p>回到水平姿态，假设关节正在匀速抬升，减速比为 50∶1，正向传动效率取 80%。仅克服重力，电机轴约需 4.17 ÷ (50 × 0.8) ≈ 0.104 N·m。若关节以 30°/s 转动，输出轴转速为 5 rpm，电机要达到 250 rpm。</p><p>选型时，在电机的转矩–转速曲线上核对这个工作点。把加减速所需的惯性力矩、摩擦和外部接触力算入完整动作，再检查峰值持续时间、连续工作温升、减速器额定输出和断电保持方式。</p><table class="articleTable compare">
+  <caption>常见驱动方案及选型时要核对的参数</caption>
+  <thead><tr><th scope="col">驱动方案</th><th scope="col">典型应用</th><th scope="col">选型关注点</th></tr></thead>
+  <tbody><tr><th scope="row">有刷直流电机</th><td data-label="典型应用">入门小车、低成本机构</td><td data-label="选型关注点">控制简单，碳刷磨损和换向噪声会影响寿命与维护。</td></tr><tr><th scope="row">无刷直流电机</th><td data-label="典型应用">无人机、机器人关节</td><td data-label="选型关注点">效率通常较高，需要匹配驱动器，核对低速控制和散热。</td></tr><tr><th scope="row">步进电机</th><td data-label="典型应用">3D 打印机、小型定位轴</td><td data-label="选型关注点">便于开环定位，高速时可用力矩下降，过载可能丢步。</td></tr><tr><th scope="row">伺服系统</th><td data-label="典型应用">工业机械臂、精密运动轴</td><td data-label="选型关注点">编码器反馈配合驱动器闭环调节，核对跟踪误差、带宽与调参要求。</td></tr><tr><th scope="row">一体式舵机</th><td data-label="典型应用">教育机器人、小型夹爪</td><td data-label="选型关注点">集成电机、减速器和控制板，堵转力矩不能当作连续力矩。</td></tr><tr><th scope="row">液压执行器</th><td data-label="典型应用">重载机械臂、工程装备</td><td data-label="选型关注点">力密度高，需考虑液压源、密封、泄漏和维护。</td></tr><tr><th scope="row">气动执行器</th><td data-label="典型应用">开合夹爪、柔性执行器</td><td data-label="选型关注点">动作可很快，供气压力、流量和空气可压缩性会影响输出和定位。</td></tr></tbody></table><h3><span>03</span>传感器怎样确认抓取成功</h3><p>相机看到瓶子，编码器显示手臂到位，夹爪却可能只碰到了瓶盖。一次抓取要分别验证目标位置、关节运动和实际接触。可以在抬升前记录夹爪开度和接触信号，再用小幅试提检查物体是否跟随。</p><dl class="guideChecks"><div><dt>位置与姿态</dt><dd>编码器测关节角度。电机端编码器无法直接反映减速器后的回差和弹性变形。IMU 用陀螺仪和加速度计测角速度与比力，磁力计可辅助估计航向，但容易受电机磁场干扰。</dd></div><div><dt>环境感知</dt><dd>RGB 相机看外观，双目或深度相机估计距离，激光雷达（LiDAR）常用于测距建图。超声波、红外和毫米波雷达可补充测距。透明瓶、镜面和遮挡都值得单独测试。</dd></div><div><dt>力与触觉</dt><dd>关节力矩传感器测轴上扭矩，腕部六维力传感器测三个方向的力和三个方向的力矩。触觉阵列观察接触分布。用电机电流估算接触力前，要扣除重力、惯性和摩擦的影响。</dd></div><div><dt>移动定位</dt><dd>室外可用 GNSS 配合 RTK 差分定位，室内可用 UWB 基站。视觉里程计估算相对运动，会累积漂移。移动抓取还要标定底盘、机械臂和相机之间的坐标变换。</dd></div></dl><h3><span>04</span>控制与计算单元如何分工</h3><p>相机送来新图像后，上位机估计物体位姿并规划轨迹。下位机按确定的周期读取编码器、更新指令和检查超时。电机驱动器通常负责更快的电流环。把相机和关节状态对齐到同一时刻，才能判断夹爪为什么抓偏。</p><dl class="guideChecks"><div><dt>下位机</dt><dd>STM32、ESP32 等微控制器可用于定时采样、PWM 和通信。Arduino 是开发平台，具体实时能力取决于所选板卡、固件和外设。</dd></div><div><dt>上位机</dt><dd>树莓派、Orange Pi 等 Linux 单板机可以做通信和轻量感知。RK3588 是部分板卡采用的 SoC。需要本地推理时，可评估 Jetson Orin Nano、Orin NX、AGX Orin 或带加速卡的 x86 工控机。</dd></div><div><dt>选型依据</dt><dd>用实际模型、输入分辨率和相机路数测端到端延迟、内存、功耗和长时间运行后的温度，预留算力、接口和散热余量。</dd></div></dl><h3><span>05</span>电源要算续航，也要看瞬时电流</h3><p>假设移动机械臂使用 6 串电池组（6S），每节标称 3.7 V，整包容量 10 Ah。标称能量约为 6 × 3.7 × 10 = 222 Wh。若可用比例为 80%，电源转换效率为 90%，负载侧平均功率为 80 W，估算续航为 222 × 0.8 × 0.9 ÷ 80 ≈ 2.0 小时。</p><p>如果 80 W 是在电池端量到的，转换损耗已经计入，计算时应去掉 0.9。电机同时启动时还要检查母线最低电压和峰值电流。续航足够的电池，也可能在抬臂瞬间触发保护，让计算板重启。</p><dl class="guideChecks"><div><dt>电池与保护</dt><dd>3S、4S、6S 表示串联节数。按电芯规格核对满充电压、放电下限和电流能力。检查 BMS 的过压、欠压、过流和温度保护，并配置合适的熔断和防反接保护。</dd></div><div><dt>配电与稳压</dt><dd>电机和逻辑电路宜分支供电，用 DC-DC 为计算板和传感器稳压。根据回流路径、噪声和接口要求决定接地与隔离方式，同时检查电机制动回馈时的母线过压。</dd></div></dl><h3><span>06</span>通信总线要跟得上控制周期</h3><p>假设 6 个关节每秒各上报 500 次，每次 8 字节。仅反馈数据就有 6 × 500 × 8 × 8 = 192,000 bit/s。还要加上命令、帧头、校验、仲裁等待和重发。平均带宽足够时，也要测最忙时刻一条指令要等多久。</p><dl class="guideChecks"><div><dt>板内与近距离</dt><dd>I²C 常用于多器件共享总线，SPI 适合短距离同步传输，UART 用于异步串行通信。核对逻辑电平、线长和采样频率。</dd></div><div><dt>关节与驱动器</dt><dd>CAN 和 CAN FD 常用于多节点控制，CAN FD 单帧可携带更多数据。RS-485 规定电气层，还需约定报文和时序。多轴紧密同步可评估支持分布式时钟的 EtherCAT。</dd></div><div><dt>无线链路</dt><dd>Wi-Fi 可传视频和调试数据，蓝牙适合近距离配置，4G/5G 可连接远程平台，LoRa 适合低速遥测。断连后的停止或保持策略应由本地控制器执行。</dd></div></dl><h3><span>07</span>末端执行器要适应接触面</h3><p>拿起同一个水瓶，夹瓶身、吸瓶底和托住瓶底，对工具的要求完全不同。平行夹爪适合有相对接触面的物体，自适应夹爪可以包络不规则外形。吸盘依赖密封，要验证粗糙、透气或潮湿表面的泄漏。灵巧手适合需要手内操作的任务。焊枪和工具快换装置还要核对法兰、线缆、气路和锁紧反馈。</p><p>若用两指从侧面夹住 0.50 kg 的物体，假设两侧平均分担载荷、静摩擦系数 μ = 0.4，且只靠摩擦静止悬挂。每指法向力 N 需满足 2μN ≥ mg，即每指至少约 6.13 N。这是理想静态下限。选夹爪时要分清厂商标注的是单指力还是总夹持力，并检查指长、加速度、打滑和压坏物体的风险。</p><h3><span>08</span>从任务要求到整机验收</h3><p>先写一张能验收的任务单。要搬多重的物体？重心最远在哪里？一次抓放要多久？允许偏多少？连续工作多长时间？现场有没有粉尘、反光、台阶或人员活动？预算要把驱动器、电源、线缆、工装和调试成本一起算进去。</p><p>如果样机在桌边成功、伸远后失败，先对齐记录关节角度、电流、母线电压、夹爪开度和相机时间戳。关节跟不上且电流接近限值，就核对力矩余量。整机掉线时先排查供电。手臂到位但水瓶滑落，就回到接触面和夹持力。</p><dl class="guideChecks"><div><dt>台架验证</dt><dd>先在受控环境下验证急停、限位、断电防坠和通信超时。按空载、轻载、目标负载逐步测试，记录峰值电流、温升和定位误差。</dd></div><div><dt>软件接入</dt><dd>优先选择有维护记录、接线图和可复现实例的驱动。使用 ROS 2 时，核对 ros2_control 的命令接口、状态接口、单位、更新周期和故障反馈。</dd></div><div><dt>整机验收</dt><dd>用相同负载覆盖最近点和最远点，分别记录抓取次数、成功次数、失败原因、循环时间和每次耗电量。按实际任务比例复测续航，并把失败工况留作回归测试。</dd></div></dl><h3>相关项目与文章</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/projects/arm/">查房机器人｜垃圾识别与定位、单臂拾取与投放<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a><a href="https://chengshu228.github.io/articles/object-segmentation/">物品识别与分割｜篮子没动，为什么权重也是 255？<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/">Modern Robotics · 开链静力学<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.orientalmotor.com/technology/motor-sizing-calculations.html">东方马达 · 电机选型计算<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/hardware_interface_types_userdoc.html">ros2_control · 硬件接口<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.ti.com/product/BQ76952">TI · 电池监测与保护示例<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.can-cia.org/can-knowledge/can-fd-the-basic-idea">CiA · CAN FD<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.ethercat.org/en/technology.html">ETG · EtherCAT 分布式时钟<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=7b583a9b90"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=705be7d8d7"></script>
+</body></html>

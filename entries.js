@@ -5075,6 +5075,509 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "robot-hardware",
+   "area": "practice",
+   "project": "arm",
+   "relatedArticle": "object-segmentation",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 4,
+   "from": "2026-12",
+   "title": [
+    "机器人硬件概览｜以机械臂抓取为例",
+    "Robot hardware basics for a 0.5 kg lift"
+   ],
+   "desc": [
+    "一只机械臂要抓起 0.5 kg 的物体，关节需要多大力矩？用可调示意图算清负载与姿态的影响，再逐项选择传动、执行器、传感器、计算平台、电源、总线和夹爪。",
+    "How much torque does it take to lift 0.5 kg? Vary the load and arm angle, then work through the drivetrain, sensing, compute, power, communications and gripper choices."
+   ],
+   "sub": [
+    "机械臂抓取 · 硬件选型",
+    "Robot grasping · Component selection"
+   ],
+   "tags": [
+    "机器人硬件",
+    "机械结构",
+    "执行器",
+    "无刷电机",
+    "伺服电机",
+    "步进电机",
+    "减速器",
+    "机械臂",
+    "传感器",
+    "力矩",
+    "扭矩",
+    "末端执行器",
+    "电池",
+    "续航",
+    "通信总线",
+    "硬件选型",
+    "机器人控制",
+    "夹爪",
+    "BLDC",
+    "CAN FD",
+    "EtherCAT",
+    "ROS 2",
+    "Jetson",
+    "robot hardware",
+    "actuator sizing",
+    "torque",
+    "gripper",
+    "battery life"
+   ],
+   "keywords": [
+    [
+     "关节力矩",
+     "Joint torque"
+    ],
+    [
+     "执行器选型",
+     "Actuator sizing"
+    ],
+    [
+     "传感器",
+     "Sensors"
+    ],
+    [
+     "供电与通信",
+     "Power and buses"
+    ],
+    [
+     "末端执行器",
+     "End effectors"
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "机械结构决定力臂有多长",
+     "How geometry changes the load"
+    ],
+    [
+     "执行器要同时满足力矩和转速",
+     "Match torque and speed at the actuator"
+    ],
+    [
+     "传感器怎样确认抓取成功",
+     "Sense the object, the joint and the grasp"
+    ],
+    [
+     "控制与计算单元如何分工",
+     "Divide the work between controllers and computers"
+    ],
+    [
+     "电源要算续航，也要看瞬时电流",
+     "Size the battery for runtime and peak current"
+    ],
+    [
+     "通信总线要跟得上控制周期",
+     "Match the bus to the control cycle"
+    ],
+    [
+     "末端执行器要适应接触面",
+     "Choose an end effector for the contact surface"
+    ],
+    [
+     "从任务要求到整机验收",
+     "Turn requirements into acceptance tests"
+    ]
+   ],
+   "body": [
+    [
+     "机械臂在桌边能提起一只水瓶，伸到桌子中央却抬不起来。水瓶还是那一只，为什么同一个关节就吃力了？\n\n先把机械臂简化成一根绕肩关节俯仰的刚性连杆，用它抓取一个质量为 0.50 kg 的物体。下面的尺寸、功耗和效率都是教学假设，方便逐步核算。真实机器还需要用整条运动轨迹和实测数据验证。",
+     "An arm can lift a bottle at the edge of a table but struggles to lift the same bottle farther away. What changed at the joint?\n\nStart with a single rigid link rotating about a horizontal shoulder axis and a 0.50 kg object. The dimensions, power figures and efficiencies below are illustrative. A real design needs measurements over the full motion cycle."
+    ],
+    [
+     "重力竖直向下，决定力矩的是关节轴到重力作用线的水平距离。假设连杆、夹爪和物体的重心都在臂的轴线上。连杆质量为 0.60 kg，重心距关节 0.20 m。夹爪质量为 0.20 kg，重心距关节 0.40 m。物体重心距关节 0.45 m。\n\n水平伸直时，单算物体只有 0.50 × 9.81 × 0.45 ≈ 2.21 N·m。把连杆和夹爪也算进去，关节要平衡的重力矩为 9.81 × (0.60 × 0.20 + 0.20 × 0.40 + 0.50 × 0.45) ≈ 4.17 N·m。\n\n在下图中把抬臂角度 θ 从 0° 调到 60°。各重心的水平力臂都变为原来的 cos θ 倍，因此重力矩正好减半。再把物体质量调到零，看看空爪水平伸直时关节还要承担多少力矩。",
+     "Gravity acts vertically. Its moment arm is the horizontal distance from the joint axis to the line of action of each weight. Assume all three centres of mass lie along the arm. The 0.60 kg link has its centre 0.20 m from the joint. The 0.20 kg gripper is centred at 0.40 m and the payload at 0.45 m.\n\nWith the arm horizontal, the object alone contributes 0.50 × 9.81 × 0.45 ≈ 2.21 N·m. Including the link and gripper gives 9.81 × (0.60 × 0.20 + 0.20 × 0.40 + 0.50 × 0.45) ≈ 4.17 N·m at the joint.\n\nRaise the arm from 0° to 60° above horizontal. Each horizontal distance scales with cos θ, so the gravitational torque halves. Then set the payload to zero and see how much torque the empty arm needs when horizontal."
+    ],
+    [
+     "“无刷”和“伺服”描述的是两个不同属性。无刷直流电机（BLDC）采用电子换向。伺服系统利用反馈调节位置、速度或力矩。一台无刷电机配上编码器和合适的驱动器，就可以构成伺服系统。\n\n回到水平姿态，假设关节正在匀速抬升，减速比为 50∶1，正向传动效率取 80%。仅克服重力，电机轴约需 4.17 ÷ (50 × 0.8) ≈ 0.104 N·m。若关节以 30°/s 转动，输出轴转速为 5 rpm，电机要达到 250 rpm。\n\n选型时，在电机的转矩–转速曲线上核对这个工作点。把加减速所需的惯性力矩、摩擦和外部接触力算入完整动作，再检查峰值持续时间、连续工作温升、减速器额定输出和断电保持方式。",
+     "A brushless DC (BLDC) motor uses electronic commutation. “Servo” describes a feedback system that regulates position, speed or torque. A brushless DC motor, an encoder and a suitable drive can form a servo system.\n\nConsider the instant the arm passes through horizontal at constant speed. Assume a 50-to-1 reduction and 80% forward efficiency. The motor needs about 4.17 ÷ (50 × 0.8) ≈ 0.104 N·m to counter gravity alone. A joint speed of 30°/s is 5 rpm at the output and 250 rpm at the motor.\n\nCheck that point on the torque–speed curve. Add inertia during acceleration and braking, friction and contact forces across the cycle. Check how long peak torque is allowed, steady thermal loading, rated gearbox output and how the arm will hold a load after power loss."
+    ],
+    [
+     "相机看到瓶子，编码器显示手臂到位，夹爪却可能只碰到了瓶盖。一次抓取要分别验证目标位置、关节运动和实际接触。可以在抬升前记录夹爪开度和接触信号，再用小幅试提检查物体是否跟随。",
+     "A camera can see the bottle and an encoder can confirm joint position while the fingers barely touch the cap. Check target location, arm motion and physical contact separately. Record finger separation and contact before lifting, then use a short test lift to check whether the object follows."
+    ],
+    [
+     "相机送来新图像后，上位机估计物体位姿并规划轨迹。下位机按确定的周期读取编码器、更新指令和检查超时。电机驱动器通常负责更快的电流环。把相机和关节状态对齐到同一时刻，才能判断夹爪为什么抓偏。",
+     "When an image arrives, the host estimates the object pose and plans a trajectory. A controller reads encoders, updates commands and checks for missed deadlines at a predictable rate. The drive usually closes a faster current loop. Aligning image and joint timestamps makes a missed grasp easier to diagnose."
+    ],
+    [
+     "假设移动机械臂使用 6 串电池组（6S），每节标称 3.7 V，整包容量 10 Ah。标称能量约为 6 × 3.7 × 10 = 222 Wh。若可用比例为 80%，电源转换效率为 90%，负载侧平均功率为 80 W，估算续航为 222 × 0.8 × 0.9 ÷ 80 ≈ 2.0 小时。\n\n如果 80 W 是在电池端量到的，转换损耗已经计入，计算时应去掉 0.9。电机同时启动时还要检查母线最低电压和峰值电流。续航足够的电池，也可能在抬臂瞬间触发保护，让计算板重启。",
+     "Consider a 6S pack built from cells rated at 3.7 V nominal, with 10 Ah pack capacity. Nominal energy is 6 × 3.7 × 10 = 222 Wh. With 80% usable energy, 90% conversion efficiency and an average 80 W measured at the loads, estimated runtime is 222 × 0.8 × 0.9 ÷ 80 ≈ 2.0 hours.\n\nIf the 80 W was measured at the battery terminals, the reading already includes converter losses. Omit the 0.9 factor. Also measure the lowest bus voltage and peak current when motors start together. A battery with enough energy for the shift can still trip a protection circuit and reset the computer during a lift."
+    ],
+    [
+     "假设 6 个关节每秒各上报 500 次，每次 8 字节。仅反馈数据就有 6 × 500 × 8 × 8 = 192,000 bit/s。还要加上命令、帧头、校验、仲裁等待和重发。平均带宽足够时，也要测最忙时刻一条指令要等多久。",
+     "Suppose six joints each report eight bytes 500 times per second. Feedback alone is 6 × 500 × 8 × 8 = 192,000 bit/s. Commands, framing, checksums and retransmissions add traffic. Arbitration adds waiting time. Measure worst-case command delay when the bus is busy, even if average throughput looks comfortable."
+    ],
+    [
+     "拿起同一个水瓶，夹瓶身、吸瓶底和托住瓶底，对工具的要求完全不同。平行夹爪适合有相对接触面的物体，自适应夹爪可以包络不规则外形。吸盘依赖密封，要验证粗糙、透气或潮湿表面的泄漏。灵巧手适合需要手内操作的任务。焊枪和工具快换装置还要核对法兰、线缆、气路和锁紧反馈。\n\n若用两指从侧面夹住 0.50 kg 的物体，假设两侧平均分担载荷、静摩擦系数 μ = 0.4，且只靠摩擦静止悬挂。每指法向力 N 需满足 2μN ≥ mg，即每指至少约 6.13 N。这是理想静态下限。选夹爪时要分清厂商标注的是单指力还是总夹持力，并检查指长、加速度、打滑和压坏物体的风险。",
+     "Pinching a bottle, lifting it by suction and supporting it from below place different demands on the tool. Parallel jaws suit opposing faces. Adaptive fingers can wrap around irregular shapes. Suction depends on the seal, so test leakage on rough, porous or wet surfaces. Dexterous hands enable in-hand manipulation. Welding tools and quick changers also need compatible flanges, routing and lock feedback.\n\nFor a two-finger side grasp on a 0.50 kg object, assume equal loading, a static friction coefficient μ of 0.4 and no support from below. The normal force N per finger must satisfy 2μN ≥ mg. That gives an ideal static minimum of about 6.13 N per finger. Check whether the vendor quotes force per finger or total grip force. Test finger length, acceleration, slip and the risk of crushing the object."
+    ],
+    [
+     "先写一张能验收的任务单。要搬多重的物体？重心最远在哪里？一次抓放要多久？允许偏多少？连续工作多长时间？现场有没有粉尘、反光、台阶或人员活动？预算要把驱动器、电源、线缆、工装和调试成本一起算进去。\n\n如果样机在桌边成功、伸远后失败，先对齐记录关节角度、电流、母线电压、夹爪开度和相机时间戳。关节跟不上且电流接近限值，就核对力矩余量。整机掉线时先排查供电。手臂到位但水瓶滑落，就回到接触面和夹持力。",
+     "Write a testable brief. Specify the heaviest object, farthest centre of mass, cycle time, allowable error, runtime and environment. Check for dust, glare, steps and nearby people. Budget for drives, power, cabling, fixtures and commissioning.\n\nIf the prototype succeeds near the table edge and fails farther away, align joint angle, current, bus voltage, finger separation and camera timestamps. Tracking error with current near its limit calls for a torque check. If the entire robot disconnects, inspect the supply. If the arm reaches the target but the bottle slips, revisit the contact surface and grip force."
+    ]
+   ],
+   "metrics": [],
+   "figureAt": 1,
+   "examples": {
+    "1": [
+     [
+      [
+       "构型",
+       "Layout"
+      ],
+      [
+       "轮式底盘适合平整地面，履带和足式底盘可应对不同地形。双足、四足、人形和无人机还要考虑平衡或飞行能耗。串联臂便于扩大工作空间，SCARA 常用于平面装配，Delta 是常见的并联高速分拣机构。",
+       "Wheels suit smooth floors. Tracks and legs address different terrain. Bipeds, quadrupeds, humanoids and drones add balance or flight-energy constraints. Serial arms offer reach, SCARA arms suit planar assembly, and Delta parallel robots are common in high-speed sorting."
+      ]
+     ],
+     [
+      [
+       "材料",
+       "Materials"
+      ],
+      [
+       "铝合金便于加工，碳纤维复合材料可以减轻长连杆，工程塑料适合外壳和部分轻载件。3D 打印件还要检查层间强度、蠕变和安装孔受力。",
+       "Aluminium is easy to machine. Carbon fibre composites can lighten long links. Engineering plastics suit covers and some lightly loaded parts. Check layer adhesion, creep and mounting loads on 3D prints."
+      ]
+     ],
+     [
+      [
+       "传动",
+       "Transmission"
+      ],
+      [
+       "齿轮、行星减速器和谐波减速器要比较回差、刚度和效率。同步带可以把电机移近机身，丝杠把旋转变成直线运动，连杆机构可以改变运动路径和机械增益。",
+       "Compare backlash, stiffness and efficiency in gear trains, planetary and strain-wave reducers. Timing belts can move motor mass toward the base. Lead screws convert rotation to translation. Linkages shape motion and mechanical advantage."
+      ]
+     ]
+    ],
+    "3": [
+     [
+      [
+       "位置与姿态",
+       "Pose"
+      ],
+      [
+       "编码器测关节角度。电机端编码器无法直接反映减速器后的回差和弹性变形。IMU 用陀螺仪和加速度计测角速度与比力，磁力计可辅助估计航向，但容易受电机磁场干扰。",
+       "Encoders measure angle. A motor-side encoder cannot directly observe output backlash or flex. An IMU measures angular rate and specific force. A magnetometer can aid heading estimation but is sensitive to nearby motors."
+      ]
+     ],
+     [
+      [
+       "环境感知",
+       "Perception"
+      ],
+      [
+       "RGB 相机看外观，双目或深度相机估计距离，激光雷达（LiDAR）常用于测距建图。超声波、红外和毫米波雷达可补充测距。透明瓶、镜面和遮挡都值得单独测试。",
+       "Use RGB for appearance, stereo or depth cameras for distance, and LiDAR for ranging and mapping. Ultrasonic, infrared and millimetre-wave sensors offer complementary measurements. Test clear bottles, reflective surfaces and occlusion."
+      ]
+     ],
+     [
+      [
+       "力与触觉",
+       "Contact"
+      ],
+      [
+       "关节力矩传感器测轴上扭矩，腕部六维力传感器测三个方向的力和三个方向的力矩。触觉阵列观察接触分布。用电机电流估算接触力前，要扣除重力、惯性和摩擦的影响。",
+       "Joint torque sensors measure shaft torque. A wrist force/torque sensor measures three force and three moment components. Tactile arrays reveal contact patterns. Account for gravity, inertia and friction before inferring contact from current."
+      ]
+     ],
+     [
+      [
+       "移动定位",
+       "Localisation"
+      ],
+      [
+       "室外可用 GNSS 配合 RTK 差分定位，室内可用 UWB 基站。视觉里程计估算相对运动，会累积漂移。移动抓取还要标定底盘、机械臂和相机之间的坐标变换。",
+       "Outdoors, GNSS with RTK corrections can provide position. Indoors, UWB anchors are an option. Visual odometry estimates relative motion and accumulates drift. Calibrate the transforms between base, arm and camera."
+      ]
+     ]
+    ],
+    "4": [
+     [
+      [
+       "下位机",
+       "Low-level control"
+      ],
+      [
+       "STM32、ESP32 等微控制器可用于定时采样、PWM 和通信。Arduino 是开发平台，具体实时能力取决于所选板卡、固件和外设。",
+       "Microcontrollers such as STM32 and ESP32 can handle timed sampling, PWM and communications. Arduino is a development platform. Timing depends on the board, firmware and peripherals."
+      ]
+     ],
+     [
+      [
+       "上位机",
+       "Host"
+      ],
+      [
+       "树莓派、Orange Pi 等 Linux 单板机可以做通信和轻量感知。RK3588 是部分板卡采用的 SoC。需要本地推理时，可评估 Jetson Orin Nano、Orin NX、AGX Orin 或带加速卡的 x86 工控机。",
+       "Linux boards such as Raspberry Pi and Orange Pi can handle communications and light perception. RK3588 is a system-on-chip used on some boards. For local inference, evaluate Jetson Orin Nano, Orin NX, AGX Orin or an industrial x86 PC with an accelerator."
+      ]
+     ],
+     [
+      [
+       "选型依据",
+       "What to measure"
+      ],
+      [
+       "用实际模型、输入分辨率和相机路数测端到端延迟、内存、功耗和长时间运行后的温度，预留算力、接口和散热余量。",
+       "Benchmark end-to-end latency, memory, power and temperature under sustained load with the actual model, resolution and camera count. Leave compute, I/O and thermal headroom."
+      ]
+     ]
+    ],
+    "5": [
+     [
+      [
+       "电池与保护",
+       "Battery protection"
+      ],
+      [
+       "3S、4S、6S 表示串联节数。按电芯规格核对满充电压、放电下限和电流能力。检查 BMS 的过压、欠压、过流和温度保护，并配置合适的熔断和防反接保护。",
+       "3S, 4S and 6S denote series cell counts. Check full-charge voltage, discharge limits and current ratings against the cell data. Verify BMS voltage, current and temperature protection, fusing and reverse-polarity protection."
+      ]
+     ],
+     [
+      [
+       "配电与稳压",
+       "Power rails"
+      ],
+      [
+       "电机和逻辑电路宜分支供电，用 DC-DC 为计算板和传感器稳压。根据回流路径、噪声和接口要求决定接地与隔离方式，同时检查电机制动回馈时的母线过压。",
+       "Separate motor and logic power branches. Regulate computer and sensor rails with DC-DC converters. Choose grounding and isolation based on return paths, noise and interface requirements. Check for bus overvoltage during regenerative braking."
+      ]
+     ]
+    ],
+    "6": [
+     [
+      [
+       "板内与近距离",
+       "Local links"
+      ],
+      [
+       "I²C 常用于多器件共享总线，SPI 适合短距离同步传输，UART 用于异步串行通信。核对逻辑电平、线长和采样频率。",
+       "I²C supports shared peripheral buses, SPI handles short synchronous links, and UART provides asynchronous serial communication. Check logic levels, distance and sampling rates."
+      ]
+     ],
+     [
+      [
+       "关节与驱动器",
+       "Drives"
+      ],
+      [
+       "CAN 和 CAN FD 常用于多节点控制，CAN FD 单帧可携带更多数据。RS-485 规定电气层，还需约定报文和时序。多轴紧密同步可评估支持分布式时钟的 EtherCAT。",
+       "CAN and CAN FD support multiple nodes. CAN FD can carry more data per frame. RS-485 defines electrical signalling and needs a message format and timing rules. EtherCAT distributed clocks support coordinated axes."
+      ]
+     ],
+     [
+      [
+       "无线链路",
+       "Wireless"
+      ],
+      [
+       "Wi-Fi 可传视频和调试数据，蓝牙适合近距离配置，4G/5G 可连接远程平台，LoRa 适合低速遥测。断连后的停止或保持策略应由本地控制器执行。",
+       "Wi-Fi can carry video and diagnostics, Bluetooth supports nearby setup, 4G/5G connect remote services, and LoRa suits low-rate telemetry. Keep the response to a lost link on the local controller."
+      ]
+     ]
+    ],
+    "8": [
+     [
+      [
+       "台架验证",
+       "Bench test"
+      ],
+      [
+       "先在受控环境下验证急停、限位、断电防坠和通信超时。按空载、轻载、目标负载逐步测试，记录峰值电流、温升和定位误差。",
+       "Verify emergency stops, travel limits, load retention on power loss and communication timeouts in a controlled setup. Progress from no load to a light load and then the target load. Record peak current, temperature rise and position error."
+      ]
+     ],
+     [
+      [
+       "软件接入",
+       "Integration"
+      ],
+      [
+       "优先选择有维护记录、接线图和可复现实例的驱动。使用 ROS 2 时，核对 ros2_control 的命令接口、状态接口、单位、更新周期和故障反馈。",
+       "Prefer maintained drivers with wiring diagrams and reproducible examples. With ROS 2, verify ros2_control command and state interfaces, units, update periods and fault reporting."
+      ]
+     ],
+     [
+      [
+       "整机验收",
+       "Acceptance"
+      ],
+      [
+       "用相同负载覆盖最近点和最远点，分别记录抓取次数、成功次数、失败原因、循环时间和每次耗电量。按实际任务比例复测续航，并把失败工况留作回归测试。",
+       "Test the same load at the near and far limits. Log attempts, successful lifts, failure modes, cycle time and energy per cycle. Measure runtime using the actual task mix and keep failed cases for regression tests."
+      ]
+     ]
+    ]
+   },
+   "tables": {
+    "2": {
+     "title": [
+      "常见驱动方案及选型时要核对的参数",
+      "Drive options and what to check"
+     ],
+     "headers": [
+      [
+       "驱动方案",
+       "Drive"
+      ],
+      [
+       "典型应用",
+       "Typical use"
+      ],
+      [
+       "选型关注点",
+       "What to check"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "有刷直流电机",
+        "Brushed DC motor"
+       ],
+       [
+        "入门小车、低成本机构",
+        "Simple rovers and low-cost mechanisms"
+       ],
+       [
+        "控制简单，碳刷磨损和换向噪声会影响寿命与维护。",
+        "Simple control. Allow for brush wear and commutation noise."
+       ]
+      ],
+      [
+       [
+        "无刷直流电机",
+        "Brushless DC motor"
+       ],
+       [
+        "无人机、机器人关节",
+        "Drones and robot joints"
+       ],
+       [
+        "效率通常较高，需要匹配驱动器，核对低速控制和散热。",
+        "Often efficient. Match the drive and check low-speed control and cooling."
+       ]
+      ],
+      [
+       [
+        "步进电机",
+        "Stepper motor"
+       ],
+       [
+        "3D 打印机、小型定位轴",
+        "3D printers and small positioning axes"
+       ],
+       [
+        "便于开环定位，高速时可用力矩下降，过载可能丢步。",
+        "Easy open-loop positioning. Torque falls at speed and overload can cause missed steps."
+       ]
+      ],
+      [
+       [
+        "伺服系统",
+        "Servo system"
+       ],
+       [
+        "工业机械臂、精密运动轴",
+        "Industrial arms and precision axes"
+       ],
+       [
+        "编码器反馈配合驱动器闭环调节，核对跟踪误差、带宽与调参要求。",
+        "Uses feedback and a drive. Check tracking error, bandwidth and tuning needs."
+       ]
+      ],
+      [
+       [
+        "一体式舵机",
+        "Integrated servo"
+       ],
+       [
+        "教育机器人、小型夹爪",
+        "Teaching robots and small grippers"
+       ],
+       [
+        "集成电机、减速器和控制板，堵转力矩不能当作连续力矩。",
+        "Combines a motor, gearing and controller. Check continuous torque separately from stall torque."
+       ]
+      ],
+      [
+       [
+        "液压执行器",
+        "Hydraulic actuator"
+       ],
+       [
+        "重载机械臂、工程装备",
+        "Heavy arms and machinery"
+       ],
+       [
+        "力密度高，需考虑液压源、密封、泄漏和维护。",
+        "High force density. Plan for the hydraulic supply, seals, leaks and maintenance."
+       ]
+      ],
+      [
+       [
+        "气动执行器",
+        "Pneumatic actuator"
+       ],
+       [
+        "开合夹爪、柔性执行器",
+        "Grippers and compliant actuators"
+       ],
+       [
+        "动作可很快，供气压力、流量和空气可压缩性会影响输出和定位。",
+        "Fast strokes are possible. Pressure, flow and compressibility affect output and positioning."
+       ]
+      ]
+     ]
+    }
+   },
+   "links": [
+    [
+     "Modern Robotics · 开链静力学",
+     "Modern Robotics · Open-chain statics",
+     "https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/"
+    ],
+    [
+     "东方马达 · 电机选型计算",
+     "Oriental Motor · Sizing calculations",
+     "https://www.orientalmotor.com/technology/motor-sizing-calculations.html"
+    ],
+    [
+     "ros2_control · 硬件接口",
+     "ros2_control · Hardware interfaces",
+     "https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/hardware_interface_types_userdoc.html"
+    ],
+    [
+     "TI · 电池监测与保护示例",
+     "TI · Battery monitoring and protection",
+     "https://www.ti.com/product/BQ76952"
+    ],
+    [
+     "CiA · CAN FD",
+     "CiA · CAN FD",
+     "https://www.can-cia.org/can-knowledge/can-fd-the-basic-idea"
+    ],
+    [
+     "ETG · EtherCAT 分布式时钟",
+     "ETG · EtherCAT distributed clocks",
+     "https://www.ethercat.org/en/technology.html"
+    ]
+   ]
+  },
+  {
    "id": "room-annotation",
    "area": "cv",
    "project": "inspect",

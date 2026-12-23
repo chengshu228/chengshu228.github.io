@@ -837,7 +837,65 @@ function articleTable(table){
   <thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
   <tbody>${table.rows.map(row).join('')}</tbody></table>`
 }
-const guideFigures={'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
+// One rigid link, with all centres of mass on the arm axis. Distances are in metres.
+function armGravity(kg,degrees){
+ const radians=degrees*Math.PI/180, c=Math.cos(radians)
+ const torque=9.81*(.60*.20+.20*.40+kg*.45)*c
+ const x=48+180*c, y=204-180*Math.sin(radians)
+ const moment=torque.toFixed(2)+' N·m',reach=(45*c).toFixed(1)+' cm'
+ const summary=t(`负载 ${kg.toFixed(2)} kg，抬臂 ${degrees}°，负载水平力臂 ${reach}，关节重力矩 ${moment}`,`Payload ${kg.toFixed(2)} kg, elevation ${degrees}°, horizontal lever arm ${reach}, gravitational torque ${moment}`)
+ const reading=t(`力矩 ${moment} · 力臂 ${reach}`,`Torque ${moment} · Reach ${reach}`)
+ const svg=`<svg viewBox="0 0 348 260" role="img" aria-label="${esc(summary)}">
+  <path d="M48 24A180 180 0 0 1 228 204M48 24V204H314" stroke="var(--quiet)" stroke-dasharray="3 5" fill="none" opacity=".6"/>
+  <g text-anchor="end" fill="var(--text)" font-size="12">
+   <text x="330" y="29">${t('关节重力矩','Gravity torque')}</text>
+   <text x="330" y="57" font-size="23" fill="var(--ink)" font-weight="650">${moment}</text>
+   <text x="330" y="84">${t('负载水平力臂','Payload lever arm')}</text>
+   <text x="330" y="104" font-size="16" font-weight="600" fill="var(--mint)">${reach}</text>
+  </g>
+  <g stroke="var(--quiet)" fill="var(--card)" stroke-width="2">
+   <path d="M23 230L35 204H61L73 230Z"/><rect x="14" y="230" width="68" height="8" rx="3"/>
+  </g>
+  <path d="M48 248H${x} M48 243v10M${x} 243v10" stroke="var(--mint)" stroke-width="2"/>
+  <path d="M${x} ${y}V243" stroke="var(--mint)" stroke-dasharray="3 4"/>
+  <g transform="translate(48 204) rotate(${-degrees})">
+   <rect x="0" y="-10" width="160" height="20" rx="10" fill="var(--brand)" fill-opacity=".25" stroke="var(--brand)" stroke-width="2"/>
+   <path d="M16 0H150" stroke="var(--brand)" stroke-width="3"/>
+   <circle cx="80" r="4" fill="var(--ink)"/>
+   <path d="M160 -14V14M160 -12H185M160 12H185" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+   <rect x="170" y="-10" width="20" height="20" rx="3" fill="var(--mint)" opacity="${kg?1:0}"/>
+   <circle r="15" fill="var(--card)" stroke="var(--brand)" stroke-width="4"/><circle r="5" fill="var(--ink)"/>
+  </g>
+  ${kg?`<g transform="translate(${x} ${y})" fill="var(--ink)">
+   <path d="M0 0V29" stroke="var(--ink)" stroke-width="2"/><path d="M-4 25H4L0 33Z"/>
+   <text x="9" y="29" font-size="12" font-weight="600">mg</text></g>`:''}
+ </svg>`
+ return {svg,reading}
+}
+function armDemo(){
+ const load=armGravity(.5,0)
+ return `<figure class="holderFigure">
+  <div data-arm-view>${load.svg}</div>
+  <aside class="coverageDemo" data-arm-controls>
+   <label>${t('物体质量','Payload mass')} <b data-kg>0.50 kg</b><input name="mass" type="range" min="0" max="1.5" step="0.05" value="0.5"></label>
+   <label>${t('从水平向上抬起','Elevation above horizontal')} <b data-degrees>0°</b><input name="angle" type="range" min="0" max="90" step="5" value="0"></label>
+   <output>${load.reading}</output>
+  </aside>
+  <figcaption class="waveNote">${t('绿线表示负载的水平力臂，箭头表示物体所受的重力。空爪水平伸直时仍需约 1.96 N·m。竖直时，三个重心恰好在关节轴正上方，重力矩为零。关节加速或抵抗扰动仍需要力矩。','The green line shows the payload’s horizontal lever arm. The arrow represents its weight. The empty arm still needs about 1.96 N·m when horizontal. At 90°, all three centres of mass sit above the joint axis, so gravitational torque vanishes. Acceleration and disturbances still require torque.')}</figcaption>
+ </figure>`
+}
+function updateArmDemo(controls){
+ const kg=controls.querySelector('[name=mass]').valueAsNumber
+ const angle=controls.querySelector('[name=angle]').valueAsNumber
+ controls.querySelector('[data-kg]').textContent=kg.toFixed(2)+' kg'
+ controls.querySelector('[data-degrees]').textContent=angle+'°'
+ const view=controls.closest('figure').querySelector('[data-arm-view]')
+ const load=armGravity(kg,angle)
+ view.innerHTML=load.svg
+ controls.querySelector('output').value=load.reading
+}
+
+const guideFigures={'robot-hardware':armDemo,'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
   const number=entry.id==='robotwin'&&i>entry.figureAt?i+2:i
@@ -1795,6 +1853,7 @@ document.addEventListener('change',e=>{
  }
 })
 document.addEventListener('input',e=>{
+ if(e.target.matches('[data-arm-controls] input'))updateArmDemo(e.target.closest('[data-arm-controls]'))
  if(e.target.id==='extraWins')e.target.nextElementSibling.value=coverageResult(e.target.valueAsNumber)
  if(e.target.id==='search'){q=e.target.value;if(k==='home')selectedRecord=null;result()}
 })
