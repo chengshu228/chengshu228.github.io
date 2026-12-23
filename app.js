@@ -1516,7 +1516,7 @@ function repositoryLinks(e,exampleSource=e){
  return {code:links.join(''),reference}
 }
 const guideLabels={
- 'room-annotation':['X-AnyLabeling 标注与 YOLO11s 训练','X-AnyLabeling annotation and YOLO11s training'],
+ 'room-annotation':['X-AnyLabeling 标注与 YOLO 训练','X-AnyLabeling annotation and YOLO training'],
  'g1-wave':['G1 远程挥手教程','Remote waving on G1'],
  'greeting-agent':['迎宾 Agent 防重复问候','Avoiding repeat greetings'],
  robotwin:['RoboTwin 策略评测','RoboTwin evaluation'],
