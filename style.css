@@ -1143,3 +1143,25 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  html[lang=en] .researchHeading{column-gap:8px;font-size:clamp(14px,4vw,18px)}
  html[lang=en] .researchHeading a span{font-size:clamp(11px,3vw,12px)}
 }
+
+.articleBody .referenceTableScroll {
+ max-width: 100%;
+ overflow-x: auto;
+ margin: 16px 0 24px;
+}
+.articleBody .referenceTable {
+ min-width: 34rem;
+ width: 100%;
+ margin: 0;
+}
+.articleBody .referenceTable :is(th,td) {
+ padding: 9px 12px;
+}
+.articleBody .referenceTableDetails {
+ margin: 16px 0 24px;
+}
+.articleBody .referenceTableDetails summary {
+ cursor: pointer;
+ color: var(--brand);
+ width: fit-content;
+}

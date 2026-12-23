@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>An Embodied AI Roadmap for ACT, VLA, WAM and Robot Evaluation · Shu Cheng</title>
+<meta name="description" content="From simulation, teleoperation and ACT to VLA and WAM checkpoints, memory estimates, RL post-training, evaluation and research resources.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/embodied-ai-roadmap/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/embodied-ai-roadmap/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/embodied-ai-roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/embodied-ai-roadmap/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/embodied-ai-roadmap/">
+<meta property="og:title" content="An Embodied AI Roadmap for ACT, VLA, WAM and Robot Evaluation · Shu Cheng">
+<meta property="og:description" content="From simulation, teleoperation and ACT to VLA and WAM checkpoints, memory estimates, RL post-training, evaluation and research resources.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-embodied-ai-roadmap.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An Embodied AI Roadmap for ACT, VLA, WAM and Robot Evaluation · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An Embodied AI Roadmap for ACT, VLA, WAM and Robot Evaluation · Shu Cheng">
+<meta name="twitter:description" content="From simulation, teleoperation and ACT to VLA and WAM checkpoints, memory estimates, RL post-training, evaluation and research resources.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-embodied-ai-roadmap.jpg">
+<meta name="twitter:image:alt" content="An Embodied AI Roadmap for ACT, VLA, WAM and Robot Evaluation · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/embodied-ai-roadmap/#main","url":"https://chengshu228.github.io/en/articles/embodied-ai-roadmap/","name":"An Embodied AI Roadmap for ACT, VLA, WAM and Robot Evaluation · Shu Cheng","description":"From simulation, teleoperation and ACT to VLA and WAM checkpoints, memory estimates, RL post-training, evaluation and research resources.","image":"https://chengshu228.github.io/assets/previews/en/articles-embodied-ai-roadmap.jpg","inLanguage":"en","headline":"An Embodied AI Roadmap for ACT, VLA, WAM and Robot Evaluation","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=0b08ce71d1">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/embodied-ai-roadmap">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>An Embodied AI Roadmap for ACT, VLA, WAM and Robot Evaluation</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">VLA/WAM</span><span>Learning roadmap · Models and evaluation</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Imitation learning</span><span>Robot evaluation</span><span>World-action models</span><span>RL post-training</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>This reading guide combines the supplied engineering notes with the <a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md" rel="noopener noreferrer" target="_blank">algorithm chapter</a> and <a href="https://github.com/TianxingChen/Embodied-AI-Guide" rel="noopener noreferrer" target="_blank">resource index</a> of Tianxing Chen’s Embodied-AI-Guide. The adapted material carries the <a href="articles/embodied-ai-roadmap/embodied-ai-guide-license.txt">original copyright notice and non-commercial license</a>.</p>
+<h3>Learning priorities and benchmarks</h3>
+<p><strong>ACT</strong></p>
+<ul>
+<li><strong>WAM</strong></li>
+<li><strong>VLA</strong></li>
+<li><strong>Benchmark</strong>
+<ul>
+<li>Mujoco</li>
+<li>LIBERO</li>
+<li>LIBERO-Plus / PRO</li>
+<li>RoboTwin 2.0</li>
+<li>VLABench</li>
+<li>RoboCasa365</li>
+<li>Behavior Challenge</li>
+<li>RoboLab</li>
+<li>Veo evaluator</li>
+<li>Ctrl World</li>
+</ul>
+</li>
+<li><strong>Guide</strong>
+<ul>
+<li><a href="https://github.com/TianxingChen/Embodied-AI-Guide" rel="noopener noreferrer" target="_blank">https://github.com/TianxingChen/Embodied-AI-Guide</a></li>
+</ul>
+</li>
+<li><strong>Data</strong>
+<ul>
+<li>Teleoperation</li>
+<li>Simulation</li>
+<li>UMI</li>
+<li>Ego</li>
+</ul>
+</li>
+</ul>
+<p>For evaluation, separate physics simulators and environment APIs from task suites and learned evaluators. MuJoCo is a physics engine, while Gymnasium is an environment API. Record the task version, checkpoint, number of episodes, reset conditions and whether success was verified on hardware.</p>
+<p>If you know large language models, focus on getting observations into the robot and connecting policy outputs to joint control.</p>
+<p><strong>Four priorities for getting a policy to run</strong></p>
+<ol>
+<li>
+<p><strong>Simulation</strong> (MuJoCo / Isaac Sim / Gymnasium)
+Start by training or testing in simulation and examining failures in a closed loop where the task supports it.</p>
+</li>
+<li>
+<p><strong>Data engineering and imitation learning</strong> (teleoperation → ACT / Diffusion Policy)
+Start with human demonstrations and behaviour cloning. Study imitation learning early. Demonstrations should cover relevant poses and contacts. Distribution shift and tasks that depend on force can defeat cloning alone.</p>
+</li>
+<li>
+<p><strong>VLA</strong> (OpenVLA, the π family, and RT-2 as background)
+Trace the vision encoder, language conditioning and action head. Check action token dimensions and rates, and identify the joint servos that execute the targets.</p>
+</li>
+<li>
+<p><strong>ROS 2, FK/IK, PID and impedance control</strong>
+Use URDF, TF and kinematics to connect end-effector and joint targets. PID or impedance control handles tracking and contact. The policy supplies targets and the controller stabilises their execution.</p>
+</li>
+</ol>
+<p><strong>Continuous control fundamentals</strong></p>
+<ul>
+<li><strong>PPO and SAC</strong>. Focus on continuous actions, failure diagnosis, rewards and exploration. Use MDPs to build intuition about states, actions and returns.</li>
+<li><strong>DQN, dynamic programming, Monte Carlo, TD and DDPG/TD3</strong>. Learn how they fit together. Prioritise continuous control for robotics.</li>
+</ul>
+<p><strong>Choose topics by platform</strong></p>
+<div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Platform or task</th>
+<th scope="col">Prioritise</th>
+<th scope="col">Study later</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Arm manipulation</th>
+<td>Imitation learning, tactile sensing, MoveIt as a baseline</td>
+<td>SLAM, world models</td>
+</tr>
+<tr>
+<th scope="row">Legged robots / mobile manipulation</th>
+<td>Motion planning, SLAM, proprioception</td>
+<td>VLA leaderboard comparisons</td>
+</tr>
+<tr>
+<th scope="row">Building hardware</th>
+<td>CAN, motors, gearboxes, end effectors</td>
+<td>—</td>
+</tr>
+<tr>
+<th scope="row">Commercial arms (Franka, UR)</th>
+<td>Driver interfaces and latency</td>
+<td>Mechanical design and MCUs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with how VLA encoders such as SigLIP and DINOv2 feed the action head. Explore world models and a broader study of computer vision after the first reproducible skill.</p>
+<p>Run an arm in simulation, collect short teleoperation demonstrations, train ACT or Diffusion Policy, then connect the policy to an impedance controller in high-fidelity simulation or on hardware. Add PPO, SAC and VLA once this pipeline is reliable.</p>
+<h3>VLA models and local deployment</h3>
+<p>The notes group models with reported hardware experiments by checkpoint availability and single-GPU feasibility.</p>
+<h3>Models with public checkpoints</h3>
+<p>BF16 weight memory is a starting estimate. Activations and multiple camera inputs add overhead.</p>
+<p>The tables preserve the figures in the supplied notes as a dated reference. Weight estimates, checkpoint sizes, inference latency, chunk rates and servo rates measure different things. Check the exact checkpoint, license, hardware, precision and camera setup before deployment.</p>
+<details class="referenceTableDetails" open=""><summary>View table (17 entries)</summary><div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">Parameters</th>
+<th scope="col">Hardware examples</th>
+<th scope="col">Local inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Octo</th>
+<td>27M / 93M</td>
+<td>WidowX and other tabletop arms</td>
+<td>Lightweight generalist policy</td>
+</tr>
+<tr>
+<th scope="row">RT-1 / RT-1-X</th>
+<td>35M</td>
+<td>Google mobile manipulator, Bridge</td>
+<td>Public weights. A laptop GPU may suffice</td>
+</tr>
+<tr>
+<th scope="row">SmolVLA</th>
+<td>0.45B</td>
+<td>SO-100 / SO-101</td>
+<td>Consumer GPU or CPU. Real-robot results on accessible arms</td>
+</tr>
+<tr>
+<th scope="row">TinyVLA</th>
+<td>Roughly 70M–1.4B</td>
+<td>Hardware manipulation in the paper</td>
+<td>Roughly 8–16 GB depending on the backbone</td>
+</tr>
+<tr>
+<th scope="row">RDT-1B</th>
+<td>1.2B</td>
+<td>Bimanual ALOHA, onboard RTX 4090</td>
+<td>Around 6 Hz for action chunks with five diffusion steps</td>
+</tr>
+<tr>
+<th scope="row">GR00T N1</th>
+<td>2.2B (N1.5 around 2B)</td>
+<td>Partner humanoids including 1X and Fourier</td>
+<td>Reported at about 64 ms per call for 16 actions on L40</td>
+</tr>
+<tr>
+<th scope="row">π0</th>
+<td>3.3B (PaliGemma 3B and 300M action expert)</td>
+<td>PI arms, ALOHA, DROID Franka</td>
+<td>openpi lists more than 8 GB for inference and an RTX 4090 example. The paper describes actions at up to 50 Hz</td>
+</tr>
+<tr>
+<th scope="row">π0-FAST</th>
+<td>Roughly 3.3B</td>
+<td>Same family, including DROID zero-shot checkpoint</td>
+<td>Autoregressive. The notes estimate roughly 4–5× slower than π0</td>
+</tr>
+<tr>
+<th scope="row">π0.5</th>
+<td>Estimated 3.3–3.6B</td>
+<td>Real kitchens and bedrooms. Mobile and stationary arms</td>
+<td>openpi weights, with memory in the same range as π0</td>
+</tr>
+<tr>
+<th scope="row">GraspVLA</th>
+<td>InternLM2 1.8B, DINOv2, SigLIP and flow action expert. No single total in the notes. Checkpoint about 12.6 GB</td>
+<td>Hardware grasping</td>
+<td>Weights released</td>
+</tr>
+<tr>
+<th scope="row">GO-1</th>
+<td>2.82B</td>
+<td>AgiBot Genie G1. The notes also list Songling, Ark and Franka</td>
+<td>Code and weights released under a non-commercial CC BY-NC-SA license, per the notes</td>
+</tr>
+<tr>
+<th scope="row">Galaxea G0</th>
+<td>G0Plus 3B and G0Tiny 250M for Orin</td>
+<td>Galaxea R1</td>
+<td>250M variant targets edge devices</td>
+</tr>
+<tr>
+<th scope="row">G0.5</th>
+<td>Around 2B, initialised from Qwen3.5-2B</td>
+<td>R1 Lite / R1 Pro, DROID, SO-101</td>
+<td>Notes cite more than 8 GB and recommend a 4090</td>
+</tr>
+<tr>
+<th scope="row">WALL-OSS-0.5</th>
+<td>4B (Qwen2.5-VL 3B plus action branch)</td>
+<td>Reported direct hardware use after pretraining across over 20 configurations</td>
+<td>Code and weights on Hugging Face</td>
+</tr>
+<tr>
+<th scope="row">OpenVLA</th>
+<td>7B</td>
+<td>Franka and other embodiments after fine-tuning</td>
+<td>Around 15 GB in BF16 and about 6 Hz on an RTX 4090</td>
+</tr>
+<tr>
+<th scope="row">OpenVLA-OFT</th>
+<td>7B</td>
+<td>Physical bimanual systems</td>
+<td>Parallel decoding increases throughput. Memory remains in the 7B range</td>
+</tr>
+<tr>
+<th scope="row">CogACT</th>
+<td>7B VLM plus up to roughly 300M DiT</td>
+<td>Physical manipulation in the paper</td>
+<td>Memory similar to OpenVLA</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>Systems without a standalone public checkpoint in this snapshot</h3>
+<div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">Parameters</th>
+<th scope="col">Hardware</th>
+<th scope="col">Availability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">RT-2 / RT-2-X</th>
+<td>5B and 55B</td>
+<td>Google robots</td>
+<td>Weights unreleased. 55B exceeds typical single-GPU capacity</td>
+</tr>
+<tr>
+<th scope="row">Helix</th>
+<td>7B + 80M</td>
+<td>Figure humanoid with two onboard GPUs. System 2 around 7–9 Hz, System 1 at 200 Hz</td>
+<td>Closed weights</td>
+</tr>
+<tr>
+<th scope="row">Gemini Robotics</th>
+<td>Undisclosed, Gemini 2.0 family</td>
+<td>DeepMind hardware, including bimanual and humanoid robots</td>
+<td>The notes describe cloud backbone and local action decoding for the original system</td>
+</tr>
+<tr>
+<th scope="row">π0.6</th>
+<td>No separate count in the notes. Roughly 3B class based on π0</td>
+<td>Physical robot RL at PI</td>
+<td>No standalone openpi checkpoint listed in the notes</td>
+</tr>
+<tr>
+<th scope="row">Hi Robot</th>
+<td>No standalone checkpoint</td>
+<td>Long-horizon hardware tasks at PI</td>
+<td>No independently downloadable model listed</td>
+</tr>
+<tr>
+<th scope="row">ERA-42</th>
+<td>7B + 40M</td>
+<td>RobotEra dexterous hand</td>
+<td>Closed weights</td>
+</tr>
+<tr>
+<th scope="row">GR-3</th>
+<td>About 4B</td>
+<td>ByteDance ByteMini mobile bimanual robot</td>
+<td>Hardware results in the report. Code and weights were not listed as public</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a 24 GB card, the notes shortlist π0, π0.5, RDT-1B, GR00T N1, GO-1 and SmolVLA. For 8–12 GB, start with SmolVLA, Octo or G0Tiny. OpenVLA and CogACT can fit within 24 GB in some setups. Original OpenVLA's reported 6 Hz is relevant to closed-loop timing.</p>
+<h3>World-action models (WAM)</h3>
+<p>WAMs use future observations to learn or generate actions. Some predict video and actions jointly. FastWAM studies whether a policy can benefit from future-prediction training and skip explicit imagination at deployment. Compare joint prediction and action-only inference with the same task, hardware and control timing. <a href="https://github.com/AMD-AGI/faster-action-models/blob/main/FastWAM/README.md" rel="noopener noreferrer" target="_blank">FastWAM implementation</a>.</p>
+<h3>Baselines and VLA systems</h3>
+<p>Start with a baseline that can run end to end on your setup.</p>
+<div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Lightweight baseline</th>
+<th scope="col">Links</th>
+<th scope="col">Why start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">ACT (Transformer policy)</th>
+<td><a href="https://github.com/tonyzhaozh/act" rel="noopener noreferrer" target="_blank">repo</a> · <a href="https://tonyzhaozh.github.io/aloha/" rel="noopener noreferrer" target="_blank">主页</a></td>
+<td>A classic imitation learning baseline and a manageable first reproduction</td>
+</tr>
+<tr>
+<th scope="row">Diffusion Policy</th>
+<td><a href="https://github.com/real-stanford/diffusion_policy" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Diffusion action generation represents multiple plausible actions</td>
+</tr>
+<tr>
+<th scope="row">DP3 (3D Diffusion Policy)</th>
+<td><a href="https://github.com/YanjieZe/3D-Diffusion-Policy" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Adds point clouds for tasks with more complex geometry</td>
+</tr>
+</tbody>
+</table></div>
+<p>Public generalist checkpoints expand the list of baselines. Compare fine-tuning a pretrained model with training a smaller policy from scratch.</p>
+<div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Public foundation model</th>
+<th scope="col">Links</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">π0 / π0.5 / π0-FAST</th>
+<td><a href="https://github.com/Physical-Intelligence/openpi" rel="noopener noreferrer" target="_blank">openpi</a></td>
+<td>Reference implementations in openpi. π0 and π0.5 use flow matching, while FAST uses autoregressive action tokens. Check the license for the artifact</td>
+</tr>
+<tr>
+<th scope="row">GR00T N1.7</th>
+<td><a href="https://github.com/NVIDIA/Isaac-GR00T" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>NVIDIA's cross-embodiment family includes whole-body work. Check code and checkpoint licenses separately</td>
+</tr>
+<tr>
+<th scope="row">RDT2</th>
+<td><a href="https://arxiv.org/abs/2602.03310" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://github.com/thu-ml/RDT2" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Tsinghua reports zero-shot deployment on unseen embodiments after training on large-scale handheld UMI data</td>
+</tr>
+<tr>
+<th scope="row">WALL-OSS</th>
+<td><a href="https://arxiv.org/abs/2605.30877" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://github.com/X-Square-Robot/wall-x" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Vision-language and action experts. Check the release license</td>
+</tr>
+<tr>
+<th scope="row">X-VLA</th>
+<td><a href="https://github.com/2toinf/X-VLA" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>0.9B baseline for smaller compute budgets</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>RL post-training</strong> lets a policy learn from its own rollouts. Standard PPO needs action log probabilities, which many flow-based policies do not readily expose. DSRL optimises the initial noise. <a href="https://arxiv.org/abs/2605.25477" rel="noopener noreferrer" target="_blank">EXPO-FT</a> and <a href="https://arxiv.org/abs/2602.21633" rel="noopener noreferrer" target="_blank">SC-VLA</a> study residual or selectively applied corrections with critics. <a href="https://arxiv.org/abs/2607.06262" rel="noopener noreferrer" target="_blank">OTQL</a> recasts Q learning using optimal transport. The guide discusses RECAP in <a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#vla" rel="noopener noreferrer" target="_blank">(5.4) 的 RECAP</a>.</p>
+<h3>Vision-language-action models</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#5-vision-language-action-models--vla-%E6%A8%A1%E5%9E%8B" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p>Vision-language-action models extend visual and linguistic inputs to executable actions or action sequences. The action representation can encode continuous controls or trajectories as tokens or latents. The head may use autoregression, diffusion or flows.</p>
+<p>Compare three design choices in practice.</p>
+<ul>
+<li>Action representation and quantisation, including tokenisers, FAST and latent actions</li>
+<li>Alignment across real, simulated or synthetic data, tasks and robot embodiments</li>
+<li>System structure, including end-to-end policies, hierarchical systems, planners and world models</li>
+</ul>
+<h3>References and surveys</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#50-%E5%8F%82%E8%80%83%E4%B8%8E%E7%BB%BC%E8%BF%B0" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Type</th>
+<th scope="col">Resource</th>
+<th scope="col">Links</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Blog</th>
+<td>Thoughts on vision-language-action for embodied intelligence</td>
+<td><a href="https://zhuanlan.zhihu.com/p/9880769870" rel="noopener noreferrer" target="_blank">link</a></td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Blog</th>
+<td>Embodied VLA questions and answers</td>
+<td><a href="https://www.zhihu.com/question/655570660/answer/87040917575" rel="noopener noreferrer" target="_blank">link</a></td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Survey</th>
+<td>Data perspective on datasets, benchmarks and data engines</td>
+<td><a href="https://arxiv.org/abs/2604.23001" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/ziyaow1010/vla-datasets-benchmarks" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>April 2026. Covers data infrastructure</td>
+</tr>
+<tr>
+<th scope="row">Survey</th>
+<td>VLA through the lens of action tokenisation</td>
+<td><a href="https://arxiv.org/abs/2507.01925" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/Psi-Robot/Awesome-VLA-Papers" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2 July 2025</td>
+</tr>
+<tr>
+<th scope="row">Survey</th>
+<td>VLA for Embodied AI Survey</td>
+<td><a href="https://arxiv.org/abs/2405.14093" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2024.11.28</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Classic work by direction</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#51-%E7%BB%8F%E5%85%B8%E5%B7%A5%E4%BD%9C" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p>Expand the table to browse papers by approach.</p>
+<p><strong>Classic VLA papers by direction</strong></p>
+<details class="referenceTableDetails" open=""><summary>View table (22 entries)</summary><div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Approach</th>
+<th scope="col">Work</th>
+<th scope="col">Links</th>
+<th scope="col">Institution</th>
+<th scope="col">Date</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>RT-1</td>
+<td><a href="https://arxiv.org/abs/2212.06817" rel="noopener noreferrer" target="_blank">link</a></td>
+<td></td>
+<td></td>
+<td>Starting point of the RT series</td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>RT-2</td>
+<td><a href="https://robotics-transformer2.github.io/" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://arxiv.org/abs/2307.15818" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Google DeepMind</td>
+<td>2023.07</td>
+<td>55B</td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>RT-Trajectory</td>
+<td><a href="https://arxiv.org/pdf/2311.01977" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>GDM / UCSD / Stanford</td>
+<td>2023.11</td>
+<td>Trajectory outputs</td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>AUTORT</td>
+<td><a href="https://arxiv.org/abs/2401.12963" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Google DeepMind</td>
+<td>2024.01</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>RoboFlamingo</td>
+<td><a href="https://arxiv.org/abs/2311.01378" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/roboflamingo" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>ByteDance / THU</td>
+<td>2024.02</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>OpenVLA</td>
+<td><a href="https://arxiv.org/pdf/2406.09246" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/openvla" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Stanford</td>
+<td>2024.06</td>
+<td>7B</td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>TinyVLA</td>
+<td><a href="https://arxiv.org/abs/2409.12514" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Shanghai University</td>
+<td>2024.11</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>TraceVLA</td>
+<td><a href="https://arxiv.org/pdf/2412.10345" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/umd-huang-lab/tracevla" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Microsoft</td>
+<td>2024.12</td>
+<td>Visual trace input</td>
+</tr>
+<tr>
+<th scope="row">Diffusion / Flow</th>
+<td>Octo</td>
+<td><a href="https://arxiv.org/pdf/2405.12213" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://octo-models.github.io/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Stanford / Berkeley</td>
+<td>2024.05</td>
+<td>Octo-base 93M</td>
+</tr>
+<tr>
+<th scope="row">Diffusion / Flow</th>
+<td>π0</td>
+<td><a href="https://arxiv.org/pdf/2410.24164" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/Physical-Intelligence/openpi" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Stanford / PI</td>
+<td></td>
+<td>3.3B, flow matching</td>
+</tr>
+<tr>
+<th scope="row">Diffusion / Flow</th>
+<td>CogACT</td>
+<td><a href="https://arxiv.org/pdf/2411.19650" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/microsoft/CogACT.git" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>THU / MSRA</td>
+<td>2024.11</td>
+<td>7B</td>
+</tr>
+<tr>
+<th scope="row">Diffusion / Flow</th>
+<td>Diffusion-VLA</td>
+<td><a href="https://arxiv.org/abs/2412.03293" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>East China Normal University and collaborators</td>
+<td>2024.12</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">3D Vision</th>
+<td>3D-VLA</td>
+<td><a href="https://arxiv.org/pdf/2403.09631" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/UMass-Foundation-Model/3D-VLA/tree/main" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>UMass</td>
+<td>2024.03</td>
+<td>3D-based LLM</td>
+</tr>
+<tr>
+<th scope="row">3D Vision</th>
+<td>SpatialVLA</td>
+<td><a href="https://arxiv.org/pdf/2501.15830" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/SpatialVLA/SpatialVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Shanghai AI Lab</td>
+<td>2025.01</td>
+<td>Adaptive Action Grid</td>
+</tr>
+<tr>
+<th scope="row">VLA-related</th>
+<td>FAST (π0)</td>
+<td><a href="https://arxiv.org/abs/2501.09747" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://github.com/Physical-Intelligence/openpi" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Stanford / Berkeley / PI</td>
+<td>2025.01</td>
+<td>Action tokeniser</td>
+</tr>
+<tr>
+<th scope="row">VLA-related</th>
+<td>RLDG</td>
+<td><a href="https://generalist-distillation.github.io/static/high_performance_generalist.pdf" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Berkeley</td>
+<td>2024.12</td>
+<td>Use RL to generate strong demonstrations for distillation</td>
+</tr>
+<tr>
+<th scope="row">VLA-related</th>
+<td>BYO-VLA</td>
+<td><a href="https://arxiv.org/abs/2410.01971" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/irom-princeton/byovla" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Princeton</td>
+<td>2024.10</td>
+<td>Runtime image intervention</td>
+</tr>
+<tr>
+<th scope="row">New settings</th>
+<td>RDT-1B (bimanual)</td>
+<td><a href="https://arxiv.org/pdf/2410.07864" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/thu-ml/RoboticsDiffusionTransformer" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Tsinghua</td>
+<td></td>
+<td>Diffusion action head</td>
+</tr>
+<tr>
+<th scope="row">New settings</th>
+<td>QUAR-VLA (quadruped)</td>
+<td><a href="https://arxiv.org/pdf/2312.14457" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Westlake / Zhejiang University</td>
+<td>2025.02.04</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">New settings</th>
+<td>CoVLA (driving)</td>
+<td><a href="https://arxiv.org/abs/2408.10845" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://turingmotors.github.io/covla-ad/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Turing</td>
+<td>2024.12</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">New settings</th>
+<td>Mobility-VLA (navigation)</td>
+<td><a href="https://arxiv.org/pdf/2407.07775" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Google DeepMind</td>
+<td>2024.07</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">New settings</th>
+<td>NaVILA (legged navigation)</td>
+<td><a href="https://arxiv.org/pdf/2412.04453" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://navila-bot.github.io/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>UCSD</td>
+<td>2024.12</td>
+<td></td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>Hierarchical and dual-system VLA</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#52-%E5%88%86%E5%B1%82%E5%8F%8C%E7%B3%BB%E7%BB%9F-vla-" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p>Dual-system policies became a prominent design in 2025.
+<strong>System 2</strong> handles interpretation and planning at a slower rate, often with a VLM or LLM. It produces language, symbols or latent representations.
+<strong>System 1</strong> uses the intermediate representation to produce continuous actions at a higher rate.
+Separating reasoning and control can help with long tasks, interpretability, engineering constraints and safety checks.</p>
+<div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">What to compare</th>
+<th scope="col">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Architecture</th>
+<td>Single or dual model</td>
+<td>Hi Robot (VLM + VLA) versus a single-policy π configuration</td>
+</tr>
+<tr>
+<th scope="row">Communication</th>
+<td>Instructions, subgoals or latents</td>
+<td>The granularity affects controllability and generalisation</td>
+</tr>
+<tr>
+<th scope="row">Data</th>
+<td>Real, simulated or synthetic</td>
+<td>Data composition affects robustness</td>
+</tr>
+<tr>
+<th scope="row">Evaluation</th>
+<td>Frequency, task horizon and embodiment</td>
+<td>Humanoid, mobile manipulation and long-horizon tasks</td>
+</tr>
+</tbody>
+</table></div>
+<p>Industrial systems also emphasise deployment and end-to-end operation.</p>
+<details class="referenceTableDetails" open=""><summary>View table (10 entries)</summary><div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">System</th>
+<th scope="col">Links</th>
+<th scope="col">Date</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Figure Helix</th>
+<td><a href="https://www.figure.ai/news/helix" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.02.20</td>
+<td>Full upper-body control</td>
+</tr>
+<tr>
+<th scope="row">AgiBot GO-1</th>
+<td><a href="https://www.zhiyuan-robot.com/article/189/detail/56.html" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.03.10</td>
+<td>ViLLA combines a VLM and MoE for vision-language-latent-action</td>
+</tr>
+<tr>
+<th scope="row">Physical Intelligence (openpi)</th>
+<td><a href="https://github.com/Physical-Intelligence/openpi" rel="noopener noreferrer" target="_blank">link</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">π0.5</th>
+<td><a href="https://arxiv.org/abs/2504.16054" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.04.22</td>
+<td>High-level task decomposition and low-level execution in a single model</td>
+</tr>
+<tr>
+<th scope="row">Hi Robot</th>
+<td><a href="https://arxiv.org/abs/2502.19417" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.02.26</td>
+<td>VLM reasoning with VLA execution</td>
+</tr>
+<tr>
+<th scope="row">NVIDIA GR00T N1</th>
+<td><a href="https://github.com/NVIDIA/Isaac-GR00T" rel="noopener noreferrer" target="_blank">repo</a> · <a href="https://arxiv.org/abs/2503.14734" rel="noopener noreferrer" target="_blank">paper</a></td>
+<td>2025.03.27</td>
+<td>2B class, whole-body control and deployment</td>
+</tr>
+<tr>
+<th scope="row">Psi-R1 (PsiBot)</th>
+<td><a href="https://www.jiqizhixin.com/articles/2025-03-03-9" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.04.27</td>
+<td>Hierarchical VLA with RL and test-time scaling</td>
+</tr>
+<tr>
+<th scope="row">Gemini Robotics</th>
+<td><a href="https://arxiv.org/pdf/2503.20020" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.03.25</td>
+<td>50 Hz</td>
+</tr>
+<tr>
+<th scope="row">Gemini Robotics on-device</th>
+<td><a href="https://deepmind.google/discover/blog/gemini-robotics-on-device-brings-ai-to-local-robotic-devices/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.06.24</td>
+<td>On-device deployment</td>
+</tr>
+<tr>
+<th scope="row">Gemini Robotics family</th>
+<td><a href="https://deepmind.google/models/gemini-robotics/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Updated over time</td>
+<td>See Gemini Robotics 2 below</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>Representative work from 2025</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#53-2025-%E5%B9%B4%E4%BB%A3%E8%A1%A8%E5%B7%A5%E4%BD%9C" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p><strong>Representative work from 2025</strong></p>
+<details class="referenceTableDetails" open=""><summary>View table (16 entries)</summary><div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Work</th>
+<th scope="col">Links</th>
+<th scope="col">Institutions</th>
+<th scope="col">Date</th>
+<th scope="col">Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">VQ-VLA</th>
+<td><a href="https://arxiv.org/pdf/2507.01016" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/xiaoxiao0406/VQ-VLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Shanghai AI Lab and collaborators</td>
+<td>2025.07.01</td>
+<td>VQ action tokeniser</td>
+</tr>
+<tr>
+<th scope="row">WorldVLA</th>
+<td><a href="https://arxiv.org/pdf/2506.21539" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/alibaba-damo-academy/WorldVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Alibaba DAMO Academy and collaborators</td>
+<td>2025.06.21</td>
+<td>Unifies VLA and world modelling</td>
+</tr>
+<tr>
+<th scope="row">BridgeVLA</th>
+<td><a href="https://arxiv.org/abs/2506.07961" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/BridgeVLA/BridgeVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>CASIA / ByteDance Seed and collaborators</td>
+<td>2025.06.07</td>
+<td>Aligns 3D with 2D</td>
+</tr>
+<tr>
+<th scope="row">TrackVLA</th>
+<td><a href="https://arxiv.org/pdf/2505.23189" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/wsakobe/TrackVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Peking University and collaborators</td>
+<td>2025.05.29</td>
+<td>Real-time detection and navigation</td>
+</tr>
+<tr>
+<th scope="row">OneTwoVLA</th>
+<td><a href="https://arxiv.org/pdf/2505.11917" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/Fanqi-Lin/OneTwoVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Tsinghua and collaborators</td>
+<td>2025.05.17</td>
+<td>Coordinates reasoning and execution</td>
+</tr>
+<tr>
+<th scope="row">UniVLA</th>
+<td><a href="https://arxiv.org/pdf/2505.06111" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/OpenDriveLab/UniVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>HKU and collaborators</td>
+<td>2025.05.09</td>
+<td>Latent action representation</td>
+</tr>
+<tr>
+<th scope="row">MoManipVLA</th>
+<td><a href="https://arxiv.org/pdf/2503.13446" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://gary3410.github.io/momanipVLA/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>BUPT / NTU and collaborators</td>
+<td>2025.03.17</td>
+<td>Mobile manipulation</td>
+</tr>
+<tr>
+<th scope="row">TLA</th>
+<td><a href="https://arxiv.org/pdf/2503.08548" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://sites.google.com/view/tactile-language-action/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Samsung and collaborators</td>
+<td>2025.03.11</td>
+<td>Tactile modality</td>
+</tr>
+<tr>
+<th scope="row">PointVLA</th>
+<td><a href="https://arxiv.org/pdf/2503.07511" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://pointvla.github.io/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Midea and collaborators</td>
+<td>2025.03.10</td>
+<td>Point clouds for fine-tuning 2D VLA</td>
+</tr>
+<tr>
+<th scope="row">SafeVLA</th>
+<td><a href="https://arxiv.org/abs/2503.03480" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/PKU-Alignment/SafeVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Peking University</td>
+<td>2025.03.05</td>
+<td>Safety alignment</td>
+</tr>
+<tr>
+<th scope="row">HybridVLA</th>
+<td><a href="https://arxiv.org/pdf/2503.10631" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/PKU-HMI-Lab/Hybrid-VLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Peking University</td>
+<td>2025.03.17</td>
+<td>Diffusion and autoregression</td>
+</tr>
+<tr>
+<th scope="row">DexVLA</th>
+<td><a href="https://arxiv.org/pdf/2502.05855" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/juruobenruo/DexVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Midea / Southeast University</td>
+<td>2025.02.09</td>
+<td>Multiple action heads</td>
+</tr>
+<tr>
+<th scope="row">DexGraspVLA</th>
+<td><a href="https://arxiv.org/abs/2502.20900" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/Psi-Robot/DexGraspVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Peking University</td>
+<td>2025.02.28</td>
+<td>Dexterous grasping</td>
+</tr>
+<tr>
+<th scope="row">UP-VLA</th>
+<td><a href="https://arxiv.org/pdf/2501.18867" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Tsinghua</td>
+<td>2025.02.03</td>
+<td>Prediction as an auxiliary objective</td>
+</tr>
+<tr>
+<th scope="row">UniAct</th>
+<td><a href="https://arxiv.org/abs/2501.10105" rel="noopener noreferrer" target="_blank">link</a> · <a href="https://github.com/2toinf/UniAct" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Tsinghua</td>
+<td></td>
+<td>Shared action space</td>
+</tr>
+<tr>
+<th scope="row">CoT-VLA</th>
+<td><a href="https://arxiv.org/pdf/2503.22020" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>NVIDIA / Stanford</td>
+<td></td>
+<td>Chain-of-thought in VLA</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>2026 developments</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#54-2026-%E8%BF%9B%E5%B1%95-" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p>Classify action models by how they generate actions and which signals they use.</p>
+<div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Family</th>
+<th scope="col">Action generation</th>
+<th scope="col">Intuition</th>
+<th scope="col">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">VLA (Vision-Language-Action)</th>
+<td>Vision and language map to actions</td>
+<td>Act on what the robot sees and the instruction it receives</td>
+<td>π0 / π0.5, GR00T N1, RDT-1B, OpenVLA</td>
+</tr>
+<tr>
+<th scope="row">VA (Vision-Action)</th>
+<td>Visual observations without language conditioning in the examples here</td>
+<td>Useful for fixed tasks with a smaller policy</td>
+<td>ACT and Diffusion Policy variants</td>
+</tr>
+<tr>
+<th scope="row">WAM (World-Action Model)</th>
+<td>Uses future prediction to train or generate actions. Inference can predict jointly or emit actions alone</td>
+<td>Anticipate possible outcomes</td>
+<td>WorldVLA, FastWAM, X-WAM</td>
+</tr>
+<tr>
+<th scope="row">Memory-augmented policy</th>
+<td>Maintains history across timesteps</td>
+<td>Remember where the lid was placed</td>
+<td>π0.6-MEM / π0.7, RMBench for evaluation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whole-body control (WBC) extends beyond the end effector to the torso, legs and head. See the guide's <a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/control.md#wbc" rel="noopener noreferrer" target="_blank">控制篇 (4) 全身控制</a> chapter. Gemini Robotics 2 uses “whole-body intelligence” for policies spanning planning and whole-body motion.</p>
+<p>These families overlap. To locate a paper in this landscape, check the action representation, language conditioning and whether the policy explicitly predicts the future.</p>
+<h3>Four directions in active development</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#%E5%9B%9B%E4%B8%AA%E6%AD%A3%E5%9C%A8%E5%8F%91%E7%94%9F%E7%9A%84%E5%8F%98%E5%8C%96" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p><strong>Learning from experience.</strong> In <a href="https://arxiv.org/abs/2511.14759" rel="noopener noreferrer" target="_blank">RECAP</a>, π*0.6 mixes demonstrations, autonomous rollouts and human corrections. Advantage conditioning works around the lack of readily accessible action log probabilities for flow policies. The report measures roughly doubled throughput and halved failure rates on tasks such as folding clothes, assembling boxes and making coffee. Related examples include Hy-Embodied-0.5-VLA with <a href="https://wuyeyexvnainai.github.io/flowpro/" rel="noopener noreferrer" target="_blank">FlowPRO</a> and RL post-training for LingBot-VLA.</p>
+<p><strong>Memory.</strong> π0.6-MEM and <a href="https://arxiv.org/abs/2604.15483" rel="noopener noreferrer" target="_blank">π0.7</a> compress frame history spatiotemporally into a fixed number of tokens. Hy-Embodied-0.5-VLA also uses a compact multi-frame history encoder. <a href="https://rmbench.github.io/" rel="noopener noreferrer" target="_blank">RMBench</a> evaluates tasks that depend on memory.</p>
+<p><strong>Future prediction in the policy.</strong> <a href="https://arxiv.org/abs/2607.04988" rel="noopener noreferrer" target="_blank">InternVLA-A1.5</a> learns foresight tokens supervised by a frozen video model and drops the video branch at inference to manage latency. The notes connect NVIDIA GR00T N2 to DreamZero's world-action framework.</p>
+<p><strong>From tabletop tasks to whole-body control.</strong> In July 2026, <a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/" rel="noopener noreferrer" target="_blank">Gemini Robotics 2</a> described humanoid control from feet to fingertips. It separates motion control (VLA), embodied reasoning and coordination (ER 2), and local deployment (On-Device 2).</p>
+<p>The <a href="https://arxiv.org/abs/2604.23001" rel="noopener noreferrer" target="_blank">数据视角的 VLA 综述</a> argues for designing data pipelines and evaluation protocols together. Model architecture, data quality and credible evaluation all affect progress.</p>
+<h3>Representative work from late 2025 and 2026</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#%E4%BB%A3%E8%A1%A8%E5%B7%A5%E4%BD%9C2025-%E6%9C%AB--2026" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<details class="referenceTableDetails" open=""><summary>View table (11 entries)</summary><div aria-label="Scrollable comparison table" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">Work</th>
+<th scope="col">Links</th>
+<th scope="col">Institutions</th>
+<th scope="col">Date</th>
+<th scope="col">Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">VLAct</th>
+<td><a href="https://arxiv.org/abs/2608.27550" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://github.com/starVLA/VLAct" rel="noopener noreferrer" target="_blank">repo</a> · <a href="https://starvla.github.io/VLAct/" rel="noopener noreferrer" target="_blank">主页</a></td>
+<td>CUHK / HKUST / SmartMore</td>
+<td>2026.08</td>
+<td>Representation-driven continued pretraining with public data and 16 GPUs</td>
+</tr>
+<tr>
+<th scope="row">Gemini Robotics 2</th>
+<td><a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/" rel="noopener noreferrer" target="_blank">blog</a></td>
+<td>Google DeepMind</td>
+<td>2026.07</td>
+<td>Whole-body intelligence split across VLA, ER and on-device models</td>
+</tr>
+<tr>
+<th scope="row">InternVLA-A1.5</th>
+<td><a href="https://arxiv.org/abs/2607.04988" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://github.com/InternRobotics/InternVLA-A-series" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Shanghai AI Lab</td>
+<td>2026.07</td>
+<td>Foresight tokens supervised by a video-generation model</td>
+</tr>
+<tr>
+<th scope="row">Hy-Embodied-0.5-VLA</th>
+<td><a href="https://arxiv.org/abs/2606.14409" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://github.com/Tencent-Hunyuan/Hy-Embodied-0.5-VLA" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Tencent Hunyuan</td>
+<td>2026.06</td>
+<td>UMI data at the ten-thousand-hour scale, memory and RL post-training</td>
+</tr>
+<tr>
+<th scope="row">π0.7</th>
+<td><a href="https://arxiv.org/abs/2604.15483" rel="noopener noreferrer" target="_blank">paper</a></td>
+<td>Physical Intelligence</td>
+<td>2026.04</td>
+<td>Controllable generalist, memory and multimodal context conditioning</td>
+</tr>
+<tr>
+<th scope="row">Xiaomi-Robotics-0</th>
+<td><a href="https://arxiv.org/abs/2602.12684" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://github.com/XiaomiRobotics/Xiaomi-Robotics-0" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Xiaomi</td>
+<td>2026.02</td>
+<td>4.7B real-time policy with released weights and post-training code</td>
+</tr>
+<tr>
+<th scope="row">LingBot-VLA</th>
+<td><a href="https://arxiv.org/abs/2601.18692" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://github.com/Robbyant/lingbot-vla" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Robbyant</td>
+<td>2026.01</td>
+<td>Pretraining on 20,000 hours of multi-embodiment hardware data, with GM-100</td>
+</tr>
+<tr>
+<th scope="row">UnifoLM-VLA-0</th>
+<td><a href="https://github.com/unitreerobotics/unifolm-vla" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Unitree</td>
+<td>2026.01</td>
+<td>Humanoid manipulation and continued pretraining for spatial semantics</td>
+</tr>
+<tr>
+<th scope="row">InternVLA-A1</th>
+<td><a href="https://arxiv.org/abs/2601.02456" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://github.com/InternRobotics/InternVLA-A-series" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Shanghai AI Lab</td>
+<td>2026.01</td>
+<td>Joint objectives for future visual states and actions</td>
+</tr>
+<tr>
+<th scope="row">π*0.6 (RECAP)</th>
+<td><a href="https://arxiv.org/abs/2511.14759" rel="noopener noreferrer" target="_blank">paper</a> · <a href="https://www.pi.website/blog/pistar06" rel="noopener noreferrer" target="_blank">blog</a></td>
+<td>Physical Intelligence</td>
+<td>2025.11</td>
+<td>RL with demonstrations, rollouts and corrections. Reported doubled throughput</td>
+</tr>
+<tr>
+<th scope="row">GR00T N1.7 / N2</th>
+<td><a href="https://github.com/NVIDIA/Isaac-GR00T" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>NVIDIA</td>
+<td>2026</td>
+<td>Early access for N1.7, world-action direction for N2 in the notes</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>More demanding evaluation</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#%E8%AF%84%E6%B5%8B%E6%AD%A3%E5%9C%A8%E5%8F%98%E4%B8%A5" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p>Established benchmark scores can saturate or reflect familiarity with the benchmark. <a href="https://arxiv.org/abs/2510.13626" rel="noopener noreferrer" target="_blank">LIBERO-Plus</a> adds seven perturbation categories and five difficulty levels across more than ten thousand tasks. <a href="https://arxiv.org/abs/2512.22539" rel="noopener noreferrer" target="_blank">VLA-Arena</a> adds dynamic scenarios and safety constraints, and <a href="https://robodojo-benchmark.com/leaderboard" rel="noopener noreferrer" target="_blank">RoboDojo</a> provides another simulation comparison. For hardware, <a href="https://robo-arena.github.io/" rel="noopener noreferrer" target="_blank">RoboArena</a> pools blinded pairwise comparisons from evaluators selecting their own settings (<a href="https://arxiv.org/abs/2506.18123" rel="noopener noreferrer" target="_blank">论文</a>). For a project, report simulation results alongside hardware tests or an independent evaluation where possible.</p>
+<p>Start with ACT or Diffusion Policy and run collection, training and simulation evaluation end to end. Use the guide's practical tutorials to learn the data format, action dimensions and metrics before reading generalist-model papers.</p>
+<p><a href="https://github.com/huggingface/lerobot" rel="noopener noreferrer" target="_blank">LeRobot</a> provides a shared data format and training implementations. <a href="https://github.com/XPolicyLab/XPolicyLab" rel="noopener noreferrer" target="_blank">XPolicyLab</a> offers a common deployment interface for cross-policy evaluation.</p>
+<p><strong>Project takeaway</strong>
+Start with ACT or Diffusion Policy. Fine-tune a public foundation model from the π, GR00T or InternVLA-A families as appropriate. Invest in data quality, RL post-training where justified, and a transparent evaluation protocol.</p>
+<h3>Reading and community resources</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#-3-useful-info--%E6%9C%89%E5%88%A9%E4%BA%8E%E6%90%AD%E5%BB%BA%E8%AE%A4%E7%9F%A5%E7%9A%84%E8%B5%84%E6%96%99" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p>These resources introduce the field, its communities and research directions before deeper study of algorithms, systems and hardware.</p>
+<h3>Overviews and methodology</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#31-%E6%96%B9%E5%90%91%E6%80%A7%E4%B8%8E%E6%96%B9%E6%B3%95%E8%AE%BA%E8%B5%84%E6%96%99" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<ul>
+<li>Embodied AI technical roadmap (Yunlong Dong) · <a href="https://www.bilibili.com/video/BV1d5ukedEsi" rel="noopener noreferrer" target="_blank">bilibili</a></li>
+<li>Stanford introduction to robotics · <a href="https://www.bilibili.com/video/BV17T421k78T" rel="noopener noreferrer" target="_blank">bilibili</a></li>
+<li>Cyber Nachos, systems and engineering · <a href="https://cybernachos.github.io/" rel="noopener noreferrer" target="_blank">website</a></li>
+</ul>
+<h3>Community, wikis and media</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#32-%E7%A4%BE%E5%8C%BA%E4%B8%8E%E8%87%AA%E5%AA%92%E4%BD%93%E9%95%BF%E6%9C%9F%E8%B7%9F%E8%BF%9B%E4%BB%B7%E5%80%BC%E9%AB%98" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p><strong>Chinese WeChat accounts</strong>
+石麻日记, Lumina 具身智能, 机器之心, 新智元, 量子位, 具身智能研究室, 具身纪元, Human Five, Xbot 具身知识库, 具身智能之心, 自动驾驶之心, 3D 视觉工坊, 将门创投, RLCN 强化学习研究, CVHub</p>
+<p><strong>Chinese Xiaohongshu accounts</strong>
+WhynotTV, TianxingChen (陈天行), 穆尧_YaoMarkMu, 许华哲 Harry, 周博宇, 高飞, 李弘扬, 朱政, 丁琰, YY 硕, Mango-Man, RHOSLab #PI-李永露, 正合时宜, 心言任永亮, York Yang-Dyna Robotics, 哲伦班长, 吴翼, 丁文超, 陈思衡, 韩晓光, 梁俊卫</p>
+<p>A Xiaohongshu scholar AMA gathered researchers in embodied AI and robotics. See <a href="https://www.pingwest.com/a/308126" rel="noopener noreferrer" target="_blank">精华实录</a> for the event highlights.</p>
+<p><strong>Community wikis</strong></p>
+<ul>
+<li>Simulately, community-maintained simulator wiki · <a href="https://simulately.wiki/" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>巨神研习社 · <a href="http://www.jushenyanxishe.com/" rel="noopener noreferrer" target="_blank">website</a></li>
+</ul>
+<p><strong>English newsletters, media and podcasts</strong></p>
+<ul>
+<li>Import AI (Jack Clark), policy and industry · <a href="https://jack-clark.net/" rel="noopener noreferrer" target="_blank">newsletter</a></li>
+<li>The Batch (DeepLearning.AI), accessible surveys and news · <a href="https://www.deeplearning.ai/the-batch/" rel="noopener noreferrer" target="_blank">newsletter</a></li>
+<li>Ahead of AI (Sebastian Raschka), training and implementation · <a href="https://magazine.sebastianraschka.com/" rel="noopener noreferrer" target="_blank">newsletter</a></li>
+<li>Humanoid Daily, industry updates · <a href="https://johnkoetsier.com/humanoid-daily/" rel="noopener noreferrer" target="_blank">website</a> · Machine Dawn · <a href="https://machinedawn.ai/" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>IEEE Spectrum Robotics · <a href="https://spectrum.ieee.org/topic/robotics/" rel="noopener noreferrer" target="_blank">website</a> · The Robot Report, business and supply chains · <a href="https://www.therobotreport.com/" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>TWIML AI Podcast · <a href="https://twimlai.com/podcast/twimlai/" rel="noopener noreferrer" target="_blank">podcast</a> · The Robot Brains, hosted by Pieter Abbeel · <a href="https://www.therobotbrains.ai/" rel="noopener noreferrer" target="_blank">podcast</a></li>
+</ul>
+<h3>Labs and academic community</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#33-%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E5%AD%A6%E6%9C%AF%E7%94%9F%E6%80%81" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<ul>
+<li>Robotics laboratory roundups · <a href="https://zhuanlan.zhihu.com/p/682671294?utm_psn=1782122763157188608" rel="noopener noreferrer" target="_blank">zhihu link1</a> · <a href="https://zhuanlan.zhihu.com/p/682692024?utm_psn=1782122945184796672" rel="noopener noreferrer" target="_blank">zhihu link2</a></li>
+<li>Highly cited Chinese researchers in embodied intelligence · <a href="https://github.com/Will-Gao/Embodied_Intelligence" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Lumina embodied AI community · <a href="https://lumina-embodied.ai/" rel="noopener noreferrer" target="_blank">website</a></li>
+</ul>
+<h3>Conferences and journals</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#34-%E9%AB%98%E8%B4%A8%E9%87%8F%E4%BC%9A%E8%AE%AE%E4%B8%8E%E6%9C%9F%E5%88%8A%E8%AE%BA%E6%96%87%E6%A3%80%E7%B4%A2%E6%97%B6%E9%87%8D%E7%82%B9%E5%85%B3%E6%B3%A8" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<p><strong>Robotics</strong> · Science Robotics, TRO, IJRR, JFR, RSS, RAL, IROS, ICRA, CoRL</p>
+<p><strong>Computer vision</strong> · CVPR, ICCV, ECCV. <strong>Machine learning</strong> · NeurIPS, ICML, ICLR. <strong>AI and NLP</strong> · AAAI, ACL.</p>
+<h3>Paper lists</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#35-%E8%AE%BA%E6%96%87%E5%88%97%E8%A1%A8%E9%95%BF%E6%9C%9F%E8%B7%9F%E8%BF%9B%E7%A0%94%E7%A9%B6%E8%BF%9B%E5%B1%95%E4%B8%8E%E9%80%89%E9%A2%98%E8%B0%83%E7%A0%94" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<ul>
+<li>Awesome Humanoid Robot Learning（Yanjie Ze）：<a href="https://github.com/YanjieZe/awesome-humanoid-robot-learning" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Paper Reading List（DeepTimber Community）：<a href="https://github.com/DeepTimber-Robot-Lab/Paper-Reading-List" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Paper List（Yanjie Ze）：<a href="https://github.com/YanjieZe/Paper-List" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>RoboScholar / Embodied AI Paper List（Tianxing Chen）：<a href="https://github.com/TianxingChen/Paper-List-For-EmbodiedAI" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome LLM Robotics：<a href="https://github.com/GT-RIPL/Awesome-LLM-Robotics" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome Video Robotic Papers：<a href="https://github.com/H-Freax/Awesome-Video-Robotic-Papers" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome Embodied Robotics and Agent：<a href="https://github.com/zchoi/Awesome-Embodied-Robotics-and-Agent" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>awesome-embodied-vla / va / vln：<a href="https://github.com/jonyzhang2023/awesome-embodied-vla-va-vln" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome Affordance Learning：<a href="https://github.com/hq-King/Awesome-Affordance-Learning" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Embodied AI Paper TopConf：<a href="https://github.com/Songwxuan/Embodied-AI-Paper-TopConf" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome <strong>RL-VLA</strong> for Robotic Manipulation（Haoyuan Deng）：<a href="https://github.com/Denghaoyuan123/Awesome-RL-VLA" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome <strong>Efficient-VLA</strong> for Robotic Manipulation（Weifan Guan）：<a href="https://github.com/guanweifan/awesome-efficient-vla" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome Embodied Data：<a href="https://jasper-aaa.github.io/embodied-data-pyramid/" rel="noopener noreferrer" target="_blank">project</a>｜<a href="https://github.com/worldbench/awesome-embodied-data-pyramid" rel="noopener noreferrer" target="_blank">repo</a>｜<a href="https://arxiv.org/abs/2607.24744v1" rel="noopener noreferrer" target="_blank">arXiv</a></li>
+</ul>
+<h3>Annual trends and retrospectives</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#36-%E5%B9%B4%E5%BA%A6%E8%B6%8B%E5%8A%BF%E6%80%BB%E7%BB%93" rel="noopener noreferrer" target="_blank">Source section</a></p>
+<ul>
+<li>Data problems across 1,228 VLA papers (June 2026). The analysis reports a fivefold year-on-year increase in VLA papers · <a href="https://labelstud.io/blog/vla-robot-data-problem/" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>Survey of VLA datasets, benchmarks and data engines (April 2026) · <a href="https://arxiv.org/abs/2604.23001" rel="noopener noreferrer" target="_blank">arXiv</a> · <a href="https://github.com/ziyaow1010/vla-datasets-benchmarks" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>State of Robot Learning（Dec 2025）：<a href="https://vedder.io/misc/state_of_robot_learning_dec_2025.html" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>Huazhe Xu, looking back on embodied intelligence in 2025 · <a href="https://zhuanlan.zhihu.com/p/1983661736180589668" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>Tianwei Lin, embodied VLA in 2025 and the gap from demos to generalisation · <a href="https://zhuanlan.zhihu.com/p/1989799567177307432" rel="noopener noreferrer" target="_blank">website</a></li>
+</ul>
+<h3>Related article</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/articles/embodied-data/">Collecting data for embodied AI at scale<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ </div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=8b3a2433c9"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=cc3a4c780b"></script>
+</body></html>

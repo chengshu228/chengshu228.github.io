@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>具身智能学习路线｜ACT、VLA、WAM 与机器人评测 · 程术 Shu Cheng</title>
+<meta name="description" content="从仿真、遥操作和 ACT 基线入门，梳理 VLA/WAM 模型、显存参考、强化学习后训练、机器人评测和研究资料。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/embodied-ai-roadmap/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/embodied-ai-roadmap/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/embodied-ai-roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/embodied-ai-roadmap/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/embodied-ai-roadmap/">
+<meta property="og:title" content="具身智能学习路线｜ACT、VLA、WAM 与机器人评测 · 程术 Shu Cheng">
+<meta property="og:description" content="从仿真、遥操作和 ACT 基线入门，梳理 VLA/WAM 模型、显存参考、强化学习后训练、机器人评测和研究资料。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-embodied-ai-roadmap.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="具身智能学习路线｜ACT、VLA、WAM 与机器人评测 · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="具身智能学习路线｜ACT、VLA、WAM 与机器人评测 · 程术 Shu Cheng">
+<meta name="twitter:description" content="从仿真、遥操作和 ACT 基线入门，梳理 VLA/WAM 模型、显存参考、强化学习后训练、机器人评测和研究资料。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-embodied-ai-roadmap.jpg">
+<meta name="twitter:image:alt" content="具身智能学习路线｜ACT、VLA、WAM 与机器人评测 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/embodied-ai-roadmap/#main","url":"https://chengshu228.github.io/articles/embodied-ai-roadmap/","name":"具身智能学习路线｜ACT、VLA、WAM 与机器人评测 · 程术 Shu Cheng","description":"从仿真、遥操作和 ACT 基线入门，梳理 VLA/WAM 模型、显存参考、强化学习后训练、机器人评测和研究资料。","image":"https://chengshu228.github.io/assets/previews/zh/articles-embodied-ai-roadmap.jpg","inLanguage":"zh-CN","headline":"具身智能学习路线｜ACT、VLA、WAM 与机器人评测","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=0b08ce71d1">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/embodied-ai-roadmap">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>具身智能学习路线｜ACT、VLA、WAM 与机器人评测</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">VLA/WAM</span><span>学习路线 · 模型与评测</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="关键词"><span>模仿学习</span><span>机器人评测</span><span>世界动作模型</span><span>强化学习后训练</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>本文整理了随附的工程学习笔记，以及陈天行《具身智能技术指南》的<a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md" rel="noopener noreferrer" target="_blank">算法篇</a>和<a href="https://github.com/TianxingChen/Embodied-AI-Guide" rel="noopener noreferrer" target="_blank">资料索引</a>。改编部分附<a href="articles/embodied-ai-roadmap/embodied-ai-guide-license.txt">原版权声明和非商业使用许可</a>。</p>
+<h3>学习优先级与基准清单</h3>
+<p><strong>ACT</strong></p>
+<ul>
+<li><strong>WAM</strong></li>
+<li><strong>VLA</strong></li>
+<li><strong>Benchmark</strong>
+<ul>
+<li>MuJoCo</li>
+<li>LIBERO</li>
+<li>LIBERO-Plus / PRO</li>
+<li>RoboTwin 2.0</li>
+<li>VLABench</li>
+<li>RoboCasa365</li>
+<li>Behavior Challenge</li>
+<li>RoboLab</li>
+<li>Veo 评估器</li>
+<li>Ctrl World</li>
+</ul>
+</li>
+<li><strong>指南</strong>
+<ul>
+<li>具身智能技术指南 Embodied-AI-Guide: <a href="https://github.com/TianxingChen/Embodied-AI-Guide" rel="noopener noreferrer" target="_blank">https://github.com/TianxingChen/Embodied-AI-Guide</a></li>
+</ul>
+</li>
+<li><strong>数据</strong>
+<ul>
+<li>遥操作</li>
+<li>仿真</li>
+<li>UMI</li>
+<li>Ego</li>
+</ul>
+</li>
+</ul>
+<p>评测时要区分物理仿真器、环境接口、任务基准和模型评估器。MuJoCo 是物理引擎，Gymnasium 是环境接口。记录任务版本、检查点、回合数、复位条件，并注明是否通过真机验证成功。</p>
+<p>你已有大模型基础，缺口不在 Transformer，而在「数据怎么进机器人、动作怎么接到关节」。按这个缺口排优先级。</p>
+<p><strong>先做这四块，否则模型落不了地</strong></p>
+<ol>
+<li>
+<p><strong>仿真</strong>（MuJoCo / Isaac Sim / Gymnasium）<br>
+先在仿真中跑通训练或评测，并观察闭环失败。涉及接触与传感器误差的任务还需要实机验证。</p>
+</li>
+<li>
+<p><strong>数据工程 + 模仿学习</strong>（遥操作 → ACT / Diffusion Policy）<br>
+2026 年操作技能的主路径就是这条：人采数据，策略克隆。左侧那章「模仿学习」比把 MDP 刷到第 11 章更值钱。前提是数据要覆盖你要的接触和姿态；分布外、力控重的任务，光克隆会碎。</p>
+</li>
+<li>
+<p><strong>VLA</strong>（OpenVLA、π 系列、RT-2 作背景）<br>
+你的大模型基础直接用在这里：视觉编码 + 语言条件 + 动作头。要看清动作 token 的维度、频率，以及它下面还坐着关节伺服，VLA 不直接出力。</p>
+</li>
+<li>
+<p><strong>ROS 2 + FK/IK + PID/阻抗</strong><br>
+够用即可：URDF、tf、正逆解把末端目标变成关节目标；PID/阻抗负责接触时不撞、不飘。策略输出的是目标，稳住接触的是控制器。</p>
+</li>
+</ol>
+<p><strong>原理停在能调通连续控制</strong></p>
+<ul>
+<li><strong>PPO、SAC</strong>：连续动作、为什么崩、reward 和探索怎么设。MDP 只建立「状态–动作–回报」直觉。</li>
+<li><strong>DQN、动态规划、蒙特卡洛、TD、DDPG/TD3</strong>：知道谱系位置即可。具身主战场是连续控制，不是 Atari。</li>
+</ul>
+<p><strong>按机器人再补，不要平均用力</strong></p>
+<div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">你做的事</th>
+<th scope="col">往前排</th>
+<th scope="col">可以后放</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">机械臂操作</th>
+<td>模仿学习、触觉、MoveIt 当基线对照</td>
+<td>SLAM、World Model</td>
+</tr>
+<tr>
+<th scope="row">足式 / 移动操作</th>
+<td>运动规划、SLAM、本体感觉</td>
+<td>纯 VLA 刷榜</td>
+</tr>
+<tr>
+<th scope="row">自己做硬件</th>
+<td>CAN、电机、减速器、末端</td>
+<td>—</td>
+</tr>
+<tr>
+<th scope="row">用成品臂（Franka、UR 等）</th>
+<td>驱动接口和延迟</td>
+<td>机械结构、MCU</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>World Model、从零学视觉</strong>可以后置。视觉你补「VLA 用的编码器（SigLIP / DINOv2）怎么接动作头」就够。World Model 是研究热点，不是第一条能复现的技能。</p>
+<p>一句话：仿真里跑通一条臂 → 采一小段遥操作 → 训一个 ACT 或 Diffusion Policy → 用阻抗控制器接到真机或高保真仿真。PPO/SAC 和 VLA 在这条链路稳了之后再加。</p>
+<h3>1. VLA</h3>
+<p>名单里的模型都在真机上跑过。差别是权重是否公开，以及一张本地 GPU 能不能自己推。</p>
+<h3>1.1 能本地推理（权重公开）</h3>
+<p>显存按 bf16 推理的下限估，激活和多相机还会再占一截。</p>
+<p>表格保留原笔记中的参考数据。权重估算、检查点大小、模型推理延迟、动作块频率和伺服频率各有口径。部署前请对照具体检查点、许可、运行设备、精度和相机配置。</p>
+<details class="referenceTableDetails" open=""><summary>展开表格（17 项）</summary><div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">模型</th>
+<th scope="col">参数量</th>
+<th scope="col">真机平台</th>
+<th scope="col">本地推理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Octo</strong></th>
+<td><strong>27M / 93M</strong></td>
+<td>WidowX 等桌面臂</td>
+<td>能。最轻的通用策略之一</td>
+</tr>
+<tr>
+<th scope="row"><strong>RT-1 / RT-1-X</strong></th>
+<td><strong>35M</strong></td>
+<td>Google 移动底盘、Bridge 等</td>
+<td>能。权重公开，笔记本 GPU 就够</td>
+</tr>
+<tr>
+<th scope="row"><strong>SmolVLA</strong></th>
+<td><strong>0.45B</strong></td>
+<td>SO-100 / SO-101</td>
+<td>能。论文写明可上消费级 GPU，甚至 CPU；社区臂上有真机结果</td>
+</tr>
+<tr>
+<th scope="row"><strong>TinyVLA</strong></th>
+<td><strong>约 70M–1.4B</strong></td>
+<td>论文中的真机操作</td>
+<td>能。按所选骨干，8–16 GB 量级</td>
+</tr>
+<tr>
+<th scope="row"><strong>RDT-1B</strong></th>
+<td><strong>1.2B</strong></td>
+<td>ALOHA 双臂，机载 RTX 4090</td>
+<td>能。5 步扩散时，动作块约 6 Hz</td>
+</tr>
+<tr>
+<th scope="row"><strong>GR00T N1</strong></th>
+<td><strong>2.2B</strong>（N1.5 约 2B）</td>
+<td>1X、傅利叶等合作人形</td>
+<td>能。官方在 L40 上约 64 ms / 次（16 个动作）</td>
+</tr>
+<tr>
+<th scope="row"><strong>π0</strong></th>
+<td><strong>3.3B</strong>（PaliGemma 3B + 动作专家 300M）</td>
+<td>PI 自有臂、ALOHA、DROID Franka</td>
+<td>能。openpi：推理 &gt;8 GB，示例卡 RTX 4090；动作块最高约 50 Hz</td>
+</tr>
+<tr>
+<th scope="row"><strong>π0-FAST</strong></th>
+<td>同 <strong>约 3.3B</strong></td>
+<td>同上，含 DROID 零样本检查点</td>
+<td>能。自回归，比 π0 慢大约 4–5 倍</td>
+</tr>
+<tr>
+<th scope="row"><strong>π0.5</strong></th>
+<td><strong>约 3.3–3.6B</strong></td>
+<td>真实厨房、卧室，移动底盘 + 固定臂</td>
+<td>能。权重在 openpi，显存要求和 π0 同一档</td>
+</tr>
+<tr>
+<th scope="row"><strong>GraspVLA</strong></th>
+<td>LLM 为 <strong>InternLM2 1.8B</strong>，另加 DINOv2、SigLIP 和 flow 动作专家。总参数论文没给单值，检查点约 <strong>12.6 GB</strong></td>
+<td>真机抓取</td>
+<td>能。权重已放</td>
+</tr>
+<tr>
+<th scope="row"><strong>GO-1</strong></th>
+<td><strong>2.82B</strong></td>
+<td>智元精灵 G1；官方还报了松灵、方舟、Franka</td>
+<td>能。权重和代码公开（CC BY-NC-SA，非商用）</td>
+</tr>
+<tr>
+<th scope="row"><strong>Galaxea G0</strong></th>
+<td><strong>G0Plus 3B</strong>；<strong>G0Tiny 250M</strong>（给 Orin）</td>
+<td>星海图 R1</td>
+<td>能。250M 版就是为端侧准备的</td>
+</tr>
+<tr>
+<th scope="row"><strong>G0.5</strong></th>
+<td>从 <strong>Qwen3.5-2B</strong> 初始化，约 2B 级</td>
+<td>R1 Lite / R1 Pro、DROID、SO-101</td>
+<td>能。官方推理 &gt;8 GB，推荐 4090</td>
+</tr>
+<tr>
+<th scope="row"><strong>WALL-OSS-0.5</strong></th>
+<td><strong>4B</strong>（Qwen2.5-VL 3B + 动作分支）</td>
+<td>宣称预训练后可直接上真机，20 余种本体配置</td>
+<td>能。代码和权重在 Hugging Face</td>
+</tr>
+<tr>
+<th scope="row"><strong>OpenVLA</strong></th>
+<td><strong>7B</strong></td>
+<td>Franka 等，多本体微调</td>
+<td>能，但重。bf16 约 <strong>15 GB</strong>，RTX 4090 上约 <strong>6 Hz</strong></td>
+</tr>
+<tr>
+<th scope="row"><strong>OpenVLA-OFT</strong></th>
+<td>仍是 <strong>7B</strong></td>
+<td>双臂真机</td>
+<td>能。并行解码，频率明显高于原版，显存仍是 7B 这一档</td>
+</tr>
+<tr>
+<th scope="row"><strong>CogACT</strong></th>
+<td><strong>7B VLM + 最多约 300M DiT</strong></td>
+<td>论文真机操作</td>
+<td>能。显存接近 OpenVLA</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>1.2 只在厂商机器上跑过，公众不能本地推</h3>
+<div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">模型</th>
+<th scope="col">参数量</th>
+<th scope="col">真机</th>
+<th scope="col">原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>RT-2 / RT-2-X</strong></th>
+<td><strong>5B 和 55B</strong></td>
+<td>Google 机器人</td>
+<td>权重不公开。55B 也远超单卡</td>
+</tr>
+<tr>
+<th scope="row"><strong>Helix</strong></th>
+<td><strong>7B + 80M</strong></td>
+<td>Figure 人形，两块机载 GPU（系统 2 约 7–9 Hz，系统 1 为 200 Hz）</td>
+<td>闭源</td>
+</tr>
+<tr>
+<th scope="row"><strong>Gemini Robotics</strong></th>
+<td>未公布（Gemini 2.0 量级）</td>
+<td>DeepMind 真机，含双臂和人形</td>
+<td>大骨干在云端，本体侧只跑动作解码</td>
+</tr>
+<tr>
+<th scope="row"><strong>π0.6</strong></th>
+<td>未单列（结构沿 π0，约 3B 级）</td>
+<td>PI 真机强化学习</td>
+<td>权重没进 openpi</td>
+</tr>
+<tr>
+<th scope="row"><strong>Hi Robot</strong></th>
+<td>未作为独立检查点公布</td>
+<td>PI 真机长程任务</td>
+<td>没有单独可下载的模型</td>
+</tr>
+<tr>
+<th scope="row"><strong>ERA-42</strong></th>
+<td><strong>7B + 40M</strong></td>
+<td>星动纪元灵巧手</td>
+<td>闭源</td>
+</tr>
+<tr>
+<th scope="row"><strong>GR-3</strong></th>
+<td><strong>约 4B</strong></td>
+<td>字节 ByteMini 双臂移动机器人</td>
+<td>技术报告有真机，代码和权重未公开</td>
+</tr>
+</tbody>
+</table></div>
+<p>本地若只有一张 24 GB 卡（4090 这一档），能直接开箱的是 <strong>π0 / π0.5、RDT-1B、GR00T N1、GO-1、SmolVLA</strong>。8–12 GB 更现实的是 <strong>SmolVLA、Octo、G0Tiny</strong>。OpenVLA 和 CogACT 能塞进 24 GB，但原版 OpenVLA 大约只有 6 Hz，闭环会偏慢。</p>
+<h3>世界动作模型（WAM）</h3>
+<p>WAM 在学习或生成动作时利用未来观测。部分方法联合预测视频和动作。FastWAM 研究训练时利用未来预测、部署时跳过显式预测是否仍能有效执行动作。比较时应固定任务、硬件和控制时序，再对照联合预测与仅输出动作的表现。<a href="https://github.com/AMD-AGI/faster-action-models/blob/main/FastWAM/README.md" rel="noopener noreferrer" target="_blank">FastWAM 官方实现</a>。</p>
+<h3>3. VLA</h3>
+<p>为了尽快「跑通一个具身学习 pipeline」，工程上经常直接从成熟基线开始改：</p>
+<div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">轻量基线（新人起点）</th>
+<th scope="col">链接</th>
+<th scope="col">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">ACT（Transformer Policy）</th>
+<td><a href="https://github.com/tonyzhaozh/act" rel="noopener noreferrer" target="_blank">repo</a>｜<a href="https://tonyzhaozh.github.io/aloha/" rel="noopener noreferrer" target="_blank">主页</a></td>
+<td>经典模仿学习基线，结构最简单，<strong>建议作为第一个复现对象</strong></td>
+</tr>
+<tr>
+<th scope="row">Diffusion Policy</th>
+<td><a href="https://github.com/real-stanford/diffusion_policy" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>扩散式动作生成，能表达多模态动作分布，实践中效果稳健</td>
+</tr>
+<tr>
+<th scope="row">DP3（3D Diffusion Policy）</th>
+<td><a href="https://github.com/YanjieZe/3D-Diffusion-Policy" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>引入 3D 点云表征，适配更复杂几何</td>
+</tr>
+</tbody>
+</table></div>
+<p>到 2026 年，论文里的对照组已经不只是上面三个——<strong>开源的通用基座权重多到可以直接当基线用</strong>，微调一个现成基座往往比从零训练一个小模型效果更好：</p>
+<div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">开源基座</th>
+<th scope="col">链接</th>
+<th scope="col">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">π0 / π0.5 / π0-FAST</th>
+<td><a href="https://github.com/Physical-Intelligence/openpi" rel="noopener noreferrer" target="_blank">openpi</a></td>
+<td>π0 和 π0.5 使用 flow matching，π0-FAST 使用自回归动作 token。代码和检查点许可请分别查看。</td>
+</tr>
+<tr>
+<th scope="row">GR00T N1.7</th>
+<td><a href="https://github.com/NVIDIA/Isaac-GR00T" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>NVIDIA 跨本体 VLA，具体许可见发布页，含人形全身控制支持</td>
+</tr>
+<tr>
+<th scope="row">RDT2</th>
+<td><a href="https://arxiv.org/abs/2602.03310" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://github.com/thu-ml/RDT2" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>清华；靠规模化 UMI 手持数据实现对<strong>未见本体</strong>的零样本部署</td>
+</tr>
+<tr>
+<th scope="row">WALL-OSS</th>
+<td><a href="https://arxiv.org/abs/2605.30877" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://github.com/X-Square-Robot/wall-x" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>具体许可见发布页，视觉语言与动作双专家结构</td>
+</tr>
+<tr>
+<th scope="row">X-VLA</th>
+<td><a href="https://github.com/2toinf/X-VLA" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>0.9B 的小模型，算力有限时的强基线</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>另一个活跃方向是用 RL 微调已经训好的策略。</strong> 纯模仿学习的天花板就是演示数据本身，而 RL 后训练能让模型从自己的失败里改进。由于主流 VLA 用 flow matching 生成动作、拿不到动作的对数概率，标准 PPO 没法直接套用，于是出现了一批绕开这一限制的方法：有的去优化喂给流模型的<strong>初始噪声</strong>（DSRL），有的在冻结基座之外学一个<strong>动作残差</strong>、再由 critic 决定用不用（<a href="https://arxiv.org/abs/2605.25477" rel="noopener noreferrer" target="_blank">EXPO-FT</a>、<a href="https://arxiv.org/abs/2602.21633" rel="noopener noreferrer" target="_blank">SC-VLA</a>），也有用最优传输改写 Q 学习的（<a href="https://arxiv.org/abs/2607.06262" rel="noopener noreferrer" target="_blank">OTQL</a>）。这条线最有代表性的成果见 <a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#vla" rel="noopener noreferrer" target="_blank">(5.4) 的 RECAP</a>。</p>
+<h3>(5) Vision-Language-Action Models —— VLA 模型</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#5-vision-language-action-models--vla-%E6%A8%A1%E5%9E%8B" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<p>VLA（Vision-Language-Action）可以理解为「把视觉-语言模型的能力直接延伸到动作空间」。与「VLM 做 planning」不同，VLA 的目标是更端到端：输入视觉与语言，输出可执行动作（或动作序列）。实现上通常涉及一个关键步骤：<strong>动作表示（Action Representation）</strong>——把连续控制量或轨迹转成模型可学习的 token / latent，并设计动作头（autoregressive、diffusion、flow 等）完成生成。</p>
+<p>从实践角度看，VLA 的差异往往来自三件事：<br>
+（1）动作如何表示与量化（例如 tokenizer / FAST / latent action）<br>
+（2）训练数据与对齐方式（真实/仿真/合成，多机型/多任务）<br>
+（3）系统形态（单模型端到端 vs 分层双系统，是否引入 planner、world model 等）</p>
+<h3>(5.0) 参考与综述</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#50-%E5%8F%82%E8%80%83%E4%B8%8E%E7%BB%BC%E8%BF%B0" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">类型</th>
+<th scope="col">资源</th>
+<th scope="col">链接</th>
+<th scope="col">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Blog</th>
+<td>具身智能 Vision-Language-Action 的思考</td>
+<td><a href="https://zhuanlan.zhihu.com/p/9880769870" rel="noopener noreferrer" target="_blank">link</a></td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Blog</th>
+<td>具身智能 VLA 的思考（问答）</td>
+<td><a href="https://www.zhihu.com/question/655570660/answer/87040917575" rel="noopener noreferrer" target="_blank">link</a></td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Survey</th>
+<td>数据视角：数据集、基准与数据引擎 ⭐</td>
+<td><a href="https://arxiv.org/abs/2604.23001" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/ziyaow1010/vla-datasets-benchmarks" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>2026.04；持续更新，论证「数据基础设施才是瓶颈」</td>
+</tr>
+<tr>
+<th scope="row">Survey</th>
+<td>Action Tokenization 视角 VLA Survey</td>
+<td><a href="https://arxiv.org/abs/2507.01925" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/Psi-Robot/Awesome-VLA-Papers" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.07.02</td>
+</tr>
+<tr>
+<th scope="row">Survey</th>
+<td>VLA for Embodied AI Survey</td>
+<td><a href="https://arxiv.org/abs/2405.14093" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2024.11.28</td>
+</tr>
+</tbody>
+</table></div>
+<h3>(5.1) 经典工作</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#51-%E7%BB%8F%E5%85%B8%E5%B7%A5%E4%BD%9C" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<blockquote>
+<p>这里内容较多，为了不拉长页面，使用折叠。需要时展开即可。</p>
+</blockquote>
+<p><strong>展开：经典 VLA 工作列表（按方向归类）</strong></p>
+<details class="referenceTableDetails" open=""><summary>展开表格（22 项）</summary><div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">方向</th>
+<th scope="col">工作</th>
+<th scope="col">链接</th>
+<th scope="col">机构</th>
+<th scope="col">时间</th>
+<th scope="col">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>RT-1</td>
+<td><a href="https://arxiv.org/abs/2212.06817" rel="noopener noreferrer" target="_blank">link</a></td>
+<td></td>
+<td></td>
+<td>RT 系列起点</td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>RT-2</td>
+<td><a href="https://robotics-transformer2.github.io/" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://arxiv.org/abs/2307.15818" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Google DeepMind</td>
+<td>2023.07</td>
+<td>55B</td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>RT-Trajectory</td>
+<td><a href="https://arxiv.org/pdf/2311.01977" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>GDM / UCSD / Stanford</td>
+<td>2023.11</td>
+<td>轨迹化输出</td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>AUTORT</td>
+<td><a href="https://arxiv.org/abs/2401.12963" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Google DeepMind</td>
+<td>2024.01</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>RoboFlamingo</td>
+<td><a href="https://arxiv.org/abs/2311.01378" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/roboflamingo" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>ByteDance / THU</td>
+<td>2024.02</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>OpenVLA</td>
+<td><a href="https://arxiv.org/pdf/2406.09246" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/openvla" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Stanford</td>
+<td>2024.06</td>
+<td>7B</td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>TinyVLA</td>
+<td><a href="https://arxiv.org/abs/2409.12514" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>上海大学</td>
+<td>2024.11</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">Autoregressive</th>
+<td>TraceVLA</td>
+<td><a href="https://arxiv.org/pdf/2412.10345" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/umd-huang-lab/tracevla" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Microsoft</td>
+<td>2024.12</td>
+<td>输入 visual trace</td>
+</tr>
+<tr>
+<th scope="row">Diffusion / Flow</th>
+<td>Octo</td>
+<td><a href="https://arxiv.org/pdf/2405.12213" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://octo-models.github.io/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Stanford / Berkeley</td>
+<td>2024.05</td>
+<td>Octo-base 93M</td>
+</tr>
+<tr>
+<th scope="row">Diffusion / Flow</th>
+<td>π0</td>
+<td><a href="https://arxiv.org/pdf/2410.24164" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/Physical-Intelligence/openpi" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Stanford / PI</td>
+<td></td>
+<td>3.3B；flow-based diffusion</td>
+</tr>
+<tr>
+<th scope="row">Diffusion / Flow</th>
+<td>CogACT</td>
+<td><a href="https://arxiv.org/pdf/2411.19650" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/microsoft/CogACT.git" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>THU / MSRA</td>
+<td>2024.11</td>
+<td>7B</td>
+</tr>
+<tr>
+<th scope="row">Diffusion / Flow</th>
+<td>Diffusion-VLA</td>
+<td><a href="https://arxiv.org/abs/2412.03293" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>华东师范等</td>
+<td>2024.12</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">3D Vision</th>
+<td>3D-VLA</td>
+<td><a href="https://arxiv.org/pdf/2403.09631" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/UMass-Foundation-Model/3D-VLA/tree/main" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>UMass</td>
+<td>2024.03</td>
+<td>3D-based LLM</td>
+</tr>
+<tr>
+<th scope="row">3D Vision</th>
+<td>SpatialVLA</td>
+<td><a href="https://arxiv.org/pdf/2501.15830" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/SpatialVLA/SpatialVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>上海 AI Lab</td>
+<td>2025.01</td>
+<td>Adaptive Action Grid</td>
+</tr>
+<tr>
+<th scope="row">VLA-related</th>
+<td>FAST（π0）</td>
+<td><a href="https://arxiv.org/abs/2501.09747" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://github.com/Physical-Intelligence/openpi" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>Stanford / Berkeley / PI</td>
+<td>2025.01</td>
+<td>动作 tokenizer</td>
+</tr>
+<tr>
+<th scope="row">VLA-related</th>
+<td>RLDG</td>
+<td><a href="https://generalist-distillation.github.io/static/high_performance_generalist.pdf" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Berkeley</td>
+<td>2024.12</td>
+<td>用 RL 生成高质数据再蒸馏</td>
+</tr>
+<tr>
+<th scope="row">VLA-related</th>
+<td>BYO-VLA</td>
+<td><a href="https://arxiv.org/abs/2410.01971" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/irom-princeton/byovla" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Princeton</td>
+<td>2024.10</td>
+<td>运行时图像干预</td>
+</tr>
+<tr>
+<th scope="row">场景扩展</th>
+<td>RDT-1B（双臂）</td>
+<td><a href="https://arxiv.org/pdf/2410.07864" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/thu-ml/RoboticsDiffusionTransformer" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>清华</td>
+<td></td>
+<td>扩散式动作头</td>
+</tr>
+<tr>
+<th scope="row">场景扩展</th>
+<td>QUAR-VLA（四足）</td>
+<td><a href="https://arxiv.org/pdf/2312.14457" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>西湖 / 浙大</td>
+<td>2025.02.04</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">场景扩展</th>
+<td>CoVLA（自动驾驶）</td>
+<td><a href="https://arxiv.org/abs/2408.10845" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://turingmotors.github.io/covla-ad/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Turing</td>
+<td>2024.12</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">场景扩展</th>
+<td>Mobility-VLA（导航）</td>
+<td><a href="https://arxiv.org/pdf/2407.07775" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>Google DeepMind</td>
+<td>2024.07</td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">场景扩展</th>
+<td>NaVILA（腿式导航）</td>
+<td><a href="https://arxiv.org/pdf/2412.04453" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://navila-bot.github.io/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>UCSD</td>
+<td>2024.12</td>
+<td></td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>(5.2) 分层双系统 VLA ⭐</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#52-%E5%88%86%E5%B1%82%E5%8F%8C%E7%B3%BB%E7%BB%9F-vla-" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<p>2025 年起最有影响力的范式之一是「分层双系统」：<br>
+<strong>System 2</strong>（慢系统）负责理解与规划（通常是 VLM/LLM），输出语言/符号/latent 的中间表示；<br>
+<strong>System 1</strong>（快系统）负责高频、稳定的低层控制（VLA / policy），将中间表示转成连续动作。<br>
+它的直观优势是：在长任务与复杂场景中，把「推理/规划」与「高频控制」解耦，既提升可解释性，也更易做工程约束与安全策略。</p>
+<div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">维度</th>
+<th scope="col">常见差异点</th>
+<th scope="col">例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">架构形态</th>
+<td>单模型 vs 双模型</td>
+<td>Hi-Robot（VLM + VLA） vs π 系列（单模型范式）</td>
+</tr>
+<tr>
+<th scope="row">通信方式</th>
+<td>指令 / 子目标 / latent vector</td>
+<td>中间表征粒度决定可控性与泛化</td>
+</tr>
+<tr>
+<th scope="row">数据来源</th>
+<td>真实 / 仿真 / 合成</td>
+<td>不同数据组成直接影响鲁棒性</td>
+</tr>
+<tr>
+<th scope="row">关注重点</th>
+<td>频率、任务跨度、跨本体</td>
+<td>人形/移动操作/长程任务等</td>
+</tr>
+</tbody>
+</table></div>
+<p>同时也出现了不少「产业级 VLA/系统」，强调端到端能力与部署：</p>
+<details class="referenceTableDetails" open=""><summary>展开表格（10 项）</summary><div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">系统 / 产品</th>
+<th scope="col">链接</th>
+<th scope="col">时间</th>
+<th scope="col">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Figure：Helix</th>
+<td><a href="https://www.figure.ai/news/helix" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.02.20</td>
+<td>完整上半身控制</td>
+</tr>
+<tr>
+<th scope="row">智元：GO-1</th>
+<td><a href="https://www.zhiyuan-robot.com/article/189/detail/56.html" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.03.10</td>
+<td>ViLLA：VLM + MoE，vision-language-latent-action</td>
+</tr>
+<tr>
+<th scope="row">Physical Intelligence（openpi）</th>
+<td><a href="https://github.com/Physical-Intelligence/openpi" rel="noopener noreferrer" target="_blank">link</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th scope="row">π0.5</th>
+<td><a href="https://arxiv.org/abs/2504.16054" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.04.22</td>
+<td>高级任务分解 + 单模型低层执行</td>
+</tr>
+<tr>
+<th scope="row">Hi Robot</th>
+<td><a href="https://arxiv.org/abs/2502.19417" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.02.26</td>
+<td>VLM 推理 + VLA 执行</td>
+</tr>
+<tr>
+<th scope="row">NVIDIA：GR00T N1</th>
+<td><a href="https://github.com/NVIDIA/Isaac-GR00T" rel="noopener noreferrer" target="_blank">repo</a>｜<a href="https://arxiv.org/abs/2503.14734" rel="noopener noreferrer" target="_blank">paper</a></td>
+<td>2025.03.27</td>
+<td>2B，全身控制，强调部署</td>
+</tr>
+<tr>
+<th scope="row">Psi-R1（灵初智能）</th>
+<td><a href="https://www.jiqizhixin.com/articles/2025-03-03-9" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.04.27</td>
+<td>分层端到端 VLA + RL，test-time scaling</td>
+</tr>
+<tr>
+<th scope="row">Gemini Robotics</th>
+<td><a href="https://arxiv.org/pdf/2503.20020" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.03.25</td>
+<td>50 Hz</td>
+</tr>
+<tr>
+<th scope="row">Gemini Robotics on-device</th>
+<td><a href="https://deepmind.google/discover/blog/gemini-robotics-on-device-brings-ai-to-local-robotic-devices/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>2025.06.24</td>
+<td>设备端部署导向</td>
+</tr>
+<tr>
+<th scope="row">Gemini Robotics（系列入口）</th>
+<td><a href="https://deepmind.google/models/gemini-robotics/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>滚动更新</td>
+<td>最新一代见 (5.4) 的 Gemini Robotics 2</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>(5.3) 2025 年代表工作</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#53-2025-%E5%B9%B4%E4%BB%A3%E8%A1%A8%E5%B7%A5%E4%BD%9C" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<p><strong>展开：2025 年代表工作列表</strong></p>
+<details class="referenceTableDetails" open=""><summary>展开表格（16 项）</summary><div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">工作</th>
+<th scope="col">链接</th>
+<th scope="col">机构</th>
+<th scope="col">时间</th>
+<th scope="col">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">VQ-VLA</th>
+<td><a href="https://arxiv.org/pdf/2507.01016" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/xiaoxiao0406/VQ-VLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>上海 AI Lab 等</td>
+<td>2025.07.01</td>
+<td>VQ action tokenizer</td>
+</tr>
+<tr>
+<th scope="row">WorldVLA</th>
+<td><a href="https://arxiv.org/pdf/2506.21539" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/alibaba-damo-academy/WorldVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>阿里达摩院等</td>
+<td>2025.06.21</td>
+<td>VLA + World Model 统一</td>
+</tr>
+<tr>
+<th scope="row">BridgeVLA</th>
+<td><a href="https://arxiv.org/abs/2506.07961" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/BridgeVLA/BridgeVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>CASIA / ByteDance Seed 等</td>
+<td>2025.06.07</td>
+<td>3D 对齐到 2D</td>
+</tr>
+<tr>
+<th scope="row">TrackVLA</th>
+<td><a href="https://arxiv.org/pdf/2505.23189" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/wsakobe/TrackVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>北大等</td>
+<td>2025.05.29</td>
+<td>实时检测与导航</td>
+</tr>
+<tr>
+<th scope="row">OneTwoVLA</th>
+<td><a href="https://arxiv.org/pdf/2505.11917" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/Fanqi-Lin/OneTwoVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>清华等</td>
+<td>2025.05.17</td>
+<td>推理与执行协同</td>
+</tr>
+<tr>
+<th scope="row">UniVLA</th>
+<td><a href="https://arxiv.org/pdf/2505.06111" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/OpenDriveLab/UniVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>港大等</td>
+<td>2025.05.09</td>
+<td>潜在动作表征</td>
+</tr>
+<tr>
+<th scope="row">MoManipVLA</th>
+<td><a href="https://arxiv.org/pdf/2503.13446" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://gary3410.github.io/momanipVLA/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>北邮 / NTU 等</td>
+<td>2025.03.17</td>
+<td>移动操作</td>
+</tr>
+<tr>
+<th scope="row">TLA</th>
+<td><a href="https://arxiv.org/pdf/2503.08548" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://sites.google.com/view/tactile-language-action/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>三星等</td>
+<td>2025.03.11</td>
+<td>引入触觉模态</td>
+</tr>
+<tr>
+<th scope="row">PointVLA</th>
+<td><a href="https://arxiv.org/pdf/2503.07511" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://pointvla.github.io/" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>美的等</td>
+<td>2025.03.10</td>
+<td>点云微调 2D VLA</td>
+</tr>
+<tr>
+<th scope="row">SafeVLA</th>
+<td><a href="https://arxiv.org/abs/2503.03480" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/PKU-Alignment/SafeVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>北大</td>
+<td>2025.03.05</td>
+<td>安全对齐</td>
+</tr>
+<tr>
+<th scope="row">HybridVLA</th>
+<td><a href="https://arxiv.org/pdf/2503.10631" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/PKU-HMI-Lab/Hybrid-VLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>北大</td>
+<td>2025.03.17</td>
+<td>扩散 + 自回归统一</td>
+</tr>
+<tr>
+<th scope="row">DexVLA</th>
+<td><a href="https://arxiv.org/pdf/2502.05855" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/juruobenruo/DexVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>美的 / 东南</td>
+<td>2025.02.09</td>
+<td>多 action head</td>
+</tr>
+<tr>
+<th scope="row">DexGraspVLA</th>
+<td><a href="https://arxiv.org/abs/2502.20900" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/Psi-Robot/DexGraspVLA" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>北大</td>
+<td>2025.02.28</td>
+<td>灵巧手抓取</td>
+</tr>
+<tr>
+<th scope="row">UP-VLA</th>
+<td><a href="https://arxiv.org/pdf/2501.18867" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>清华</td>
+<td>2025.02.03</td>
+<td>预测辅助</td>
+</tr>
+<tr>
+<th scope="row">UniAct</th>
+<td><a href="https://arxiv.org/abs/2501.10105" rel="noopener noreferrer" target="_blank">link</a>｜<a href="https://github.com/2toinf/UniAct" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>清华</td>
+<td></td>
+<td>通用动作空间</td>
+</tr>
+<tr>
+<th scope="row">CoT-VLA</th>
+<td><a href="https://arxiv.org/pdf/2503.22020" rel="noopener noreferrer" target="_blank">link</a></td>
+<td>NVIDIA / Stanford</td>
+<td></td>
+<td>CoT 融入 VLA</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>(5.4) 2026 进展 ⭐</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#54-2026-%E8%BF%9B%E5%B1%95-" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<p>前面几节的工作几乎都叫「某某 VLA」。但到 2026 年，动作模型的形态已经不止这一种，读论文时会频繁碰到几个新缩写。按<strong>动作是怎么生成的</strong>来分，大致是这几类：</p>
+<div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">家族</th>
+<th scope="col">动作从哪来</th>
+<th scope="col">直观理解</th>
+<th scope="col">代表工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>VLA</strong>（Vision-Language-Action）</th>
+<td>视觉 + 语言直接映射到动作</td>
+<td>看一眼、听指令、直接动</td>
+<td>π0 / π0.5、GR00T N1 系列、RDT-1B、OpenVLA</td>
+</tr>
+<tr>
+<th scope="row"><strong>VA</strong>（Vision-Action）</th>
+<td>只吃视觉，不接受语言条件</td>
+<td>任务固定时更轻、更快</td>
+<td>ACT、Diffusion Policy 及其变体</td>
+</tr>
+<tr>
+<th scope="row"><strong>WAM</strong>（World-Action Model）</th>
+<td>用未来预测参与动作训练或生成，推理时可采用联合预测，也可只输出动作</td>
+<td>先在脑子里想一遍再动手</td>
+<td>入门可先读上一节的 WorldVLA；此后出现了 FastWAM、X-WAM 等专做此事的一类</td>
+</tr>
+<tr>
+<th scope="row"><strong>记忆增强</strong>（Memory-Augmented）</th>
+<td>在策略内部显式维护跨时刻的记忆</td>
+<td>解决「我刚才把盖子放哪了」</td>
+<td>π0.6-MEM / π0.7（见下文）；评测用 RMBench</td>
+</tr>
+</tbody>
+</table></div>
+<p>还有一个和本体相关的常见缩写 <strong>WBC</strong>（Whole-Body Control，全身控制）：把控制目标从「机械臂末端」扩展到躯干、腿、头等整个身体，是人形机器人方向的主线之一，详见<a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/control.md#wbc" rel="noopener noreferrer" target="_blank">控制篇 (4) 全身控制</a>。2026 年起也常见「全身智能」（Whole-Body Intelligence）这个说法，主要来自 Gemini Robotics 2 的表述，指的是让同一个策略同时管规划与全身运动，目前更多是产品叙事而非公认术语。</p>
+<p><strong>这几个家族并不互斥。</strong> 实际论文里经常是叠加的——一个模型可以既是 VLA、又带世界模型预测、还加了记忆模块。所以看到新工作时，比记住它叫什么更有用的是问三个问题：<strong>动作表示是什么</strong>（连续回归 / 离散 token / 扩散）、<strong>条件里有没有语言</strong>、<strong>有没有显式预测未来</strong>。这三条基本就能定位它在上面这张表里的位置，也是复现时最先要搞清楚的三件事。</p>
+<h3>四个正在发生的变化</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#%E5%9B%9B%E4%B8%AA%E6%AD%A3%E5%9C%A8%E5%8F%91%E7%94%9F%E7%9A%84%E5%8F%98%E5%8C%96" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<p><strong>(1) 从「只学演示」到「从经验里学」。</strong> 纯模仿演示数据很容易停在「成功一半」的水平，再往上堆演示的边际收益迅速衰减。π*0.6 提出的 <a href="https://arxiv.org/abs/2511.14759" rel="noopener noreferrer" target="_blank">RECAP</a> 把演示、自主 rollout 与人工介入纠正混在一起做 RL（用 advantage 条件化绕开 flow matching 模型拿不到 action log-prob 的问题），在叠衣服、组装纸箱、做咖啡这类长任务上把吞吐翻倍、失败率减半。<strong>RL 后训练正在从加分项变成必选项</strong>，国内工作里 Hy-Embodied-0.5-VLA 的 <a href="https://wuyeyexvnainai.github.io/flowpro/" rel="noopener noreferrer" target="_blank">FlowPRO</a> 偏好优化、LingBot-VLA 的 RL 后训练都是同一思路。</p>
+<p><strong>(2) 记忆从可选模块进入架构设计。</strong> 长任务里「刚才把盖子放哪了」是硬需求。π0.6-MEM 与 <a href="https://arxiv.org/abs/2604.15483" rel="noopener noreferrer" target="_blank">π0.7</a> 把记忆系统直接做进主干（对历史帧做时空压缩后输出固定数量 token），Hy-Embodied-0.5-VLA 也带了多帧历史的紧凑记忆编码器。评测侧有 <a href="https://rmbench.github.io/" rel="noopener noreferrer" target="_blank">RMBench</a> 专测记忆依赖任务。</p>
+<p><strong>(3) 世界模型进入推理链路。</strong> 不再是「另做一个世界模型」，而是把未来预测嵌进策略内部：<a href="https://arxiv.org/abs/2607.04988" rel="noopener noreferrer" target="_blank">InternVLA-A1.5</a> 用可学习的 foresight token 去查询未来动态、训练时由一个冻结的视频生成模型监督，推理时把视频分支丢掉以控制延迟；NVIDIA 的 GR00T N2 则直接建在 DreamZero 这套 World-Action Model 框架上。</p>
+<p><strong>(4) 从桌面延伸到全身。</strong> <a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/" rel="noopener noreferrer" target="_blank">Gemini Robotics 2</a>（2026.07）是个明确的分水岭：此前几代基本是「上半身 / 桌面」模型，这一代开始控制完整人形——从脚到指尖，配套还拆成了三个模型（VLA 负责运动控制、ER 2 负责具身推理与多机协同、On-Device 2 负责本地部署）。</p>
+<blockquote>
+<p>顺着这四条看，会发现<strong>竞争焦点已经从「架构」转向「数据配方 + 评测」</strong>。2026 年那篇<a href="https://arxiv.org/abs/2604.23001" rel="noopener noreferrer" target="_blank">数据视角的 VLA 综述</a>把这点讲得很直接：未来的进展更多取决于数据引擎与评测协议的协同设计，而不是模型架构，因此应当把数据基础设施当作一等研究问题。</p>
+</blockquote>
+<h3>代表工作（2025 末 — 2026）</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#%E4%BB%A3%E8%A1%A8%E5%B7%A5%E4%BD%9C2025-%E6%9C%AB--2026" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<details class="referenceTableDetails" open=""><summary>展开表格（11 项）</summary><div aria-label="可横向滚动的对照表" class="referenceTableScroll" role="region" tabindex="0"><table class="articleTable referenceTable">
+<thead>
+<tr>
+<th scope="col">工作</th>
+<th scope="col">链接</th>
+<th scope="col">机构</th>
+<th scope="col">时间</th>
+<th scope="col">一句话看点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">VLAct</th>
+<td><a href="https://arxiv.org/abs/2608.27550" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://github.com/starVLA/VLAct" rel="noopener noreferrer" target="_blank">repo</a>｜<a href="https://starvla.github.io/VLAct/" rel="noopener noreferrer" target="_blank">主页</a></td>
+<td>港中文 / 港科大 / 思谋</td>
+<td>2026.08</td>
+<td>表征驱动的继续预训练；只用开源数据 + 16 卡做出可复用动作主干</td>
+</tr>
+<tr>
+<th scope="row">Gemini Robotics 2</th>
+<td><a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/" rel="noopener noreferrer" target="_blank">blog</a></td>
+<td>Google DeepMind</td>
+<td>2026.07</td>
+<td>全身智能；VLA / ER / On-Device 三模型分工</td>
+</tr>
+<tr>
+<th scope="row">InternVLA-A1.5</th>
+<td><a href="https://arxiv.org/abs/2607.04988" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://github.com/InternRobotics/InternVLA-A-series" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>上海 AI Lab</td>
+<td>2026.07</td>
+<td>foresight token 查询未来动态，由视频生成模型监督</td>
+</tr>
+<tr>
+<th scope="row">Hy-Embodied-0.5-VLA</th>
+<td><a href="https://arxiv.org/abs/2606.14409" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://github.com/Tencent-Hunyuan/Hy-Embodied-0.5-VLA" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>腾讯混元</td>
+<td>2026.06</td>
+<td>万小时级 UMI 数据 + 记忆编码器 + RL 后训练的完整栈</td>
+</tr>
+<tr>
+<th scope="row">π0.7</th>
+<td><a href="https://arxiv.org/abs/2604.15483" rel="noopener noreferrer" target="_blank">paper</a></td>
+<td>Physical Intelligence</td>
+<td>2026.04</td>
+<td>可操控的通用基座；记忆 + 多模态上下文条件</td>
+</tr>
+<tr>
+<th scope="row">Xiaomi-Robotics-0</th>
+<td><a href="https://arxiv.org/abs/2602.12684" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://github.com/XiaomiRobotics/Xiaomi-Robotics-0" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>小米</td>
+<td>2026.02</td>
+<td>4.7B，面向实时执行；权重与后训练代码开源</td>
+</tr>
+<tr>
+<th scope="row">LingBot-VLA</th>
+<td><a href="https://arxiv.org/abs/2601.18692" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://github.com/Robbyant/lingbot-vla" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>蚂蚁灵波</td>
+<td>2026.01</td>
+<td>两万小时多构型真机预训练；配套开源 GM-100 基准</td>
+</tr>
+<tr>
+<th scope="row">UnifoLM-VLA-0</th>
+<td><a href="https://github.com/unitreerobotics/unifolm-vla" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>宇树科技</td>
+<td>2026.01</td>
+<td>面向人形操作；强化空间语义的继续预训练</td>
+</tr>
+<tr>
+<th scope="row">InternVLA-A1</th>
+<td><a href="https://arxiv.org/abs/2601.02456" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://github.com/InternRobotics/InternVLA-A-series" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>上海 AI Lab</td>
+<td>2026.01</td>
+<td>把未来视觉状态与动作作为联合训练目标</td>
+</tr>
+<tr>
+<th scope="row">π*0.6（RECAP）</th>
+<td><a href="https://arxiv.org/abs/2511.14759" rel="noopener noreferrer" target="_blank">paper</a>｜<a href="https://www.pi.website/blog/pistar06" rel="noopener noreferrer" target="_blank">blog</a></td>
+<td>Physical Intelligence</td>
+<td>2025.11</td>
+<td>演示 + 自主经验 + 人工纠正混合 RL，吞吐翻倍</td>
+</tr>
+<tr>
+<th scope="row">GR00T N1.7 / N2</th>
+<td><a href="https://github.com/NVIDIA/Isaac-GR00T" rel="noopener noreferrer" target="_blank">repo</a></td>
+<td>NVIDIA</td>
+<td>2026</td>
+<td>N1.7 已商用早期接入；N2 转向 World-Action Model 架构</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>评测正在变严</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide/blob/main/topics/algorithm.md#%E8%AF%84%E6%B5%8B%E6%AD%A3%E5%9C%A8%E5%8F%98%E4%B8%A5" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<p>一个容易忽略但很实际的变化：<strong>老基准开始饱和、且有记忆效应</strong>，光看 LIBERO 的数字已经不足以说明问题。因此出现了两类补充手段——一是更抗「刷分」的仿真基准（<a href="https://arxiv.org/abs/2510.13626" rel="noopener noreferrer" target="_blank">LIBERO-Plus</a> 用七类扰动把 LIBERO 扩成一万多个任务并分五档难度、<a href="https://arxiv.org/abs/2512.22539" rel="noopener noreferrer" target="_blank">VLA-Arena</a> 补上动态场景与安全约束、<a href="https://robodojo-benchmark.com/leaderboard" rel="noopener noreferrer" target="_blank">RoboDojo</a>），二是真机分布式评测：<a href="https://robo-arena.github.io/" rel="noopener noreferrer" target="_blank">RoboArena</a>（<a href="https://arxiv.org/abs/2506.18123" rel="noopener noreferrer" target="_blank">论文</a>）不再统一任务，而是让分布在多所机构的评测者自选场景、对策略做双盲两两对比，再聚合成排名。自己做实验时，<strong>至少报一个仿真基准 + 一个真机或第三方榜单</strong>会比只报单一数字可信得多。</p>
+<blockquote>
+<p>🌱 <strong>新手建议</strong>：不要一上来就横向啃十几个 foundation model。更快的路径是先拿 ACT 或 Diffusion Policy 这类结构简单的基线，把「采数据 → 训练 → 在仿真里评测」这条链路完整跑通一遍（可以直接用主页第 2 章的实战教程），先建立起对数据格式、动作维度、评测指标的手感，再回头读 π0、GR00T 这类大模型的论文，会清楚很多。</p>
+</blockquote>
+<p><strong>去哪找可运行的实现？</strong> 这些模型的开源实现比较分散，两个地方能省不少事：<a href="https://github.com/huggingface/lerobot" rel="noopener noreferrer" target="_blank">LeRobot</a> 提供了统一的数据集格式和多个策略的训练代码，它的数据格式目前基本是通用底座；<a href="https://github.com/XPolicyLab/XPolicyLab" rel="noopener noreferrer" target="_blank">XPolicyLab</a> 把数十个策略收敛到了同一套部署接口，适合需要在同一批任务上横向对比多个模型的场景。</p>
+<p><strong>小结</strong>：<br>
+VLA 从「把动作 token 化」一路走到了「能从自己的失败里改进」。如果只记一句话：<strong>2026 年拉开差距的不是 backbone，而是数据配方、RL 后训练与评测的可信度</strong>。落到做项目上，优先级大致是——先用 ACT / DP 跑通全链路，再挑一个开源基座（π 系列、GR00T、InternVLA-A 系列都有可用权重）做微调，然后把力气花在数据质量和一个诚实的评测协议上，而不是换更大的模型。</p>
+<h3>(3) Useful Info —— 有利于搭建认知的资料</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#-3-useful-info--%E6%9C%89%E5%88%A9%E4%BA%8E%E6%90%AD%E5%BB%BA%E8%AE%A4%E7%9F%A5%E7%9A%84%E8%B5%84%E6%96%99" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<p>这一章用于<strong>快速建立对具身智能领域的整体认知</strong>，适合在系统学习算法、工程或硬件之前，用来了解技术版图、社区生态与研究脉络。</p>
+<h3>(3.1) 方向性与方法论资料</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#31-%E6%96%B9%E5%90%91%E6%80%A7%E4%B8%8E%E6%96%B9%E6%B3%95%E8%AE%BA%E8%B5%84%E6%96%99" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<ul>
+<li>具身智能基础技术路线（Yunlong Dong）：<a href="https://www.bilibili.com/video/BV1d5ukedEsi" rel="noopener noreferrer" target="_blank">bilibili</a></li>
+<li>斯坦福机器人学导论：<a href="https://www.bilibili.com/video/BV17T421k78T" rel="noopener noreferrer" target="_blank">bilibili</a></li>
+<li>Cyber Nachos（偏系统与工程思维）：<a href="https://cybernachos.github.io/" rel="noopener noreferrer" target="_blank">website</a></li>
+</ul>
+<h3>(3.2) 社区与自媒体（长期跟进价值高）</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#32-%E7%A4%BE%E5%8C%BA%E4%B8%8E%E8%87%AA%E5%AA%92%E4%BD%93%E9%95%BF%E6%9C%9F%E8%B7%9F%E8%BF%9B%E4%BB%B7%E5%80%BC%E9%AB%98" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<p><strong>中文（微信公众号）</strong><br>
+石麻日记、Lumina 具身智能、机器之心、新智元、量子位、具身智能研究室、具身纪元、Human Five、Xbot 具身知识库、具身智能之心、自动驾驶之心、3D 视觉工坊、将门创投、RLCN 强化学习研究、CVHub</p>
+<p><strong>中文（小红书博主）</strong><br>
+WhynotTV、TianxingChen（陈天行）、穆尧_YaoMarkMu、许华哲 Harry、周博宇、高飞、李弘扬、朱政、丁琰、YY 硕、Mango-Man、RHOSLab #PI-李永露、正合时宜、心言任永亮、York Yang-Dyna Robotics、哲伦班长、吴翼、丁文超、陈思衡、韩晓光、梁俊卫</p>
+<blockquote>
+<p>小红书上曾有一场 AI 学者 Ask Me Anything 活动，多位具身与机器人方向的老师在其中答疑，<a href="https://www.pingwest.com/a/308126" rel="noopener noreferrer" target="_blank">精华实录</a>可作为寻找值得关注账号的线索。</p>
+</blockquote>
+<p><strong>社区与 wiki</strong></p>
+<ul>
+<li>Simulately（社区维护的仿真器 wiki，选仿真器时的第一站）：<a href="https://simulately.wiki/" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>巨神研习社：<a href="http://www.jushenyanxishe.com/" rel="noopener noreferrer" target="_blank">website</a></li>
+</ul>
+<p><strong>英文 newsletter / 媒体 / 播客</strong></p>
+<ul>
+<li>Import AI（Jack Clark，偏政策与产业视角）：<a href="https://jack-clark.net/" rel="noopener noreferrer" target="_blank">newsletter</a></li>
+<li>The Batch（DeepLearning.AI，综述性强、门槛低）：<a href="https://www.deeplearning.ai/the-batch/" rel="noopener noreferrer" target="_blank">newsletter</a></li>
+<li>Ahead of AI（Sebastian Raschka，训练与实现细节）：<a href="https://magazine.sebastianraschka.com/" rel="noopener noreferrer" target="_blank">newsletter</a></li>
+<li>Humanoid Daily（人形机器人行业日更）：<a href="https://johnkoetsier.com/humanoid-daily/" rel="noopener noreferrer" target="_blank">website</a>｜Machine Dawn：<a href="https://machinedawn.ai/" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>IEEE Spectrum Robotics：<a href="https://spectrum.ieee.org/topic/robotics/" rel="noopener noreferrer" target="_blank">website</a>｜The Robot Report（偏商业化与供应链）：<a href="https://www.therobotreport.com/" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>TWIML AI Podcast：<a href="https://twimlai.com/podcast/twimlai/" rel="noopener noreferrer" target="_blank">podcast</a>｜The Robot Brains（Pieter Abbeel 主持）：<a href="https://www.therobotbrains.ai/" rel="noopener noreferrer" target="_blank">podcast</a></li>
+</ul>
+<h3>(3.3) 实验室与学术生态</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#33-%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E5%AD%A6%E6%9C%AF%E7%94%9F%E6%80%81" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<ul>
+<li>Robotics 实验室总结：<a href="https://zhuanlan.zhihu.com/p/682671294?utm_psn=1782122763157188608" rel="noopener noreferrer" target="_blank">zhihu link1</a>｜<a href="https://zhuanlan.zhihu.com/p/682692024?utm_psn=1782122945184796672" rel="noopener noreferrer" target="_blank">zhihu link2</a></li>
+<li>具身智能华人高引榜：<a href="https://github.com/Will-Gao/Embodied_Intelligence" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Lumina 具身智能社区：<a href="https://lumina-embodied.ai/" rel="noopener noreferrer" target="_blank">website</a></li>
+</ul>
+<h3>(3.4) 高质量会议与期刊（论文检索时重点关注）</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#34-%E9%AB%98%E8%B4%A8%E9%87%8F%E4%BC%9A%E8%AE%AE%E4%B8%8E%E6%9C%9F%E5%88%8A%E8%AE%BA%E6%96%87%E6%A3%80%E7%B4%A2%E6%97%B6%E9%87%8D%E7%82%B9%E5%85%B3%E6%B3%A8" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<p><strong>机器人</strong>：Science Robotics, TRO, IJRR, JFR, RSS, RAL, IROS, ICRA, CoRL</p>
+<p><strong>计算机视觉</strong>：CVPR, ICCV, ECCV｜<strong>机器学习</strong>：NeurIPS, ICML, ICLR｜<strong>AI 与 NLP</strong>：AAAI, ACL</p>
+<h3>(3.5) 论文列表（长期跟进研究进展与选题调研）</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#35-%E8%AE%BA%E6%96%87%E5%88%97%E8%A1%A8%E9%95%BF%E6%9C%9F%E8%B7%9F%E8%BF%9B%E7%A0%94%E7%A9%B6%E8%BF%9B%E5%B1%95%E4%B8%8E%E9%80%89%E9%A2%98%E8%B0%83%E7%A0%94" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<ul>
+<li>Awesome Humanoid Robot Learning（Yanjie Ze）：<a href="https://github.com/YanjieZe/awesome-humanoid-robot-learning" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Paper Reading List（DeepTimber Community）：<a href="https://github.com/DeepTimber-Robot-Lab/Paper-Reading-List" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Paper List（Yanjie Ze）：<a href="https://github.com/YanjieZe/Paper-List" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>RoboScholar / Embodied AI Paper List（Tianxing Chen）：<a href="https://github.com/TianxingChen/Paper-List-For-EmbodiedAI" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome LLM Robotics：<a href="https://github.com/GT-RIPL/Awesome-LLM-Robotics" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome Video Robotic Papers：<a href="https://github.com/H-Freax/Awesome-Video-Robotic-Papers" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome Embodied Robotics and Agent：<a href="https://github.com/zchoi/Awesome-Embodied-Robotics-and-Agent" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>awesome-embodied-vla / va / vln：<a href="https://github.com/jonyzhang2023/awesome-embodied-vla-va-vln" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome Affordance Learning：<a href="https://github.com/hq-King/Awesome-Affordance-Learning" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Embodied AI Paper TopConf：<a href="https://github.com/Songwxuan/Embodied-AI-Paper-TopConf" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome <strong>RL-VLA</strong> for Robotic Manipulation（Haoyuan Deng）：<a href="https://github.com/Denghaoyuan123/Awesome-RL-VLA" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome <strong>Efficient-VLA</strong> for Robotic Manipulation（Weifan Guan）：<a href="https://github.com/guanweifan/awesome-efficient-vla" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>Awesome Embodied Data：<a href="https://jasper-aaa.github.io/embodied-data-pyramid/" rel="noopener noreferrer" target="_blank">project</a>｜<a href="https://github.com/worldbench/awesome-embodied-data-pyramid" rel="noopener noreferrer" target="_blank">repo</a>｜<a href="https://arxiv.org/abs/2607.24744v1" rel="noopener noreferrer" target="_blank">arXiv</a></li>
+</ul>
+<h3>(3.6) 年度趋势总结</h3>
+<p><a href="https://github.com/TianxingChen/Embodied-AI-Guide#36-%E5%B9%B4%E5%BA%A6%E8%B6%8B%E5%8A%BF%E6%80%BB%E7%BB%93" rel="noopener noreferrer" target="_blank">来源章节</a></p>
+<ul>
+<li>1,228 篇 VLA 论文里的数据问题（2026.06，实证分析：VLA 论文量同比增长 5 倍）：<a href="https://labelstud.io/blog/vla-robot-data-problem/" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>VLA 数据集 / 基准 / 数据引擎综述（2026.04）：<a href="https://arxiv.org/abs/2604.23001" rel="noopener noreferrer" target="_blank">arXiv</a>｜<a href="https://github.com/ziyaow1010/vla-datasets-benchmarks" rel="noopener noreferrer" target="_blank">repo</a></li>
+<li>State of Robot Learning（Dec 2025）：<a href="https://vedder.io/misc/state_of_robot_learning_dec_2025.html" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>许华哲 - 具身智能：2025 回望：<a href="https://zhuanlan.zhihu.com/p/1983661736180589668" rel="noopener noreferrer" target="_blank">website</a></li>
+<li>林天威 - 具身 VLA 的 2025：从 Demo 到通用的距离：<a href="https://zhuanlan.zhihu.com/p/1989799567177307432" rel="noopener noreferrer" target="_blank">website</a></li>
+</ul>
+<h3>相关文章</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/articles/embodied-data/">具身智能数据采集｜路线、方法与规模化思考<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ </div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=8b3a2433c9"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=cc3a4c780b"></script>
+</body></html>

@@ -924,6 +924,7 @@ function collectionCalculator(){
 }
 const guideFigures={'embodied-data':collectionCalculator,'robot-hardware':armDemo,'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
 function renderProjectGuide(entry){
+ if(entry.richBody)return txt(entry.richBody)+renderArticleReferences(entry)
  const sections=entry.body.map((pair,i)=>{
   const number=entry.id==='robotwin'&&i>entry.figureAt?i+2:i
   const heading=i?guideHeading(number,...entry.headings[i]):''
@@ -940,10 +941,13 @@ function renderProjectGuide(entry){
   const sources=refs?.length?`<div class="waveRefs">${refs.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''
   return heading+text+(table?articleTable(table):'')+code+figure+examples+sources
  }).join('')
+ return sections+renderArticleReferences(entry)
+}
+function renderArticleReferences(entry){
  const reference=byId[entry.relatedArticle||(entry.project==='leak'?'pipes':entry.project)]
  const project=entry.relatedArticle&&entry.project?byId[entry.project]:null
  const heading=project?t('相关项目与文章','Related project and article'):reference.group==='articles'?t('相关文章','Related article'):studyIds.has(reference.id)?t('相关研究','Related research'):t('相关项目','Related project')
- return sections+`<h3>${heading}</h3>
+ return `<h3>${heading}</h3>
  <div class="waveRefs">${project?`<a href="${href(project)}">${esc(txt(project.title))}${icon('next',16)}</a>`:''}<a href="${href(reference)}">${esc(txt(reference.title))}${icon('next',16)}</a>
  ${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`
 }
