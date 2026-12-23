@@ -160,6 +160,22 @@ const portfolio = {
     [
      "运动控制",
      "Motion control"
+    ],
+    [
+     "机械臂",
+     "Robotic arms"
+    ],
+    [
+     "视觉感知",
+     "Visual perception"
+    ],
+    [
+     "物理仿真",
+     "Physics simulation"
+    ],
+    [
+     "系统与部署",
+     "Systems & deployment"
     ]
    ],
    "outcome": [
