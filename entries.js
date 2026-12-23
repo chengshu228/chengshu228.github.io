@@ -196,8 +196,8 @@ const portfolio = {
    "from": "2025-12",
    "to": "2026-08",
    "kind": [
-    "兼职",
-    "Part-time"
+    "外部顾问（兼职）",
+    "Part-time external consultant"
    ],
    "title": [
     "HYELE Limited",
