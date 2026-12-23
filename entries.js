@@ -2138,16 +2138,6 @@ const portfolio = {
       "在覆盖 **4 层、12 户**的住宅管网仿真中，多任务模型同时预测楼层、住户和泄漏点。无噪声测试中，三项全部判对的样本占 **95.33%**。我还评估了噪声对定位的影响，探索将水力学约束引入神经网络，用于异常检测、故障定位和泄漏量估计。",
       "In a simulated network serving **12 households on 4 floors**, a multitask model identified the floor, household and leak point together in **95.33%** of noise-free test cases. I also assessed how noise affected localization and explored adding hydraulic constraints to neural networks to detect anomalies, locate faults and estimate leak rates."
      ]
-    ],
-    [
-     [
-      "管网泄漏检测方法综述",
-      "Review of water network leak detection methods"
-     ],
-     [
-      "作为第一作者，我系统梳理了 **179 篇同行评议研究**，按泄漏检测、区域定位、漏点精确定位和漏损特征估计四类任务，比较仿真、实验管网与现场数据上的验证结果。2026 年 6 月，我公开了 **8 张文献附表**（S1–S8）。",
-      "As first author, I reviewed **179 peer-reviewed studies** on leak detection, area localization, pinpointing and leak characterization. For each task, I compared results from simulations, test rigs and operating networks. In June 2026, I published **eight supplementary tables** (S1–S8)."
-     ]
     ]
    ],
    "sources": [
@@ -2229,10 +2219,6 @@ const portfolio = {
      [
       "我与团队共同研发的住宅楼供水管网泄漏检测系统及方法已获中国发明专利授权。我还撰写了第一作者论文和技术报告，并在新加坡和巴西的 IAHR 国际会议上报告研究进展。",
       "The system and method my team and I developed for detecting leaks in residential water networks received a Chinese invention patent. I also wrote first-author manuscripts and technical reports and presented the findings at IAHR meetings in Singapore and Brazil."
-     ],
-     [
-      "作为第一作者，我系统梳理了 179 篇同行评议研究。能发出泄漏警报的模型，能否进一步指出哪一段管道需要检修？我按泄漏检测、区域定位、漏点精确定位和漏损特征估计四类任务，分别比较水力仿真、实验管网和实际供水系统中的传感器配置、样本来源与验证条件。2026 年 6 月，我公开了 8 张文献附表（S1–S8），按模型类型整理了从支持向量机、树模型到神经网络的研究，并单列物理信息神经网络和迁移学习，方便读者在相近工况下比较结果。",
-      "Can a model that raises a leak alarm also identify the pipe that needs repair? As first author, I reviewed 179 peer-reviewed studies covering detection, area localization, pinpointing and leak characterization. For each task, I compared sensor configurations, data sources and validation conditions across hydraulic simulations, test rigs and operating networks. In June 2026, I published eight supplementary tables (S1–S8) organized by model family, from support vector machines and tree models to neural networks. Separate tables cover physics-informed neural networks and transfer learning so readers can compare results under similar conditions."
      ]
     ],
     "tags": [
@@ -2289,11 +2275,6 @@ const portfolio = {
      [
       "研究产出",
       "Research outputs"
-     ],
-     [
-      "管网泄漏检测方法综述",
-      "Review of water network leak detection methods",
-      "review"
      ]
     ],
     "keywords": [
