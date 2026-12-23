@@ -1015,7 +1015,23 @@ function xrArchitecture(){
 }
 
 
-const guideFigures={'pico-g1-teleoperation':xrArchitecture,'embodied-data':collectionCalculator,'robot-hardware':armDemo,'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
+// shape_26.png, pixel coordinates from the two exported ONNX models at conf=0.25.
+function annotationError(){
+ const shapes='<circle cx="115" cy="124" r="76" fill="#518cf5"/><path d="M479 49L527 249H431Z" fill="#e39a48"/>'
+ const boxes='<path d="M40 51H191V204H40Z M435 57H526V248H435Z" stroke="#64f1d0"/>'
+ const masks='<polygon points="474,48 472,76 464,84 464,106 456,114 456,146 448,156 448,172 440,180 440,208 432,218 432,236 524,238 526,230 518,220 518,196 510,188 510,164 502,156 502,130 494,120 494,98 486,90 486,66 478,60 478,50" stroke="#65f9d8"/><polygon points="458,120 456,148 450,154 448,174 440,186 440,210 432,220 432,244 524,246 526,234 518,222 518,200 510,188 510,168 502,156 500,128 492,120" stroke="#f64a85" stroke-dasharray="11 6"/>'
+ const overlay=(heading,paths,caption)=>`<div><strong>${heading}</strong>
+ <svg viewBox="0 0 640 280" role="img" aria-label="${caption}" style="display:block;width:100%;margin:8px 0;border-radius:8px;background:#101f35">
+ ${shapes}<g fill="none" stroke-width="5" stroke-linejoin="round">${paths}</g></svg>
+ <span>${caption}</span></div>`
+ return `<figure class="roomFlow"><figcaption>${t('同一张图，两种预测','Two predictions on the same image')} · shape_26.png</figcaption>
+ <div style="display:grid;gap:18px;margin-top:16px">
+ ${overlay('YOLO11s',boxes,t('两个框，分别对应圆和三角形。','Two boxes cover two distinct objects.'))}
+ ${overlay('YOLO11s-seg',masks,t('实线与虚线都在右侧，左边的圆没有掩码。','Both the solid and dashed outlines are on the right. The circle has no mask.'))}
+ </div><p>${t('按模型输出坐标重绘，裁去下方空白。','Redrawn from model coordinates with the empty lower margin cropped.')}</p></figure>`
+}
+
+const guideFigures={'annotation-error':annotationError,'pico-g1-teleoperation':xrArchitecture,'embodied-data':collectionCalculator,'robot-hardware':armDemo,'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
 function renderProjectGuide(entry){
  if(entry.richBody)return txt(entry.richBody)+renderArticleReferences(entry)
  const sections=entry.body.map((pair,i)=>{
@@ -1029,7 +1045,8 @@ function renderProjectGuide(entry){
   <pre${entry.area==='llm'?' class="promptText"':''}><code data-value="snippet-${i}">${esc(txt(sample))}</code></pre>`:''
   const rows=entry.examples?.[i]?.map(row=>row.map(value=>esc(txt(value))))
   const examples=rows?(entry.area==='llm'?guideQuestions(rows):guideChecks(rows)):''
-  const figure=entry.figureAt===i?guideFigures[entry.id]?.(entry)||'':''
+  const diagram=entry.sectionFigures?.[i]||(entry.figureAt===i?entry.id:null)
+  const figure=diagram?guideFigures[diagram]?.(entry)||'':''
   const refs=entry.sectionLinks?.[i]
   const sources=refs?.length?`<div class="waveRefs">${refs.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''
   return heading+text+(table?articleTable(table):'')+code+figure+examples+sources

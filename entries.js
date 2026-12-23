@@ -10760,14 +10760,13 @@ const portfolio = {
   {
    "id": "room-annotation",
    "area": "cv",
-   "project": "inspect",
    "relatedArticle": "object-segmentation",
    "group": "articles",
    "kind": [
     "技术文章",
     "Technical article"
    ],
-   "image": 2,
+   "image": "annotation",
    "from": "2026-12",
    "title": [
     "基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练",
@@ -10782,36 +10781,34 @@ const portfolio = {
     "AI-assisted annotation · YOLO training"
    ],
    "tags": [
-    "物品检测",
-    "目标检测",
-    "AI 辅助标注",
-    "图片标注",
-    "预标注",
-    "12 类",
     "X-AnyLabeling",
+    "AI 辅助标注",
     "Grounding DINO",
     "GroundingSAM2",
     "SAM 2",
-    "SAM 2.1 Large",
+    "SAM 2.1",
     "YOLO11s",
     "YOLO11s-seg",
-    "YOLO11s-pose",
-    "YOLOE",
-    "CVAT",
-    "Label Studio",
-    "LabelMe",
-    "LabelImg",
-    "PaddleOCR",
-    "RTX 5070 Ti",
-    "数据集",
+    "目标检测",
     "实例分割",
-    "OCR",
-    "image annotation",
+    "数据集导出",
+    "预标注",
+    "标签复核",
+    "模型训练",
+    "训练集",
+    "验证集",
+    "ONNX",
+    "Ultralytics",
+    "classes.txt",
+    "data.yaml",
+    "Python",
     "object detection",
+    "instance segmentation",
+    "AI-assisted annotation",
+    "dataset export",
+    "model training",
     "pre-labeling",
-    "segmentation",
-    "YOLO 模型训练",
-    "YOLO training"
+    "mAP"
    ],
    "keywords": [
     [
@@ -10841,631 +10838,400 @@ const portfolio = {
      "Background"
     ],
     [
-     "在本机标注，还是分给团队？",
-     "Local annotation or team review?"
+     "准备标注工具和训练环境",
+     "Set up the annotation and training tools"
     ],
     [
-     "让模型先找物体，按需描轮廓",
-     "Find objects first and trace outlines when needed"
+     "打开图片，固定类别顺序",
+     "Open images and lock the class order"
     ],
     [
-     "从检查结果倒推标注方式",
-     "Work backward from the room check"
+     "用 Grounding DINO 生成候选框",
+     "Propose boxes with Grounding DINO"
     ],
     [
-     "首批 12 类物品，先约定一框代表什么",
-     "Set a counting unit for each of the first 12 classes"
+     "用 SAM 2 修轮廓，逐张复核",
+     "Refine masks with SAM 2 and review each image"
     ],
     [
-     "把英文提示词变成可用的标注",
-     "Turn an English prompt into usable labels"
+     "导出 YOLO 标签，核对第一张图",
+     "Export YOLO labels and check the first image"
     ],
     [
-     "从第一次导出到机器人复查",
-     "From export to a robot field check"
+     "整理目录，写好数据集 YAML",
+     "Organize the splits and dataset YAML"
+    ],
+    [
+     "训练 YOLO11s 和 YOLO11s-seg",
+     "Train YOLO11s and YOLO11s-seg"
+    ],
+    [
+     "读验证指标，再看预测图",
+     "Check validation metrics and inspect predictions"
+    ],
+    [
+     "把训练权重导出为 ONNX",
+     "Export the trained weights to ONNX"
+    ],
+    [
+     "在 X-AnyLabeling 里加载自训练模型",
+     "Load a custom model in X-AnyLabeling"
+    ],
+    [
+     "复盘一次漏检和重复标注",
+     "Diagnose a miss and a duplicate"
     ]
    ],
    "body": [
     [
-     "同一张图片，如果只需要统计物体数量，给每个物体画一个框就够了。如果还要测量它在图像中占了多大面积，就需要沿边缘标出轮廓。训练 YOLO 模型前，先确定模型要输出什么，才能选对标注方式。\n\n在 X-AnyLabeling 中，我用英文提示词告诉 Grounding DINO 要找哪些物体。它给出候选框后，检测任务可以直接进入人工复核。需要精确轮廓时，再把框交给 SAM 2 生成掩码，逐个检查边界，分开粘连的物体。\n\n复核完成后，将矩形框导出为 YOLO 检测标注，用于训练 YOLO11s。将轮廓导出为分割多边形，用于训练 YOLO11s-seg。第一版模型通过验证后，就可以把它加载回 X-AnyLabeling，为下一批图片生成初始标注。",
-     "Counting objects in an image usually takes one box per object. Measuring how much of the image each object covers requires an outline. The output you want from YOLO determines which labels to create.\n\nIn X-AnyLabeling, I use English text prompts to tell Grounding DINO which objects to find. For detection, I can review the proposed boxes directly. For instance segmentation, I pass the boxes to SAM 2, then inspect the mask boundaries and separate any objects that were merged.\n\nAfter review, I export boxes in YOLO detection format to train YOLO11s and polygons in YOLO segmentation format to train YOLO11s-seg. Once the model passes validation, I can load it back into X-AnyLabeling to pre-label the next batch of images."
+     "一张图里有一个圆和一个三角形。模型也找出了两个目标，数量对了，标注就能直接用吗？我在测试图 shape_26.png 上遇到的结果是，分割模型给同一个三角形画了两条轮廓，却漏掉了左侧的圆。\n\n这篇教程用同一批图片走两条训练路线。只需要位置和数量时，在 X-AnyLabeling 里画矩形框，训练 YOLO11s。需要物体边界时，标注多边形，训练 YOLO11s-seg。最后把模型加载回标注工具，逐个核对预测对象。\n\n练习包有 28 张合成图，训练、验证、测试分别为 20、4、4 张。两条路线共用相同的图片划分。参考标注由几何坐标生成，便于检查自己的操作。文中的训练和导出结果来自这套练习数据，不能据此估算真实照片上的精度。",
+     "An image contains a circle and a triangle. The model returns two objects. Is that enough to accept the labels? On test image shape_26.png, my segmentation model traced the same triangle twice and missed the circle on the left.\n\nThis tutorial takes the same images through two workflows. For locations and counts, draw boxes in X-AnyLabeling and train YOLO11s. For precise boundaries, draw polygons and train YOLO11s-seg. Then load the models back into the annotation tool and inspect each prediction.\n\nThe download contains 28 synthetic images split into 20 for training, four for validation and four for testing. Both tasks use identical splits. I generated the reference labels from known coordinates so you can check your work. Results on these shapes do not predict performance on real photographs."
     ],
     [
-     "第一批图片我会在 Ubuntu 上用 X-AnyLabeling 的中文界面，按安装环境选择支持 GPU 加速的版本。它能处理矩形框、多边形、关键点和图像分类，可以按文字找物体、用点击修正轮廓，也能导入自训练模型做预标注，按任务导出 YOLO 或 COCO 数据。\n\n如果后续要把不同楼层的图片分给多人，再由另一人集中复核，我会优先试用 CVAT。下表按这次客房项目的工作方式选型，五种工具都可以本地部署。下文的星级表示我对本项目的选型偏好，满分五星，不代表实测精度。",
-     "For the first batch I would run X-AnyLabeling on Ubuntu, with its Chinese interface and a GPU build compatible with the local environment. It supports boxes, polygons, keypoints and image classification. I can locate objects with text, refine contours with clicks, load a custom model for pre-labeling, and export YOLO or COCO data for the relevant task.\n\nIf several annotators divide the images by floor and a separate reviewer signs off, I would try CVAT first. All five tools below can run locally. The five-star ratings in both tables reflect my preferences for this project. They do not measure accuracy."
+     "标注和训练可以用两套独立环境。先从 X-AnyLabeling 发布页选择适合操作系统的安装包。下文按 4.3.4 版的默认快捷键讲解。首次加载 AI 模型时需要下载权重，先用一张图片确认模型能正常启动。\n\n训练示例使用 Ubuntu、Python 3.12 和 Ultralytics 8.4.224。解压练习包，在 shapes-demo 的上一级目录打开终端，依次执行下面的命令。后面的命令都在 shapes-demo 目录运行。使用已有训练环境时，可以直接进入该目录。\n\n下面用 CPU 演示。若要用 NVIDIA 显卡，先按 PyTorch 官方说明安装与驱动兼容的版本，确认最后一行输出 True，再把训练参数 device=cpu 改为 device=0。",
+     "Keep the annotation app and the training environment separate. Download the X-AnyLabeling build for your operating system. The shortcuts below use the defaults in version 4.3.4. The first model load may download weights, so try one image first.\n\nI used Ubuntu, Python 3.12 and Ultralytics 8.4.224. Unzip the dataset, open a terminal in the parent of shapes-demo and run the commands below. Run all later commands inside shapes-demo. If you already have a training environment, activate it and enter that directory.\n\nThe examples use a CPU. For NVIDIA acceleration, follow the PyTorch installation guide for your driver, confirm that the final command prints True, then change device=cpu to device=0 when training."
     ],
     [
-     "数矿泉水时，我只需要每瓶水一个框。Grounding DINO 按文字提示给出候选框，人工可以直接核对。遇到形状不规则的垃圾或床单污渍，再把框或点作为提示交给 SAM 2，检查轮廓有没有越过真实边界。只做计数的图片可以省去分割这一步。\n\nX-AnyLabeling 的组合配置名为 GroundingSAM2。当前配置使用 Grounding DINO Swin-T，并加载 SAM 2.1 Hiera Large 的 ONNX 编码器和解码器。我用的显卡是 RTX 5070 Ti，显存 16 GB。我会先用一小批不同分辨率的照片试跑 Large，记录峰值显存、每张耗时和人工修正时间。这里没有实测速度或显存结论。",
-     "For a water count, I need one box per bottle. Grounding DINO proposes boxes from text and a reviewer can check them directly. For irregular litter or a sheet stain, I would prompt SAM 2 with a box or point and check where the mask crosses the true boundary. Counting can skip segmentation.\n\nX-AnyLabeling lists the combined model as GroundingSAM2. Its current configuration uses Grounding DINO Swin-T and the ONNX encoder and decoder for SAM 2.1 Hiera Large. My workstation has an RTX 5070 Ti with 16 GB of VRAM. I would pilot Large on several image resolutions and record peak VRAM, time per image and correction time. These measurements are still pending."
+     "先选一条路线练习。检测样例在 detect/images/train，分割样例在 segment/images/train。只复制几张 PNG 到新的练习目录，暂时不要复制同名 JSON。这样打开的是空白画布，原标注仍可用来对照。两种任务各用一个目录，避免同名 JSON 相互覆盖。\n\n按 Ctrl+U 打开图片目录，选中 shape_00.png。到“文件”菜单确认已开启自动保存。默认情况下，保存后图片旁会出现同名 JSON。如果设置了其他输出目录，后续导出时要确认软件读取的是该目录。\n\n用纯文本文件 classes.txt 固定类别，一行一个名称，不写序号、不加空行。练习包已提供这个文件。第 1 行 circle 对应编号 0，第 2 行 triangle 对应编号 1。标注、导出、训练和回载都沿用这个顺序。",
+     "Choose one task first. Detection images are in detect/images/train and segmentation images in segment/images/train. Copy a few PNG files into a new practice folder, leaving the matching JSON files behind. This gives you a blank canvas and preserves the references. Use separate folders for the two tasks so their JSON files cannot overwrite each other.\n\nPress Ctrl+U to open the folder and select shape_00.png. Check File → Auto Save. By default, saving creates a JSON file beside the image with the same stem. If you change the output directory, make sure the exporter reads that directory.\n\nUse a plain classes.txt file with one name per line, no numbers and no blank lines. The download includes it. The first line maps circle to ID 0 and the second maps triangle to ID 1. Keep this order through annotation, export, training and model loading."
     ],
     [
-     "花洒是个典型例子。要确认它是否在画面里，画框就够了。要判断它朝向哪里，可以标手柄两端的关键点。要检查是否归位，还要标支架卡口边缘，才能计算手柄轴线与卡口的几何关系。关键点被遮住时，结果保留为“待复核”。\n\n下面选了 12 个有代表性的检查场景，展示标注方式和候选模型。下一节的 12 个类别则专门用于第一批物品检测，两张表的行号没有对应关系。",
-     "A box shows whether a shower head is visible. Two ordered points on the handle give its direction. Checking whether it is seated also requires the socket edge so the handle axis can be compared with the holder. If an essential point is hidden, the check stays pending review.\n\nThese 12 examples illustrate how the required evidence changes with the question. The next section lists the 12 object classes for the first detection dataset. The two lists serve different purposes."
+     "按 Ctrl+A 打开自动标注面板，选择 GroundingDINO。等模型加载完成，在文本框里输入下面的英文提示词，类别之间用英文句点分隔，点击 Send。先只处理当前图片，观察每个框对应的物体和类别。\n\n如果一个目标都没找到，先只输入 circle . 试一次，再适当降低框阈值。若同一物体出现多个框，逐一核对，删掉多余的框。文字提示只是搜索条件，返回的标签必须改成 classes.txt 里的确切名称。几何图形是练习素材，开放词汇模型可能漏检，按 R 可以手动画矩形补标。\n\n检查矩形的四边是否贴近物体最外侧。两个相邻物体要分开画。按 D 看下一张，按 A 返回。先拿几张难度不同的图片试标，再决定是否批量运行。",
+     "Press Ctrl+A to open the auto-labeling panel and select GroundingDINO. Wait for the model to load. Enter the prompt below, separating categories with periods, and click Send. Start with the current image and check what each box encloses.\n\nIf nothing appears, try just circle . and lower the box threshold gradually. If one object receives multiple boxes, inspect and remove duplicates. Prompt words guide the search. Rename predictions to the exact entries in classes.txt. Open-vocabulary models can miss these synthetic shapes. Press R to draw a missing rectangle manually.\n\nFit each side to the object’s outer edge and keep neighboring objects separate. Press D for the next image or A to go back. Try several easy and difficult examples before processing a batch."
     ],
     [
-     "我会先约定每个可辨认的实物单独画框。以拖鞋为例，一双拆成两只标，标签都用 slippers。画面里只有一只时，记录一只可见，不能直接断定另一只丢失。核对房间配置时，再结合拍摄覆盖范围和成对摆放规则判断。\n\n下面的编号从 0 开始，固定用于这一版检测数据。复制表格下方的 names 段即可放入 YOLO 数据集 YAML。训练集和验证集的图片路径需要按本地目录填写。",
-     "I would draw one box for each distinguishable physical item. A pair of slippers gets two boxes, both labeled slippers. If only one is visible, record one visible item. Check camera coverage and pairing rules before concluding that its mate is missing.\n\nThese zero-based IDs stay fixed for this version of the detection dataset. Copy the names block below into a YOLO dataset YAML file and supply the training and validation image paths for your own directories."
+     "切到分割练习目录。选择 GroundingSAM2，将输出类型设为 Polygon。发送同一组提示词，先检查轮廓有没有把背景或相邻目标包进来。也可以直接选交互式 SAM 2，从一个点或一个框开始。\n\n以圆形为例，按 Q 在圆内点一下，给漏掉的区域补正点。轮廓吃进背景时按 E，在多出的区域点负点。用 +Rect 框住单个目标可以限制范围。按 B 清除当前提示重新尝试，按 F 完成当前对象，确认类别。自动结果不可靠时按 P 手动画多边形，在起点闭合。\n\n放大查看边缘，检查同一物体有无重叠标注、类别是否正确。改好后按 Ctrl+S 保存。用左下角的审核状态区分待检查、通过和未通过，导出前单独整理已通过的图片及 JSON。按 Ctrl+B 批量预标注前，先备份已有 JSON，检查替换选项，并确认所选模型支持批处理。将已经人工确认没有目标的负样本与尚未标注的图片分开管理。",
+     "Open the separate segmentation folder. Select GroundingSAM2, choose Polygon as the output and send the same prompt. Look for background or neighboring objects inside the outlines. Alternatively, select interactive SAM 2 and start with a point or a box.\n\nFor a circle, press Q and click inside it. Add positive points in missed regions. Press E and click excess background to exclude it. Use +Rect to limit the prompt to one object. B clears the current prompts, and F finishes the object. Confirm its class. If the mask remains unreliable, press P to draw a polygon and close it at the starting point.\n\nZoom in, check edges, remove duplicate shapes and verify the class. Save with Ctrl+S. Use the lower-left review control to mark images Pending, Passed or Failed. Collect approved images and their JSON files separately before exporting. Before using Ctrl+B for batch labeling, back up your JSON files, check the replacement setting and confirm that your model supports batch inference. Keep reviewed negative images separate from images that have not yet been labeled."
     ],
     [
-     "在 X-AnyLabeling 里打开一张同时有多种物品的客房照片，选择支持文本提示的 Grounding DINO，或在需要轮廓时选择 GroundingSAM2。下面的英文短语用句点分隔，覆盖首批 12 类。若相似类别相互干扰，可以拆成浴室、床铺和茶水区三次试标。\n\n模型返回的短语要映射到固定标签。例如 clothes hanger 对应 hanger，water bottle 对应 water_bottle。提示词顺序不能用作类别编号。复核时先找漏标，再删掉镜中反射和重复框，最后检查类别与边界。浴巾和面巾缺乏尺寸参照时，先保留待确认记录，不把猜测写进训练集。",
-     "Open a room image with several objects in X-AnyLabeling. Choose Grounding DINO for text-guided detection or GroundingSAM2 when you need outlines. The period-separated prompt covers all 12 classes. If related terms interfere, try separate passes for the bathroom, bed and beverage area.\n\nMap returned phrases to the fixed labels. Map clothes hanger to hanger and water bottle to water_bottle. The order of prompt terms does not determine class IDs. Look for misses, remove reflections and duplicates, then check labels and boundaries. If scale cues cannot distinguish a bath towel from a hand towel, hold it for review before training."
+     "在顶部菜单选择“导出标注 → 导出 YOLO 标注”。矩形框选 Detect，多边形选 Segment。选择 classes.txt，确认输出目录，执行导出。默认输出目录通常为 labels。保留原始 JSON，YOLO 训练读取的是与图片同名的 TXT。\n\n打开 shape_00.txt。原图宽 640、高 480。检测行依次写类别编号、中心横坐标、中心纵坐标、宽和高。横向除以 640，纵向除以 480。圆心在 (160, 240)，直径为 160，所以第一行的宽是 0.25，高是 0.333333。\n\n分割行从类别编号开始，后面按轮廓顺序写归一化的顶点坐标，至少三个点。下表给出同一张图的核对值。多边形的起点或绕行方向可以不同，复核时要把坐标画回原图看边界。\n\n如果已安装 xanylabeling 命令行工具，还可以在练习包根目录执行下面的 Bash 循环。它读取图片旁的 JSON，把两种任务、三个子集分别导出到 export-check，不会覆盖练习包自带的 TXT。若 JSON 单独存放，把 --labels 后的路径改成对应目录。只有桌面版时，按上面的菜单操作即可。",
+     "Choose Export Annotations → Export YOLO Annotations. Pick Detect for rectangles or Segment for polygons. Select classes.txt, confirm the output directory and export. The default is usually a labels folder. Keep the editable JSON files. YOLO reads a TXT file with the same stem as each image.\n\nOpen shape_00.txt. The image is 640 pixels wide and 480 high. A detection row contains the class ID, center x, center y, width and height. Divide horizontal values by 640 and vertical values by 480. The circle is centered at (160, 240) with a diameter of 160, so its normalized width is 0.25 and height is 0.333333.\n\nA segmentation row starts with the class ID followed by normalized vertex pairs in contour order. It needs at least three points. Compare your file with the examples below. Polygon start points and winding can differ, so plot the vertices back on the image to check the outline.\n\nIf the xanylabeling command is available, run this Bash loop from the dataset root. It reads JSON files alongside the images and exports all three splits for both tasks into export-check, keeping the bundled labels untouched. If you store JSON elsewhere, change the --labels path. Desktop-only users can use the menu steps above."
     ],
     [
-     "以矿泉水为例，假设一间客房应放两瓶，机器人从两个角度都看到了同一对瓶子。两张图各有两个正确的框，直接相加却会得到四瓶。验收时，我会为指定区域选一张覆盖完整的视图，或先在多视角间去重，再把房间计数与房型配置对照。\n\n训练前按房间和采集批次划分数据，避免同一场景的相邻帧分散到训练集和测试集。抽查导出的 YOLO 文件，把类别编号和归一化坐标画回原图。矩形框用于 YOLO11s，经过审核的多边形另建分割数据集，供 YOLO11s-seg 训练。\n\n第一版模型训练后，我会把兼容的模型导回 X-AnyLabeling，给下一批图片预标注。人工修正的漏检、错类和边界错误进入下一轮训练，独立测试集保持不变。现场同时记录每类漏检、误报、房间计数完全正确率以及待复核比例，判断模型改进有没有真正减少查房错误。",
-     "Suppose a room should contain two water bottles. The robot sees the same pair from two angles. Each image has two correct boxes, yet adding them yields four bottles. For acceptance testing I would choose a view covering the whole shelf or deduplicate across views before comparing the room count with its inventory rule.\n\nSplit by room and capture session before training. Keep adjacent frames of the same scene together. Draw a sample of exported YOLO class IDs and normalized coordinates back on the source images. Use boxes for YOLO11s and a separate dataset of reviewed polygons for YOLO11s-seg.\n\nAfter the first training run, I would load a compatible model into X-AnyLabeling to pre-label the next batch. Feed corrected misses, class errors and boundaries back into training while keeping the independent test set fixed. In the room, track per-class misses and false positives, the share of rooms with exact counts, and how often a reviewer is needed."
+     "练习包已经分好数据，可以直接训练。换成自己的数据时，按采集场景或视频片段分组，再划分训练、验证和测试集。同一段视频的相邻帧放在同一组，避免模型在验证时再次看到几乎相同的图片。\n\n以检测为例，图片 detect/images/train/shape_00.png 对应标签 detect/labels/train/shape_00.txt。验证和测试目录分别用 val 和 test。分割数据放在独立的 segment 目录，保持 images 与 labels 的层级一致。不要把矩形框和多边形混写到同一个 TXT。\n\n下面是 detect.yaml 的完整内容。segment.yaml 只需把前三行的 detect/ 换成 segment/。命令使用 YAML 的绝对路径，图片目录相对该文件解析。第一次启动前，随机打开几对图片和标签，核对文件名、类别顺序、坐标范围和每张图的对象数。",
+     "The practice set is ready to train. For your own data, group images by scene or video before creating training, validation and test splits. Keep adjacent frames from the same clip together to avoid near-duplicates across splits.\n\nFor detection, pair detect/images/train/shape_00.png with detect/labels/train/shape_00.txt. Use val and test for the other splits. Keep segmentation under segment with the same images and labels structure. Do not mix box and polygon rows in one TXT file.\n\nHere is the complete detect.yaml. For segment.yaml, change detect/ to segment/ in the first three lines. The commands pass an absolute YAML path so image paths resolve relative to that file. Spot-check filenames, class order, coordinate ranges and object counts before starting."
+    ],
+    [
+     "下面两条命令分别训练检测和分割模型，可以只运行对应任务的一条。首次运行时，Ultralytics 会尝试下载预训练权重。离线训练时把 model 改为已下载的权重路径。首次试跑时，可以把 epochs 改成 1，name 改成 smoke。确认日志里的类别和图片数量正确，再按下方示例正式训练。\n\n这次练习用 CPU，输入尺寸 320，每批 4 张，训练 20 轮。imgsz 决定输入尺度，batch 影响内存和显存。小目标漏检时，可以试着增大 imgsz 并比较验证结果。显存不足时先减小 batch。正式训练需要按数据量和验证曲线调整轮数。\n\n检测权重写入 training/boxes/weights，分割权重写入 training/masks/weights。best.pt 是按验证表现选出的权重，last.pt 用于从中断处恢复。重复运行可能生成 boxes2 或 masks2，后续命令中的路径以终端实际输出为准。",
+     "The first command trains a detector and the second trains an instance segmenter. Run either or both. Ultralytics can download the pretrained weights on first use. For offline training, set model to a local weights file. Try epochs=1 under a separate run name first and verify the class, image and label counts in the log.\n\nFor this CPU exercise I used an input size of 320, four images per batch and 20 epochs. imgsz controls input scale and batch affects memory use. If small objects are missed, compare validation results at a larger scale. Reduce batch first if you run out of memory. Choose the duration of a full run from the dataset and validation curves.\n\nDetection checkpoints go to training/boxes/weights and segmentation checkpoints to training/masks/weights. best.pt is selected by validation fitness. Use last.pt to resume an interrupted run. A repeated run may create boxes2 or masks2, so use the paths printed by the trainer in later commands."
+    ],
+    [
+     "先对验证集运行 val。精确率低时，重点看误报和重复预测。召回率低时，找出漏掉的目标。mAP50–95 综合多个重叠阈值下的平均精度。分割日志分别报告 Box 和 Mask，判断轮廓质量要看 Mask 一栏。\n\n逐轮记录在各实验目录的 results.csv 中。用验证集比较训练设置和置信度阈值，确定方案后再检查留出的测试集。predict 默认会保存叠加预测的图片，输出目录见终端最后几行。这里用 conf=0.25 显示候选结果。降低阈值通常能看到更多候选，也可能带来更多误报。\n\n下表来自本次 20 轮训练后对 best.pt 的独立验证。验证集只有 4 张图片、8 个实例，这些数字用于核对流程。两个模型评估的对象不同，不能用检测框的分数代替掩码分数。",
+     "Run val on the validation split first. Low precision calls for checking false positives and duplicates. Low recall calls for finding missed objects. mAP50–95 summarizes average precision over several overlap thresholds. Segmentation reports both Box and Mask. Use Mask to assess boundaries.\n\nEach run stores its per-epoch history in results.csv. Compare settings and confidence thresholds on validation data, then inspect the held-out test split once the choices are fixed. predict saves annotated images and prints the output directory. Here conf=0.25 controls which predictions are displayed. A lower threshold usually exposes more candidates and may increase false positives.\n\nThese results come from separate validation runs on best.pt after 20 epochs. Four validation images with eight instances are enough to check the workflow. Box and mask scores evaluate different outputs and should be read separately."
+    ],
+    [
+     "训练得到的 .pt 文件可以直接交给 Ultralytics 验证。要在 X-AnyLabeling 里按下面的配置加载，先运行对应的导出命令。这里使用固定输入尺寸 320，保留原始模型输出，让标注工具处理置信度筛选和非极大值抑制。\n\n两条命令都会生成名为 best.onnx 的文件，分别位于各自的 weights 目录。不要把它们复制到同一个目录后互相覆盖。导出成功后，先核对终端报告的输出路径和模型任务。",
+     "Ultralytics can validate the trained .pt files directly. To use the X-AnyLabeling configurations below, export the relevant checkpoint first. A fixed input size of 320 and raw model outputs leave confidence filtering and non-maximum suppression to the annotation tool.\n\nBoth commands write a file named best.onnx in their respective weights folders. Keep them separate. Check the reported output path and task after each export."
+    ],
+    [
+     "打开自动标注面板，在模型下拉框选择 Load Custom Model，加载练习包根目录里的 boxes-model.yaml 或 masks-model.yaml。这里选的是模型配置，不是训练时的 detect.yaml 或 segment.yaml。若移动了权重文件，要同步修改 model_path。\n\n下方是检测模型的配置。分割版本使用 type 为 yolo11_seg，名称改为 shapes_masks，路径指向 training/masks/weights/best.onnx。两份配置的 classes 顺序必须和训练一致。切换到自己的数据时，也要把类别列表替换成自己的标签。\n\n先复制一张未标注的图片到空文件夹，确认已加载正确的模型。检测选矩形输出，分割选多边形输出，按 I 推理。检查同一目标在 Ultralytics 预测图和标注工具里的位置、标签与轮廓，再决定是否批量预标。",
+     "Open the auto-labeling panel and choose Load Custom Model from the model list. Select boxes-model.yaml or masks-model.yaml at the root of the download. These files describe inference models. The training files detect.yaml and segment.yaml describe datasets. Update model_path if you move a weight file.\n\nBelow is the detector configuration. The segmenter uses type yolo11_seg, the name shapes_masks and the path training/masks/weights/best.onnx. Both class lists must match training order. Replace them with your own labels when changing datasets.\n\nCopy one unlabeled image to an empty folder. Confirm the loaded model, choose rectangle output for detection or polygon output for segmentation, and press I to run inference. Compare locations, labels and outlines with the Ultralytics output before starting a batch."
+    ],
+    [
+     "回到开头的 shape_26.png。我把两个 ONNX 模型分别交给 X-AnyLabeling 的推理模块，置信度阈值设为 0.25。检测模型分别框出了圆和三角形。分割模型给出的两条轮廓都落在右侧三角形上，置信度约为 0.373 和 0.271，左侧的圆完全没有轮廓。\n\n如果把阈值提高到 0.30，低分的重复轮廓会被过滤，漏掉的圆仍然不会出现。因此复核时要做两遍检查。第一遍从图像找标签，确认每个目标都被覆盖。第二遍从标签找物体，确认每条标注都对应一个真实且唯一的实例。\n\n在练习副本里，可以删掉重复轮廓，给圆形补一个多边形，再检查边缘。正式迭代时，把新采集并复核过的样本加入训练集，保留原测试集，防止下一轮评估把见过的图片当成新样本。",
+     "Return to shape_26.png. I ran both ONNX models through the X-AnyLabeling inference adapters at a confidence threshold of 0.25. The detector found one circle and one triangle. The segmenter drew two outlines on the triangle to the right, with scores near 0.373 and 0.271. There was no mask on the circle at the left.\n\nRaising the threshold to 0.30 would remove the weaker duplicate and still leave the circle missing. Review in two directions. Start with the image and check that every object has a label. Then start with the labels and check that each corresponds to one distinct object.\n\nOn a practice copy, remove the duplicate, add a polygon for the circle and refine its boundary. During a real iteration, add newly collected and reviewed samples to training. Leave the original test set untouched so the next evaluation still uses unseen images."
     ]
    ],
    "code": {
-    "4": [
-     "names:\n  0: bath_towel\n  1: hand_towel\n  2: pillow\n  3: cushion\n  4: water_bottle\n  5: slippers\n  6: hanger\n  7: cup\n  8: remote_control\n  9: electric_kettle\n  10: trash_can\n  11: shower_head",
-     "names:\n  0: bath_towel\n  1: hand_towel\n  2: pillow\n  3: cushion\n  4: water_bottle\n  5: slippers\n  6: hanger\n  7: cup\n  8: remote_control\n  9: electric_kettle\n  10: trash_can\n  11: shower_head"
+    "1": [
+     "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install \"ultralytics==8.4.224\" onnx onnxruntime\ncd shapes-demo\npython -c \"import torch; print(torch.cuda.is_available())\"",
+     "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install \"ultralytics==8.4.224\" onnx onnxruntime\ncd shapes-demo\npython -c \"import torch; print(torch.cuda.is_available())\""
+    ],
+    "2": [
+     "circle\ntriangle",
+     "circle\ntriangle"
+    ],
+    "3": [
+     "circle . triangle .",
+     "circle . triangle ."
+    ],
+    "6": [
+     "train: detect/images/train\nval: detect/images/val\ntest: detect/images/test\nnames:\n  0: circle\n  1: triangle",
+     "train: detect/images/train\nval: detect/images/val\ntest: detect/images/test\nnames:\n  0: circle\n  1: triangle"
+    ],
+    "7": [
+     "yolo detect train model=yolo11s.pt data=\"$PWD/detect.yaml\" epochs=20 imgsz=320 batch=4 device=cpu workers=0 project=\"$PWD/training\" name=boxes plots=False\n\nyolo segment train model=yolo11s-seg.pt data=\"$PWD/segment.yaml\" epochs=20 imgsz=320 batch=4 device=cpu workers=0 project=\"$PWD/training\" name=masks plots=False",
+     "yolo detect train model=yolo11s.pt data=\"$PWD/detect.yaml\" epochs=20 imgsz=320 batch=4 device=cpu workers=0 project=\"$PWD/training\" name=boxes plots=False\n\nyolo segment train model=yolo11s-seg.pt data=\"$PWD/segment.yaml\" epochs=20 imgsz=320 batch=4 device=cpu workers=0 project=\"$PWD/training\" name=masks plots=False"
+    ],
+    "8": [
+     "yolo detect val model=training/boxes/weights/best.pt data=\"$PWD/detect.yaml\" split=val imgsz=320 device=cpu workers=0\nyolo segment val model=training/masks/weights/best.pt data=\"$PWD/segment.yaml\" split=val imgsz=320 device=cpu workers=0\n\nyolo detect predict model=training/boxes/weights/best.pt source=detect/images/test imgsz=320 conf=0.25 device=cpu\nyolo segment predict model=training/masks/weights/best.pt source=segment/images/test imgsz=320 conf=0.25 device=cpu",
+     "yolo detect val model=training/boxes/weights/best.pt data=\"$PWD/detect.yaml\" split=val imgsz=320 device=cpu workers=0\nyolo segment val model=training/masks/weights/best.pt data=\"$PWD/segment.yaml\" split=val imgsz=320 device=cpu workers=0\n\nyolo detect predict model=training/boxes/weights/best.pt source=detect/images/test imgsz=320 conf=0.25 device=cpu\nyolo segment predict model=training/masks/weights/best.pt source=segment/images/test imgsz=320 conf=0.25 device=cpu"
+    ],
+    "9": [
+     "yolo export model=training/boxes/weights/best.pt format=onnx imgsz=320 dynamic=False nms=False simplify=False device=cpu\nyolo export model=training/masks/weights/best.pt format=onnx imgsz=320 dynamic=False nms=False simplify=False device=cpu",
+     "yolo export model=training/boxes/weights/best.pt format=onnx imgsz=320 dynamic=False nms=False simplify=False device=cpu\nyolo export model=training/masks/weights/best.pt format=onnx imgsz=320 dynamic=False nms=False simplify=False device=cpu"
+    ],
+    "10": [
+     "type: yolo11\nname: shapes_boxes\ndisplay_name: Shapes boxes\nmodel_path: training/boxes/weights/best.onnx\niou_threshold: 0.45\nconf_threshold: 0.25\nclasses: [circle, triangle]",
+     "type: yolo11\nname: shapes_boxes\ndisplay_name: Shapes boxes\nmodel_path: training/boxes/weights/best.onnx\niou_threshold: 0.45\nconf_threshold: 0.25\nclasses: [circle, triangle]"
     ],
     "5": [
-     "bath towel . hand towel . pillow . cushion . water bottle . slippers . clothes hanger . cup . remote control . electric kettle . trash can . shower head .",
-     "bath towel . hand towel . pillow . cushion . water bottle . slippers . clothes hanger . cup . remote control . electric kettle . trash can . shower head ."
+     "for task in detect segment; do\n  for split in train val test; do\n    src=\"$task/images/$split\"\n    xanylabeling convert --task xlabel2yolo --mode \"$task\" --images \"$src\" --labels \"$src\" --classes classes.txt --output \"export-check/$task/$split\"\n  done\ndone",
+     "for task in detect segment; do\n  for split in train val test; do\n    src=\"$task/images/$split\"\n    xanylabeling convert --task xlabel2yolo --mode \"$task\" --images \"$src\" --labels \"$src\" --classes classes.txt --output \"export-check/$task/$split\"\n  done\ndone"
     ]
    },
    "copyLabels": {
-    "4": [
-     "复制类别配置",
-     "Copy class names"
+    "2": [
+     "复制 classes.txt",
+     "Copy classes.txt"
+    ],
+    "3": [
+     "复制英文提示词",
+     "Copy text prompt"
+    ],
+    "6": [
+     "复制 detect.yaml",
+     "Copy detect.yaml"
+    ],
+    "7": [
+     "复制训练命令",
+     "Copy training commands"
+    ],
+    "8": [
+     "复制验证与预测命令",
+     "Copy validation and prediction commands"
+    ],
+    "9": [
+     "复制导出命令",
+     "Copy export commands"
+    ],
+    "10": [
+     "复制模型配置",
+     "Copy model configuration"
     ],
     "5": [
-     "复制英文提示词",
-     "Copy English prompt"
+     "复制批量导出命令",
+     "Copy batch export commands"
     ]
    },
    "tables": {
-    "1": {
+    "5": {
      "title": [
-      "标注工具怎么选",
-      "Choosing an annotation tool"
+      "shape_00.png 的三个标签示例",
+      "Three label examples for shape_00.png"
      ],
      "headers": [
       [
-       "工具",
-       "Tool"
+       "任务",
+       "Task"
       ],
       [
-       "AI 辅助方式",
-       "AI assistance"
+       "物体",
+       "Object"
       ],
       [
-       "我会在什么场景用",
-       "When I would use it"
+       "TXT 中的一行",
+       "One TXT row"
       ]
      ],
      "rows": [
       [
-       {
-        "text": "X-AnyLabeling",
-        "url": "https://github.com/CVHub520/X-AnyLabeling"
-       },
        [
-        "文字找物、交互分割、自训练模型",
-        "Text prompts, interactive masks, custom models"
+        "检测",
+        "Detection"
        ],
-       [
-        "单机首选，快速试标客房图片",
-        "First choice for a local pilot"
-       ]
+       "circle",
+       "0 0.250000 0.500000 0.250000 0.333333"
       ],
       [
-       {
-        "text": "CVAT",
-        "url": "https://docs.cvat.ai/docs/getting_started/overview/"
-       },
        [
-        "可配置自动标注模型",
-        "Configurable auto-annotation"
+        "检测",
+        "Detection"
        ],
-       [
-        "多人分工、复核和返工",
-        "Assignment, review and corrections"
-       ]
+       "triangle",
+       "1 0.750000 0.500000 0.250000 0.500000"
       ],
       [
-       {
-        "text": "Label Studio",
-        "url": "https://labelstud.io/guide/ml"
-       },
        [
-        "接入模型后端或导入预测",
-        "Model backend or imported predictions"
+        "分割",
+        "Segmentation"
        ],
-       [
-        "图像与文本一起审核",
-        "Reviewing images alongside text"
-       ]
-      ],
-      [
-       {
-        "text": "LabelMe",
-        "url": "https://github.com/wkentaro/labelme"
-       },
-       [
-        "支持手工及 AI 辅助标注",
-        "Manual and AI-assisted tools"
-       ],
-       [
-        "少量图片的框和多边形修订",
-        "Editing a small set of boxes or polygons"
-       ]
-      ],
-      [
-       {
-        "text": "LabelImg",
-        "url": "https://github.com/HumanSignal/labelImg"
-       },
-       [
-        "以手工画框为主",
-        "Primarily manual boxes"
-       ],
-       [
-        "维护旧数据，原仓库已归档",
-        "Legacy labels. The original repository is archived."
-       ]
+       "triangle",
+       "1 0.75 0.25 0.875 0.75 0.625 0.75"
       ]
-     ],
-     "compact": false,
-     "ratings": [
-      5,
-      5,
-      4,
-      3,
-      2
      ]
     },
-    "2": {
+    "8": {
      "title": [
-      "五种模型的分工",
-      "Roles of the five model options"
+      "练习数据的验证结果",
+      "Practice set validation results"
      ],
      "headers": [
       [
-       "模型",
-       "Model"
+       "模型与输出",
+       "Model and output"
       ],
       [
-       "主要用途",
-       "Intended use"
+       "精确率 / 召回率",
+       "Precision / recall"
       ],
       [
-       "人工复核重点",
-       "What to review"
+       "mAP50–95",
+       "mAP50–95"
       ]
      ],
      "rows": [
       [
-       "Grounding DINO + SAM 2",
        [
-        "批量找物，再按需分割",
-        "Text-guided proposals and optional masks"
+        "YOLO11s 检测框",
+        "YOLO11s boxes"
        ],
-       [
-        "漏检、相邻物品粘连",
-        "Misses and merged objects"
-       ]
+       "0.930 / 1.000",
+       "0.873"
       ],
       [
-       "SAM 2.1 Large",
        [
-        "点选或框选后细化轮廓",
-        "Refine a mask from clicks or a box"
+        "YOLO11s-seg 检测框",
+        "YOLO11s-seg boxes"
        ],
-       [
-        "低对比度边缘和孔洞",
-        "Low-contrast edges and holes"
-       ]
+       "0.757 / 0.750",
+       "0.493"
       ],
       [
-       "YOLOE",
        [
-        "用新类别词快速试标",
-        "Try new classes with open-vocabulary detection"
+        "YOLO11s-seg 掩码",
+        "YOLO11s-seg masks"
        ],
-       [
-        "同义词和相似物品混淆",
-        "Synonyms and similar items"
-       ]
-      ],
-      [
-       "YOLO11s",
-       [
-        "用审核过的数据训练，再预标下一批",
-        "Train on reviewed boxes and pre-label the next batch"
-       ],
-       [
-        "新房型漏检和重复框",
-        "Misses in new room types and duplicate boxes"
-       ]
-      ],
-      [
-       "PaddleOCR",
-       [
-        "读取标签、生产日期和有效期",
-        "Read labels, production dates and expiry dates"
-       ],
-       [
-        "日期字段、易混数字和反光",
-        "Date fields, ambiguous digits and glare"
-       ]
+       "0.757 / 0.750",
+       "0.732"
       ]
-     ],
-     "compact": false,
-     "ratings": [
-      5,
-      5,
-      4,
-      5,
-      4
      ]
-    },
-    "3": {
-     "title": [
-      "客房检查需要哪些标注",
-      "What to label for different room checks"
-     ],
-     "headers": [
-      [
-       "检查内容",
-       "Check"
-      ],
-      [
-       "怎么标、谁来辅助",
-       "Annotation and assistance"
-      ],
-      [
-       "训练或判定方案",
-       "Model or decision rule"
-      ]
-     ],
-     "rows": [
-      [
-       [
-        "浴巾数量",
-        "Bath towels"
-       ],
-       [
-        "Grounding DINO 找框，每条一框",
-        "Grounding DINO, one box per towel"
-       ],
-       [
-        "YOLO11s 计数",
-        "Count with YOLO11s"
-       ]
-      ],
-      [
-       [
-        "矿泉水数量",
-        "Water bottles"
-       ],
-       [
-        "Grounding DINO 找框，拆开并排的瓶子",
-        "Grounding DINO, split adjacent bottles"
-       ],
-       [
-        "YOLO11s 按区域计数",
-        "YOLO11s and zone counts"
-       ]
-      ],
-      [
-       [
-        "枕头与抱枕数量",
-        "Pillows and cushions"
-       ],
-       [
-        "Grounding DINO 找框，人工区分类别",
-        "Grounding DINO boxes, verify each class"
-       ],
-       [
-        "YOLO11s 分类别计数",
-        "YOLO11s counts by class"
-       ]
-      ],
-      [
-       [
-        "衣架数量",
-        "Hangers"
-       ],
-       [
-        "Grounding DINO 找框，核对重叠衣架",
-        "Grounding DINO boxes, review overlaps"
-       ],
-       [
-        "YOLO11s，遮挡严重时复核",
-        "YOLO11s, review heavy occlusion"
-       ]
-      ],
-      [
-       [
-        "地面垃圾",
-        "Floor litter"
-       ],
-       [
-        "Grounding DINO 定位，SAM 2 描轮廓",
-        "Grounding DINO boxes, SAM 2 masks"
-       ],
-       [
-        "只定位用 YOLO11s，需要轮廓用 YOLO11s-seg",
-        "YOLO11s for boxes, YOLO11s-seg for masks"
-       ]
-      ],
-      [
-       [
-        "床单污渍",
-        "Sheet stains"
-       ],
-       [
-        "圈出污渍，SAM 2 辅助，人工修边",
-        "Prompt SAM 2 on the stain, refine by hand"
-       ],
-       [
-        "YOLO11s-seg，核查阴影误报",
-        "YOLO11s-seg, check for shadows"
-       ]
-      ],
-      [
-       [
-        "毛发与细小异物",
-        "Hair and small debris"
-       ],
-       [
-        "局部放大，人工精标并保留原图坐标",
-        "Zoom in and label manually in original coordinates"
-       ],
-       [
-        "高分辨率缺陷检测",
-        "High-resolution defect detection"
-       ]
-      ],
-      [
-       [
-        "花洒朝向",
-        "Shower head direction"
-       ],
-       [
-        "人工标有序关键点或方向类别",
-        "Manually mark ordered points or a direction label"
-       ],
-       [
-        "YOLO11s-pose 或方向分类",
-        "YOLO11s-pose or a direction classifier"
-       ]
-      ],
-      [
-       [
-        "浴巾折叠",
-        "Towel folds"
-       ],
-       [
-        "对照标准图，人工标折叠属性",
-        "Assign fold attributes against a reference"
-       ],
-       [
-        "分类模型或视觉语言模型（VLM）",
-        "Classifier or vision-language model (VLM)"
-       ]
-      ],
-      [
-       [
-        "床铺平整度",
-        "Bed smoothness"
-       ],
-       [
-        "统一视角，人工标状态和不确定样本",
-        "Use a consistent view and flag ambiguous cases"
-       ],
-       [
-        "分类模型或 VLM",
-        "Classifier or VLM"
-       ]
-      ],
-      [
-       [
-        "消防面具有效期",
-        "Escape hood expiry"
-       ],
-       [
-        "PaddleOCR 提取文字框和文本，核对字段",
-        "Use PaddleOCR for text boxes and transcripts"
-       ],
-       [
-        "OCR 加日期规则，读不清则复核",
-        "OCR and date rules, review unreadable text"
-       ]
-      ],
-      [
-       [
-        "洗手液剩余量",
-        "Soap level"
-       ],
-       [
-        "SAM 2 辅助分割瓶身，标出可见液面",
-        "Segment the bottle with SAM 2 and mark the visible liquid line"
-       ],
-       [
-        "按瓶型标定液面高度与余量的关系",
-        "Calibrate level against volume for each bottle shape"
-       ]
-      ]
-     ],
-     "compact": false
-    },
-    "4": {
-     "title": [
-      "首批检测类别",
-      "Starter detection classes"
-     ],
-     "headers": [
-      [
-       "编号",
-       "ID"
-      ],
-      [
-       "标签",
-       "Label"
-      ],
-      [
-       "物品",
-       "Item"
-      ]
-     ],
-     "rows": [
-      [
-       "0",
-       "bath_towel",
-       [
-        "浴巾",
-        "Bath towel"
-       ]
-      ],
-      [
-       "1",
-       "hand_towel",
-       [
-        "面巾",
-        "Hand towel"
-       ]
-      ],
-      [
-       "2",
-       "pillow",
-       [
-        "枕头",
-        "Pillow"
-       ]
-      ],
-      [
-       "3",
-       "cushion",
-       [
-        "抱枕",
-        "Cushion"
-       ]
-      ],
-      [
-       "4",
-       "water_bottle",
-       [
-        "矿泉水",
-        "Water bottle"
-       ]
-      ],
-      [
-       "5",
-       "slippers",
-       [
-        "拖鞋",
-        "Slipper"
-       ]
-      ],
-      [
-       "6",
-       "hanger",
-       [
-        "衣架",
-        "Hanger"
-       ]
-      ],
-      [
-       "7",
-       "cup",
-       [
-        "水杯",
-        "Cup"
-       ]
-      ],
-      [
-       "8",
-       "remote_control",
-       [
-        "遥控器",
-        "Remote control"
-       ]
-      ],
-      [
-       "9",
-       "electric_kettle",
-       [
-        "热水壶",
-        "Electric kettle"
-       ]
-      ],
-      [
-       "10",
-       "trash_can",
-       [
-        "垃圾桶",
-        "Trash can"
-       ]
-      ],
-      [
-       "11",
-       "shower_head",
-       [
-        "花洒",
-        "Shower head"
-       ]
-      ]
-     ],
-     "compact": true
     }
    },
    "figureAt": 0,
    "metrics": [],
    "links": [
     [
-     "X-AnyLabeling · 项目主页",
-     "X-AnyLabeling · Repository",
+     "下载练习数据集（ZIP，约 352 KB）",
+     "Download the practice dataset (ZIP, 352 KB)",
+     "articles/room-annotation/shapes-demo.zip"
+    ],
+    [
+     "X-AnyLabeling 源码",
+     "X-AnyLabeling source",
      "https://github.com/CVHub520/X-AnyLabeling"
     ],
     [
-     "使用文档",
-     "User guide",
-     "https://github.com/CVHub520/X-AnyLabeling/blob/main/docs/en/user_guide.md"
-    ],
-    [
-     "软件下载",
-     "Releases",
-     "https://github.com/CVHub520/X-AnyLabeling/releases"
-    ],
-    [
-     "模型清单",
-     "Model catalog",
-     "https://github.com/CVHub520/X-AnyLabeling/blob/main/anylabeling/configs/models.yaml"
-    ],
-    [
-     "GroundingSAM2 组合配置",
-     "GroundingSAM2 configuration",
-     "https://github.com/CVHub520/X-AnyLabeling/blob/main/anylabeling/configs/auto_labeling/groundingdino_swint_sam2_large.yaml"
-    ],
-    [
-     "Grounding DINO",
-     "Grounding DINO",
-     "https://github.com/IDEA-Research/GroundingDINO"
-    ],
-    [
-     "SAM 2 与 SAM 2.1",
-     "SAM 2 and SAM 2.1",
-     "https://github.com/facebookresearch/sam2"
-    ],
-    [
-     "YOLO11 模型与任务",
-     "YOLO11 models and tasks",
-     "https://docs.ultralytics.com/models/yolo11/"
-    ],
-    [
-     "YOLO 检测数据格式",
-     "YOLO detection format",
-     "https://docs.ultralytics.com/datasets/detect/"
-    ],
-    [
-     "PaddleOCR",
-     "PaddleOCR",
-     "https://github.com/PaddlePaddle/PaddleOCR"
+     "Ultralytics 文档",
+     "Ultralytics documentation",
+     "https://docs.ultralytics.com/"
     ]
-   ]
+   ],
+   "sectionLinks": {
+    "0": [
+     [
+      "下载练习数据集（ZIP，约 352 KB）",
+      "Download the practice dataset (ZIP, 352 KB)",
+      "articles/room-annotation/shapes-demo.zip"
+     ]
+    ],
+    "1": [
+     [
+      "下载 X-AnyLabeling",
+      "X-AnyLabeling releases",
+      "https://github.com/CVHub520/X-AnyLabeling/releases"
+     ],
+     [
+      "安装 PyTorch",
+      "Install PyTorch",
+      "https://pytorch.org/get-started/locally/"
+     ],
+     [
+      "Ultralytics 安装指南",
+      "Ultralytics installation",
+      "https://docs.ultralytics.com/quickstart/"
+     ]
+    ],
+    "2": [
+     [
+      "X-AnyLabeling 操作手册",
+      "X-AnyLabeling user guide",
+      "https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/docs/en/user_guide.md"
+     ]
+    ],
+    "3": [
+     [
+      "Grounding DINO 配置",
+      "Grounding DINO configuration",
+      "https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/anylabeling/configs/auto_labeling/groundingdino_swint_ogc_quant.yaml"
+     ]
+    ],
+    "4": [
+     [
+      "GroundingSAM2 组合配置",
+      "GroundingSAM2 configuration",
+      "https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/anylabeling/configs/auto_labeling/groundingdino_swint_sam2_large.yaml"
+     ],
+     [
+      "SAM 2 官方仓库",
+      "SAM 2 repository",
+      "https://github.com/facebookresearch/sam2"
+     ]
+    ],
+    "5": [
+     [
+      "检测格式",
+      "Detection format",
+      "https://docs.ultralytics.com/datasets/detect/"
+     ],
+     [
+      "分割格式",
+      "Segmentation format",
+      "https://docs.ultralytics.com/datasets/segment/"
+     ]
+    ],
+    "7": [
+     [
+      "YOLO11 模型",
+      "YOLO11 models",
+      "https://docs.ultralytics.com/models/yolo11/"
+     ],
+     [
+      "训练参数与断点续训",
+      "Training settings and resuming",
+      "https://docs.ultralytics.com/modes/train/"
+     ]
+    ],
+    "8": [
+     [
+      "验证指标",
+      "Validation metrics",
+      "https://docs.ultralytics.com/modes/val/"
+     ],
+     [
+      "预测参数",
+      "Prediction settings",
+      "https://docs.ultralytics.com/modes/predict/"
+     ]
+    ],
+    "9": [
+     [
+      "Ultralytics 导出文档",
+      "Ultralytics export guide",
+      "https://docs.ultralytics.com/modes/export/"
+     ]
+    ],
+    "10": [
+     [
+      "自定义模型指南",
+      "Custom model guide",
+      "https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/docs/en/custom_model.md"
+     ],
+     [
+      "YOLO11 检测配置",
+      "YOLO11 detection configuration",
+      "https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/anylabeling/configs/auto_labeling/yolo11s.yaml"
+     ],
+     [
+      "YOLO11 分割配置",
+      "YOLO11 segmentation configuration",
+      "https://github.com/CVHub520/X-AnyLabeling/blob/v4.3.4/anylabeling/configs/auto_labeling/yolo11s_seg.yaml"
+     ]
+    ]
+   },
+   "sectionFigures": {
+    "11": "annotation-error"
+   }
   },
   {
    "id": "decision-prompts",
