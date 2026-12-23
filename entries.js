@@ -3030,11 +3030,6 @@ const portfolio = {
       "Google 学术检索",
       "Google Scholar",
       "https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B%22"
-     ],
-     [
-      "百度学术检索",
-      "Baidu Scholar",
-      "https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90%EF%BC%9A%E4%BB%A5%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E3%80%81%E6%B3%89%E6%B5%81%E9%87%8F%E5%92%8C%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%BA%E4%BE%8B"
      ]
     ],
     "metrics": [
