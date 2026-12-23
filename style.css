@@ -1003,9 +1003,6 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 #studyPanel .metrics dd{font-size:clamp(21px,3.7cqw,28px)}
 #studyPanel .metrics dt{font-size:13px}
 #studyPanel .studyHighlights{font-size:15px;line-height:1.8;margin:16px 0}
-.studyHighlights summary{display:flex;align-items:center;gap:8px;min-height:40px;list-style:none;cursor:pointer;font-weight:590;color:var(--brand);width:fit-content}
-.studyHighlights summary::-webkit-details-marker{display:none}
-.studyHighlights[open] summary svg{transform:rotate(180deg)}
 .studyHighlights h3,#studyPanel .related h3{font-size:18px;line-height:1.5;margin:8px 0 12px}
 .studyHighlights dt{font-weight:600}
 .studyHighlights dd{color:var(--text);margin:2px 0 12px}

@@ -442,8 +442,10 @@ function studyContent(e){
   <p class="lead">${esc(txt(e.desc))}</p>
  </div>
  ${metricsList(e)}
- ${points?.length?`<details class="studyHighlights"><summary>${icon('down',16)}${t('研究要点','Research highlights')}</summary>
-  ${group?'':`<h3>${esc(txt(e.kind))}</h3>`}${e.id==='wsi'?'':`<div class="art">${cover(e)}</div>`}<dl>${studyPoints(points)}</dl></details>`:''}
+ ${points?.length?`<section class="studyHighlights" aria-labelledby="studyHighlightsTitle">
+  <h3 id="studyHighlightsTitle">${t('研究要点','Research highlights')}</h3>
+  <dl>${studyPoints(points)}</dl>
+  ${e.id==='wsi'?'':`<div class="art">${cover(e)}</div>`}</section>`:''}
  ${jump?`<a class="more studyJump" href="${href(e)}/${jump[2]}" data-study-jump="${jump[2]}">${esc(txt(jump))}${icon('down',15)}</a>`:''}
  ${e.id==='wsi'?`<div class="art" role="img" aria-label="${t('切片局部取样示意图','Sampling a region of a pathology slide')}">${cover(e,true)}</div>`:''}
  ${projectStory(e,true)}
