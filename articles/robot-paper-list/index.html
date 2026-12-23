@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>Robot Paper List · 程术 Shu Cheng</title>
-<meta name="description" content="持续更新的机器人论文笔记。Signal 01 从 Spark-0、FACT、PanTact 和 Natura-1 看人类示范中的触觉、力和接触信息如何用于训练。">
+<meta name="description" content="持续更新的机器人论文笔记。Signal 02 对照两篇 Genie Sim 论文，分析合成数据的真机迁移与仿真评测误差。Signal 01 关注人类示范中的触觉和力。">
 <meta name="theme-color" content="#070e1a">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://chengshu228.github.io/articles/robot-paper-list/">
@@ -18,7 +18,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://chengshu228.github.io/articles/robot-paper-list/">
 <meta property="og:title" content="Robot Paper List · 程术 Shu Cheng">
-<meta property="og:description" content="持续更新的机器人论文笔记。Signal 01 从 Spark-0、FACT、PanTact 和 Natura-1 看人类示范中的触觉、力和接触信息如何用于训练。">
+<meta property="og:description" content="持续更新的机器人论文笔记。Signal 02 对照两篇 Genie Sim 论文，分析合成数据的真机迁移与仿真评测误差。Signal 01 关注人类示范中的触觉和力。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-robot-paper-list.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -26,10 +26,10 @@
 <meta property="og:image:alt" content="Robot Paper List · 程术 Shu Cheng">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Robot Paper List · 程术 Shu Cheng">
-<meta name="twitter:description" content="持续更新的机器人论文笔记。Signal 01 从 Spark-0、FACT、PanTact 和 Natura-1 看人类示范中的触觉、力和接触信息如何用于训练。">
+<meta name="twitter:description" content="持续更新的机器人论文笔记。Signal 02 对照两篇 Genie Sim 论文，分析合成数据的真机迁移与仿真评测误差。Signal 01 关注人类示范中的触觉和力。">
 <meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-robot-paper-list.jpg">
 <meta name="twitter:image:alt" content="Robot Paper List · 程术 Shu Cheng">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/robot-paper-list/#main","url":"https://chengshu228.github.io/articles/robot-paper-list/","name":"Robot Paper List · 程术 Shu Cheng","description":"持续更新的机器人论文笔记。Signal 01 从 Spark-0、FACT、PanTact 和 Natura-1 看人类示范中的触觉、力和接触信息如何用于训练。","image":"https://chengshu228.github.io/assets/previews/zh/articles-robot-paper-list.jpg","inLanguage":"zh-CN","headline":"Robot Paper List","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/robot-paper-list/#main","url":"https://chengshu228.github.io/articles/robot-paper-list/","name":"Robot Paper List · 程术 Shu Cheng","description":"持续更新的机器人论文笔记。Signal 02 对照两篇 Genie Sim 论文，分析合成数据的真机迁移与仿真评测误差。Signal 01 关注人类示范中的触觉和力。","image":"https://chengshu228.github.io/assets/previews/zh/articles-robot-paper-list.jpg","inLanguage":"zh-CN","headline":"Robot Paper List","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=653e60429f">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
@@ -45,9 +45,33 @@
  <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">前沿科学研究</span><span>论文笔记 · 持续更新</span>
  </div>
 
- <span class="entryKeywords" role="group" aria-label="关键词"><span>机器人论文</span><span>触觉监督</span><span>接触力</span><span>人类示范</span><span>灵巧操作</span></span>
+ <span class="entryKeywords" role="group" aria-label="关键词"><span>机器人论文</span><span>仿真到真机</span><span>系统辨识</span><span>合成数据</span><span>触觉监督</span><span>接触力</span></span>
 
  <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>这份论文清单持续更新，按主题整理机器人研究与项目资料。每一期记录方法、实验设置和结果，便于回到原文核对。</p>
+<h3>Signal 02｜仿真能教会机器人，也能替真机打分吗？</h3>
+<p>同一个抓取任务，可以把实验方向倒过来做。先用仿真数据训练，在真机上验收，研究的是<strong>学到的动作能否迁移</strong>。再把真机数据训练的策略放回仿真，对照同一布局下的得分，研究的是<strong>仿真评测能否反映真机表现</strong>。下面两篇论文分别检验这两个问题。</p>
+<h4 class="paperListHeading">01　Genie Sim 3.0｜增加合成示范，真机抓取能提高多少？</h4>
+<p><em>Genie Sim 3.0: A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot</em><br>Chenghao Yin 等 · 2026 年 1 月 5 日首发 · 8 月 14 日修订，本文采用第 4 版</p>
+<p><a href="https://arxiv.org/html/2601.02078v4" target="_blank" rel="noopener noreferrer">论文原文</a> · <a href="https://arxiv.org/pdf/2601.02078v4" target="_blank" rel="noopener noreferrer">PDF</a> · <a href="https://github.com/AgibotTech/genie_sim" target="_blank" rel="noopener noreferrer">官方代码库</a> · <a href="https://github.com/AgibotTech/genie_sim/tree/v3.0.3" target="_blank" rel="noopener noreferrer">3.0.3 分支</a></p>
+<p><strong>研究背景</strong>　在真实工作台上，换一种光照、挪动目标物或改变一句指令，都要重新布置和采集。研究团队想知道，能否把这些变化交给仿真批量生成，并让视觉语言动作模型（VLA）把学到的抓取和放置动作迁移到真实机器人上。</p>
+<p><strong>技术方法</strong>　以“拿起指定颜色的物体”为例。大语言模型解析指令，从 353 类、5,140 件资产中检索候选物体，生成描述布局的程序。程序改变物体姿态和位置，再通过 OpenUSD 与 Isaac Sim 接口构建场景。复杂动作由操作员用 PICO 示教，重复动作由 cuRobo 规划。系统筛除不可达或会碰撞的路径，记录图像、关节状态和物体位姿。</p>
+<p><strong>创新点</strong>　场景变化时，任务指令和评分规则也要跟着变。生成器把场景图交给评测模块，后者结合动作规则生成可执行的判据，还可以用视觉语言模型检查时序画面。论文报告的合成数据覆盖 200 项任务，累计超过 1 万小时。流程见<a href="https://arxiv.org/html/2601.02078v4#S3.F2" target="_blank" rel="noopener noreferrer">图 2 至图 4</a>。</p>
+<p><strong>实验结果</strong>　作者在智元 G1 上测试经不同数据微调的 π0.5。每种配置在仿真和真机上各测 50 回合。下表只列真机得分，便于区分数据来源与数据规模的影响。</p>
+<table class="articleTable compare"><caption>四项任务的真机得分 · 按论文表 I 整理</caption><thead><tr><th scope="col">任务</th><th scope="col">500 条真实示范</th><th scope="col">500 条合成示范</th><th scope="col">1,500 条合成示范</th></tr></thead><tbody><tr><th scope="row">按颜色选择</th><td data-label="500 条真实示范">0.73</td><td data-label="500 条合成示范">0.60</td><td data-label="1,500 条合成示范">0.85</td></tr><tr><th scope="row">识别大小</th><td data-label="500 条真实示范">0.75</td><td data-label="500 条合成示范">0.63</td><td data-label="1,500 条合成示范">0.94</td></tr><tr><th scope="row">抓取目标</th><td data-label="500 条真实示范">0.58</td><td data-label="500 条合成示范">0.33</td><td data-label="1,500 条合成示范">0.71</td></tr><tr><th scope="row">整理物品</th><td data-label="500 条真实示范">0.40</td><td data-label="500 条合成示范">0.35</td><td data-label="1,500 条合成示范">0.60</td></tr></tbody></table>
+<p>看“抓取目标”这一行。同为 500 条示范，真实数据训练的得分高出 0.25。把合成示范增加到 1,500 条，得分从 0.33 升至 0.71。扩展到 8 项任务后，合成数据组和真实数据组的平均真机得分分别为 <strong>0.83 和 0.75</strong>。前者每项使用 500 至 1,500 条示范，后者固定为 500 条。比较两组均值时，要把数据量差异算进去。</p>
+<p><a href="https://arxiv.org/html/2601.02078v4#S5.T1" target="_blank" rel="noopener noreferrer">表 I · 同规模对照</a> · <a href="https://arxiv.org/html/2601.02078v4#S5.T2" target="_blank" rel="noopener noreferrer">表 II · 八项任务迁移</a></p>
+<h4 class="paperListHeading">02　Genie Sim Benchmark｜仿真得分与真机相差多少？</h4>
+<p><em>Genie Sim Benchmark: Real-to-Sim Fidelity and Evaluation</em><br>Di Yang 等 · 2026 年 11 月 11 日 · 第 1 版</p>
+<p><a href="https://arxiv.org/html/2611.15020v1" target="_blank" rel="noopener noreferrer">论文原文</a> · <a href="https://arxiv.org/pdf/2611.15020v1" target="_blank" rel="noopener noreferrer">PDF</a> · <a href="https://github.com/AgibotTech/genie_sim/tree/main/source/geniesim_benchmark" target="_blank" rel="noopener noreferrer">官方评测代码</a> · <a href="https://github.com/AgibotTech/genie_sim/blob/main/source/geniesim_benchmark/benchmark_test_docs.md" target="_blank" rel="noopener noreferrer">运行说明</a></p>
+<p><strong>研究背景</strong>　如果仿真和真机都把物体放进了盒子，机械臂的接触力、物体滑动的距离仍可能不同。用仿真筛选模型前，需要知道哪些任务得分可信，以及偏差出在执行、接触还是评分。</p>
+<p><strong>技术方法</strong>　研究覆盖 16 个任务名称、4 种机器人配置，共 22 组机器人与任务配对。其中 8 组智元 G1 Omnipicker 数据沿用前一篇论文。新增的 14 组来自 G2 Swiftpicker、G2 Wuji 和 Arx X5，分别用对应任务的真实示范微调 π0.5。在真机和仿真中逐一配对物体布局，保持测试回合数和判据一致。真机由人评分，仿真自动评分。</p>
+<p>这里的 <strong>Score 是分阶段任务得分</strong>。例如，成功抓取后在放置时掉落，前一阶段仍可能得分。论文把完整任务是否成功另列为 E2E。</p>
+<p><strong>创新点</strong>　作者把任务结果与两类物理诊断放在一起。机械臂侧，利用实测运动辨识惯性、摩擦等参数，固定参数后回放一段未参与拟合的 32.65 秒遥操作轨迹，分别检查关节位置和力矩误差。物体侧，用水壶、口香糖盒、海绵、羽毛球和笔的实测轨迹，检查不同引擎下的抓取、搬运与交接。这样可以继续追问，得分相近的两次操作，物理过程是否也相近。</p>
+<p><strong>实验结果</strong>　22 组配对得分的 Pearson 相关系数为 <strong>0.9686</strong>，平均绝对误差（MAE）为 <strong>0.0405</strong>，均方根误差（RMSE）为 0.0520。按仿真分减真机分计算，差值从 −0.110 到 +0.080。相关性高，仍需逐项检查偏差。</p>
+<table class="articleTable compare"><caption>校准前后 · 仅比较有两次记录的 14 组</caption><thead><tr><th scope="col">指标</th><th scope="col">校准前</th><th scope="col">校准后</th><th scope="col">变化</th></tr></thead><tbody><tr><th scope="row">MAE</th><td data-label="校准前">0.0554</td><td data-label="校准后">0.0443</td><td data-label="变化">下降 20.0%</td></tr><tr><th scope="row">RMSE</th><td data-label="校准前">0.0653</td><td data-label="校准后">0.0551</td><td data-label="变化">下降 15.6%</td></tr></tbody></table>
+<p>14 组中有 8 组绝对误差缩小、5 组不变、1 组扩大。反例是 Arx X5 识别大小。真机得分为 0.77，仿真得分从 0.69 变为 0.66，绝对误差从 0.08 增至 0.11。<a href="https://arxiv.org/html/2611.15020v1#A2" target="_blank" rel="noopener noreferrer">附录 B 的表 B1 和 B2</a>列出了各组结果。</p>
+<p><strong>代码与复现范围</strong>　智元公开了 Genie Sim 平台和评测模块。第二篇论文使用固定的实验分支，公开仓库的主分支会继续更新。尚未确认完整发布了该分支、实机轨迹和全部辨识参数。复测时应记录代码版本、任务配置和评分规则。</p>
+<p><strong>把两篇论文用在同一个实验里</strong>　以纸杯拾取为例，可以先固定 500 条示范的预算，比较真实与合成数据，再增加合成示范，观察抓取阶段是否改善。随后把同一策略放回配对场景，分别记录抓住、抬升、入桶三步得分和完整成功率。如果差距集中在抬升后滑落，下一轮就优先核对杯壁变形、摩擦和夹爪开度。</p>
 <h3>Signal 01｜人类示范不再只提供画面，接触和力也能成为训练材料</h3>
 <p>Spark-0 用触觉手套的接触图监督视觉表征。FACT 把人类操作的力信息用于训练，再用力预测细化动作。<a href="https://arxiv.org/abs/2610.12558">PanTact</a> 记录全身接触的位置和时机。Nature Will 的 <a href="https://www.naturewill.com/blog/natura-1">Natura-1</a> 从大规模第一人称经验起步，展示了人类数据如何支撑多步骤灵巧操作。</p>
 <p>这些工作的任务、训练信号和评测设置各不相同，结果需要分别解读。手的运动轨迹只能提供部分信息。托住软物、控制压力或感知滑脱，还取决于<strong>接触发生在哪里、何时发生，以及施加了多大力</strong>。</p>
@@ -65,5 +89,5 @@
  </article></article></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=6d0f693d1c"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=b1c1980be7"></script>
+<script src="entries.js?v=6c1d625544"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=b1c1980be7"></script>
 </body></html>
