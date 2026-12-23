@@ -5075,6 +5075,350 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "pico-g1-teleoperation",
+   "area": "practice",
+   "relatedArticle": "embodied-data",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 4,
+   "title": [
+    "PICO 4 Ultra 与宇树 G1 遥操作数据采集",
+    "Teleoperation Data Collection with PICO 4 Ultra and Unitree G1"
+   ],
+   "desc": [
+    "用 xr_teleoperate 连接 PICO、Host 和 G1，配置机器人与相机链路，录制训练所需的示教数据，并判断双 Type-C 线能否承载这条链路。",
+    "Connect PICO, the host and G1 with xr_teleoperate, bring up robot and camera streams, record demonstrations, and assess USB-C as a transport option."
+   ],
+   "sub": [
+    "XR 遥操作 · 示教数据采集",
+    "XR teleoperation · Demonstration capture"
+   ],
+   "keywords": [
+    [
+     "PICO 4 Ultra",
+     "PICO 4 Ultra"
+    ],
+    [
+     "宇树 G1",
+     "Unitree G1"
+    ],
+    [
+     "XR 遥操作",
+     "XR teleoperation"
+    ],
+    [
+     "示教数据",
+     "Demonstrations"
+    ],
+    [
+     "时间同步",
+     "Time synchronisation"
+    ],
+    [
+     "USB 网络",
+     "USB networking"
+    ]
+   ],
+   "tags": [
+    "xr_teleoperate",
+    "PICO",
+    "Unitree",
+    "G1",
+    "PC2",
+    "Host",
+    "Vuer",
+    "WebXR",
+    "WebSocket",
+    "WebRTC",
+    "DDS",
+    "TeleImager",
+    "OpenXR",
+    "VLA",
+    "机器人",
+    "局域网",
+    "遥操作",
+    "示教采集",
+    "USB",
+    "Type-C",
+    "imitation learning",
+    "episode"
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "设备角色和两种连接拓扑",
+     "Devices and two network layouts"
+    ],
+    [
+     "建立局域网并启动 Host",
+     "Connect the LAN and start the host"
+    ],
+    [
+     "在 PICO 浏览器连接 Host",
+     "Connect from the PICO browser"
+    ],
+    [
+     "从 XR 位姿到 G1 动作",
+     "From XR poses to G1 motion"
+    ],
+    [
+     "录制 episode 并核对时间对齐",
+     "Record episodes and check alignment"
+    ],
+    [
+     "双 Type-C 直连要验证什么",
+     "What to verify with a direct USB-C cable"
+    ],
+    [
+     "USB 网络方案怎么判断可行",
+     "When USB networking can work"
+    ],
+    [
+     "从网页连通到首条合格示教",
+     "Bring-up sequence for the first usable demonstration"
+    ]
+   ],
+   "body": [
+    [
+     "本指南梳理 PICO 4 Ultra、宇树 G1 与 xr_teleoperate 的数据流，目标是采集可用于 VLA 或模仿学习的示教 episode。PICO 追踪操作者动作，Host 把输入映射成机器人目标并采集数据，G1 返回执行状态。现场调试时，可以沿着这三条链路逐段验证。\n\n宇树仓库明确列出 PICO 4 Ultra Enterprise。使用 PICO 4 Ultra 的其他版本时，先用当前浏览器、系统版本和追踪模式验证 WebXR 会话、手柄或手部输入及视频预览。本文中的 IP 地址、端口和录制按键引用官方示例，接线与启动参数以实际设备和仓库版本为准。",
+     "This guide traces the flow between a PICO 4 Ultra, Unitree G1 and xr_teleoperate when collecting demonstration episodes for VLA or imitation learning. PICO tracks the operator, the host maps the input to robot targets and records data, and G1 returns its execution state. Bring each path up separately.\n\nUnitree explicitly lists PICO 4 Ultra Enterprise. For another PICO 4 Ultra edition, verify the WebXR session, controller or hand input and video preview on the installed browser and firmware. IP addresses, ports and recording keys below follow official examples. Use the wiring and launch arguments for the actual hardware and checkout."
+    ],
+    [
+     "Host 是处理 XR 输入、机器人通信和数据记录的计算机。常见做法是由外部 Ubuntu 电脑承担这项工作，G1 的开发计算单元 PC2 运行相机图像服务。也可以评估把 Host 放在 PC2 上，前提是其架构、依赖、算力、存储和网络能够同时满足遥操作、相机接入与录制要求。\n\nPICO 与 Host 所在的网络需要互通。初次搭建可让头显通过 Wi-Fi 连接路由器，让 Host 用网线接到路由器，再由 Host 接入 G1 控制网络。相机可接到 Host 或 PC2，图像按驱动和配置传给录制端。依赖、资产和证书准备就绪后，本地数据链路可以在局域网内工作。",
+     "The host processes XR input, communicates with the robot and records data. A typical setup uses an external Ubuntu workstation for those duties and runs the camera service on G1’s PC2 development computer. Running the host on PC2 is another configuration to evaluate if its architecture, dependencies, compute, storage and networking can support teleoperation, camera input and recording together.\n\nThe headset and host need a network path between them. For initial setup, connect PICO by Wi-Fi and the host to the router by Ethernet, then connect the host to G1’s control network. Plug the camera into the host or PC2 and route its frames to the recorder using the chosen driver and configuration. The local data path can operate over the LAN once dependencies, assets and certificates are in place."
+    ],
+    [
+     "先把 PICO 和 Host 接入同一路由器。外部 Host 可用另一块网卡接 G1 控制网络，也可按实际布线使用可达的机器人接口。运行下面的命令，找出 PICO 能访问的 Host 局域网地址，并确认机器人通信使用的网卡。下面以 192.168.123.2 作为 Host 地址示例。\n\nHost 启动 xr_teleoperate 后，负责 Vuer 网页与 WebSocket 会话、动作重定向、机械臂逆运动学、G1 状态读写和可选录制。按安装版本的 README 选择机器人配置、手部或夹爪设备、输入模式和机器人网卡。真机图像服务需要按相机配置单独启动。相机接 PC2 时，图像服务地址填 PC2 的地址，网页和 XR 会话仍使用 Host 的地址。相机服务端和客户端要采用当前版本相互兼容的 TeleImager 配置。",
+     "Connect PICO and the host to the router. An external workstation may use a second network interface for the robot network, or follow the reachable robot interface in the actual layout. Run the command below to identify the host address reachable from PICO and the interface used for robot communication. The examples use 192.168.123.2 for the host.\n\nxr_teleoperate runs the Vuer page and WebSocket session, motion retargeting, arm inverse kinematics, G1 state and command handling, and optional recording. Use the checkout’s README to select the robot, hand or gripper, input mode and robot network interface. Start the physical camera server separately according to its hardware configuration. With cameras on PC2, use the PC2 address for the image server and the host address for the XR page and session. Match the TeleImager server and client versions supported by the checkout."
+    ],
+    [
+     "在 PICO Browser 打开 Host 提供的 HTTPS 页面。下面是宇树 README 的示例，192.168.123.2 表示运行遥操作服务的 Host，8012 以程序配置和实际输出为准。若使用本地证书，按官方说明核对证书和服务端身份，并在头显上建立信任。如相机预览经 WebRTC 传输，按图像服务器文档核验其地址和证书。\n\n网页进入 XR 会话后，检查 Host 是否持续收到位姿，再观察画面预览。可用输入依浏览器、设备和追踪模式而异，通常包括头部位姿、左右手或手柄位姿、手部模式下的手指关键点，以及手柄模式下的按键或扳机状态。",
+     "Open the host’s HTTPS page in PICO Browser. The example below comes from Unitree’s README. 192.168.123.2 is the host running the teleoperation service. Check the configured port and startup log before using 8012. For a local certificate, verify the certificate and server identity, then establish trust on the headset according to the official instructions. If preview video uses WebRTC, check the image server address and certificate too.\n\nAfter entering an XR session, verify that tracking updates keep arriving at the host and that the preview works. Available inputs depend on the browser, device and tracking mode. These can include head poses, left and right hand or controller poses, finger landmarks in hand mode and buttons or triggers in controller mode."
+    ],
+    [
+     "头显提供操作者的运动观测。Host 将输入转换到机器人使用的坐标系，经过动作重定向、IK 和配置的关节限幅，再通过 Unitree SDK／DDS 向 G1 发送目标。机器人的关节位置、速度和手部状态沿机器人通信链路返回 Host，VR 预览图像由相机服务提供。\n\n首次验证时，先检查左右手和各轴方向、参考零位、动作尺度及 IK 输出连续性。根据实际配置确认异常跟踪或断连时的暂停或停止行为，再在安全状态下做低速、限幅测试。",
+     "The headset provides observations of the operator’s motion. The host transforms them into the robot coordinate frame, applies retargeting, IK and configured joint limits, and sends targets through Unitree SDK/DDS. Joint positions, velocities and hand state return via the robot link. The camera service supplies the VR preview.\n\nCheck handedness, axis directions, the reference pose, motion scaling and IK continuity before running a motion test. Verify the configured pause or stop behaviour for invalid tracking and lost connections, then test bounded motions at low speed in a controlled setup."
+    ],
+    [
+     "在所用版本中启用录制模式。官方 README 的示例是用 --record 启动，进入遥操作后按 s 开始记录，再按 s 停止并保存该 episode。开始遥操作的按键与输入方式仍以当前版本说明为准。实际导出的文件结构和字段由录制实现决定。下方列出的是用于训练的建议记录结构，可以按任务补齐缺失字段。\n\n图像、机器人状态和实际发送的 action 要能映射到同一时间基准。优先记录传感器采集时刻、Host 收包时刻和动作发出时刻。保留各路时间戳和必要的时钟偏差估计，按时间配对并明确动作相对观测的偏移。用视频回放与日志核对动作方向、丢帧、延迟和时间戳跳变，同时区分已发送目标和实测关节状态。",
+     "Enable recording in the checkout you use. Unitree’s example starts the program with --record, then uses s during teleoperation to start capture and s again to stop and save the episode. Follow the checkout’s input instructions for starting teleoperation. The recorder determines the export format and fields. The outline below is a suggested training schema that can be extended with missing fields.\n\nAlign images, robot state and the action actually sent on a common time basis. Keep capture, host receipt and command transmission timestamps where available. Preserve per-stream timestamps and clock offset estimates, match samples by time and document the action-to-observation offset. Replay video alongside logs to check action direction, missing frames, delay and timestamp jumps. Keep commanded targets separate from measured joint state."
+    ],
+    [
+     "PICO 随附的双 Type-C 线只是物理连接的一部分。同一种插头可承载充电、USB 数据、DisplayPort 或通过特定软件建立的 ADB 与 USB 网络等功能，具体取决于两端设备、端口和线缆。USB 数据通信还要核对 G1 端能否充当 USB Host、PICO 能否枚举成所需 USB Device、线缆是否支持目标数据速率，以及 G1 的驱动与权限。\n\nxr_teleoperate 的 XR 输入走浏览器 WebXR 与 WebSocket。普通 MTP 文件传输或 ADB 连接只提供各自的通信能力。要通过原生 USB 传递实时头、手、手指和按键数据，需要有应用读取跟踪流，再用明确的传输协议交给 Host。Host 端还要适配数据结构、坐标系和时间戳，并处理重连、带宽、延迟及断连停止策略。可评估用 PICO 原生应用通过 OpenXR 取数，并按系统接口能力选择 USB 传输、ADB 转发或 IP 传输。\n\n设备清单中的短双 Type-C USB 3.0 线也可能用来接头部双目相机等外设。核对线缆来源、标识和设备文档。直接连接头显与机器人前，还要确认端口的供电方向与能力，排查只能充电、无法枚举、意外供电和长时间采集时头显电量下降等情况，并预留操作者的安全活动范围，避免线缆牵拉。",
+     "A USB-C cable supplied with the headset is only one element of the connection. The same connector may carry charging, USB data, DisplayPort or software-dependent modes such as ADB and USB networking. Check the devices, ports and cable. USB data also requires a suitable host role on G1, device enumeration on PICO, a cable that supports the required data rate, and the correct drivers and permissions on G1.\n\nxr_teleoperate receives XR input through browser WebXR and WebSocket. MTP and ADB provide their own communication functions. To stream head, hand, finger and button data over native USB, an application must read the tracking stream and deliver it to the host with a defined protocol. The host must adapt the format, coordinates and timestamps and handle reconnection, throughput, latency and stopping on link loss. One option to evaluate is a native PICO app reading OpenXR data and using USB transport, ADB forwarding or IP transport, depending on device support.\n\nA short USB-C to USB-C USB 3.0 cable in a device inventory could connect a peripheral such as the stereo head camera. Check its labelling, origin and equipment documentation. Before direct attachment, verify connector power capabilities and direction. Check charging-only operation, failed enumeration, unexpected power roles and battery drain during long runs. Allow enough room for the operator to move safely without pulling on the cable."
+    ],
+    [
+     "如果头显和 Host 能通过 USB tethering 或 USB Ethernet 建立可用的 IP 网络，WebXR 页面和 WSS 可以继续使用这条链路。先确认当前 PICO 系统支持该模式，G1 或外部 Host 能识别网络接口并获得可达地址，然后验证浏览器能加载 HTTPS 页面并建立 WebSocket。给相机预览和录制留出带宽，再与原有 Wi-Fi 方案对比。",
+     "If the headset and host can establish a usable IP link through USB tethering or USB Ethernet, the WebXR page and WSS session can use that link. Verify that the installed PICO system supports the mode, that G1 or the external host recognises the network interface and has a reachable address, and that the browser can load HTTPS and establish WebSocket. Leave bandwidth for preview and recording, then compare against the Wi-Fi baseline."
+    ],
+    [
+     "首次搭建优先使用 PICO 经 Wi-Fi 接路由器、Host 经网线接路由器的原生网络方案。按下表逐项确认，尤其要单独验证 XR 上行、视频预览和机器人通信。\n\n在相同任务和视频设置下，用时间戳和日志对比请求到达间隔、延迟、抖动、掉线率及丢帧。若 Wi-Fi 稳定性或延迟达不到采集要求，再评估 USB 网络或专用有线方案。",
+     "For the first setup, connect PICO to the router over Wi-Fi and the host to it over Ethernet. Follow the checks below, with separate tests for XR input, video preview and the robot link.\n\nUnder the same task and video settings, use timestamps and logs to compare message intervals, latency, jitter, disconnects and dropped frames. Evaluate USB networking or a dedicated wired setup if the Wi-Fi baseline misses the capture requirements."
+    ]
+   ],
+   "metrics": [],
+   "tables": {
+    "0": {
+     "title": [
+      "设备与软件分工",
+      "Device and software roles"
+     ],
+     "headers": [
+      [
+       "设备或软件",
+       "Device or software"
+      ],
+      [
+       "负责什么",
+       "Responsibility"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "PICO 4 Ultra",
+        "PICO 4 Ultra"
+       ],
+       [
+        "采集头部、手部或手柄位姿与可用按键。",
+        "Tracks head, hands or controllers and available button states."
+       ]
+      ],
+      [
+       [
+        "Host 主机",
+        "Host computer"
+       ],
+       [
+        "运行 xr_teleoperate、Vuer、重定向、IK、机器人通信及录制。",
+        "Runs xr_teleoperate, Vuer, retargeting, IK, robot communication and recording."
+       ]
+      ],
+      [
+       [
+        "宇树 G1",
+        "Unitree G1"
+       ],
+       [
+        "执行 Host 发送的动作目标，并返回关节状态等观测。",
+        "Executes targets sent by the host and returns observations such as joint states."
+       ]
+      ],
+      [
+       [
+        "Wi-Fi 路由器",
+        "Wi-Fi router"
+       ],
+       [
+        "为头显与 Host 提供局域网连通性。",
+        "Provides local connectivity between the headset and host."
+       ]
+      ],
+      [
+       [
+        "相机与图像服务",
+        "Cameras and image server"
+       ],
+       [
+        "采集头部或其他机器人视角图像，将帧发给预览端和录制端。",
+        "Capture head or other robot-view images and deliver frames to preview and recording clients."
+       ]
+      ]
+     ]
+    }
+   },
+   "code": {
+    "1": [
+     "方案 A · PC2 运行 Host\n PICO 4 Ultra\n     │ Wi-Fi · WebXR / WSS\n     ▼\n Wi-Fi 6 路由器\n     │ 网线\n     ▼\n G1 PC2 / Host\n     ├── xr_teleoperate / Vuer\n     ├── 动作重定向 / IK\n     ├── Unitree SDK / DDS\n     ├── 相机接入 / TeleImager\n     └── Data Recorder\n     │ G1 内部控制网络\n     ▼\n G1 控制系统\n\n 方案 B · 外部 Ubuntu 运行 Host\n PICO ── Wi-Fi ──→ 路由器 ── 网线或 Wi-Fi ──→ Ubuntu Host\n                                                │\n               PC2 图像服务 ── 相机帧 ───────────┤\n                                                │ 机器人网络\n                                                ▼\n                                                G1",
+     "Option A · Host on PC2\n PICO 4 Ultra\n     │ Wi-Fi · WebXR / WSS\n     ▼\n Wi-Fi 6 router\n     │ Ethernet\n     ▼\n G1 PC2 / host\n     ├── xr_teleoperate / Vuer\n     ├── Retargeting / IK\n     ├── Unitree SDK / DDS\n     ├── Camera input / TeleImager\n     └── Data Recorder\n     │ Internal robot network\n     ▼\n G1 controller\n\n Option B · Host on external Ubuntu workstation\n PICO ── Wi-Fi ──→ Router ── Ethernet or Wi-Fi ──→ Ubuntu host\n                                                     │\n               PC2 image server ── camera frames ────┤\n                                                     │ Robot network\n                                                     ▼\n                                                     G1"
+    ],
+    "2": [
+     "ip addr",
+     "ip addr"
+    ],
+    "3": [
+     "https://192.168.123.2:8012/?ws=wss://192.168.123.2:8012",
+     "https://192.168.123.2:8012/?ws=wss://192.168.123.2:8012"
+    ],
+    "4": [
+     "操作者动作\n     ↓\n PICO 获取 XR 位姿\n     ↓ WebXR / WSS\n Host 接收跟踪数据\n     ↓ 坐标变换 · 重定向 · IK\n Host 生成关节目标并限幅\n     ↓ Unitree SDK / DDS\n G1 执行动作，并返回状态",
+     "Operator motion\n     ↓\n PICO tracks XR poses\n     ↓ WebXR / WSS\n Host receives tracking\n     ↓ Coordinate transform · retargeting · IK\n Host generates and bounds joint targets\n     ↓ Unitree SDK / DDS\n G1 executes the motion and returns state"
+    ],
+    "5": [
+     "timestamp / 时间戳\n ├── observation / 观测\n │   ├── camera image / 相机图像\n │   ├── joint position / 关节位置\n │   ├── joint velocity / 关节速度\n │   └── gripper or hand state / 夹爪或手部状态\n ├── action / 动作\n │   ├── target joint position / 实际发送的关节目标\n │   ├── end-effector target pose / 末端目标位姿\n │   └── hand or gripper command / 手部或夹爪指令\n └── optional XR data / 可选 XR 数据\n     ├── head pose / 头部位姿\n     ├── left hand or controller pose / 左手或手柄位姿\n     └── right hand or controller pose / 右手或手柄位姿",
+     "timestamp\n ├── observation\n │   ├── camera image\n │   ├── joint position\n │   ├── joint velocity\n │   └── gripper or hand state\n ├── action\n │   ├── target joint position actually sent\n │   ├── end-effector target pose\n │   └── hand or gripper command\n └── optional XR data\n     ├── head pose\n     ├── left hand or controller pose\n     └── right hand or controller pose"
+    ],
+    "7": [
+     "PICO Browser → WebXR / WSS → TCP/IP over USB → Host 上的 Vuer / xr_teleoperate",
+     "PICO Browser → WebXR / WSS → TCP/IP over USB → Vuer / xr_teleoperate on the host"
+    ]
+   },
+   "copyLabels": {
+    "1": [
+     "复制连接拓扑",
+     "Copy network layouts"
+    ],
+    "2": [
+     "复制查询命令",
+     "Copy network command"
+    ],
+    "3": [
+     "复制示例地址",
+     "Copy example address"
+    ],
+    "4": [
+     "复制控制链路",
+     "Copy control flow"
+    ],
+    "5": [
+     "复制数据结构",
+     "Copy data schema"
+    ],
+    "7": [
+     "复制 USB 网络链路",
+     "Copy USB network flow"
+    ]
+   },
+   "examples": {
+    "8": [
+     [
+      [
+       "1 · 网页连通",
+       "1 · Page access"
+      ],
+      [
+       "从 PICO 打开 Host 页，核对地址和端口。",
+       "Load the host page from PICO and verify the address and port."
+      ]
+     ],
+     [
+      [
+       "2 · 跟踪与图像",
+       "2 · Tracking and video"
+      ],
+      [
+       "检查 Host 持续收到 XR 数据，视角预览无异常。",
+       "Confirm continuous XR input at the host and check video preview."
+      ]
+     ],
+     [
+      [
+       "3 · 坐标映射与 IK",
+       "3 · Coordinate mapping and IK"
+      ],
+      [
+       "让真机保持安全状态，验证目标方向、尺度和限位。",
+       "Keep the robot in a controlled state while checking target direction, scaling and limits."
+      ]
+     ],
+     [
+      [
+       "4 · 低速真机验证",
+       "4 · Bounded robot test"
+      ],
+      [
+       "做低速、限幅动作，核对停机和失联后的行为。",
+       "Run bounded, low-speed motions and verify stop and link-loss behaviour."
+      ]
+     ],
+     [
+      [
+       "5 · 录制与回放",
+       "5 · Record and replay"
+      ],
+      [
+       "录一条 episode，核对图像、状态、已发动作和时间戳。",
+       "Record an episode and align images, state, sent actions and timestamps in replay."
+      ]
+     ]
+    ]
+   },
+   "links": [
+    [
+     "宇树 xr_teleoperate 官方仓库",
+     "Unitree xr_teleoperate repository",
+     "https://github.com/unitreerobotics/xr_teleoperate"
+    ],
+    [
+     "宇树 TeleImager 相机服务",
+     "Unitree TeleImager camera service",
+     "https://github.com/unitreerobotics/teleimager"
+    ],
+    [
+     "PICO 4 Ultra 官方产品页",
+     "Official PICO 4 Ultra product page",
+     "https://www.picoxr.com/global/products/pico4-ultra"
+    ]
+   ]
+  },
+  {
    "id": "embodied-ai-roadmap",
    "area": "vla-wam",
    "relatedArticle": "embodied-data",

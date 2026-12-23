@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>Teleoperation Data Collection with PICO 4 Ultra and Unitree G1 · Shu Cheng</title>
+<meta name="description" content="Connect PICO, the host and G1 with xr_teleoperate, bring up robot and camera streams, record demonstrations, and assess USB-C as a transport option.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/pico-g1-teleoperation/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/pico-g1-teleoperation/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/pico-g1-teleoperation/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/pico-g1-teleoperation/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/pico-g1-teleoperation/">
+<meta property="og:title" content="Teleoperation Data Collection with PICO 4 Ultra and Unitree G1 · Shu Cheng">
+<meta property="og:description" content="Connect PICO, the host and G1 with xr_teleoperate, bring up robot and camera streams, record demonstrations, and assess USB-C as a transport option.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-pico-g1-teleoperation.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Teleoperation Data Collection with PICO 4 Ultra and Unitree G1 · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Teleoperation Data Collection with PICO 4 Ultra and Unitree G1 · Shu Cheng">
+<meta name="twitter:description" content="Connect PICO, the host and G1 with xr_teleoperate, bring up robot and camera streams, record demonstrations, and assess USB-C as a transport option.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-pico-g1-teleoperation.jpg">
+<meta name="twitter:image:alt" content="Teleoperation Data Collection with PICO 4 Ultra and Unitree G1 · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/pico-g1-teleoperation/#main","url":"https://chengshu228.github.io/en/articles/pico-g1-teleoperation/","name":"Teleoperation Data Collection with PICO 4 Ultra and Unitree G1 · Shu Cheng","description":"Connect PICO, the host and G1 with xr_teleoperate, bring up robot and camera streams, record demonstrations, and assess USB-C as a transport option.","image":"https://chengshu228.github.io/assets/previews/en/articles-pico-g1-teleoperation.jpg","inLanguage":"en","headline":"Teleoperation Data Collection with PICO 4 Ultra and Unitree G1","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=0b08ce71d1">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/pico-g1-teleoperation">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>Teleoperation Data Collection with PICO 4 Ultra and Unitree G1</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Engineering Practice</span><span>XR teleoperation · Demonstration capture</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>PICO 4 Ultra</span><span>Unitree G1</span><span>XR teleoperation</span><span>Demonstrations</span><span>Time synchronisation</span><span>USB networking</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>This guide traces the flow between a PICO 4 Ultra, Unitree G1 and xr_teleoperate when collecting demonstration episodes for VLA or imitation learning. PICO tracks the operator, the host maps the input to robot targets and records data, and G1 returns its execution state. Bring each path up separately.</p><p>Unitree explicitly lists PICO 4 Ultra Enterprise. For another PICO 4 Ultra edition, verify the WebXR session, controller or hand input and video preview on the installed browser and firmware. IP addresses, ports and recording keys below follow official examples. Use the wiring and launch arguments for the actual hardware and checkout.</p><table class="articleTable compare">
+  <caption>Device and software roles</caption>
+  <thead><tr><th scope="col">Device or software</th><th scope="col">Responsibility</th></tr></thead>
+  <tbody><tr><th scope="row">PICO 4 Ultra</th><td data-label="Responsibility">Tracks head, hands or controllers and available button states.</td></tr><tr><th scope="row">Host computer</th><td data-label="Responsibility">Runs xr_teleoperate, Vuer, retargeting, IK, robot communication and recording.</td></tr><tr><th scope="row">Unitree G1</th><td data-label="Responsibility">Executes targets sent by the host and returns observations such as joint states.</td></tr><tr><th scope="row">Wi-Fi router</th><td data-label="Responsibility">Provides local connectivity between the headset and host.</td></tr><tr><th scope="row">Cameras and image server</th><td data-label="Responsibility">Capture head or other robot-view images and deliver frames to preview and recording clients.</td></tr></tbody></table><h3><span>01</span>Devices and two network layouts</h3><p>The host processes XR input, communicates with the robot and records data. A typical setup uses an external Ubuntu workstation for those duties and runs the camera service on G1’s PC2 development computer. Running the host on PC2 is another configuration to evaluate if its architecture, dependencies, compute, storage and networking can support teleoperation, camera input and recording together.</p><p>The headset and host need a network path between them. For initial setup, connect PICO by Wi-Fi and the host to the router by Ethernet, then connect the host to G1’s control network. Plug the camera into the host or PC2 and route its frames to the recorder using the chosen driver and configuration. The local data path can operate over the LAN once dependencies, assets and certificates are in place.</p>
+  <pre><code data-value="snippet-1">Option A · Host on PC2
+ PICO 4 Ultra
+     │ Wi-Fi · WebXR / WSS
+     ▼
+ Wi-Fi 6 router
+     │ Ethernet
+     ▼
+ G1 PC2 / host
+     ├── xr_teleoperate / Vuer
+     ├── Retargeting / IK
+     ├── Unitree SDK / DDS
+     ├── Camera input / TeleImager
+     └── Data Recorder
+     │ Internal robot network
+     ▼
+ G1 controller
+
+ Option B · Host on external Ubuntu workstation
+ PICO ── Wi-Fi ──→ Router ── Ethernet or Wi-Fi ──→ Ubuntu host
+                                                     │
+               PC2 image server ── camera frames ────┤
+                                                     │ Robot network
+                                                     ▼
+                                                     G1</code></pre><h3><span>02</span>Connect the LAN and start the host</h3><p>Connect PICO and the host to the router. An external workstation may use a second network interface for the robot network, or follow the reachable robot interface in the actual layout. Run the command below to identify the host address reachable from PICO and the interface used for robot communication. The examples use 192.168.123.2 for the host.</p><p>xr_teleoperate runs the Vuer page and WebSocket session, motion retargeting, arm inverse kinematics, G1 state and command handling, and optional recording. Use the checkout’s README to select the robot, hand or gripper, input mode and robot network interface. Start the physical camera server separately according to its hardware configuration. With cameras on PC2, use the PC2 address for the image server and the host address for the XR page and session. Match the TeleImager server and client versions supported by the checkout.</p>
+  <pre><code data-value="snippet-2">ip addr</code></pre><h3><span>03</span>Connect from the PICO browser</h3><p>Open the host’s HTTPS page in PICO Browser. The example below comes from Unitree’s README. 192.168.123.2 is the host running the teleoperation service. Check the configured port and startup log before using 8012. For a local certificate, verify the certificate and server identity, then establish trust on the headset according to the official instructions. If preview video uses WebRTC, check the image server address and certificate too.</p><p>After entering an XR session, verify that tracking updates keep arriving at the host and that the preview works. Available inputs depend on the browser, device and tracking mode. These can include head poses, left and right hand or controller poses, finger landmarks in hand mode and buttons or triggers in controller mode.</p>
+  <pre><code data-value="snippet-3">https://192.168.123.2:8012/?ws=wss://192.168.123.2:8012</code></pre><h3><span>04</span>From XR poses to G1 motion</h3><p>The headset provides observations of the operator’s motion. The host transforms them into the robot coordinate frame, applies retargeting, IK and configured joint limits, and sends targets through Unitree SDK/DDS. Joint positions, velocities and hand state return via the robot link. The camera service supplies the VR preview.</p><p>Check handedness, axis directions, the reference pose, motion scaling and IK continuity before running a motion test. Verify the configured pause or stop behaviour for invalid tracking and lost connections, then test bounded motions at low speed in a controlled setup.</p>
+  <pre><code data-value="snippet-4">Operator motion
+     ↓
+ PICO tracks XR poses
+     ↓ WebXR / WSS
+ Host receives tracking
+     ↓ Coordinate transform · retargeting · IK
+ Host generates and bounds joint targets
+     ↓ Unitree SDK / DDS
+ G1 executes the motion and returns state</code></pre><h3><span>05</span>Record episodes and check alignment</h3><p>Enable recording in the checkout you use. Unitree’s example starts the program with --record, then uses s during teleoperation to start capture and s again to stop and save the episode. Follow the checkout’s input instructions for starting teleoperation. The recorder determines the export format and fields. The outline below is a suggested training schema that can be extended with missing fields.</p><p>Align images, robot state and the action actually sent on a common time basis. Keep capture, host receipt and command transmission timestamps where available. Preserve per-stream timestamps and clock offset estimates, match samples by time and document the action-to-observation offset. Replay video alongside logs to check action direction, missing frames, delay and timestamp jumps. Keep commanded targets separate from measured joint state.</p>
+  <pre><code data-value="snippet-5">timestamp
+ ├── observation
+ │   ├── camera image
+ │   ├── joint position
+ │   ├── joint velocity
+ │   └── gripper or hand state
+ ├── action
+ │   ├── target joint position actually sent
+ │   ├── end-effector target pose
+ │   └── hand or gripper command
+ └── optional XR data
+     ├── head pose
+     ├── left hand or controller pose
+     └── right hand or controller pose</code></pre><h3><span>06</span>What to verify with a direct USB-C cable</h3><p>A USB-C cable supplied with the headset is only one element of the connection. The same connector may carry charging, USB data, DisplayPort or software-dependent modes such as ADB and USB networking. Check the devices, ports and cable. USB data also requires a suitable host role on G1, device enumeration on PICO, a cable that supports the required data rate, and the correct drivers and permissions on G1.</p><p>xr_teleoperate receives XR input through browser WebXR and WebSocket. MTP and ADB provide their own communication functions. To stream head, hand, finger and button data over native USB, an application must read the tracking stream and deliver it to the host with a defined protocol. The host must adapt the format, coordinates and timestamps and handle reconnection, throughput, latency and stopping on link loss. One option to evaluate is a native PICO app reading OpenXR data and using USB transport, ADB forwarding or IP transport, depending on device support.</p><p>A short USB-C to USB-C USB 3.0 cable in a device inventory could connect a peripheral such as the stereo head camera. Check its labelling, origin and equipment documentation. Before direct attachment, verify connector power capabilities and direction. Check charging-only operation, failed enumeration, unexpected power roles and battery drain during long runs. Allow enough room for the operator to move safely without pulling on the cable.</p><h3><span>07</span>When USB networking can work</h3><p>If the headset and host can establish a usable IP link through USB tethering or USB Ethernet, the WebXR page and WSS session can use that link. Verify that the installed PICO system supports the mode, that G1 or the external host recognises the network interface and has a reachable address, and that the browser can load HTTPS and establish WebSocket. Leave bandwidth for preview and recording, then compare against the Wi-Fi baseline.</p>
+  <pre><code data-value="snippet-7">PICO Browser → WebXR / WSS → TCP/IP over USB → Vuer / xr_teleoperate on the host</code></pre><h3><span>08</span>Bring-up sequence for the first usable demonstration</h3><p>For the first setup, connect PICO to the router over Wi-Fi and the host to it over Ethernet. Follow the checks below, with separate tests for XR input, video preview and the robot link.</p><p>Under the same task and video settings, use timestamps and logs to compare message intervals, latency, jitter, disconnects and dropped frames. Evaluate USB networking or a dedicated wired setup if the Wi-Fi baseline misses the capture requirements.</p><dl class="guideChecks"><div><dt>1 · Page access</dt><dd>Load the host page from PICO and verify the address and port.</dd></div><div><dt>2 · Tracking and video</dt><dd>Confirm continuous XR input at the host and check video preview.</dd></div><div><dt>3 · Coordinate mapping and IK</dt><dd>Keep the robot in a controlled state while checking target direction, scaling and limits.</dd></div><div><dt>4 · Bounded robot test</dt><dd>Run bounded, low-speed motions and verify stop and link-loss behaviour.</dd></div><div><dt>5 · Record and replay</dt><dd>Record an episode and align images, state, sent actions and timestamps in replay.</dd></div></dl><h3>Related article</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/articles/embodied-data/">Collecting data for embodied AI at scale<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/unitreerobotics/xr_teleoperate">Unitree xr_teleoperate repository<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/unitreerobotics/teleimager">Unitree TeleImager camera service<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.picoxr.com/global/products/pico4-ultra">Official PICO 4 Ultra product page<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=f9f69a46e2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=86edc1404d"></script>
+</body></html>

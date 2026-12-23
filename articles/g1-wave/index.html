@@ -45,5 +45,5 @@
 <span class="entryKeywords"><small>关键词</small><span>宇树 G1</span><span>DDS Router</span><span>状态回传</span><span>起动延迟</span></span><p>让 G1 在板端连续挥手 50 次，分段验证跨网段通信，并用三轮真机记录测量右肘起动延迟。</p><h2>技术背景</h2><p>服务器和机器人分处两个网段。如何在现场电脑退出后，让 G1 仍能接收任务、回传状态并在本地执行动作？</p><h2>实现原理</h2><p>服务器负责任务调度，板载机负责姿态检查、轨迹和保护。两端借助受限 SSH 通道连接 DDS Router。</p><h2>操作步骤</h2><p>依次检查路由、只读状态帧、跨网段回传和无动作预演。在现场监护下先做两次短测，确认关节反馈和温升后才评估长测。</p><h2>实验结果</h2><p>历史真机记录中，调整轨迹后完成 50 次连续往返。另做的三轮短测平均起动延迟为 0.557 秒。公开示例的双路由仿真尚未收到端到端状态帧。</p><h2>常见问题</h2><p>收到任务回执不代表关节已起动。检查回传帧是否持续更新，并区分起动延迟、完整抬手时长和网络往返时间。</p></div></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=7a457315b0"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=86edc1404d"></script>
+<script src="entries.js?v=f9f69a46e2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=86edc1404d"></script>
 </body></html>

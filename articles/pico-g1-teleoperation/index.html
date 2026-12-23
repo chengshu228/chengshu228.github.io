@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>PICO 4 Ultra 与宇树 G1 遥操作数据采集 · 程术 Shu Cheng</title>
+<meta name="description" content="用 xr_teleoperate 连接 PICO、Host 和 G1，配置机器人与相机链路，录制训练所需的示教数据，并判断双 Type-C 线能否承载这条链路。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/pico-g1-teleoperation/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/pico-g1-teleoperation/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/pico-g1-teleoperation/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/pico-g1-teleoperation/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/pico-g1-teleoperation/">
+<meta property="og:title" content="PICO 4 Ultra 与宇树 G1 遥操作数据采集 · 程术 Shu Cheng">
+<meta property="og:description" content="用 xr_teleoperate 连接 PICO、Host 和 G1，配置机器人与相机链路，录制训练所需的示教数据，并判断双 Type-C 线能否承载这条链路。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-pico-g1-teleoperation.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PICO 4 Ultra 与宇树 G1 遥操作数据采集 · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PICO 4 Ultra 与宇树 G1 遥操作数据采集 · 程术 Shu Cheng">
+<meta name="twitter:description" content="用 xr_teleoperate 连接 PICO、Host 和 G1，配置机器人与相机链路，录制训练所需的示教数据，并判断双 Type-C 线能否承载这条链路。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-pico-g1-teleoperation.jpg">
+<meta name="twitter:image:alt" content="PICO 4 Ultra 与宇树 G1 遥操作数据采集 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/pico-g1-teleoperation/#main","url":"https://chengshu228.github.io/articles/pico-g1-teleoperation/","name":"PICO 4 Ultra 与宇树 G1 遥操作数据采集 · 程术 Shu Cheng","description":"用 xr_teleoperate 连接 PICO、Host 和 G1，配置机器人与相机链路，录制训练所需的示教数据，并判断双 Type-C 线能否承载这条链路。","image":"https://chengshu228.github.io/assets/previews/zh/articles-pico-g1-teleoperation.jpg","inLanguage":"zh-CN","headline":"PICO 4 Ultra 与宇树 G1 遥操作数据采集","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=0b08ce71d1">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/pico-g1-teleoperation">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>PICO 4 Ultra 与宇树 G1 遥操作数据采集</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">工程实践</span><span>XR 遥操作 · 示教数据采集</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="关键词"><span>PICO 4 Ultra</span><span>宇树 G1</span><span>XR 遥操作</span><span>示教数据</span><span>时间同步</span><span>USB 网络</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>本指南梳理 PICO 4 Ultra、宇树 G1 与 xr_teleoperate 的数据流，目标是采集可用于 VLA 或模仿学习的示教 episode。PICO 追踪操作者动作，Host 把输入映射成机器人目标并采集数据，G1 返回执行状态。现场调试时，可以沿着这三条链路逐段验证。</p><p>宇树仓库明确列出 PICO 4 Ultra Enterprise。使用 PICO 4 Ultra 的其他版本时，先用当前浏览器、系统版本和追踪模式验证 WebXR 会话、手柄或手部输入及视频预览。本文中的 IP 地址、端口和录制按键引用官方示例，接线与启动参数以实际设备和仓库版本为准。</p><table class="articleTable compare">
+  <caption>设备与软件分工</caption>
+  <thead><tr><th scope="col">设备或软件</th><th scope="col">负责什么</th></tr></thead>
+  <tbody><tr><th scope="row">PICO 4 Ultra</th><td data-label="负责什么">采集头部、手部或手柄位姿与可用按键。</td></tr><tr><th scope="row">Host 主机</th><td data-label="负责什么">运行 xr_teleoperate、Vuer、重定向、IK、机器人通信及录制。</td></tr><tr><th scope="row">宇树 G1</th><td data-label="负责什么">执行 Host 发送的动作目标，并返回关节状态等观测。</td></tr><tr><th scope="row">Wi-Fi 路由器</th><td data-label="负责什么">为头显与 Host 提供局域网连通性。</td></tr><tr><th scope="row">相机与图像服务</th><td data-label="负责什么">采集头部或其他机器人视角图像，将帧发给预览端和录制端。</td></tr></tbody></table><h3><span>01</span>设备角色和两种连接拓扑</h3><p>Host 是处理 XR 输入、机器人通信和数据记录的计算机。常见做法是由外部 Ubuntu 电脑承担这项工作，G1 的开发计算单元 PC2 运行相机图像服务。也可以评估把 Host 放在 PC2 上，前提是其架构、依赖、算力、存储和网络能够同时满足遥操作、相机接入与录制要求。</p><p>PICO 与 Host 所在的网络需要互通。初次搭建可让头显通过 Wi-Fi 连接路由器，让 Host 用网线接到路由器，再由 Host 接入 G1 控制网络。相机可接到 Host 或 PC2，图像按驱动和配置传给录制端。依赖、资产和证书准备就绪后，本地数据链路可以在局域网内工作。</p>
+  <pre><code data-value="snippet-1">方案 A · PC2 运行 Host
+ PICO 4 Ultra
+     │ Wi-Fi · WebXR / WSS
+     ▼
+ Wi-Fi 6 路由器
+     │ 网线
+     ▼
+ G1 PC2 / Host
+     ├── xr_teleoperate / Vuer
+     ├── 动作重定向 / IK
+     ├── Unitree SDK / DDS
+     ├── 相机接入 / TeleImager
+     └── Data Recorder
+     │ G1 内部控制网络
+     ▼
+ G1 控制系统
+
+ 方案 B · 外部 Ubuntu 运行 Host
+ PICO ── Wi-Fi ──→ 路由器 ── 网线或 Wi-Fi ──→ Ubuntu Host
+                                                │
+               PC2 图像服务 ── 相机帧 ───────────┤
+                                                │ 机器人网络
+                                                ▼
+                                                G1</code></pre><h3><span>02</span>建立局域网并启动 Host</h3><p>先把 PICO 和 Host 接入同一路由器。外部 Host 可用另一块网卡接 G1 控制网络，也可按实际布线使用可达的机器人接口。运行下面的命令，找出 PICO 能访问的 Host 局域网地址，并确认机器人通信使用的网卡。下面以 192.168.123.2 作为 Host 地址示例。</p><p>Host 启动 xr_teleoperate 后，负责 Vuer 网页与 WebSocket 会话、动作重定向、机械臂逆运动学、G1 状态读写和可选录制。按安装版本的 README 选择机器人配置、手部或夹爪设备、输入模式和机器人网卡。真机图像服务需要按相机配置单独启动。相机接 PC2 时，图像服务地址填 PC2 的地址，网页和 XR 会话仍使用 Host 的地址。相机服务端和客户端要采用当前版本相互兼容的 TeleImager 配置。</p>
+  <pre><code data-value="snippet-2">ip addr</code></pre><h3><span>03</span>在 PICO 浏览器连接 Host</h3><p>在 PICO Browser 打开 Host 提供的 HTTPS 页面。下面是宇树 README 的示例，192.168.123.2 表示运行遥操作服务的 Host，8012 以程序配置和实际输出为准。若使用本地证书，按官方说明核对证书和服务端身份，并在头显上建立信任。如相机预览经 WebRTC 传输，按图像服务器文档核验其地址和证书。</p><p>网页进入 XR 会话后，检查 Host 是否持续收到位姿，再观察画面预览。可用输入依浏览器、设备和追踪模式而异，通常包括头部位姿、左右手或手柄位姿、手部模式下的手指关键点，以及手柄模式下的按键或扳机状态。</p>
+  <pre><code data-value="snippet-3">https://192.168.123.2:8012/?ws=wss://192.168.123.2:8012</code></pre><h3><span>04</span>从 XR 位姿到 G1 动作</h3><p>头显提供操作者的运动观测。Host 将输入转换到机器人使用的坐标系，经过动作重定向、IK 和配置的关节限幅，再通过 Unitree SDK／DDS 向 G1 发送目标。机器人的关节位置、速度和手部状态沿机器人通信链路返回 Host，VR 预览图像由相机服务提供。</p><p>首次验证时，先检查左右手和各轴方向、参考零位、动作尺度及 IK 输出连续性。根据实际配置确认异常跟踪或断连时的暂停或停止行为，再在安全状态下做低速、限幅测试。</p>
+  <pre><code data-value="snippet-4">操作者动作
+     ↓
+ PICO 获取 XR 位姿
+     ↓ WebXR / WSS
+ Host 接收跟踪数据
+     ↓ 坐标变换 · 重定向 · IK
+ Host 生成关节目标并限幅
+     ↓ Unitree SDK / DDS
+ G1 执行动作，并返回状态</code></pre><h3><span>05</span>录制 episode 并核对时间对齐</h3><p>在所用版本中启用录制模式。官方 README 的示例是用 --record 启动，进入遥操作后按 s 开始记录，再按 s 停止并保存该 episode。开始遥操作的按键与输入方式仍以当前版本说明为准。实际导出的文件结构和字段由录制实现决定。下方列出的是用于训练的建议记录结构，可以按任务补齐缺失字段。</p><p>图像、机器人状态和实际发送的 action 要能映射到同一时间基准。优先记录传感器采集时刻、Host 收包时刻和动作发出时刻。保留各路时间戳和必要的时钟偏差估计，按时间配对并明确动作相对观测的偏移。用视频回放与日志核对动作方向、丢帧、延迟和时间戳跳变，同时区分已发送目标和实测关节状态。</p>
+  <pre><code data-value="snippet-5">timestamp / 时间戳
+ ├── observation / 观测
+ │   ├── camera image / 相机图像
+ │   ├── joint position / 关节位置
+ │   ├── joint velocity / 关节速度
+ │   └── gripper or hand state / 夹爪或手部状态
+ ├── action / 动作
+ │   ├── target joint position / 实际发送的关节目标
+ │   ├── end-effector target pose / 末端目标位姿
+ │   └── hand or gripper command / 手部或夹爪指令
+ └── optional XR data / 可选 XR 数据
+     ├── head pose / 头部位姿
+     ├── left hand or controller pose / 左手或手柄位姿
+     └── right hand or controller pose / 右手或手柄位姿</code></pre><h3><span>06</span>双 Type-C 直连要验证什么</h3><p>PICO 随附的双 Type-C 线只是物理连接的一部分。同一种插头可承载充电、USB 数据、DisplayPort 或通过特定软件建立的 ADB 与 USB 网络等功能，具体取决于两端设备、端口和线缆。USB 数据通信还要核对 G1 端能否充当 USB Host、PICO 能否枚举成所需 USB Device、线缆是否支持目标数据速率，以及 G1 的驱动与权限。</p><p>xr_teleoperate 的 XR 输入走浏览器 WebXR 与 WebSocket。普通 MTP 文件传输或 ADB 连接只提供各自的通信能力。要通过原生 USB 传递实时头、手、手指和按键数据，需要有应用读取跟踪流，再用明确的传输协议交给 Host。Host 端还要适配数据结构、坐标系和时间戳，并处理重连、带宽、延迟及断连停止策略。可评估用 PICO 原生应用通过 OpenXR 取数，并按系统接口能力选择 USB 传输、ADB 转发或 IP 传输。</p><p>设备清单中的短双 Type-C USB 3.0 线也可能用来接头部双目相机等外设。核对线缆来源、标识和设备文档。直接连接头显与机器人前，还要确认端口的供电方向与能力，排查只能充电、无法枚举、意外供电和长时间采集时头显电量下降等情况，并预留操作者的安全活动范围，避免线缆牵拉。</p><h3><span>07</span>USB 网络方案怎么判断可行</h3><p>如果头显和 Host 能通过 USB tethering 或 USB Ethernet 建立可用的 IP 网络，WebXR 页面和 WSS 可以继续使用这条链路。先确认当前 PICO 系统支持该模式，G1 或外部 Host 能识别网络接口并获得可达地址，然后验证浏览器能加载 HTTPS 页面并建立 WebSocket。给相机预览和录制留出带宽，再与原有 Wi-Fi 方案对比。</p>
+  <pre><code data-value="snippet-7">PICO Browser → WebXR / WSS → TCP/IP over USB → Host 上的 Vuer / xr_teleoperate</code></pre><h3><span>08</span>从网页连通到首条合格示教</h3><p>首次搭建优先使用 PICO 经 Wi-Fi 接路由器、Host 经网线接路由器的原生网络方案。按下表逐项确认，尤其要单独验证 XR 上行、视频预览和机器人通信。</p><p>在相同任务和视频设置下，用时间戳和日志对比请求到达间隔、延迟、抖动、掉线率及丢帧。若 Wi-Fi 稳定性或延迟达不到采集要求，再评估 USB 网络或专用有线方案。</p><dl class="guideChecks"><div><dt>1 · 网页连通</dt><dd>从 PICO 打开 Host 页，核对地址和端口。</dd></div><div><dt>2 · 跟踪与图像</dt><dd>检查 Host 持续收到 XR 数据，视角预览无异常。</dd></div><div><dt>3 · 坐标映射与 IK</dt><dd>让真机保持安全状态，验证目标方向、尺度和限位。</dd></div><div><dt>4 · 低速真机验证</dt><dd>做低速、限幅动作，核对停机和失联后的行为。</dd></div><div><dt>5 · 录制与回放</dt><dd>录一条 episode，核对图像、状态、已发动作和时间戳。</dd></div></dl><h3>相关文章</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/articles/embodied-data/">具身智能数据采集｜路线、方法与规模化思考<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/unitreerobotics/xr_teleoperate">宇树 xr_teleoperate 官方仓库<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://github.com/unitreerobotics/teleimager">宇树 TeleImager 相机服务<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.picoxr.com/global/products/pico4-ultra">PICO 4 Ultra 官方产品页<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=f9f69a46e2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=86edc1404d"></script>
+</body></html>
