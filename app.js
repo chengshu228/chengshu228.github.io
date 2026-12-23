@@ -1831,6 +1831,7 @@ function render(reset=false){
  $('#nav').innerHTML=navKeys.map(v=>`<a ${v===k?'aria-current="page"':''} href="${go(v)}">${label(v)}</a>`).join('')
  for(const link of document.querySelectorAll('a.brand'))link.href=go('home')
  $('#nav').ariaLabel=t('主导航','Main navigation')
+ syncSearch()
  $('#language').innerHTML=icon('globe',17)+t('EN','中');$('#language').ariaLabel=t('English','简体中文')
  $('#octo').href=github;$('#octo').innerHTML=icon('github',21)
  $('#toplink').innerHTML=t('回到顶部','Back to top')+icon('up',15)
@@ -2072,6 +2073,7 @@ window.addEventListener('popstate',()=>{
 })
 window.addEventListener('hashchange',()=>{clearTimeout(studyScrollTimer);if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
 window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
+const syncSearch=typeof createSiteSearch==='function'?createSiteSearch():()=>{}
 render(true)
 function methodGraphic(id,level=2){
  const flows={

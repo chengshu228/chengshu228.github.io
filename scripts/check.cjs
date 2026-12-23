@@ -36,6 +36,36 @@ function staticChecks(){
  assert(read('app.js').includes('articles/robotwin/tasks.js?v='+hash('articles/robotwin/tasks.js')))
  console.log('Static checks passed for',urls.length,'pages and',cards.size,'preview cards')
 }
+async function checkSearch(p,en){
+ const prefix=origin+(en?'en/':'')
+ await p.goto(prefix,{waitUntil:'domcontentloaded'})
+ await p.keyboard.press('Control+k')
+ const field=p.locator('#siteSearch input'),hits=p.locator('.searchHit')
+ assert.equal(await field.getAttribute('aria-label'),en?'Search':'搜索')
+ for(const scope of ['articles','projects','papers','experience']){
+  await p.click('[data-scope="'+scope+'"]')
+  const links=await hits.evaluateAll(rows=>rows.map(row=>row.href))
+  assert(links.length&&links.every(url=>urls.includes(url)&&url.startsWith(origin+'en/')===en),scope)
+ }
+ await p.click('[data-scope="all"]')
+ await field.fill('<no-such-result>')
+ assert.equal(await hits.count(),0)
+ await field.fill('X AnyLabeling')
+ const article=prefix+'articles/room-annotation/'
+ assert.equal(await hits.first().getAttribute('href'),article)
+ await p.keyboard.press('ArrowDown')
+ await p.keyboard.press('Enter')
+ await p.waitForURL(article)
+ await p.click('#openSearch')
+ assert.equal(await p.locator('[data-scope="here"]').getAttribute('aria-pressed'),'true')
+ await field.fill('YOLO11s')
+ await hits.first().click()
+ assert.match(await p.locator('.searchTarget').innerText(),/YOLO11s/i)
+ assert.equal(await p.locator('#siteSearch').isVisible(),false)
+ await p.click('#openSearch')
+ await p.keyboard.press('Escape')
+ assert.equal(await p.locator('#siteSearch').isVisible(),false)
+}
 async function inspect(browser,width,targets){
  const p=await browser.newPage({viewport:{width,height:910},isMobile:width<760,reducedMotion:'reduce'})
  await local(p)
@@ -70,6 +100,8 @@ async function inspect(browser,width,targets){
    assert(result.links.every(u=>urls.includes(u)&&u.startsWith(origin+'en/')===en),url+' '+result.links)
    assert.deepEqual(faults,[],url)
   }
+  for(const en of [false,true])await checkSearch(p,en)
+  assert.deepEqual(faults,[])
   console.log('Browser checks passed at',width,'px for',targets.length,'pages')
  }finally{await p.close()}
 }

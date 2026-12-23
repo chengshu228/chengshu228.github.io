@@ -1402,3 +1402,59 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  text-decoration: underline;
  text-underline-offset: .2em;
 }
+
+/* Site search and in-article navigation */
+#openSearch span{display:none}
+@media(min-width:1230px){
+ #openSearch{height:36px;padding:0 12px;gap:8px;background:var(--chip);border:1px solid var(--line);border-radius:10px}
+ #openSearch:hover{border-color:var(--brand);color:var(--brand)}
+ #openSearch span{display:inline}
+}
+@media(min-width:971px) and (max-width:1090px){
+ .bar .tools{gap:2px}.bar .tools i{margin-inline:3px}.bar .tools button,.bar .tools a{min-width:34px}
+}
+#siteSearch{position:fixed;inset:0;margin:clamp(20px,10dvh,100px) auto auto;width:min(660px,calc(100vw - 32px));max-width:none;max-height:78vh;max-height:78dvh;background:var(--card);color:var(--ink);padding:0;border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 90px #040d2445;overflow:hidden}
+#siteSearch[open]{display:flex;flex-direction:column}
+#siteSearch::backdrop{background:rgb(3 10 26/.58);backdrop-filter:blur(5px)}
+.searchHead,.searchScopes,.searchHelp,.searchHit,.searchClose{display:flex;align-items:center}
+.searchHead{padding:8px 12px 8px 22px;gap:12px;border-bottom:1px solid var(--line);color:var(--brand)}
+.searchHead input{min-width:0;flex:1;height:48px;font-size:17px;outline:none;color:var(--ink)}
+.searchHead input::placeholder{color:var(--quiet);opacity:1}
+.searchHead:focus-within{border-color:var(--brand)}
+.searchClose{position:relative;color:var(--quiet);width:42px;height:42px;justify-content:center;border-radius:10px}
+.searchClose:before{content:'';position:absolute;left:-5px;height:20px;border-left:1px solid var(--line)}
+.searchHead input::-webkit-search-cancel-button{cursor:pointer;opacity:.65}
+.searchHead input:placeholder-shown::-webkit-search-cancel-button{visibility:hidden}
+.searchScopes{flex-wrap:wrap;gap:6px;padding:16px 20px 4px}
+.searchScopes button{font-size:14px;line-height:1.4;font-weight:550;border-radius:9px;padding:7px 13px;color:var(--text)}
+.searchScopes button[aria-pressed=true]{color:var(--brand);background:var(--soft);font-weight:650}
+.searchScopes button:hover,.searchClose:hover{background:var(--chip);color:var(--brand)}
+.searchCount,.searchHelp,.searchHit small{color:var(--quiet);font-size:13px}
+.searchCount{padding:10px 24px 6px}
+#searchHits{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 10px;scroll-padding:8px}
+.searchHit{width:100%;text-align:left;gap:18px;justify-content:space-between;padding:12px 14px;border-radius:10px;overflow-wrap:anywhere}
+.searchHit>span{min-width:0}
+.searchHit small,.searchHit strong{display:block}
+.searchHit small{color:var(--mint);font-weight:550;margin-bottom:3px}
+.searchHit strong{font-weight:630;line-height:1.5;font-size:16px}
+.searchHit>svg{color:var(--quiet)}
+.searchHit:is(:focus-visible,:hover){color:var(--brand);background:var(--chip);outline-offset:-2px}
+.searchExcerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.55;margin-top:4px;color:var(--text)}
+.searchHit mark{color:#3a2a07;background:#ffe39b;border-radius:3px}
+.searchHelp{justify-content:flex-end;gap:20px;background:var(--bg);padding:10px 24px;border-top:1px solid var(--line)}
+.noHits{text-align:center;padding:30px 12px 42px;color:var(--quiet);font-size:15px}
+.noHits button{display:block;margin:10px auto 0;color:var(--brand);font-weight:600}
+.searchTarget{background:var(--soft);outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+::highlight(site-hit){background:#ffe39b;color:#3a2a07}
+@media(max-width:640px),(max-height:550px){
+ #siteSearch{margin:max(10px,env(safe-area-inset-top)) auto auto;width:calc(100% - 20px);max-height:90vh;max-height:90dvh;border-radius:14px}
+ .searchHead{gap:8px;padding:4px 6px 4px 14px}
+ .searchHead input{height:44px;font-size:16px}
+ .searchScopes{padding:9px 9px 0;gap:3px}
+ .searchScopes button{font-size:13px;min-height:36px;padding:6px 9px}
+ .searchCount{padding:7px 16px 4px}
+ #searchHits{padding:0 6px 6px}
+ .searchHit{padding:11px 10px;gap:8px}
+ .searchHit strong{font-size:15px}
+ .searchHelp{display:none}
+}
