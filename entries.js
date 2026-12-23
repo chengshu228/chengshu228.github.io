@@ -3927,18 +3927,7 @@ const portfolio = {
      "Invention patent application"
     ]
    ],
-   "links": [
-    [
-     "按申请号检索",
-     "Search by application number",
-     "https://patents.google.com/?q=202610610104.7"
-    ],
-    [
-     "按中文题名检索",
-     "Search by Chinese title",
-     "https://patents.google.com/?q=%22%E7%94%A8%E4%BA%8E%E6%A3%80%E6%B5%8B%E4%BD%8F%E5%AE%85%E6%A5%BC%E4%BE%9B%E6%B0%B4%E7%AE%A1%E7%BD%91%E6%B3%84%E6%BC%8F%E7%9A%84%E7%B3%BB%E7%BB%9F%E5%8F%8A%E6%96%B9%E6%B3%95%22"
-    ]
-   ],
+   "links": [],
    "group": "papers",
    "image": 9,
    "area": "misc",
