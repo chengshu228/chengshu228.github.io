@@ -21,13 +21,13 @@ const portfolio = {
     "Yangpu District, Shanghai"
    ],
    "desc": [
-    "我为酒店迎宾机器人开发并部署了 ROS 2 视觉模块，用于估计访客年龄、识别儿童、分析面部表情和着装。机器人结合距离、朝向和停留时间，判断访客是否在等候服务。我还在 Isaac Lab 中训练迎宾舞蹈的控制策略，在 MuJoCo 中测试宇树 G1 转身换步时的平衡。\n\n在查房机器人项目中，我负责物品检测与归位判断，以及垃圾识别与定位。例如，我根据花洒手柄与支架卡口的相对位置和角度判断花洒是否放好。为筛选单臂拾取策略，我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，按 19 个 VLA/WAM 模型各自支持的任务比较成功率和 GPU 需求。随后，我在 MuJoCo 中对比了 π0.5 和 GR00T 控制机械臂抓取、移动和投放垃圾的表现。",
-    "For our hotel reception robot, I developed and deployed ROS 2 vision modules to estimate visitors’ ages, detect children and recognize facial expressions and clothing. The robot uses distance, body orientation and dwell time to tell who is waiting for assistance. I also trained a dance policy in Isaac Lab and tested the Unitree G1’s balance during turns and step changes in MuJoCo.\n\nFor our room inspection robot, I work on detecting items, checking their placement and locating litter. One check uses the angle and position of a shower head’s handle to tell whether it sits correctly in its holder. To select a single-arm pickup policy, I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and compared success rates and GPU requirements for 19 VLA/WAM models on the tasks each supported. In MuJoCo, I compared how π0.5 and GR00T controlled the arm as it grasped, moved and released litter."
+    "我为酒店迎宾机器人开发并部署了 ROS 2 视觉模块，用于估计访客年龄、识别儿童、分析面部表情和着装。机器人结合距离、朝向和停留时间，判断访客是否在等候服务。我还在 Isaac Lab 中训练迎宾舞蹈的控制策略，在 MuJoCo 中测试宇树 G1 转身换步时的平衡。\n\n在查房机器人项目中，我负责物品检测与归位判断，以及垃圾识别与定位。例如，我根据花洒手柄与支架卡口的相对位置和角度判断花洒是否放好。为筛选单臂拾取策略，我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，在各自支持的任务上试测了 19 个 VLA/WAM 候选模型，记录成功率和 GPU 需求。随后，我在 MuJoCo 中对比了 π0.5 和 GR00T 控制机械臂抓取、移动和投放垃圾的表现。",
+    "For our hotel reception robot, I developed and deployed ROS 2 vision modules to estimate visitors’ ages, detect children and recognize facial expressions and clothing. The robot uses distance, body orientation and dwell time to tell who is waiting for assistance. I also trained a dance policy in Isaac Lab and tested the Unitree G1’s balance during turns and step changes in MuJoCo.\n\nFor our room inspection robot, I work on detecting items, checking their placement and locating litter. One check uses the angle and position of a shower head’s handle to tell whether it sits correctly in its holder. To select a single-arm pickup policy, I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 candidate VLA/WAM models on the tasks each supported, recording success rates and GPU requirements. In MuJoCo, I compared how π0.5 and GR00T controlled the arm as it grasped, moved and released litter."
    ],
    "body": [
     [
-     "为查房机器人的单臂垃圾拾取任务筛选策略。独立搭建覆盖 50 项机器人操作任务的 RoboTwin 2.0 评测环境，部署并实测 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。根据各模型实际支持的任务，横向比较任务成功率与 GPU 资源需求，形成模型选型报告和算力配置建议。",
-     "To shortlist policies for single-arm litter pickup, I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 models across two families, vision-language-action models (VLAs) and world action models (WAMs). I compared success rates and GPU requirements on the tasks each model supported, then produced a model selection report and GPU sizing recommendations."
+     "为筛选单臂垃圾拾取策略，我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并试测了 19 个 VLA/WAM 候选模型。12 个模型在相同条件下完成了全部任务。我用这组数据比较成功率，单列其他模型的测试范围，并结合 GPU 需求提出选型和算力配置建议。",
+     "To shortlist policies for single-arm litter pickup, I built a RoboTwin 2.0 benchmark with 50 manipulation tasks and tested 19 candidate VLA/WAM models. I compared success rates for the 12 that completed every task under identical conditions and reported the coverage of the others separately. I used the results and GPU requirements to recommend policies and hardware."
     ],
     [
      "在 MuJoCo 中搭建单臂垃圾拾取与投放场景，接入控制器和 π0.5、GR00T 两种策略。对照两路相机画面与物体运动，逐步核对抓取、移动和释放，交付可复用的仿真代码、场景配置和操作文档。",
@@ -72,8 +72,8 @@ const portfolio = {
    "metrics": [
     [
      "19",
-     "实测 VLA / WAM 模型",
-     "VLA / WAM models tested"
+     "VLA/WAM 候选模型",
+     "VLA/WAM candidates"
     ],
     [
      "50",
@@ -176,18 +176,10 @@ const portfolio = {
    ],
    "outcome": [
     [
-     "我为迎宾机器人开发访客属性识别和等候意图判断算法，并在仿真中测试舞步切换时的平衡。在查房机器人项目中，我负责物品检测、归位判断和垃圾定位。为筛选单臂拾取策略，我搭建了覆盖 ",
-     "50 项操作任务",
-     "的 RoboTwin 2.0 评测环境，实测 ",
-     "19 个 VLA/WAM 模型",
-     "，并在 MuJoCo 中对比 π0.5 和 GR00T 的垃圾拾取与投放表现。"
+     "我为迎宾机器人开发访客属性识别和等候意图判断算法，并在仿真中测试舞步切换时的平衡。在查房机器人项目中，我负责物品检测、归位判断和垃圾定位。为筛选单臂拾取策略，我搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，实测 19 个 VLA/WAM 候选模型，并在 MuJoCo 中对比 π0.5 和 GR00T 的垃圾拾取与投放表现。"
     ],
     [
-     "I developed visitor attribute and intent recognition for a reception robot and tested its dance transitions in simulation. My room inspection work covers item detection, placement checks and litter localization. To select a single-arm pickup policy, I built a RoboTwin 2.0 benchmark covering ",
-     "50 manipulation tasks",
-     ", evaluated ",
-     "19 VLA/WAM models",
-     " on the tasks each supported and compared π0.5 and GR00T in MuJoCo."
+     "I developed visitor attribute and intent recognition for a reception robot and tested its dance transitions in simulation. My room inspection work covers item detection, placement checks and litter localization. To select a single-arm pickup policy, I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks, evaluated 19 candidate VLA/WAM models on the tasks each supported and compared π0.5 and GR00T in MuJoCo."
     ]
    ]
   },
@@ -1836,8 +1828,8 @@ const portfolio = {
      "I split the visual task into identifying which items the cleanup instruction refers to and locating each one in the guest-room image. I am studying how a vision-language-action (VLA) model can combine these observations with the instruction to generate a grasp for a single arm."
     ],
     [
-     "我独立搭建了覆盖 50 项通用操作任务的 RoboTwin 2.0 评测环境，按 19 个 VLA/WAM 模型各自支持的任务记录成功率、跨场景表现和 GPU 需求。其中 12 个模型在相同条件下各完成 1,000 回合，每项任务在标准和随机化场景下各跑 10 回合。我把部分任务的结果单列，整理出模型选型报告和 GPU 配置建议。",
-     "I set up RoboTwin 2.0 with 50 general manipulation tasks. For each of 19 VLA and WAM models, I recorded success rates, performance across scenes and GPU requirements on the tasks it supported. Twelve models completed the same 1,000 episodes, with 10 trials per task in each of two settings, standard and randomized. I reported partial runs separately and recommended policies and GPU configurations."
+     "我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并试测了 19 个 VLA/WAM 候选模型。其中 12 个模型在相同条件下各完成 1,000 回合，每项任务在标准和随机化场景下各跑 10 回合。我用这组数据比较成功率和跨场景表现，单列其余模型的实际测试范围，结合 GPU 需求给出选型和配置建议。",
+     "I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 candidate VLA/WAM models. Twelve completed 1,000 episodes each, with 10 trials per task in each of the clean and randomized conditions. I compared their success rates across scenes, reported coverage for the other candidates separately and used GPU requirements to inform policy and hardware selection."
     ],
     [
      "为了把候选策略放到具体的清理任务中检验，我在 MuJoCo 中搭建了单臂拾取与投放场景，配置夹爪与物体的接触关系、控制器和两路相机，让不同策略可以在相同的初始条件下复测。",
@@ -1880,8 +1872,8 @@ const portfolio = {
    "metrics": [
     [
      "19",
-     "RoboTwin 实测模型",
-     "Models tested in RoboTwin"
+     "VLA/WAM 候选模型",
+     "VLA/WAM candidates"
     ],
     [
      "12",
@@ -1949,16 +1941,12 @@ const portfolio = {
    ],
    "outcome": [
     [
-     "我用 RoboTwin 2.0 评测了 ",
-     "19 个 VLA/WAM 模型",
-     "，提出选型和 GPU 配置建议。随后在 MuJoCo 中接入 ",
+     "我用 RoboTwin 2.0 试测了 19 个 VLA/WAM 候选模型，结合成功率和 GPU 需求提出选型建议。随后在 MuJoCo 中接入 ",
      "π0.5 和 GR00T",
      "，用两路相机核对单臂抓取、移动和投放垃圾的过程。"
     ],
     [
-     "I evaluated ",
-     "19 VLA and WAM models",
-     " in RoboTwin 2.0 and recommended policies and GPU configurations. I then integrated ",
+     "I tested 19 candidate VLA/WAM models in RoboTwin 2.0 and used success rates and GPU requirements to guide selection. I then integrated ",
      "π0.5 and GR00T",
      " in MuJoCo and checked each grasp, transfer and release from two camera views."
     ]
@@ -3564,7 +3552,8 @@ const portfolio = {
      "Sensor noise"
     ]
    ],
-   "publicationsOnly": true
+   "publicationsOnly": true,
+   "doiStatus": "pending"
   },
   {
    "id": "transfer",
@@ -4432,8 +4421,8 @@ const portfolio = {
    ],
    "links": [
     [
-     "论文原文",
-     "Article",
+     "阅读全文",
+     "Read full text",
      "https://html.rhhz.net/ZGKXYDXXB/1689212769576-766955186.htm",
      "title"
     ],
@@ -4513,7 +4502,8 @@ const portfolio = {
      "回溯检验",
      "Retrospective testing"
     ]
-   ]
+   ],
+   "doiStatus": "reference"
   },
   {
    "id": "sun",
@@ -4569,8 +4559,8 @@ const portfolio = {
    ],
    "links": [
     [
-     "论文原文",
-     "Article",
+     "阅读全文",
+     "Read full text",
      "https://html.rhhz.net/ZGKXYDXXB/1635324143468-546264003.htm",
      "title"
     ],
@@ -4650,7 +4640,8 @@ const portfolio = {
      "蝴蝶图重建",
      "Butterfly diagram reconstruction"
     ]
-   ]
+   ],
+   "doiStatus": "reference"
   },
   {
    "id": "sichuan",
@@ -4850,8 +4841,8 @@ const portfolio = {
    ],
    "links": [
     [
-     "论文原文",
-     "Article",
+     "阅读全文",
+     "Read full text",
      "https://html.rhhz.net/ZGKXYDXXB/1634086078925-441599902.htm",
      "title"
     ],
@@ -4931,7 +4922,8 @@ const portfolio = {
      "震级误差",
      "Magnitude error"
     ]
-   ]
+   ],
+   "doiStatus": "reference"
   },
   {
    "id": "karst",
@@ -5154,8 +5146,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "查房机器人要用单臂捡起客房里的垃圾，再把它送到指定位置。我用 RoboTwin 2.0 的通用操作任务为单臂垃圾拾取筛选候选策略。这里的成功率只反映基准任务表现，不能直接推算真机捡垃圾的成功率。\n\nVLAct 成功了 915 次，FastWAM 成功了 914 次。只看总分，很难判断该先试哪个模型。以按颜色排列积木为例，拆开各项任务和场景后，差异就清楚了。\n\n我从 2026 年 10 月开始搭建 RoboTwin 2.0 评测环境。选型工作涉及 19 个候选模型，涵盖视觉语言动作模型（VLA）和世界动作模型（WAM）。本文从团队的评测记录中选出 12 个完成相同任务、场景和回合数的模型，逐项核对成功次数。",
-     "The room inspection robot needs to pick up litter with one arm and carry it to a designated spot. I used the general manipulation tasks in RoboTwin 2.0 to shortlist policies for single-arm litter pickup. Benchmark scores do not measure pickup success on the physical robot.\n\nVLAct recorded 915 successes and FastWAM recorded 914. Which should I try first? Breaking down a benchmark task such as sorting blocks by color shows what the totals hide.\n\nI began setting up the RoboTwin 2.0 benchmark in October 2026. We considered 19 candidates across vision-language-action models (VLAs) and world action models (WAMs). For this comparison I checked the task counts in our team’s records for 12 models that completed the same tasks, conditions and number of episodes."
+     "查房机器人要用单臂捡起客房里的垃圾，再把它送到指定位置。我用 RoboTwin 2.0 的通用操作任务为单臂垃圾拾取筛选候选策略。这里的成功率只反映基准任务表现，不能直接推算真机捡垃圾的成功率。\n\nVLAct 成功了 915 次，FastWAM 成功了 914 次。只看总分，很难判断该先试哪个模型。以按颜色排列积木为例，拆开各项任务和场景后，差异就清楚了。\n\n我从 2026 年 10 月开始搭建 RoboTwin 2.0 评测环境，部署并试测了 19 个 VLA/WAM 候选模型，涵盖视觉语言动作模型和世界动作模型。本文依据团队的逐回合记录，对比其中按相同条件完成全部 50 项任务的 12 个模型。",
+     "The room inspection robot needs to pick up litter with one arm and carry it to a designated spot. I used the general manipulation tasks in RoboTwin 2.0 to shortlist policies for single-arm litter pickup. Benchmark scores do not measure pickup success on the physical robot.\n\nVLAct recorded 915 successes and FastWAM recorded 914. Which should I try first? Breaking down a benchmark task such as sorting blocks by color shows what the totals hide.\n\nI began building the RoboTwin 2.0 benchmark in October 2026. I tested 19 candidate VLA/WAM models across two families, vision-language-action models and world action models. Using the team’s episode logs, I compared the 12 that completed all 50 tasks under the same conditions."
     ],
     [
      "每个模型跑 50 项任务。每项在标准场景（demo_clean）和随机化场景（demo_randomized）各跑 10 回合。表中两列分别记录 500 回合中的成功次数，合计成功率等于两列之和除以 1,000。以 OpenWAM 为例，(455 + 453) ÷ 1,000 = 90.8%。",
@@ -5177,8 +5169,8 @@ const portfolio = {
    "metrics": [],
    "links": [
     [
-     "GitHub · 用合成数据比较评测成功率",
-     "GitHub · Compare success rates with synthetic episodes",
+     "GitHub · 评测示例（需授权）",
+     "GitHub · Evaluation example (access required)",
      "https://github.com/chengshu228/robotwin-eval-kit"
     ]
    ],
@@ -5806,12 +5798,12 @@ const portfolio = {
      "While choosing a policy for single-arm litter pickup on a room inspection robot, I ran into a practical problem. Some models had public checkpoints for only a few tasks. Others could run the whole suite. A single column of average scores hid which tasks each policy had actually attempted.\n\nConsider a synthetic example. In randomized scenes, Jade recorded five successes and Amber recorded seven. Why did Jade top the table?"
     ],
     [
-     "我在 RoboTwin 2.0 中部署并实测了 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。一次完整评测包含 50 项任务，每项在标准场景和随机化场景各跑 10 回合，共 1,000 回合。对权重不全的模型，我单列实际任务和回合数。\n\n每个回合由模型、任务、场景和回合编号唯一确定。先查重，再逐项对照计划，区分失败和缺失。",
-     "I deployed and tested 19 vision-language-action (VLA) and world action models (WAMs) in RoboTwin 2.0. A full run covered 50 tasks, with 10 episodes per task in each of two settings, standard and randomized. That adds up to 1,000 episodes. For models with limited checkpoint availability, I reported the actual tasks and episode counts separately.\n\nIdentify each attempt by policy, task, scene condition and episode number. Check for duplicates, then compare those identifiers against the plan. This separates a recorded failure from a missing result."
+     "我在 RoboTwin 2.0 中部署并试测了 19 个 VLA/WAM 候选模型。其中 12 个完成了同条件评测，每个模型在 50 项任务的标准和随机化场景下各跑 10 回合，共 1,000 回合。其余模型按实际覆盖的任务和回合数单独报告。\n\n每个回合由模型、任务、场景和回合编号唯一确定。先查重，再逐项对照计划，区分失败和缺失。",
+     "I tested 19 candidate VLA/WAM models in RoboTwin 2.0. Twelve completed 1,000 episodes each, with 10 trials per task in each of two conditions across all 50 tasks. I reported the actual task and episode counts for the others separately.\n\nIdentify each attempt by policy, task, scene condition and episode number. Check for duplicates, then compare those identifiers against the plan. This separates a recorded failure from a missing result."
     ],
     [
-     "RoboTwin Eval Kit 中的策略和任务均为虚构，与 19 个模型的实测成绩无关。每个策略计划跑 2 项任务 × 2 种场景 × 5 回合，共 20 回合。\n\n在示例仓库根目录，用 Python 3.10 或更高版本读取计划和回合记录，再运行 12 项测试。只需标准库，无需 GPU。",
-     "The public RoboTwin Eval Kit illustrates the calculation with fictional policies and tasks. Each policy has 20 planned episodes across two tasks and two conditions, with five attempts per task and condition. These figures are independent of the results for the 19 models I tested.\n\nDownload the example repository and run these commands from its root with Python 3.10 or later. The first reads the plan and episode log. The second runs 12 tests. Both use only the Python standard library and run without a GPU."
+     "RoboTwin Eval Kit 示例仓库需授权访问。下文使用虚构的策略和任务演示计算方法，示例数据不计入 19 个 VLA/WAM 候选模型的评测结果。每个策略计划跑 2 项任务 × 2 种场景 × 5 回合，共 20 回合。\n\n获得访问权限后，在示例仓库根目录，用 Python 3.10 或更高版本读取计划和回合记录，再运行 12 项测试。只需标准库，无需 GPU。",
+     "Access to the RoboTwin Eval Kit repository requires authorization. The example illustrates the calculation with fictional policies and tasks. Each policy has 20 planned episodes across two tasks and two conditions, with five attempts per task and condition. These figures are independent of the results for the 19 candidate VLA/WAM models.\n\nOnce you have access, download the example repository and run these commands from its root with Python 3.10 or later. The first reads the plan and episode log. The second runs 12 tests. Both use only the Python standard library and run without a GPU."
     ],
     [
      "成功率 = 成功回合数 / 已记录回合数。覆盖率 = 已记录回合数 / 计划回合数。Jade 的总覆盖率为 16/20，但随机化场景只覆盖 6/10。在 examples/episodes.csv 中筛选 randomized，按任务分组即可找到缺口。",
@@ -5891,8 +5883,8 @@ const portfolio = {
    "metrics": [],
    "links": [
     [
-     "GitHub · 用合成数据比较评测成功率",
-     "GitHub · Compare success rates with synthetic episodes",
+     "GitHub · 评测示例（需授权）",
+     "GitHub · Evaluation example (access required)",
      "https://github.com/chengshu228/robotwin-eval-kit"
     ]
    ],

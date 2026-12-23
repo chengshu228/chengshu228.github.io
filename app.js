@@ -12,7 +12,7 @@ const pages={experience,projects,papers:research,articles}
 const byId=Object.fromEntries([...projects,...experience,...research,...articles,...studyDetails].map(x=>[x.id,x]))
 // Show one entry per research project. The dissertation and related studies stay in the research section.
 const timelineStudies=studies.map(study=>({...byId[study.project],study}))
-const records=[...projects,...experience,...timelineStudies,...research.filter(e=>!e.publicationsOnly),...articles]
+const records=[...projects,...experience,...timelineStudies,...research,...articles]
 const timelineGroup=e=>e.group==='studies'?'papers':e.group
 const navKeys=['home','experience','projects','papers','articles','about']
 const englishMonths='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
@@ -30,14 +30,22 @@ const labels={
 }
 let en=false,dark=true
 try{en=localStorage.getItem('shu-locale')==='en';dark=localStorage.getItem('shu-technical-theme')!=='light'}catch{}
+// A shared language takes precedence over the visitor's own saved preference.
+function requestedLocale(){
+ const lang=new URLSearchParams(location.search).get('lang')
+ return lang==='en'||lang==='zh'?lang:null
+}
+const initialLocale=requestedLocale()
+if(initialLocale)en=initialLocale==='en'
 const t=(a,b)=>en?b:a,txt=p=>Array.isArray(p)?p[+en]:p,label=k=>txt(labels[k]||[k,k])
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const ln='target="_blank" rel="noopener noreferrer"'
 const direct=document.body.dataset.route
 const defaultPreview=document.querySelector('meta[property="og:image"]').content
 const github='https://github.com/chengshu228'
-const go=key=>(direct?'index.html':'')+'#'+key
-const href=e=>e.group==='studies'?go('papers/study/'+e.id):e.group==='experience'&&e.kind[0]==='教育'?go('experience/education/'+e.id):e.group+'/'+e.id+'/index.html'
+const localizedPath=path=>path+(en?'?lang=en':requestedLocale()?'?lang=zh':'')
+const go=key=>(direct?localizedPath('index.html'):'')+'#'+key
+const href=e=>e.group==='studies'?go('papers/study/'+e.id):e.group==='experience'&&e.kind[0]==='教育'?go('experience/education/'+e.id):localizedPath(e.group+'/'+e.id+'/index.html')
 const onSite=x=>x.startsWith('#')?go(x.slice(1)):x
 const linkOut=(url,name)=>`<a ${ln} href="${esc(onSite(url))}">${esc(name)}${icon('arrow',15)}</a>`
 const social=[['GitHub',github],['LinkedIn','https://www.linkedin.com/in/shu-cheng-06986b335/']]
@@ -131,7 +139,7 @@ function profileIntroduction(){
  return `<p>${t("我在上海研发服务机器人的视觉感知与运动控制算法。博士毕业于中国科学院大学，先后在复旦大学、香港理工大学和香港科技大学从事博士后研究。","I develop visual perception and motion control algorithms for service robots in Shanghai. I earned my PhD at the University of Chinese Academy of Sciences and went on to conduct postdoctoral research at Fudan University, The Hong Kong Polytechnic University and the Hong Kong University of Science and Technology.")}</p>
  <p>${t("我正在为<strong>迎宾机器人</strong>编排舞蹈，用 Isaac Lab 训练运动控制策略，让机器人在起舞、转身换步和收尾时保持平衡。宇树 G1 的六段连跳已在 MuJoCo 中完成仿真试验。我还通过 ROS 2 将人物属性识别、表情识别等视觉算法部署到商用机器人上，并完成了相机标定和接口联调。","I choreograph dances for a <strong>reception robot</strong> and train motion control policies in Isaac Lab to keep it balanced as it starts, turns, changes steps and comes to a stop. I tested a six-part dance routine on a simulated Unitree G1 in MuJoCo. I also used ROS 2 to deploy vision algorithms for person attribute recognition and facial expression recognition on commercial robots, calibrated the cameras and tested the interfaces end to end.")}</p>
  <p>${t("在<strong>查房机器人</strong>项目中，我负责基于客房图像的垃圾识别、定位与单臂抓取。我在 MuJoCo 中接入 π0.5 和 GR00T，对比了两者在单臂抓取、移动和投放垃圾任务上的表现。","For a <strong>room inspection robot</strong>, I work on detecting and locating litter in guest-room images and guiding a single arm to pick it up. I integrated π0.5 and GR00T into MuJoCo and compared how the two policies guided a single arm to grasp, move and release litter.")}</p>
- <p>${t("我研究视觉语言动作模型（VLA）、世界动作模型（WAM）和世界模型。我独立搭建了覆盖 <strong>50 项通用操作任务</strong>的 RoboTwin 2.0 评测环境，按各模型支持的任务，比较了 <strong>19 个模型</strong>的成功率、跨场景表现和 GPU 需求。","I study vision-language-action models (VLAs), world action models (WAMs) and world models. I independently set up a RoboTwin 2.0 benchmark covering <strong>50 general manipulation tasks</strong>. I evaluated <strong>19 models</strong> on the tasks each supported, comparing success rates, performance across scenes and GPU requirements.")}</p>
+ <p>${t("我研究视觉语言动作模型（VLA）、世界动作模型（WAM）和世界模型。我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并试测了 19 个 VLA/WAM 候选模型。其中 12 个在相同条件下完成了全部任务，我据此比较了成功率、跨场景表现和 GPU 需求。","I study vision-language-action models (VLAs), world action models (WAMs) and world models. I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 candidate VLA/WAM models. Of these, 12 completed every task under the same conditions, allowing me to compare success rates, performance across scenes and GPU requirements.")}</p>
  <details class="backgroundNote">
  <summary>${t('更多研究经历','More research experience')}</summary>
  <p>${t("从博士阶段至今，我积累了 <strong>8 年以上</strong>的机器学习研究与工程实践经验。","Including my doctoral work, I have <strong>over eight years</strong> of experience in machine learning research and engineering.")}</p>
@@ -494,7 +502,7 @@ function studyMetadata(){
 }
 function researchPage(publications){
  const sections=[
-  ['researchProjects','papers','researchOverview',t('科研经历','Research Projects'),studies.length],
+  ['researchProjects','papers','researchOverview',t('科研经历','Research Experience'),t(`${studies.length} 所高校 · ${studyDetails.length} 项课题`,`${studies.length} universities · ${studyDetails.length} topics`)],
   ['publications','papers/publications','academicOutputs',t('学术成果','Publications'),research.length]
  ]
  const heading=current=>`<div class="researchHeading" role="navigation" aria-label="${t('学术研究分类','Research sections')}">
@@ -734,7 +742,7 @@ function modelResults(){
 function taskResults(){
  return `${guideHeading(3,'50 项任务逐项对比 · 实测与论文','All 50 tasks · our results vs. published scores')}
  <p>${t('FastWAM 的总成功率为 91.4%，比论文两场景均值低 0.43 个百分点。具体到把瓶子放入垃圾桶（put_bottles_dustbin），实测为 14/20，论文标准和随机化场景分别为 95% 和 90%，实测比两者均值低 22.5 个百分点。换成把物体放进篮子（place_object_basket），实测为 19/20，反而比论文均值高 6.5 个百分点。','FastWAM scored 91.4% overall, 0.43 percentage points below the published split mean. On put_bottles_dustbin we recorded 14/20, or 70%. The paper reports 95% clean and 90% randomized, a mean of 92.5%. That leaves a 22.5-point shortfall. On place_object_basket, our 19/20 was 6.5 points above the published mean.')} ${linkOut('https://arxiv.org/pdf/2603.16666v2#page=13',t('Fast-WAM 论文表 3','Fast-WAM, Table 3'))}</p>
- <p>${t('选一个模型查看全部 50 项任务，或点击任务名对比同一任务的 15 个模型。两场景均值只在标准和随机化成绩齐全时计算。差值为实测减对照，单位为百分点（pp）。','Choose a model to see all 50 tasks, or select a task name to compare the 15 models. A mean requires both conditions. Gaps are measured minus published success rates in percentage points (pp).')}</p>
+ <p>${t('19 个候选模型中，15 个有逐任务记录。下表包含 12 个同条件完成全部任务的模型，以及测试范围或回合数不同的 ACT、CogACT 和 LingBot-VLA 2.0。未测试的项目用横线表示。选一个模型查看 50 项任务，或点击任务名对比模型。两场景均值只在标准和随机化成绩齐全时计算。差值为实测减对照，单位为百分点（pp）。','Task-level records are available for 15 of the 19 candidates. The table includes the 12 evaluated under identical conditions plus ACT, CogACT and LingBot-VLA 2.0, which differ in task coverage or episode counts. A dash marks missing results. Choose a model to see all 50 tasks, or select a task to compare models. A mean requires both conditions. Gaps are measured minus published success rates in percentage points (pp).')}</p>
  <robotwin-comparison lang="${en?'en':'zh-CN'}">${t('正在加载逐任务对照…','Loading per-task comparisons…')}</robotwin-comparison>
  <p class="waveNote">${t('7 篇论文和 LingBot-VLA 2.0 官方模型卡给出了完整的 50 项成绩。Zero-WAM 另有 7 项未见任务。π0.5、ACT、CogACT 的对照来自第三方，已单独标明。VLAct、OpenWAM 和 SmolVLA 尚未核实到对应的逐项公开值。少量试测的 DreamZero 和仅有论文汇总的 TurboWAM 见上一节。','Seven papers and the official LingBot-VLA 2.0 model card provide all 50 task scores. Zero-WAM adds seven held-out tasks. References for π0.5, ACT and CogACT are labeled third-party results. No matching breakdown was verified for VLAct, OpenWAM or SmolVLA. The preceding section covers the DreamZero pilot and the TurboWAM paper totals.')}</p>
  <p class="waveNote">${t('逐项保留公开表格原值。X-VLA 的 50 项重算均值为 70.1% 和 38.2%，论文汇总行为 70.0% 和 39.0%。LingBot-VA 的逐项均值为 92.90% 和 91.50%，原文汇总为 92.93% 和 91.55%。上一节沿用原文汇总值。','We preserve the published rows. The 50 X-VLA tasks average 70.1% and 38.2%, while the summary reports 70.0% and 39.0%. The LingBot-VA rows average 92.90% and 91.50%, versus 92.93% and 91.55% in the paper. The preceding section keeps the published totals.')} ${linkOut('https://arxiv.org/pdf/2510.10274v1#page=32',t('X-VLA 表 16','X-VLA Table 16'))} · ${linkOut('https://arxiv.org/pdf/2601.21998v2#page=25',t('LingBot-VA 表 S1','LingBot-VA Table S1'))}</p>
@@ -907,12 +915,15 @@ function jobBody(e){
  ${projects.length?`<section class="jobRelated"><h3>${projects.some(x=>x.group==='articles')?t('延伸阅读','Related reading'):t('相关项目与研究','Related projects and research')}</h3>
  ${projects.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',16)}</a>`).join('')}</section>`:''}`
 }
+function experienceShare(entry){
+ return `<button type="button" class="more experienceShare" data-copy data-share-experience="${entry.id}" aria-live="polite">${icon('link',16)}${t('复制链接','Copy link')}</button>`
+}
 function experiencePanel(entry){
  if(!entry)return '<article id="experiencePanel" hidden></article>'
  const school=experienceCategory(entry)==='education'
  return `<article id="experiencePanel" aria-labelledby="experienceTitle">
  <div class="experienceTop"><time>${span(entry)}</time>${experienceLocation(entry)}${school?schoolBadges(entry):`<span class="jobKind">${txt(entry.kind)}</span>`}</div>
- <h2 id="experienceTitle">${esc(txt(entry.title))}</h2>${careerSummary(entry,true)}
+ <div class="experienceHeading"><h2 id="experienceTitle">${esc(txt(entry.title))}</h2>${experienceShare(entry)}</div>${careerSummary(entry,true)}
  ${school?`<div class="schoolBody">${schoolBody(entry)}</div>`:jobBody(entry)}
  ${entry.links.length?`<div class="experienceLinks">${entry.links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')}</div>`:''}
  ${school&&k!=='home'?'':`<button type="button" class="more jobReturn" data-close-job="${entry.id}">${icon('up',16)}${t('收起详情','Collapse details')}</button>`}</article>`
@@ -979,7 +990,7 @@ const allTimeline=()=>k==='projects'?!selectedRecord:filter==='all'&&(k==='exper
 function readerSummary(){
  if(k==='projects')return t('迎宾机器人舞蹈与平衡控制、查房机器人单臂垃圾拾取与投放、迎宾机器人视觉感知与意图判断、查房机器人物品检测。','Reception robot dance and balance, single-arm litter pickup and disposal, visitor intent recognition, and object detection for room inspections.')
  if(k==='articles')return t('大语言模型、VLA/WAM、Agent 与工程实践。','Large language models, VLA/WAM, agents and engineering practice.')
- return t('程术在五所高校的科研经历，以及论文、会议报告和授权专利。','Shu Cheng’s research projects at five universities, publications, conference presentations and granted patents.')
+ return t(`程术在 ${studies.length} 所高校的 ${studyDetails.length} 项研究课题，以及论文、会议报告和授权专利。`,`Shu Cheng’s ${studyDetails.length} research topics at ${studies.length} universities, publications, conference presentations and granted patents.`)
 }
 function timelineChoice(e,active){
  const experience=e.group==='experience',school=experience&&experienceCategory(e)==='education'
@@ -1025,7 +1036,11 @@ function paperMaterials(e){
  const primary=renderLinks(e.links.filter(link=>link[3]==='title'))
  const extras=renderLinks(e.links.filter(link=>link[3]!=='title'))
  const repo=paperRepository(e)
- const doi=e.doi?`<a ${ln} href="https://doi.org/${esc(e.doi)}"><span>${e.id==='percolation'?t('预印本 DOI','Preprint DOI'):'DOI'} <span data-value="doi">${esc(e.doi)}</span></span>${icon('arrow',15)}</a>`:''
+ const doiLabel=e.doiStatus==='pending'?t('DOI 已分配，待上线','DOI assigned, activation pending'):
+  e.id==='percolation'?t('预印本 DOI','Preprint DOI'):'DOI'
+ const doiText=`${doiLabel} <span data-value="doi">${esc(e.doi)}</span>`
+ const doi=!e.doi?'':e.doiStatus?`<span class="paperDOI">${doiText}</span>`:
+  `<a ${ln} href="https://doi.org/${esc(e.doi)}"><span>${doiText}</span>${icon('arrow',15)}</a>`
  const resources=primary+(e.repositoryUrl?repo:'')+doi+extras
  const pending=e.repositoryUrl===null?repo:''
  if(!resources&&!pending)return ''
@@ -1363,7 +1378,7 @@ function detail(e,embedded=false){
  const resources=isProject?[]:e.links
  const section=e.group==='experience'?experienceCategory(e):null
  const isSchool=!!e.headings,isG=e.id==='g1',visual=isProject&&!isG
- const copy=`<button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button>`
+ const copy=section?experienceShare(e):`<button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button>`
  const title=esc(isStudy?studyFullTitle(e):txt(e.title))
  return `<article ${embedded?'id="projectPanel" class="detail" aria-labelledby="projectTitle"':'class="wrap page detail"'}>
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(isStudy?'papers/at/'+e.id:section?'experience/'+section:e.group)}">${icon('back',17)}${isStudy?t('科研经历','Research projects'):label(section||e.group)}</a>${copy}</div>`}
@@ -1402,7 +1417,7 @@ function about(){
  ${motto}
  <section class="bioTopic"><h2><span class="bioNumber">01</span> ${t('具身智能基础模型与机器人学习','Foundation models for embodied AI and robot learning')}</h2>
  <p>${t('围绕视觉语言动作模型（VLA）、世界模型（World Model）及世界动作模型（WAM），开展机器人操作策略评测、模型选型与仿真验证。','I study vision-language-action (VLA) models, world models and world action models (WAMs), focusing on how to evaluate, select and validate robot manipulation policies in simulation.')}</p>
- <p>${t('为查房机器人的单臂垃圾拾取任务筛选操作策略，我独立搭建 RoboTwin 2.0 评测环境，围绕 50 项机器人操作任务，对 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM、Zero-WAM 等 19 个候选模型开展部署与评测，综合分析任务完成表现、场景适用性及 GPU 算力需求，为机器人操作模型选型提供实验依据。','To shortlist policies for single-arm litter pickup, I set up the RoboTwin 2.0 benchmark, which covers 50 manipulation tasks. I deployed and evaluated 19 candidate models, including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. To guide model selection, I compared task performance, suitability for different scenarios and GPU requirements.')}</p>
+ <p>${t('为查房机器人筛选单臂垃圾拾取策略，我在 RoboTwin 2.0 中部署并试测了 19 个 VLA/WAM 候选模型，包括 π0.5、VLAct、OpenWAM、SmolVLA、FastWAM、Efficient-WAM 和 Zero-WAM。其中 12 个完成了相同的 50 项任务，每项任务在标准和随机化场景下各测 10 回合。我以这组结果比较成功率和跨场景表现，并结合 GPU 需求提出选型建议。','To select a policy for single-arm litter pickup, I deployed and tested 19 candidate VLA/WAM models in RoboTwin 2.0, including π0.5, VLAct, OpenWAM, SmolVLA, FastWAM, Efficient-WAM and Zero-WAM. Twelve completed all 50 tasks with 10 episodes per task in each of the clean and randomized conditions. I compared success rates across those two conditions and factored GPU requirements into my recommendations.')}</p>
  <p>${t('我研究如何从客房图像中识别并定位垃圾，结合清理指令生成单臂抓取动作。我在 MuJoCo 中搭建单臂垃圾拾取与投放场景，接入控制器和 π0.5、GR00T 两种策略。对照两路相机画面与物体运动，逐步核对抓取、移动和释放，交付可复用的仿真代码、场景配置和操作文档。','I study how to identify and locate litter in guest-room images and use cleanup instructions to guide single-arm grasping. I built a single-arm litter pickup and disposal scene in MuJoCo and integrated a controller, π0.5 and GR00T. I compared two camera views with object motion during grasping, transport and release, then delivered reusable code, scene settings and instructions.')}</p>
  <div class="resources"><a class="more" href="${href(byId['robotwin'])}">${t('查看单臂垃圾拾取策略的筛选方法','How I shortlisted policies for single-arm litter pickup')}${icon('next',17)}</a>${exampleLink(byId.robotwin)}</div></section>
  <section class="bioTopic"><h2><span class="bioNumber">02</span> ${t('人形机器人运动控制与强化学习','Humanoid motion control and reinforcement learning')}</h2>
@@ -1513,6 +1528,7 @@ function render(reset=false){
  }
  $('meta[property="og:url"]').content=location.href
  $('#nav').innerHTML=navKeys.map(v=>`<a ${v===k?'aria-current="page"':''} href="${go(v)}">${label(v)}</a>`).join('')
+ for(const link of document.querySelectorAll('a.brand'))link.href=go('home')
  $('#nav').ariaLabel=t('主导航','Main navigation')
  $('#language').innerHTML=icon('globe',17)+t('EN','中');$('#language').ariaLabel=t('English','简体中文')
  $('#octo').href=github;$('#octo').innerHTML=icon('github',21)
@@ -1588,6 +1604,9 @@ $('#language').onclick=()=>{
  const restore=k==='papers'?researchPosition():keepTimelinePosition()
  const openNotes=[...document.querySelectorAll('main details')].map(d=>d.open)
  en=!en
+ const currentURL=new URL(location.href)
+ currentURL.searchParams.set('lang',en?'en':'zh')
+ history.replaceState(history.state,'',currentURL)
  try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}
  render()
  document.querySelectorAll('main details').forEach((d,i)=>{d.open=!!openNotes[i]})
@@ -1677,9 +1696,19 @@ document.addEventListener('click',async ev=>{
   return
  }
  if(el.hasAttribute('data-copy')){
-  const shareURL=el.dataset.shareStudy?new URL('index.html#papers/study/'+el.dataset.shareStudy,document.baseURI).href:
-   (k==='home'||hasReader())&&selectedRecord?new URL(href(byId[selectedRecord]),document.baseURI).href:location.href
-  try{await navigator.clipboard.writeText(shareURL);el.innerHTML=icon('check',17)+t('已复制','Copied')}
+  const exp=byId[el.dataset.shareExperience]
+  const path=exp?'index.html#experience/'+experienceCategory(exp)+'/'+exp.id:
+   el.dataset.shareStudy?'index.html#papers/study/'+el.dataset.shareStudy:
+   (k==='home'||hasReader())&&selectedRecord?href(byId[selectedRecord]):location.href
+  const shared=new URL(path,document.baseURI)
+  shared.searchParams.set('lang',en?'en':'zh')
+  const shareURL=shared.href
+  try{
+   await navigator.clipboard.writeText(shareURL)
+   el.innerHTML=icon('check',17)+t('已复制','Copied')
+   clearTimeout(el.copyTimer)
+   el.copyTimer=setTimeout(()=>{el.innerHTML=icon('link',16)+t('复制链接','Copy link')},1600)
+  }
   catch{let field=document.createElement('input');field.className='linkField';field.readOnly=true;field.value=shareURL;field.ariaLabel=t('分享链接','Share link');el.replaceWith(field);field.select()}
  }
  if(el.tagName==='A'&&el.href===location.href&&el.closest('header,footer')){ev.preventDefault();scrollTo(0,0)}
@@ -1715,6 +1744,13 @@ document.addEventListener('click',event=>{
  if(k==='papers'&&event.target.closest('a[href]'))saveResearch()
 },true)
 window.addEventListener('pagehide',saveResearch)
+window.addEventListener('popstate',()=>{
+ const lang=requestedLocale()
+ if(lang&&en!==(lang==='en')){
+  en=lang==='en'
+  render(true)
+ }
+})
 window.addEventListener('hashchange',()=>{clearTimeout(studyScrollTimer);if(demo.open)demo.close();render(true);if(location.hash!=='#expertise')scrollTo(0,0);$('main').focus({preventScroll:true})})
 window.addEventListener('pagehide',()=>{if(demo.open)demo.close()})
 render(true)

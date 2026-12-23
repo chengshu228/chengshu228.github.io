@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>上海中露科技集团有限公司 · 算法工程师 · 具身智能与机器人视觉 · 程术 Shu Cheng</title>
-<meta name="description" content="我为迎宾机器人开发访客属性识别和等候意图判断算法，并在仿真中测试舞步切换时的平衡。在查房机器人项目中，我负责物品检测、归位判断和垃圾定位。为筛选单臂拾取策略，我搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，实测 19 个 VLA/WAM 模型，并在 MuJoCo 中对比 π0.5 和 GR00T 的垃圾拾取与投放表现。">
+<meta name="description" content="我为迎宾机器人开发访客属性识别和等候意图判断算法，并在仿真中测试舞步切换时的平衡。在查房机器人项目中，我负责物品检测、归位判断和垃圾定位。为筛选单臂拾取策略，我搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，实测 19 个 VLA/WAM 候选模型，并在 MuJoCo 中对比 π0.5 和 GR00T 的垃圾拾取与投放表现。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="上海中露科技集团有限公司 · 算法工程师 · 具身智能与机器人视觉 · 程术 Shu Cheng">
-<meta property="og:description" content="我为迎宾机器人开发访客属性识别和等候意图判断算法，并在仿真中测试舞步切换时的平衡。在查房机器人项目中，我负责物品检测、归位判断和垃圾定位。为筛选单臂拾取策略，我搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，实测 19 个 VLA/WAM 模型，并在 MuJoCo 中对比 π0.5 和 GR00T 的垃圾拾取与投放表现。">
+<meta property="og:description" content="我为迎宾机器人开发访客属性识别和等候意图判断算法，并在仿真中测试舞步切换时的平衡。在查房机器人项目中，我负责物品检测、归位判断和垃圾定位。为筛选单臂拾取策略，我搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，实测 19 个 VLA/WAM 候选模型，并在 MuJoCo 中对比 π0.5 和 GR00T 的垃圾拾取与投放表现。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-9.webp">
 <meta property="og:url" content="https://chengshu228.github.io/experience/zhonglu/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/experience/zhonglu/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=54eb262945">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -32,10 +32,10 @@
 <span class="careerRole"><b>Algorithm Engineer</b><span>Embodied AI and robot vision</span></span>
 <div class="careerSkills"><span>VLA/WAM</span><span>π0.5</span><span>GR00T</span><span>Robot visual perception</span><span>Motion control</span><span>Robotic arms</span><span>Physics simulation</span><span>Systems &amp; deployment</span></div>
 <p class="careerOutcome">For our hotel reception robot, I developed and deployed ROS 2 vision modules to estimate visitors’ ages, detect children and recognize facial expressions and clothing. The robot uses distance, body orientation and dwell time to tell who is waiting for assistance. I also trained a dance policy in Isaac Lab and tested the Unitree G1’s balance during turns and step changes in MuJoCo.</p>
-<p class="careerOutcome">For our room inspection robot, I work on detecting items, checking their placement and locating litter. One check uses the angle and position of a shower head’s handle to tell whether it sits correctly in its holder. To select a single-arm pickup policy, I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and compared success rates and GPU requirements for 19 VLA/WAM models on the tasks each supported. In MuJoCo, I compared how π0.5 and GR00T controlled the arm as it grasped, moved and released litter.</p>
-<dl class="metrics"><div><dt>VLA / WAM models tested</dt><dd>19</dd></div><div><dt>Tasks in the benchmark</dt><dd>50</dd></div><div><dt>Pickup policies integrated</dt><dd>2</dd></div></dl>
+<p class="careerOutcome">For our room inspection robot, I work on detecting items, checking their placement and locating litter. One check uses the angle and position of a shower head’s handle to tell whether it sits correctly in its holder. To select a single-arm pickup policy, I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 candidate VLA/WAM models on the tasks each supported, recording success rates and GPU requirements. In MuJoCo, I compared how π0.5 and GR00T controlled the arm as it grasped, moved and released litter.</p>
+<dl class="metrics"><div><dt>VLA/WAM candidates</dt><dd>19</dd></div><div><dt>Tasks in the benchmark</dt><dd>50</dd></div><div><dt>Pickup policies integrated</dt><dd>2</dd></div></dl>
 <section class="workSection"><h2>Key contributions</h2>
-<div class="workTopic"><h3>Evaluating and selecting manipulation models</h3><p>To shortlist policies for single-arm litter pickup, I built a RoboTwin 2.0 benchmark covering 50 manipulation tasks and tested 19 models across two families, vision-language-action models (VLAs) and world action models (WAMs). I compared success rates and GPU requirements on the tasks each model supported, then produced a model selection report and GPU sizing recommendations.</p></div>
+<div class="workTopic"><h3>Evaluating and selecting manipulation models</h3><p>To shortlist policies for single-arm litter pickup, I built a RoboTwin 2.0 benchmark with 50 manipulation tasks and tested 19 candidate VLA/WAM models. I compared success rates for the 12 that completed every task under identical conditions and reported the coverage of the others separately. I used the results and GPU requirements to recommend policies and hardware.</p></div>
 <div class="workTopic"><h3>Single-arm litter pickup simulation and policy testing</h3><p>I built a single-arm litter pickup and disposal scene in MuJoCo and integrated a controller, π0.5 and GR00T. I compared two camera views with object motion during grasping, transport and release, then delivered reusable code, scene settings and instructions.</p></div>
 <div class="workTopic"><h3>Perception and visitor behavior in hotel lobbies</h3><p>I calibrated camera intrinsics and extrinsics for reception robots and developed modules for age estimation, child detection, and recognition of personal attributes, facial expressions, clothing and animals. I helped build a system that monitors groups at a distance and uses pose, orientation, distance and dwell time to distinguish passersby from waiting guests. I also designed detection methods for wheelchairs, strollers and luggage.</p></div>
 <div class="workTopic"><h3>Vision testing and ROS 2 integration</h3><p>I maintain a virtual lobby and a physical camera test setup. I record calibration comparisons and representative errors for regression testing. I also established a field-by-field check of the same observation at the vision test bench, in the ROS 2 message and at the receiving service to distinguish perception errors from interface faults.</p></div>
@@ -52,10 +52,10 @@
 <span class="careerRole"><b>算法工程师</b><span>具身智能与机器人视觉</span></span>
 <div class="careerSkills"><span>VLA/WAM</span><span>π0.5</span><span>GR00T</span><span>机器人视觉感知</span><span>运动控制</span><span>机械臂</span><span>物理仿真</span><span>系统与部署</span></div>
 <p class="careerOutcome">我为酒店迎宾机器人开发并部署了 ROS 2 视觉模块，用于估计访客年龄、识别儿童、分析面部表情和着装。机器人结合距离、朝向和停留时间，判断访客是否在等候服务。我还在 Isaac Lab 中训练迎宾舞蹈的控制策略，在 MuJoCo 中测试宇树 G1 转身换步时的平衡。</p>
-<p class="careerOutcome">在查房机器人项目中，我负责物品检测与归位判断，以及垃圾识别与定位。例如，我根据花洒手柄与支架卡口的相对位置和角度判断花洒是否放好。为筛选单臂拾取策略，我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，按 19 个 VLA/WAM 模型各自支持的任务比较成功率和 GPU 需求。随后，我在 MuJoCo 中对比了 π0.5 和 GR00T 控制机械臂抓取、移动和投放垃圾的表现。</p>
-<dl class="metrics"><div><dt>实测 VLA / WAM 模型</dt><dd>19</dd></div><div><dt>评测任务</dt><dd>50</dd></div><div><dt>接入的拾取策略</dt><dd>2</dd></div></dl>
+<p class="careerOutcome">在查房机器人项目中，我负责物品检测与归位判断，以及垃圾识别与定位。例如，我根据花洒手柄与支架卡口的相对位置和角度判断花洒是否放好。为筛选单臂拾取策略，我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，在各自支持的任务上试测了 19 个 VLA/WAM 候选模型，记录成功率和 GPU 需求。随后，我在 MuJoCo 中对比了 π0.5 和 GR00T 控制机械臂抓取、移动和投放垃圾的表现。</p>
+<dl class="metrics"><div><dt>VLA/WAM 候选模型</dt><dd>19</dd></div><div><dt>评测任务</dt><dd>50</dd></div><div><dt>接入的拾取策略</dt><dd>2</dd></div></dl>
 <section class="workSection"><h2>核心工作与成果</h2>
-<div class="workTopic"><h3>具身智能模型评测与选型</h3><p>为查房机器人的单臂垃圾拾取任务筛选策略。独立搭建覆盖 50 项机器人操作任务的 RoboTwin 2.0 评测环境，部署并实测 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。根据各模型实际支持的任务，横向比较任务成功率与 GPU 资源需求，形成模型选型报告和算力配置建议。</p></div>
+<div class="workTopic"><h3>具身智能模型评测与选型</h3><p>为筛选单臂垃圾拾取策略，我独立搭建了覆盖 50 项操作任务的 RoboTwin 2.0 评测环境，部署并试测了 19 个 VLA/WAM 候选模型。12 个模型在相同条件下完成了全部任务。我用这组数据比较成功率，单列其他模型的测试范围，并结合 GPU 需求提出选型和算力配置建议。</p></div>
 <div class="workTopic"><h3>单臂垃圾拾取仿真与策略验证</h3><p>在 MuJoCo 中搭建单臂垃圾拾取与投放场景，接入控制器和 π0.5、GR00T 两种策略。对照两路相机画面与物体运动，逐步核对抓取、移动和释放，交付可复用的仿真代码、场景配置和操作文档。</p></div>
 <div class="workTopic"><h3>迎宾视觉与多人行为判断</h3><p>负责迎宾机器人的相机内外参标定，开发年龄估计、儿童识别、人物属性、面部表情、着装及动物识别模块。参与远距离多人观察功能开发，结合姿态、朝向、距离和停留时间区分路过与等候的访客，并设计轮椅、儿童车和行李的检测方案。</p></div>
 <div class="workTopic"><h3>视觉测试与 ROS 2 系统联调</h3><p>维护虚拟大厅和真实摄像头测试环境，保存相机标定前后的画面对照，整理典型误判样本用于版本复测。建立三方数据一致性核验流程，逐项比对同一次观测在视觉测试台、ROS 2 消息和下游接收端的结果，区分视觉识别误差与接口传递问题。</p></div>
@@ -69,5 +69,5 @@
 </article></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=730e2f9346"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=e0dfdbd8d3"></script>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9af243a6fd"></script>
 </body></html>

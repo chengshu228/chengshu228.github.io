@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/articles/robotwin-coverage/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=54eb262945">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -35,11 +35,11 @@
 <p>While choosing a policy for single-arm litter pickup on a room inspection robot, I ran into a practical problem. Some models had public checkpoints for only a few tasks. Others could run the whole suite. A single column of average scores hid which tasks each policy had actually attempted.</p>
 <p>Consider a synthetic example. In randomized scenes, Jade recorded five successes and Amber recorded seven. Why did Jade top the table?</p>
 <h2>Define a complete run</h2>
-<p>I deployed and tested 19 vision-language-action (VLA) and world action models (WAMs) in RoboTwin 2.0. A full run covered 50 tasks, with 10 episodes per task in each of two settings, standard and randomized. That adds up to 1,000 episodes. For models with limited checkpoint availability, I reported the actual tasks and episode counts separately.</p>
+<p>I tested 19 candidate VLA/WAM models in RoboTwin 2.0. Twelve completed 1,000 episodes each, with 10 trials per task in each of two conditions across all 50 tasks. I reported the actual task and episode counts for the others separately.</p>
 <p>Identify each attempt by policy, task, scene condition and episode number. Check for duplicates, then compare those identifiers against the plan. This separates a recorded failure from a missing result.</p>
 <h2>Reproduce the scores with synthetic data</h2>
-<p>The public RoboTwin Eval Kit illustrates the calculation with fictional policies and tasks. Each policy has 20 planned episodes across two tasks and two conditions, with five attempts per task and condition. These figures are independent of the results for the 19 models I tested.</p>
-<p>Download the example repository and run these commands from its root with Python 3.10 or later. The first reads the plan and episode log. The second runs 12 tests. Both use only the Python standard library and run without a GPU.</p>
+<p>Access to the RoboTwin Eval Kit repository requires authorization. The example illustrates the calculation with fictional policies and tasks. Each policy has 20 planned episodes across two tasks and two conditions, with five attempts per task and condition. These figures are independent of the results for the 19 candidate VLA/WAM models.</p>
+<p>Once you have access, download the example repository and run these commands from its root with Python 3.10 or later. The first reads the plan and episode log. The second runs 12 tests. Both use only the Python standard library and run without a GPU.</p>
 <pre class="promptText"><code>python3 -B evaluate.py
 python3 -B -m unittest -v</code></pre>
 <h2>Trace the missing episodes to one task</h2>
@@ -54,17 +54,17 @@ python3 -B -m unittest -v</code></pre>
 <p>For the room inspection robot project, I reported complete runs, partial runs and published figures separately. Target tasks and GPU requirements guided the shortlist for arm simulation. Even with all episodes present, a ranking from this small example cannot predict performance on hardware.</p>
 <h2>Related article</h2>
 <a href="articles/robotwin/index.html">Using RoboTwin to shortlist policies for single-arm litter pickup</a>
-<p><a href="https://github.com/chengshu228/robotwin-eval-kit">GitHub · Compare success rates with synthetic episodes</a></p>
+<p><a href="https://github.com/chengshu228/robotwin-eval-kit">GitHub · Evaluation example (access required)</a></p>
 </details>
 <h2>技术背景</h2>
 <p>为查房机器人的单臂垃圾拾取任务筛选策略时，有些模型能跑完整套任务，有些只公开了少数任务的权重。看平均成功率，很容易忽略各自测过哪些任务。</p>
 <p>在下面的合成示例里，随机化场景下 Jade 成功 5 次，Amber 成功 7 次。为什么表上反而是 Jade 领先？</p>
 <h2>先列出每个模型该跑的回合</h2>
-<p>我在 RoboTwin 2.0 中部署并实测了 19 个视觉语言动作模型（VLA）和世界动作模型（WAM）。一次完整评测包含 50 项任务，每项在标准场景和随机化场景各跑 10 回合，共 1,000 回合。对权重不全的模型，我单列实际任务和回合数。</p>
+<p>我在 RoboTwin 2.0 中部署并试测了 19 个 VLA/WAM 候选模型。其中 12 个完成了同条件评测，每个模型在 50 项任务的标准和随机化场景下各跑 10 回合，共 1,000 回合。其余模型按实际覆盖的任务和回合数单独报告。</p>
 <p>每个回合由模型、任务、场景和回合编号唯一确定。先查重，再逐项对照计划，区分失败和缺失。</p>
 <h2>用合成记录复算成功率</h2>
-<p>RoboTwin Eval Kit 中的策略和任务均为虚构，与 19 个模型的实测成绩无关。每个策略计划跑 2 项任务 × 2 种场景 × 5 回合，共 20 回合。</p>
-<p>在示例仓库根目录，用 Python 3.10 或更高版本读取计划和回合记录，再运行 12 项测试。只需标准库，无需 GPU。</p>
+<p>RoboTwin Eval Kit 示例仓库需授权访问。下文使用虚构的策略和任务演示计算方法，示例数据不计入 19 个 VLA/WAM 候选模型的评测结果。每个策略计划跑 2 项任务 × 2 种场景 × 5 回合，共 20 回合。</p>
+<p>获得访问权限后，在示例仓库根目录，用 Python 3.10 或更高版本读取计划和回合记录，再运行 12 项测试。只需标准库，无需 GPU。</p>
 <pre class="promptText"><code>python3 -B evaluate.py
 python3 -B -m unittest -v</code></pre>
 <h2>按任务查找缺失回合</h2>
@@ -79,9 +79,9 @@ python3 -B -m unittest -v</code></pre>
 <p>在查房机器人项目中，我把完整实测、部分任务实测和论文报告值分开列示，结合目标任务与 GPU 需求选择进入机械臂仿真的候选策略。即使补齐回合，这个小样本的排名也不能直接预测真机表现。</p>
 <h2>相关文章</h2>
 <a href="articles/robotwin/index.html">如何用 RoboTwin 为单臂垃圾拾取筛选策略？</a>
-<p><a href="https://github.com/chengshu228/robotwin-eval-kit">GitHub · 用合成数据比较评测成功率</a></p>
+<p><a href="https://github.com/chengshu228/robotwin-eval-kit">GitHub · 评测示例（需授权）</a></p>
 </article></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=730e2f9346"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=e0dfdbd8d3"></script>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9af243a6fd"></script>
 </body></html>

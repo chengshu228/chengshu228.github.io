@@ -587,6 +587,9 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .railContent .experienceLocation,.infoTop .experienceLocation{font-size:12.5px}
 .schoolBadges{gap:6px}
 .schoolBadges span{font-size:12px;line-height:1.6;border-radius:5px;padding:3px 9px;color:var(--brand);background:var(--soft);font-weight:540}
+.experienceHeading{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.experienceShare{margin-inline-start:auto;font-size:13px;min-height:34px;white-space:nowrap}
+.experienceHeading .linkField{max-width:100%}
 #experienceTitle{font-size:clamp(23px,2vw,30px);margin:13px 0 4px}
 .experienceRole{font-size:16px;color:var(--text)}
 .schoolBody section{margin-top:23px}
@@ -732,6 +735,8 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  #projectPanel.paperDetail .paperBackground p,#projectPanel.paperDetail .paperSection p{font-size:15px}
  #projectPanel.paperDetail .paperSection+.paperSection{margin-top:16px;padding-top:16px}
 }
+.paperDOI{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--quiet);max-width:100%;overflow-wrap:anywhere}
+.paperDOI [data-value]{user-select:all}
 .paperSources p{font-size:14px;color:var(--quiet)}
 .paperDetail .paperAccess,.paperAccess{margin:0 0 12px;padding:0;border:0}
 .paperSources.paperAccess .resources{flex-wrap:wrap;gap:4px 14px}
@@ -1075,4 +1080,13 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .entryKeywords{gap:5px;margin:8px 0 12px}
  .entryKeywords>span{font-size:12px;padding:2px 7px}
  .dateRail>button[aria-expanded=true] .entryKeywords{display:none}
+}
+
+/* Keep both research sections in view when the counts need their own line. */
+@media(max-width:680px){
+ .researchHeading{justify-content:space-between;flex-wrap:nowrap;column-gap:8px}
+ .researchHeading a{flex-direction:column;gap:4px;align-items:flex-start;padding-block:5px 9px}
+ .researchHeading a span{white-space:nowrap}
+ html[lang=en] .researchHeading{column-gap:8px;font-size:clamp(14px,4vw,18px)}
+ html[lang=en] .researchHeading a span{font-size:clamp(11px,3vw,12px)}
 }
