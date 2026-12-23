@@ -158,7 +158,7 @@ function tile(x,featured=false){
  <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:41</span>`:''}</div>
  <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span>${projectOrg(x)}${projectPeriod(x)}</div>
  <h3>${esc(txt(title))}${icon('arrow',20)}</h3>
- ${projectRole(x,x.group!=='studies')}<div class="careerSkills">${skills.slice(0,3).map(pair=>`<span>${esc(txt(pair))}</span>`).join('')}</div>
+ ${projectRole(x,x.group!=='studies')}<div class="careerSkills">${skills.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')}</div>
  <p>${featured?outcomeText(x):esc(txt(x.desc))}</p></div></a>
  ${!featured||resource?`<div class="tileBottom">${featured?'':tagList(x.tags,3)}${resource}</div>`:''}
  </article>`
