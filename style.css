@@ -1165,3 +1165,165 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  color: var(--brand);
  width: fit-content;
 }
+
+/* Small screens prioritise the demo, then the project carousel. */
+@media(max-width:700px){
+ .hero .intro{padding-block:28px 9px;min-height:0}
+ .hero .intro h1{margin-top:14px}
+ .hero .intro h2{gap:8px;letter-spacing:0;line-height:1.5;margin-top:19px;font-size:clamp(14px,4.02vw,17px)}
+ html[lang=en] .hero .intro h2{letter-spacing:-.02em;font-size:clamp(14px,4.02vw,17px)}
+ .hero .intro .lead,html[lang=en] .intro .lead{font-size:15px;line-height:1.7;margin-top:9px;text-wrap:pretty}
+ .mobileStats{align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:19px 0}
+ .mobileStats div{position:relative;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;gap:4px}
+ .mobileStats div+div:before{content:'';position:absolute;left:0;top:10%;height:80%;width:1px;background:#293a53}
+ .mobileStats dd{font-size:26px;letter-spacing:-.04em;line-height:1.15;color:#f2f7ff;font-weight:670;font-variant-numeric:tabular-nums}
+ .mobileStats dd small{font-size:14px;display:inline;color:#ebf2fe;font-weight:540}
+ .mobileStats dt{font-size:13px;color:#aac1db;line-height:1.45;text-align:center}
+ html[lang=en] .mobileStats dt{font-size:clamp(11.5px,3.12vw,14px);letter-spacing:-.014em}
+ .hero .actions{align-self:stretch;display:grid;grid-template-columns:1fr 1.22fr;gap:10px;margin:0}
+ .hero .btn{padding:0 6px;min-height:46px;font-size:14px;letter-spacing:0;gap:6px}
+ .hero .profileLinks{align-self:stretch;position:relative;margin-top:5px}
+ .profileLinks .social{position:absolute;inset:0 0 auto auto;margin:0;gap:14px;font-size:13px}
+ .profileLinks .social a,.mobileBio>summary{min-height:44px}
+ .mobileBio>summary{color:#91c6ff;display:flex;align-items:center;gap:5px;list-style:none;width:fit-content;font-weight:570;font-size:14px}
+ .mobileBio>summary::-webkit-details-marker{display:none}
+ .mobileBio[open]>summary svg{transform:rotate(180deg)}
+ .mobileBio:not([open])>summary span+span,.mobileBio[open]>summary span:first-child{display:none}
+ .mobileBio[open]{padding-bottom:18px}
+ .intro .mobileBio p,html[lang=en] .intro .mobileBio p{font-size:15.5px;line-height:1.8;text-wrap:pretty;margin:12px 0}
+ .intro .mobileBio .motto{margin-top:12px}
+ .featured{border-top:none;padding:14px 0 18px}
+ .featured .sectionHead,.compactSkills .sectionHead,.phoneWriting .sectionHead{margin:0 0 10px}
+ .featured .sectionHead h2,.compactSkills h2,.phoneWriting h2{font-size:21px}
+ .featured .more,.compactSkills .more,.phoneWriting .more{font-size:14px;min-height:44px}
+ .featured .tileText{padding:14px 15px 16px}
+ .featured .tileText .careerSkills{display:none}
+ .featured .tileText .projectRole{display:block;margin:2px 0 6px}
+ .featured .tileText .meta .projectPeriod{font-size:12px}
+ .featured .tileText h3{margin:7px 0 2px}
+ .featured .tileText strong{font-weight:620;color:var(--ink)}
+ .featured .tileText p{font-size:15px;line-height:1.7}
+ .featured .slideNav{display:flex;justify-content:space-between;gap:2px;margin:10px auto 0;max-width:390px}
+ .featured .slidePages{min-width:0;max-width:calc(100% - 138px);flex:1}
+ .featured .slidePages button{min-width:0;height:44px;width:20%;max-width:42px}
+ .featured .slideArrow,.featured .slideToggle{width:44px;height:44px;flex-shrink:0}
+ .compactSkills,.phoneWriting{border-top:1px solid var(--line);padding:18px 0 22px}
+ .compactSkills dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+ .compactSkills dl>div{display:block;grid-row:auto;padding:14px 0;border-top:1px solid var(--line)}
+ .compactSkills dl>div:nth-child(-n+2){border-top:0;padding-top:3px}
+ .compactSkills dl>div:last-child:nth-child(odd){grid-column:1/-1;padding-bottom:0}
+ .compactSkills dt{margin:0 0 6px;letter-spacing:-.01em;gap:6px;line-height:1.48;align-items:flex-start;text-wrap:pretty}
+ .compactSkills dd{color:var(--quiet);font-size:12.5px;line-height:1.55}
+ .compactSkills .tags span{font-size:12.5px;white-space:normal;overflow-wrap:anywhere}
+ .compactSkills .tags{column-gap:8px}
+ .compactSkills [aria-expanded=false] span+span,.compactSkills [aria-expanded=true] span:first-child,
+ .compactSkills:has([aria-expanded=false]) .tags,.compactSkills:has([aria-expanded=true]) .shortTools{display:none}
+ .compactSkills [aria-expanded=true] svg{transform:rotate(180deg)}
+ .phoneWriting{padding-bottom:9px}
+ .recentPost{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}
+ .recentPost:first-of-type{border-top:0;padding-top:2px}
+ .recentPost span{font-size:12px;font-weight:600;color:var(--brand)}
+ .recentPost h3{margin-top:3px;font-size:16px;line-height:1.55;font-weight:590}
+ .recentPost svg{grid-area:1/2/3/3;color:var(--quiet)}
+ .history{--filter-height:102px}
+ .history .controls{grid-template-rows:44px 44px;gap:4px}
+ .history .sectionHead small{display:none}
+ .history .choices button,.history .options .year,.history .options .sort{min-height:44px}
+ .history .options .sort{width:44px}
+ .history .year select,.history .search input{font-size:16px;height:42px}
+ .history .search{width:63%;max-width:300px}
+ .history .options .year{height:auto}
+ .history .year select{font-variant-numeric:tabular-nums}
+ .page:not(:has(.articleFilters)) .search input,.page:not(:has(.articleFilters)) .year select{font-size:16px;height:42px}
+ .page:not(:has(.articleFilters)) .options .sort{width:44px;height:44px}
+ .page .prose p,.page.about section p{line-height:1.8}
+}
+@media(max-width:640px){
+ html{--bar-height:88px}
+ .bar{grid-template-rows:44px 44px}
+ .bar .tools button{height:44px;min-width:44px}
+}
+@media(max-width:380px){
+ .hero .intro{padding-top:22px}
+ .hero .intro h1{margin-top:12px}
+ .hero .btn{font-size:13px;gap:5px}
+ .compactSkills dt{font-size:14px}
+ .compactSkills dl{column-gap:12px}
+ .hero .intro h2{gap:5px}
+ .profileLinks .social{gap:10px}
+ .history .sectionHead h2{font-size:17px}
+}
+@media(max-width:344px){
+ .mobileStats dt{font-size:12px}
+ .intro .mobileStats dd{font-size:24px}
+ .history .choices button,html[lang=en] .history .choices button{font-size:11.5px}
+ .hero .intro h2,html[lang=en] .hero .intro h2{font-size:13.5px}
+ .hero .actions{gap:6px}
+ .hero .btn{letter-spacing:-.02em}
+ html[lang=en] #nav a{font-size:11px}
+}
+
+/* A compact article index and an in-flow chapter bar for narrow screens. */
+.articleField{display:none}
+@media(max-width:700px){
+ .page:has(>.articleFilters){padding-top:23px}
+ .pageHead:has(+.articleFilters){margin-bottom:16px}
+ .pageHead:has(+.articleFilters) h1{margin-top:6px}
+ .page .articleFilters{display:grid;align-items:stretch;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .page .articleFilters:has(.articleField) .choices{display:none}
+ .articleFilters .options{margin:0;gap:8px}
+ .articleFilters .articleField,.articleFilters .year,.articleFilters .sort{
+  display:flex;align-items:center;justify-content:center;height:44px;min-width:0;font-size:14px;
+  background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:9px
+ }
+ .articleFilters .articleField{position:relative;gap:5px;justify-content:space-between;padding:0 11px;color:var(--hi);background:var(--soft);font-weight:600}
+ .articleFilters .articleField span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .articleFilters .articleField select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+ .articleFilters .articleField:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+ .articleFilters .year select{font-size:16px;height:42px;padding:0 29px 0 12px}
+ .articleFilters .year svg:first-child{display:none}
+ .articleFilters .sort{width:44px}
+ .articleFilters+.lookup{gap:12px;padding-top:9px;margin:0 0 4px}
+ .articleFilters+.lookup #count{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+ .page .articleFilters+.lookup .search{flex:1;min-width:0;gap:6px;width:auto;height:44px}
+ .articleFilters+.lookup input{font-size:16px;height:42px}
+ .articleFilters+.lookup input::placeholder{font-size:14px}
+ .articleFilters~#results .timelineRow{grid-template-columns:10px minmax(0,1fr);column-gap:12px}
+ .articleFilters~#results .timelineInfo h3{font-size:18px;line-height:1.47;overflow-wrap:anywhere}
+ .articleFilters~#results .timelineInfo p{font-size:15px;line-height:1.73}
+ .articleFilters~#results .timelineInfo .entryKeywords{margin:8px 0 10px}
+ .articleFilters~#results .timelineInfo .entryKeywords>span{padding:2px 6px}
+ .projectReader[data-section=articles] .railContent strong{font-size:17px;line-height:1.5}
+ /* Give the sticky controls the whole article as their grid area. Only the
+    first row reserves space, and the bar ends when the article ends. */
+ .projectReader[data-section=articles] #projectPanel.articleDetail:not([hidden]){
+  --chapter-height:53px;grid-template-rows:var(--chapter-height) auto auto auto;column-gap:0;
+  padding-top:2px
+ }
+ .projectReader[data-section=articles] .articleDetail>:is(.chapterPicker,.meta){
+  position:sticky;z-index:4;top:var(--header-height);grid-row:1/-1;align-self:start;justify-self:stretch;
+  height:var(--chapter-height);background:var(--card);border-radius:0;border-bottom:1px solid var(--line)
+ }
+ .projectReader[data-section=articles] .articleDetail>.chapterPicker select{
+  background:var(--chip);border-radius:8px;min-height:44px;width:100%;font-size:16px;padding:0 29px 0 34px;text-overflow:ellipsis
+ }
+ .projectReader[data-section=articles] #projectPanel.articleDetail>.meta{padding-left:12px}
+ .projectReader[data-section=articles] #projectPanel.articleDetail>.meta .more{font-size:14px;min-height:44px}
+ .projectReader[data-section=articles] .articleDetail>.meta .linkField{width:76px;max-width:none;font-size:16px}
+ .projectReader[data-section=articles] .articleDetail>.entryKeywords{grid-row:2}
+ .projectReader[data-section=articles] .articleDetail>.articleBody{grid-row:3}
+ .projectReader[data-section=articles] .articleDetail>.articleEnd{grid-row:4}
+ .projectReader[data-section=articles] .articleBody :is(h3,a,button,input,select,summary,[tabindex]){scroll-margin-top:var(--chapter-height)}
+ .projectReader[data-section=articles] .articleBody h3.guideBackground{margin-top:12px}
+ .projectReader[data-section=articles] .articleBody>p{font-size:16px;line-height:1.82}
+ .projectReader[data-section=articles] .articleBody li{line-height:1.8}
+ html[lang=en] .projectReader[data-section=articles] .articleBody>p{line-height:1.7}
+}
+@media(max-width:360px){
+ .articleFilters .options,.page .articleFilters{gap:6px}
+ .articleFilters .articleField{padding:0 8px}
+ .articleFilters .year select{padding-left:8px;padding-right:24px}
+ .articleFilters .year svg:last-child{right:6px}
+ .projectReader[data-section=articles] .articleDetail>.chapterPicker svg:first-child{display:none}
+ .projectReader[data-section=articles] .articleDetail>.chapterPicker select{padding-left:10px}
+}

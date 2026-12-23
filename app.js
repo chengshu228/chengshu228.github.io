@@ -163,16 +163,28 @@ function profileIntroduction(){
  <p>${t("此前，我在南方科技大学微调 FinBERT，识别招聘文本中的环境与社会信息。在香港理工大学，我研究房地产新闻主题与股价波动的关系。在复旦大学，我按中性粒细胞密度对病理图像块进行分级。博士期间，我用机器学习研究太阳黑子、泉流量和地震序列。","Earlier, at Southern University of Science and Technology, I fine-tuned FinBERT to identify environmental and social information in job postings. At The Hong Kong Polytechnic University, I studied the relationship between real estate news topics and stock price movements. At Fudan University, I graded pathology image patches by neutrophil density. During my PhD, I used machine learning to study sunspot activity, spring discharge and earthquake sequences.")}</p>
  </details>`
 }
-function hero(){return `<section class="hero">
+const mobilePortfolio=matchMedia('(max-width:700px)')
+function mobileSummary(){
+ return `<p class="lead">${t('我在上海研发服务机器人的视觉感知与运动控制算法，研究 VLA、WAM 和世界模型。','I build perception and motion control systems for service robots in Shanghai and study VLAs, WAMs and world models.')}</p>
+ <dl class="mobileStats">
+  <div><dt>${t('机器学习经验','Years in ML')}</dt><dd>8+${t('<small> 年</small>','')}</dd></div>
+  <div><dt>${t('候选模型','Models tested')}</dt><dd>19</dd></div>
+  <div><dt>${t('操作任务','Benchmark tasks')}</dt><dd>50</dd></div>
+ </dl>`
+}
+function hero(){
+ const mobile=mobilePortfolio.matches
+ const links=`<div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div>`
+ return `<section class="hero">
  <picture><source media="(max-width:730px)" srcset="assets/hero-1000.webp"><source media="(max-width:1550px)" srcset="assets/hero-1680.webp"><img fetchpriority="high" alt="${t('银色人形机器人概念图','Concept render of a silver humanoid robot')}" src="assets/hero-2117.webp"></picture>
  <div class="wrap intro">
  <div class="kicker">ROBOTICS &amp; EMBODIED AI</div>
  <h1>${t('程术 <small>Shu Cheng</small>','Shu Cheng <small>程术</small>')}</h1>
  <h2>${t('具身智能算法工程师 <i></i> 中国科学院大学博士','Embodied AI Engineer <i></i> PhD from UCAS')}</h2>
- ${profileIntroduction()}
- ${motto}
+ ${mobile?mobileSummary():profileIntroduction()+motto}
  <div class="actions"><a class="btn primary" href="${go('projects')}">${t('查看项目','View projects')}${icon('next',18)}</a><button class="btn play" data-play>${icon('play',17)}${t('G1 舞蹈试验','G1 dance trial')}<span>${t('41 秒','41s')}</span></button></div>
- <div class="social">${social.map(([n,u])=>linkOut(u,n)).join('')}</div></div>
+ ${mobile?`<div class="profileLinks"><details class="mobileBio"><summary><span>${t('完整介绍','Full bio')}</span><span>${t('收起介绍','Close bio')}</span>${icon('down',16)}</summary>${profileIntroduction()}${motto}</details>${links}</div>`:links}
+ </div>
  </section>`}
 // Keep example repositories separate from the full project and its demos.
 const exampleTitles={
@@ -186,7 +198,17 @@ function exampleLink(e,compact=false){
  const text=compact?txt(title):description
  return `<a ${ln} href="${esc(url)}" aria-label="${esc(text+' · '+url.split('/').pop())}" title="${esc(description)}">${icon('github',17)}<span>${esc(text)}</span>${icon('arrow',15)}</a>`
 }
+// On phones, keep the carousel stable as it advances. Each card leads to
+// the complete record with responsibilities, skill tags and experiment data.
+const shortOutcomes={
+ g1:['在 MuJoCo 中用一套策略控制 G1 的 29 个关节。<strong>1,152 次</strong>主测试均完成了 41.2 秒的六段连跳。','One policy drove 29 G1 joints through a 41.2-second dance in <strong>all 1,152</strong> main MuJoCo trials.'],
+ arm:['用 RoboTwin 2.0 试测 <strong>19 个候选模型</strong>，再在 MuJoCo 中对比 π0.5 与 GR00T 的单臂抓取和投放表现。','I screened <strong>19 models</strong> in RoboTwin 2.0 and compared π0.5 and GR00T on pick-and-place tasks in MuJoCo.'],
+ pipes:['用水力仿真数据预训练模型，再用少量现场数据微调。高层住宅现场泄漏检测 <strong>F1 达到 0.94</strong>。','A model pretrained on simulations and tuned on field data achieved <strong>0.94 F1</strong> in a high-rise leak detection test.'],
+ vision:['为迎宾机器人开发访客属性识别算法，结合<strong>距离、朝向和停留时间</strong>，判断访客是路过还是在等候服务。','The robot uses <strong>distance, orientation and dwell time</strong> to tell who is waiting for help and who is walking past.'],
+ inspect:['将花洒归位判断接入 ROS 2。离线回放人工标注样本，验证集 <strong>16/16</strong>、测试集 <strong>15/15</strong> 均判定正确。','In offline replay, a ROS 2 placement check correctly classified <strong>16/16</strong> validation and <strong>15/15</strong> test cases.']
+}
 function tile(x,featured=false){
+ const compact=featured&&mobilePortfolio.matches&&shortOutcomes[x.id]
  const {title,kind}=x
  const heading=featured&&featuredTitles[x.id]||title
  const skills=x.skills||x.keywords||[]
@@ -197,7 +219,7 @@ function tile(x,featured=false){
  <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span>${projectOrg(x)}${projectPeriod(x)}</div>
  <h3${featured?` title="${esc(txt(title))}"`:''}>${esc(txt(heading))}${icon('arrow',20)}</h3>
  ${projectRole(x,x.group!=='studies')}<div class="careerSkills">${skills.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')}</div>
- <p>${featured?outcomeText(x):esc(txt(x.desc))}</p></div></a>
+ <p>${compact?txt(compact):featured?outcomeText(x):esc(txt(x.desc))}</p></div></a>
  ${!featured||resource?`<div class="tileBottom">${featured?'':tagList(x.tags,3)}${resource}</div>`:''}
  </article>`
 }
@@ -406,13 +428,39 @@ const technologyTopics=[
   ['project','物理仿真与迁移学习','Physics simulation & transfer learning',['Isaac Lab','Isaac Sim','MuJoCo','Sim-to-Real','Transfer Learning','Domain Randomization'],'pipes'],
   ['terminal','机器人系统与部署','Robotic systems & deployment',['ROS 2','ONNX','ONNX Runtime','CUDA','TensorRT','Jetson Orin','Linux','SSH','Git','CMake','colcon','Docker'],'g1-wave']
  ]
+// Derive the compact labels from the same terms as the full technology list.
+const topicPreview={
+ chip:['VLA','WAM','GR00T'],network:['PPO','Motion Tracking'],chart:['RoboTwin 2.0'],atom:['Whole-Body Control'],
+ arm:['Single-arm Grasping'],layers:['Qwen3-VL','SAM 2.1'],focus:['OpenCV','YOLO'],
+ project:['Isaac Lab','MuJoCo'],terminal:['ROS 2','CUDA','TensorRT','Jetson Orin']
+}
+function mobileExpertise(){
+ return `<section class="wrap expertise compactSkills" id="expertise">
+ <div class="sectionHead"><h2>${label('expertise')}</h2>
+ <button type="button" class="more" aria-expanded="false" aria-controls="topicList" data-topics>
+ <span>${t('全部标签','Show all tools')}</span><span>${t('收起标签','Show fewer')}</span>${icon('down',16)}</button></div>
+ <dl id="topicList">${technologyTopics.map(([symbol,cn,english,terms])=>`<div>
+  <dt>${icon(symbol,18)}<span>${t(cn,english)}</span></dt>
+  <dd lang="en"><span class="shortTools">${terms.filter(term=>topicPreview[symbol]?.includes(term)).join(' · ')}</span>${tagList(terms)}</dd>
+ </div>`).join('')}</dl>
+ </section>`
+}
+function recentArticles(){
+ const latest=articles.slice().sort((a,b)=>b.from.localeCompare(a.from)).slice(0,3)
+ return `<section class="wrap phoneWriting" aria-labelledby="latestHeading">
+ <div class="sectionHead"><h2 id="latestHeading">${label('articles')}</h2><a class="more" href="${go('articles')}">${t('全部文章','All articles')}${icon('next',17)}</a></div>
+ ${latest.map(a=>`<a class="recentPost" href="${href(a)}"><span>${esc(label(a.area))}</span><h3>${esc(txt(a.title))}</h3>${icon('arrow',18)}</a>`).join('')}
+ </section>`
+}
 function coreTechnologies(){
  return `<section id="expertise" class="wrap expertise">
  ${sectionHead('expertise','CORE TECHNOLOGIES')}
  <dl>${technologyTopics.map(([symbol,cn,english,terms])=>`<div><dt>${icon(symbol,20)}${t(cn,english)}</dt><dd lang="en">${tagList(terms)}</dd></div>`).join('')}</dl>
  </section>`
 }
-function home(){return hero()+coreTechnologies()+selectedProjects()+`
+function home(){
+ const sections=mobilePortfolio.matches?selectedProjects()+mobileExpertise()+recentArticles():coreTechnologies()+selectedProjects()
+ return hero()+sections+`
  <section class="wrap history" id="history">${tools('home')}<div id="results"></div></section>`}
 function titleBlock(k){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1></div>`}
 // Keep research projects separate from the publication index and its filters.
@@ -1016,6 +1064,17 @@ function years(e){
  const start=+e.from.slice(0,4),end=e.to==='present'?Math.max(start,new Date().getFullYear()):+(e.to||e.from).slice(0,4)
  return Array.from({length:end-start+1},(_,i)=>String(end-i))
 }
+// Mirror the desktop category totals in a native, keyboard-accessible mobile menu.
+function articleFieldMenu(entries,description){
+ const shortName=filter==='all'?t('全部领域','All fields'):
+  en?({cv:'Computer vision',llm:'LLMs',practice:'Engineering','frontier-science':'Frontier science'}[filter]||groupName(filter)):groupName(filter)
+ const options=categories('articles').map(key=>{
+  const name=key==='all'?t('全部领域','All fields'):groupName(key)
+  const count=entries.filter(entry=>match(entry,key)).length
+  return `<option value="${esc(key)}"${key===filter?' selected':''}>${esc(name)}${t('（'+count+'）',' ('+count+')')}</option>`
+ }).join('')
+ return `<label class="articleField"><span aria-hidden="true">${esc(shortName)}</span>${icon('down',15)}<select aria-label="${esc(description)}" data-article-field>${options}</select></label>`
+}
 function tools(page){
  if(page==='projects')return ''
  const list=allFor(page)
@@ -1034,6 +1093,7 @@ function tools(page){
  if(!ys.includes(year))year='all'
  return `<div class="controls${writing?' articleFilters':''}">${page==='home'?sectionHead('history','TIMELINE'):''}
  <div class="choices" role="group" aria-label="${categoryLabel}">${categoriesHtml}</div>
+ ${writing?articleFieldMenu(list,categoryLabel):''}
  <div class="options"><label class="year">${icon('year',16)}<select aria-label="${t('年份','Year')}" id="year"><option value="all">${t('全部年份','All years')}</option>${ys.map(y=>`<option ${year===y?'selected':''} value="${y}">${y}</option>`).join('')}</select>${icon('down',14)}</label>
  <button id="sort" class="sort" aria-label="${reverse?t('当前最早优先，切换至最新优先','Oldest first, switch to newest first'):t('当前最新优先，切换至最早优先','Newest first, switch to oldest first')}">${icon(reverse?'asc':'sort',18)}</button></div></div>
  ${lookup}`
@@ -1135,6 +1195,14 @@ function chooseExperience(id){
  const rect=target.getBoundingClientRect()
  if(rect.top<header||rect.top>innerHeight*.55||compactExperience.matches&&!close)target.scrollIntoView({block:'start',behavior:'instant'})
 }
+// Only the homepage changes structure at this breakpoint. Keep the active
+// project and the selected timeline filters when rotating a phone.
+mobilePortfolio.addEventListener('change',()=>{
+ if(k!=='home')return
+ const mark=keepTimelinePosition()
+ render()
+ mark?.()
+})
 compactExperience.addEventListener('change',()=>{
  if($('.studyRail')){
   const pos=researchPosition()
@@ -1764,6 +1832,7 @@ function keepTimelinePosition(){
 $('#language').onclick=()=>{
  const restore=k==='papers'?researchPosition():keepTimelinePosition()
  const openNotes=[...document.querySelectorAll('main details')].map(d=>d.open)
+ const showTools=$('[data-topics]')?.getAttribute('aria-expanded')==='true'
  en=!en
  const currentURL=new URL(location.href)
  const relative=currentURL.pathname.slice(siteRoot.pathname.length).replace(/^en\//,'')
@@ -1773,6 +1842,7 @@ $('#language').onclick=()=>{
  try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}
  render()
  document.querySelectorAll('main details').forEach((d,i)=>{d.open=!!openNotes[i]})
+ if(showTools)$('[data-topics]')?.setAttribute('aria-expanded','true')
  if(k==='papers')restoreResearch(restore)
  else restore?.()
 }
@@ -1784,6 +1854,10 @@ demo.onclick=ev=>{if(ev.target===demo||ev.target.closest('[data-close]'))demo.cl
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('button,a')
  if(!el)return
+ if(el.hasAttribute('data-topics')){
+  el.setAttribute('aria-expanded',String(el.getAttribute('aria-expanded')!=='true'))
+  return
+ }
  if(el.dataset.study){selectStudy(el.dataset.study);return}
  if(el.hasAttribute('data-close-study')){selectStudy(activeStudy,true);return}
  if(el.dataset.researchJump&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){
@@ -1874,6 +1948,13 @@ document.addEventListener('click',async ev=>{
 })
 document.addEventListener('change',e=>{
  const input=e.target
+ if(input.hasAttribute('data-article-field')){
+  filter=input.value
+  year='all'
+  setFilters()
+  $('[data-article-field]')?.focus({preventScroll:true})
+  return
+ }
  if(input.id==='year'){
   year=input.value
   if(k==='home')selectedRecord=null
