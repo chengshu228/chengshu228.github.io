@@ -1093,7 +1093,8 @@ function paperDetail(e){
  ${paperMaterials(e)}
  ${e.availability?`<p class="paperAvailability">${esc(txt(e.availability))}</p>`:''}
  ${e.citation&&!en&&e.title[0]!==e.title[1]?`<p class="paperOriginal" lang="en">${esc(e.title[1])}</p>`:''}
- <div class="affil">${e.applicationNumber?esc(txt(e.sub)).replace(esc(e.applicationNumber),'<span data-value="application">'+esc(e.applicationNumber)+'</span>'):esc(txt(e.sub))}</div>
+ <div class="affil">${e.applicationNumber?esc(txt(e.sub)).replace(esc(e.applicationNumber),'<span data-value="application">'+esc(e.applicationNumber)+'</span>'):esc(txt(e.sub))}</div>${e.internalCaseReference?`
+ <div class="affil">${t('内部案件编号','Internal case reference')} <bdi data-value="case-reference">${esc(e.internalCaseReference)}</bdi></div>`:''}
  ${e.authors?`<p class="byline">${esc(txt(e.authors)).replace(/程术|\bShu Cheng\b/g,'<strong>$&</strong>')}</p>`:''}
  <div class="paperBackground" data-research="background"><h3>${t('研究背景','Research background')}</h3><p>${esc(txt(e.background))} ${esc(txt(e.question))}</p></div></div>
  ${metricsList(e)}
@@ -1208,7 +1209,7 @@ function filtered(){
  // Match an exact affiliation against the host, not incidental words in the description.
  const host=Object.keys(hostLabels).find(id=>[...hostLabels[id],...(byId[id]?.title||[])].some(name=>name.toLowerCase()===query))
  const terms=place||host?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>(!host||!['projects','studies'].includes(e.group)||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.skills,e.outcome?.map(parts=>parts.join('')),projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.keywords,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>(!host||!['projects','studies'].includes(e.group)||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.skills,e.outcome?.map(parts=>parts.join('')),projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.keywords,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.internalCaseReference,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  // Reverse the editorial order as well when articles share a publication month.
  if(k==='articles'&&reverse)chosen.reverse()
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))

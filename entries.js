@@ -3895,6 +3895,7 @@ const portfolio = {
     "Moez Louati, Oussama Choura, Shu Cheng and Sen Li"
    ],
    "applicationNumber": "202610610104.7",
+   "internalCaseReference": "P3830CN00",
    "citation": {
     "apa": "Louati, M., Choura, O., Cheng, S., & Li, S. (2026). System and method for detecting leaks in the water supply network of a residential building (Granted Chinese invention patent, application No. 202610610104.7). The Hong Kong University of Science and Technology.",
     "bib": "@misc{Louati2026Residential,\n  author = {Louati, Moez and Choura, Oussama and Cheng, Shu and Li, Sen},\n  title = {{System and method for detecting leaks in the water supply network of a residential building}},\n  year = {2026},\n  howpublished = {Granted Chinese invention patent, application No. 202610610104.7},\n  note = {Filed May 6, 2026 by The Hong Kong University of Science and Technology}\n}",
