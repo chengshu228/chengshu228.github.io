@@ -8,8 +8,11 @@ const studyDetails=studies.flatMap(study=>{
 const studyIds=new Set(studyDetails.map(x=>x.id))
 const projects=portfolio.projects.filter(x=>!studyIds.has(x.id)&&!['leak','guide','spring','page'].includes(x.id))
 const pages={experience,projects,papers:research,articles}
-const records=[...projects,...experience,...research,...articles]
-const byId=Object.fromEntries([...records,...studyDetails].map(x=>[x.id,x]))
+const byId=Object.fromEntries([...projects,...experience,...research,...articles,...studyDetails].map(x=>[x.id,x]))
+// Show one entry per research project. The dissertation and related studies stay in the research section.
+const timelineStudies=studies.map(study=>({...byId[study.project],study}))
+const records=[...projects,...experience,...timelineStudies,...research,...articles]
+const timelineGroup=e=>e.group==='studies'?'papers':e.group
 const navKeys=['home','experience','projects','papers','articles','about']
 const englishMonths='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
 const articleAreas={
@@ -18,6 +21,7 @@ const articleAreas={
 }
 const labels={
   ...articleAreas,
+  studies:['科研经历','Research Projects'],
   home:['首页','Home'],experience:['个人经历','Experience'],projects:['工程项目','Projects'],papers:['学术研究','Research'],articles:['技术文章','Articles'],about:['关于我','About'],
   ssh:['通过 SSH 远程登录 Ubuntu','Connecting to Ubuntu over SSH'],all:['全部','All'],education:['教育','Education'],job:['工作与合作','Work & research'],
   robot:['机器人','Robotics'],science:['科学智能','AI for science'],ml:['视觉与语言','Vision & NLP'],misc:['其他','Other'],
@@ -78,9 +82,10 @@ function projectByline(e){
  return `<div class="affil projectByline">${projectOrg(e,true)}${role}</div>`
 }
 function projectSearchTerms(e){
- if(e.group!=='projects')return []
- const id=projectHost[e.id]
- return [hostLabels[id],byId[id]?.title,e.role]
+ if(!['projects','studies'].includes(e.group))return []
+ const id=projectHost[e.id],terms=[hostLabels[id],byId[id]?.title,e.role]
+ if(e.study)terms.push(labels.studies,labels.papers,e.study.title,e.study.role,e.study.category,e.study.points)
+ return terms
 }
 function projectPeriod(e){
  const label=e.periodLabel?txt(e.periodLabel):e.group==='studies'?t('研究时间','Research period'):t('研发时期','Development')
@@ -807,7 +812,7 @@ function readerCategory(e){
 }
 function match(e,c){
  if(c==='all')return true
- if(k==='home')return c===e.group
+ if(k==='home')return c===timelineGroup(e)
  if(k==='experience')return experienceCategory(e)===c
  return readerCategory(e)===c
 }
@@ -951,19 +956,19 @@ function readerSummary(){
 }
 function timelineChoice(e,active){
  const experience=e.group==='experience',school=experience&&experienceCategory(e)==='education'
- const home=k==='home'
+ const home=k==='home',group=timelineGroup(e)
  const panel=(home?active?.group:e.group)==='experience'?'experiencePanel':'projectPanel'
  const action=home?`data-history="${e.id}"`:experience?`class="experienceButton" data-record="${e.id}"`:`data-project="${e.id}"`
- const type=experience?(school?'experience':'work'):({papers:'paper',articles:'article',projects:'project'})[e.group]
- const role=type==='paper'&&e.kind[0]!=='专利申请'?txt(e.sub).split(' · ')[0]:''
- const category=home&&!school?label(e.group):type==='article'?label(e.area):txt(e.kind)
- const note=type==='article'?(home?label(e.area):txt(e.sub)):e.periodLabel?txt(e.periodLabel):home?txt(e.kind):role
- return `<button type="button" ${action} data-type="${e.group}" aria-controls="${panel}" aria-expanded="${active===e}">
+ const type=experience?(school?'experience':'work'):({papers:'paper',articles:'article',projects:'project'})[group]
+ const role=e.group==='papers'&&e.kind[0]!=='专利申请'?txt(e.sub).split(' · ')[0]:''
+ const category=home&&!school?label(group):type==='article'?label(e.area):txt(e.kind)
+ const note=e.study?label('studies'):type==='article'?(home?label(e.area):txt(e.sub)):e.periodLabel?txt(e.periodLabel):home?txt(e.kind):role
+ return `<button type="button" ${action} data-type="${group}" aria-controls="${panel}" aria-expanded="${active===e}">
  <span class="railDate"><time datetime="${e.from}">${date(e.from)}</time>${e.to?`<time>${date(e.to)}</time>`:''}</span>
  <span class="railTrack" aria-hidden="true"></span>
  <span class="railContent">
  <span class="railMeta"><span class="badge">${icon(type,14)}${esc(category)}</span>${school?schoolBadges(e):note&&note!==category?`<span>${esc(note)}</span>`:''}${projectOrg(e)}</span>
- <strong>${esc(txt(e.title))}</strong>
+ <strong>${esc(txt(e.study?.title||e.title))}</strong>
  ${experience?`${careerRole(e)}${experienceLocation(e)}`:type==='project'?projectRole(e,true):entryKeywords(e)}</span>
  ${icon('next',16)}</button>`
 }
@@ -1122,7 +1127,7 @@ function filtered(){
  // Match an exact affiliation against the host, not incidental words in the description.
  const host=Object.keys(hostLabels).find(id=>[...hostLabels[id],...(byId[id]?.title||[])].some(name=>name.toLowerCase()===query))
  const terms=place||host?[query]:query.split(' ')
- const chosen=allFor(k).filter(e=>(!host||e.group!=='projects'||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.skills,e.outcome?.map(parts=>parts.join('')),projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.keywords,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
+ const chosen=allFor(k).filter(e=>(!host||!['projects','studies'].includes(e.group)||projectHost[e.id]===host)&&match(e,filter)&&(year==='all'||years(e).includes(year))&&terms.every(tok=>[e.title,e.sub,e.skills,e.outcome?.map(parts=>parts.join('')),projectSearchTerms(e),e.group==='articles'?[articleAreas[e.area],...Object.values(e.examples||{}).flat(2),...Object.values(e.code||{})]:null,e.location,e.keywords,e.tags,e.kind,e.body,e.desc,e.from,e.metrics,e.projectSections,e.headings,e.distinctions,e.question,e.background,e.contribution,e.method,e.innovation,e.abstract,e.findings,e.authors,e.doi,e.citation?.apa,e.sections?.flatMap(s=>[s.heading,s.text]),e.periodLabel,e.milestones?.flatMap(m=>[m.title,m.summary]),e.workSections?.flatMap(x=>[x.title,...x.topics])].flat(3).join(' ').toLowerCase().includes(tok)))
  // Reverse the editorial order as well when articles share a publication month.
  if(k==='articles'&&reverse)chosen.reverse()
  chosen.sort((a,b)=>(reverse?1:-1)*a.from.localeCompare(b.from))
@@ -1303,7 +1308,8 @@ function detail(e,embedded=false){
  return `<article ${embedded?'id="projectPanel" class="detail" aria-labelledby="projectTitle"':'class="wrap page detail"'}>
  ${embedded?'':`<div class="detailNav"><a class="more" href="${go(isStudy?'papers/at/'+e.id:section?'experience/'+section:e.group)}">${icon('back',17)}${isStudy?t('科研经历','Research projects'):label(section||e.group)}</a>${copy}</div>`}
  <div class="detailIntro ${visual?'paired':''}">
- <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}${embedded?copy:''}</div>
+ <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}
+ ${embedded&&isStudy?`<a class="more" href="${href(e)}">${t('研究详情','Research details')}${icon('arrow',15)}</a>`:''}${embedded?copy:''}</div>
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}
  ${section?careerSummary(e,true):`${isStudy?projectByline(e)+entryKeywords(e):isProject?careerSummary(e):`<div class="affil">${esc(txt(e.sub))}</div>`}
  ${isProject?projectRepository(e):''}
