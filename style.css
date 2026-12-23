@@ -1009,7 +1009,6 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .studyHighlights strong{color:var(--ink);font-weight:630}
 #studyPanel .art{aspect-ratio:600/280;border-radius:10px;max-width:560px;margin:18px auto}
 #studyPanel .projectStory{margin-top:22px}
-#studyPanel .studyJump{display:flex;width:fit-content;min-height:36px}
 #studyPanel .related{padding:16px 0 0;margin-top:22px}
 #studyPanel .related a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;font-size:15px;padding:9px 0}
 #studyPanel .related a:last-child{border:0}

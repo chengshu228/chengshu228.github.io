@@ -433,7 +433,6 @@ function studyMaterials(e){
 function studyContent(e){
  const {group,relatedLinks,html:materials}=studyMaterials(e)
  const points=group?.points||e.points
- const jump=e.projectSections.find(section=>section[2])
  return `<div class="detailIntro">
   <div class="meta"><span>${esc(txt(e.kind))}</span>${projectPeriod(e)}
   <button class="more" data-copy data-share-study="${e.id}">${icon('link',16)}${t('复制链接','Copy link')}</button></div>
@@ -446,7 +445,6 @@ function studyContent(e){
   <h3 id="studyHighlightsTitle">${t('研究要点','Research highlights')}</h3>
   <dl>${studyPoints(points)}</dl>
   ${e.id==='wsi'?'':`<div class="art">${cover(e)}</div>`}</section>`:''}
- ${jump?`<a class="more studyJump" href="${href(e)}/${jump[2]}" data-study-jump="${jump[2]}">${esc(txt(jump))}${icon('down',15)}</a>`:''}
  ${e.id==='wsi'?`<div class="art" role="img" aria-label="${t('切片局部取样示意图','Sampling a region of a pathology slide')}">${cover(e,true)}</div>`:''}
  ${projectStory(e,true)}
  ${e.citation&&e.availability?`<p class="byline">${esc(txt(e.availability))}</p>`:''}
@@ -583,12 +581,6 @@ function selectStudy(id,close=false){
   $('#studyPanel').scrollIntoView({block:'start',behavior:'instant'})
  }
  saveResearch()
-}
-function studyAnchor(id){
- const section=document.getElementById(id)
- if(!section)return
- section.scrollIntoView({block:'start',behavior:'instant'})
- section.focus({preventScroll:true})
 }
 function listPage(k){
  const body=tools(k)+'<div id="results"></div>'
@@ -1064,7 +1056,7 @@ function paperDetail(e){
  <section class="paperSection paperAbstract" data-research="abstract"><h3>${abstract}</h3><p>${esc(txt(e.abstract))}</p></section>
  ${(e.sections||[]).map(s=>`<section class="paperSection"><h3>${esc(txt(s.heading))}</h3><p>${esc(txt(s.text))}</p></section>`).join('')}
  ${paperCitation(e)}
- ${other.length?`<section class="related"><h3>${t('相关研究与项目','Related research and projects')}</h3>${other.map(x=>`<a href="${href(x)}${e.id==='karst'&&x.id==='thesis'?'/spring':''}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
+ ${other.length?`<section class="related"><h3>${t('相关研究与项目','Related research and projects')}</h3>${other.map(x=>`<a href="${href(x)}">${esc(txt(x.title))}${icon('next',17)}</a>`).join('')}</section>`:''}
  <button class="more projectReturn" data-collapse-project>${icon('up',16)}${t('收起详情','Collapse details')}</button>
  </article>`
 }
@@ -1324,8 +1316,7 @@ function projectStory(e,embedded){
  return `<div class="prose projectStory">${e.body.map((paragraph,i)=>{
   const graphic=i===1?methodGraphic(e.id,level):''
   const section=e.projectSections[i]
-  const anchor=section[2]?` id="${esc(section[2])}" tabindex="-1"`:''
-  return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
+  return `<section class="projectStep"><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
  }).join('')}</div>`
 }
 function repositoryLinks(e,exampleSource=e){
@@ -1470,13 +1461,17 @@ function render(reset=false){
   route='about/site'
   history.replaceState(history.state,'',go(route))
  }
- // Old review bookmarks now open the parent study.
- if(route==='papers/study/pipes/review'||route==='projects/leak'||(direct==='projects/pipes'&&route==='review')){
-  route='papers/study/pipes'
-  history.replaceState(history.state,'',direct==='projects/pipes'?location.pathname+location.search:go(route))
+ // Keep bookmarks to retired subsections on the corresponding research topic.
+ for(const [id,section,alias] of [['pipes','review','leak'],['thesis','spring','spring']]){
+  const parent='papers/study/'+id
+  const local=direct==='projects/'+id
+  if(route===parent+'/'+section||route==='projects/'+alias||(local&&route===section)){
+   route=parent
+   history.replaceState(history.state,'',local?location.pathname+location.search:go(parent))
+   break
+  }
  }
- const springLink=route==='projects/spring'||route==='papers/study/thesis/spring'||(direct==='projects/thesis'&&route==='spring')
- let [page,id,recordId]=(springLink?'projects/thesis':route).split('/')
+ let [page,id,recordId]=route.split('/')
  // Keep published /projects/... pages, bookmarks and old hash links working.
  if(page==='projects'&&studyIds.has(id)){recordId=id;id='study';page='papers'}
  const study=page==='papers'&&studyIds.has(recordId)?byId[recordId]:null
@@ -1535,7 +1530,6 @@ function render(reset=false){
  }else if(reset&&study){
   requestAnimationFrame(()=>{
    revealStudyChoice()
-   if(springLink){studyAnchor('spring');return}
    const target=compactExperience.matches?studyTarget($('#study-'+study.id)):$('.studyTimeline')
    target?.scrollIntoView({block:'start',behavior:'instant'})
    $('#study-'+study.id)?.focus({preventScroll:true})
@@ -1610,14 +1604,6 @@ document.addEventListener('click',async ev=>{
  if(!el)return
  if(el.dataset.study){selectStudy(el.dataset.study);return}
  if(el.hasAttribute('data-close-study')){selectStudy(activeStudy,true);return}
- if(el.dataset.studyJump&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){
-  ev.preventDefault()
-  saveResearch()
-  history.pushState(null,'',el.href)
-  studyAnchor(el.dataset.studyJump)
-  saveResearch()
-  return
- }
  if(el.dataset.researchJump&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){
   ev.preventDefault()
   const returning=el.dataset.researchJump==='researchOverview'
