@@ -2161,9 +2161,19 @@ const portfolio = {
      "papers/fusion/"
     ],
     [
+     "新加坡 IAHR 会议海报",
+     "IAHR poster (Singapore)",
+     "papers/iahr-sg/"
+    ],
+    [
      "物理约束研究",
      "Physics-informed modeling",
      "papers/iahr-br/"
+    ],
+    [
+     "中国发明专利申请",
+     "Chinese patent application",
+     "papers/patent/"
     ]
    ],
    "detail": {
