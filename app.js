@@ -970,7 +970,50 @@ function collectionCalculator(){
   <small>${t('按整轮计算，复位期间不录像。可用轨迹是估算值，合格率只衡量数据质量。','Only full attempts count. Recording stops during resets. The pass rate measures data quality, so usable episodes are an estimate.')}</small>
  </figure>`
 }
-const guideFigures={'embodied-data':collectionCalculator,'robot-hardware':armDemo,'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
+function xrArchitecture(){
+ const box=(title,detail)=>`<div class="xrBox"><strong>${title}</strong><small>${detail}</small></div>`
+ const flow=(label,detail,direction)=>`<div class="xrFlow">
+  <span>${label}</span><span class="xrArrow ${direction}" aria-hidden="true"></span><small>${detail}</small></div>`
+ return `<figure class="xrArchitecture" aria-label="${t('PICO 4 Ultra 与宇树 G1 遥操作系统架构','PICO 4 Ultra and Unitree G1 teleoperation system architecture')}">
+  <figcaption>
+   <strong>${t('遥操作与录制系统架构','Teleoperation and recording architecture')}</strong>
+   <span>${t('头显经 Wi-Fi 路由器接入局域网，Host 经机器人网络连接 G1。','The headset joins the LAN through a Wi-Fi router. The host connects to G1 over the robot network.')}</span>
+  </figcaption>
+  <div class="xrSchematic">
+   <div class="xrHostLabel">
+    <strong>${t('Host · xr_teleoperate','Host · xr_teleoperate')}</strong>
+    <small>${t('外部 Ubuntu 主机或 G1 PC2','External Ubuntu computer or G1 PC2')}</small>
+   </div>
+   <div class="xrLane xrTracking">
+    ${box('PICO 4 Ultra',t('头、手／手柄与按键','Head, hands or controllers, and buttons'))}
+    ${flow(t('XR 位姿上行','XR pose uplink'),t('WebXR · WSS','WebXR · WSS'),'toHost')}
+    ${box(t('Vuer 接收 XR 输入','Vuer receives XR input'),t('坐标变换 → 动作重定向 → IK／限幅','Frame transforms → retargeting → IK and limits'))}
+   </div>
+   <div class="xrLane xrRobot">
+    ${box(t('宇树 G1','Unitree G1'),t('执行指令并读取传感器','Executes commands and reads sensors'))}
+    <div class="xrRobotFlows">
+     ${flow(t('控制指令送往 G1','Commands to G1'),t('SDK／DDS · 关节与手部目标','SDK/DDS · joint and hand targets'),'toDevice')}
+     ${flow(t('G1 状态回传','State from G1'),t('SDK／DDS · 位置、速度、手部状态','SDK/DDS · position, velocity, hand state'),'toHost')}
+    </div>
+    ${box(t('机器人通信','Robot interface'),t('发送动作目标 · 读取实测状态','Sends action targets and reads feedback'))}
+   </div>
+   <div class="xrLane xrCamera">
+    ${box(t('相机与图像服务','Cameras and image service'),t('相机接入 Host 或 PC2','Camera attached to host or PC2'))}
+    ${flow(t('相机帧送往 Host','Camera frames to host'),t('本地采集或 TeleImager／ZeroMQ','Local capture or TeleImager/ZeroMQ'),'toHost')}
+    ${box(t('图像接收','Image input'),t('接收相机帧与采集时间戳','Receives frames and capture timestamps'))}
+   </div>
+   <div class="xrRecordingBus" aria-hidden="true"></div>
+   <div class="xrRecorder">
+    <span>${t('图像帧、G1 实测状态、已发送动作、可选 XR 原始数据','Camera frames, measured G1 state, sent actions and optional raw XR input')}</span>
+    ${box(t('Data Recorder 保存 episode','Data Recorder saves episodes'),t('保留各流时间戳，按共同时间基准对齐','Keeps per-stream timestamps for alignment to a common time basis'))}
+   </div>
+  </div>
+  <p class="xrPreview"><strong>${t('图像服务 → PICO 浏览器','Image server → PICO Browser')}</strong> ${t('启用 WebRTC 时，图像服务可将预览流直接送到 PICO 浏览器。录制用帧仍由 Host 接收。','With WebRTC configured, the image server can stream a preview directly to PICO Browser. The host receives frames for recording.')}</p>
+ </figure>`
+}
+
+
+const guideFigures={'pico-g1-teleoperation':xrArchitecture,'embodied-data':collectionCalculator,'robot-hardware':armDemo,'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
 function renderProjectGuide(entry){
  if(entry.richBody)return txt(entry.richBody)+renderArticleReferences(entry)
  const sections=entry.body.map((pair,i)=>{

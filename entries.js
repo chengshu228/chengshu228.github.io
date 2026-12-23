@@ -5416,7 +5416,8 @@ const portfolio = {
      "Official PICO 4 Ultra product page",
      "https://www.picoxr.com/global/products/pico4-ultra"
     ]
-   ]
+   ],
+   "figureAt": 1
   },
   {
    "id": "embodied-ai-roadmap",

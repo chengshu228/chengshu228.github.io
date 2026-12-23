@@ -31,7 +31,7 @@
 <meta name="twitter:image:alt" content="Teleoperation Data Collection with PICO 4 Ultra and Unitree G1 · Shu Cheng">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/pico-g1-teleoperation/#main","url":"https://chengshu228.github.io/en/articles/pico-g1-teleoperation/","name":"Teleoperation Data Collection with PICO 4 Ultra and Unitree G1 · Shu Cheng","description":"Connect PICO, the host and G1 with xr_teleoperate, bring up robot and camera streams, record demonstrations, and assess USB-C as a transport option.","image":"https://chengshu228.github.io/assets/previews/en/articles-pico-g1-teleoperation.jpg","inLanguage":"en","headline":"Teleoperation Data Collection with PICO 4 Ultra and Unitree G1","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4733e75102">
+<link rel="stylesheet" href="style.css?v=ba1b0702f5">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -74,7 +74,46 @@
                PC2 image server ── camera frames ────┤
                                                      │ Robot network
                                                      ▼
-                                                     G1</code></pre><h3><span>02</span>Connect the LAN and start the host</h3><p>Connect PICO and the host to the router. An external workstation may use a second network interface for the robot network, or follow the reachable robot interface in the actual layout. Run the command below to identify the host address reachable from PICO and the interface used for robot communication. The examples use 192.168.123.2 for the host.</p><p>xr_teleoperate runs the Vuer page and WebSocket session, motion retargeting, arm inverse kinematics, G1 state and command handling, and optional recording. Use the checkout’s README to select the robot, hand or gripper, input mode and robot network interface. Start the physical camera server separately according to its hardware configuration. With cameras on PC2, use the PC2 address for the image server and the host address for the XR page and session. Match the TeleImager server and client versions supported by the checkout.</p>
+                                                     G1</code></pre><figure class="xrArchitecture" aria-label="PICO 4 Ultra and Unitree G1 teleoperation system architecture">
+  <figcaption>
+   <strong>Teleoperation and recording architecture</strong>
+   <span>The headset joins the LAN through a Wi-Fi router. The host connects to G1 over the robot network.</span>
+  </figcaption>
+  <div class="xrSchematic">
+   <div class="xrHostLabel">
+    <strong>Host · xr_teleoperate</strong>
+    <small>External Ubuntu computer or G1 PC2</small>
+   </div>
+   <div class="xrLane xrTracking">
+    <div class="xrBox"><strong>PICO 4 Ultra</strong><small>Head, hands or controllers, and buttons</small></div>
+    <div class="xrFlow">
+  <span>XR pose uplink</span><span class="xrArrow toHost" aria-hidden="true"></span><small>WebXR · WSS</small></div>
+    <div class="xrBox"><strong>Vuer receives XR input</strong><small>Frame transforms → retargeting → IK and limits</small></div>
+   </div>
+   <div class="xrLane xrRobot">
+    <div class="xrBox"><strong>Unitree G1</strong><small>Executes commands and reads sensors</small></div>
+    <div class="xrRobotFlows">
+     <div class="xrFlow">
+  <span>Commands to G1</span><span class="xrArrow toDevice" aria-hidden="true"></span><small>SDK/DDS · joint and hand targets</small></div>
+     <div class="xrFlow">
+  <span>State from G1</span><span class="xrArrow toHost" aria-hidden="true"></span><small>SDK/DDS · position, velocity, hand state</small></div>
+    </div>
+    <div class="xrBox"><strong>Robot interface</strong><small>Sends action targets and reads feedback</small></div>
+   </div>
+   <div class="xrLane xrCamera">
+    <div class="xrBox"><strong>Cameras and image service</strong><small>Camera attached to host or PC2</small></div>
+    <div class="xrFlow">
+  <span>Camera frames to host</span><span class="xrArrow toHost" aria-hidden="true"></span><small>Local capture or TeleImager/ZeroMQ</small></div>
+    <div class="xrBox"><strong>Image input</strong><small>Receives frames and capture timestamps</small></div>
+   </div>
+   <div class="xrRecordingBus" aria-hidden="true"></div>
+   <div class="xrRecorder">
+    <span>Camera frames, measured G1 state, sent actions and optional raw XR input</span>
+    <div class="xrBox"><strong>Data Recorder saves episodes</strong><small>Keeps per-stream timestamps for alignment to a common time basis</small></div>
+   </div>
+  </div>
+  <p class="xrPreview"><strong>Image server → PICO Browser</strong> With WebRTC configured, the image server can stream a preview directly to PICO Browser. The host receives frames for recording.</p>
+ </figure><h3><span>02</span>Connect the LAN and start the host</h3><p>Connect PICO and the host to the router. An external workstation may use a second network interface for the robot network, or follow the reachable robot interface in the actual layout. Run the command below to identify the host address reachable from PICO and the interface used for robot communication. The examples use 192.168.123.2 for the host.</p><p>xr_teleoperate runs the Vuer page and WebSocket session, motion retargeting, arm inverse kinematics, G1 state and command handling, and optional recording. Use the checkout’s README to select the robot, hand or gripper, input mode and robot network interface. Start the physical camera server separately according to its hardware configuration. With cameras on PC2, use the PC2 address for the image server and the host address for the XR page and session. Match the TeleImager server and client versions supported by the checkout.</p>
   <pre><code data-value="snippet-2">ip addr</code></pre><h3><span>03</span>Connect from the PICO browser</h3><p>Open the host’s HTTPS page in PICO Browser. The example below comes from Unitree’s README. 192.168.123.2 is the host running the teleoperation service. Check the configured port and startup log before using 8012. For a local certificate, verify the certificate and server identity, then establish trust on the headset according to the official instructions. If preview video uses WebRTC, check the image server address and certificate too.</p><p>After entering an XR session, verify that tracking updates keep arriving at the host and that the preview works. Available inputs depend on the browser, device and tracking mode. These can include head poses, left and right hand or controller poses, finger landmarks in hand mode and buttons or triggers in controller mode.</p>
   <pre><code data-value="snippet-3">https://192.168.123.2:8012/?ws=wss://192.168.123.2:8012</code></pre><h3><span>04</span>From XR poses to G1 motion</h3><p>The headset provides observations of the operator’s motion. The host transforms them into the robot coordinate frame, applies retargeting, IK and configured joint limits, and sends targets through Unitree SDK/DDS. Joint positions, velocities and hand state return via the robot link. The camera service supplies the VR preview.</p><p>Check handedness, axis directions, the reference pose, motion scaling and IK continuity before running a motion test. Verify the configured pause or stop behaviour for invalid tracking and lost connections, then test bounded motions at low speed in a controlled setup.</p>
   <pre><code data-value="snippet-4">Operator motion
@@ -107,5 +146,5 @@
  </article></article></main>
 <footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=6c41e9aa41"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=08e090a8fc"></script>
+<script src="entries.js?v=4f5fc8c15f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=9dbcdb02ad"></script>
 </body></html>

@@ -31,7 +31,7 @@
 <meta name="twitter:image:alt" content="PICO 4 Ultra 与宇树 G1 遥操作数据采集 · 程术 Shu Cheng">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/pico-g1-teleoperation/#main","url":"https://chengshu228.github.io/articles/pico-g1-teleoperation/","name":"PICO 4 Ultra 与宇树 G1 遥操作数据采集 · 程术 Shu Cheng","description":"用 xr_teleoperate 连接 PICO、Host 和 G1，配置机器人与相机链路，录制训练所需的示教数据，并判断双 Type-C 线能否承载这条链路。","image":"https://chengshu228.github.io/assets/previews/zh/articles-pico-g1-teleoperation.jpg","inLanguage":"zh-CN","headline":"PICO 4 Ultra 与宇树 G1 遥操作数据采集","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4733e75102">
+<link rel="stylesheet" href="style.css?v=ba1b0702f5">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -74,7 +74,46 @@
                PC2 图像服务 ── 相机帧 ───────────┤
                                                 │ 机器人网络
                                                 ▼
-                                                G1</code></pre><h3><span>02</span>建立局域网并启动 Host</h3><p>先把 PICO 和 Host 接入同一路由器。外部 Host 可用另一块网卡接 G1 控制网络，也可按实际布线使用可达的机器人接口。运行下面的命令，找出 PICO 能访问的 Host 局域网地址，并确认机器人通信使用的网卡。下面以 192.168.123.2 作为 Host 地址示例。</p><p>Host 启动 xr_teleoperate 后，负责 Vuer 网页与 WebSocket 会话、动作重定向、机械臂逆运动学、G1 状态读写和可选录制。按安装版本的 README 选择机器人配置、手部或夹爪设备、输入模式和机器人网卡。真机图像服务需要按相机配置单独启动。相机接 PC2 时，图像服务地址填 PC2 的地址，网页和 XR 会话仍使用 Host 的地址。相机服务端和客户端要采用当前版本相互兼容的 TeleImager 配置。</p>
+                                                G1</code></pre><figure class="xrArchitecture" aria-label="PICO 4 Ultra 与宇树 G1 遥操作系统架构">
+  <figcaption>
+   <strong>遥操作与录制系统架构</strong>
+   <span>头显经 Wi-Fi 路由器接入局域网，Host 经机器人网络连接 G1。</span>
+  </figcaption>
+  <div class="xrSchematic">
+   <div class="xrHostLabel">
+    <strong>Host · xr_teleoperate</strong>
+    <small>外部 Ubuntu 主机或 G1 PC2</small>
+   </div>
+   <div class="xrLane xrTracking">
+    <div class="xrBox"><strong>PICO 4 Ultra</strong><small>头、手／手柄与按键</small></div>
+    <div class="xrFlow">
+  <span>XR 位姿上行</span><span class="xrArrow toHost" aria-hidden="true"></span><small>WebXR · WSS</small></div>
+    <div class="xrBox"><strong>Vuer 接收 XR 输入</strong><small>坐标变换 → 动作重定向 → IK／限幅</small></div>
+   </div>
+   <div class="xrLane xrRobot">
+    <div class="xrBox"><strong>宇树 G1</strong><small>执行指令并读取传感器</small></div>
+    <div class="xrRobotFlows">
+     <div class="xrFlow">
+  <span>控制指令送往 G1</span><span class="xrArrow toDevice" aria-hidden="true"></span><small>SDK／DDS · 关节与手部目标</small></div>
+     <div class="xrFlow">
+  <span>G1 状态回传</span><span class="xrArrow toHost" aria-hidden="true"></span><small>SDK／DDS · 位置、速度、手部状态</small></div>
+    </div>
+    <div class="xrBox"><strong>机器人通信</strong><small>发送动作目标 · 读取实测状态</small></div>
+   </div>
+   <div class="xrLane xrCamera">
+    <div class="xrBox"><strong>相机与图像服务</strong><small>相机接入 Host 或 PC2</small></div>
+    <div class="xrFlow">
+  <span>相机帧送往 Host</span><span class="xrArrow toHost" aria-hidden="true"></span><small>本地采集或 TeleImager／ZeroMQ</small></div>
+    <div class="xrBox"><strong>图像接收</strong><small>接收相机帧与采集时间戳</small></div>
+   </div>
+   <div class="xrRecordingBus" aria-hidden="true"></div>
+   <div class="xrRecorder">
+    <span>图像帧、G1 实测状态、已发送动作、可选 XR 原始数据</span>
+    <div class="xrBox"><strong>Data Recorder 保存 episode</strong><small>保留各流时间戳，按共同时间基准对齐</small></div>
+   </div>
+  </div>
+  <p class="xrPreview"><strong>图像服务 → PICO 浏览器</strong> 启用 WebRTC 时，图像服务可将预览流直接送到 PICO 浏览器。录制用帧仍由 Host 接收。</p>
+ </figure><h3><span>02</span>建立局域网并启动 Host</h3><p>先把 PICO 和 Host 接入同一路由器。外部 Host 可用另一块网卡接 G1 控制网络，也可按实际布线使用可达的机器人接口。运行下面的命令，找出 PICO 能访问的 Host 局域网地址，并确认机器人通信使用的网卡。下面以 192.168.123.2 作为 Host 地址示例。</p><p>Host 启动 xr_teleoperate 后，负责 Vuer 网页与 WebSocket 会话、动作重定向、机械臂逆运动学、G1 状态读写和可选录制。按安装版本的 README 选择机器人配置、手部或夹爪设备、输入模式和机器人网卡。真机图像服务需要按相机配置单独启动。相机接 PC2 时，图像服务地址填 PC2 的地址，网页和 XR 会话仍使用 Host 的地址。相机服务端和客户端要采用当前版本相互兼容的 TeleImager 配置。</p>
   <pre><code data-value="snippet-2">ip addr</code></pre><h3><span>03</span>在 PICO 浏览器连接 Host</h3><p>在 PICO Browser 打开 Host 提供的 HTTPS 页面。下面是宇树 README 的示例，192.168.123.2 表示运行遥操作服务的 Host，8012 以程序配置和实际输出为准。若使用本地证书，按官方说明核对证书和服务端身份，并在头显上建立信任。如相机预览经 WebRTC 传输，按图像服务器文档核验其地址和证书。</p><p>网页进入 XR 会话后，检查 Host 是否持续收到位姿，再观察画面预览。可用输入依浏览器、设备和追踪模式而异，通常包括头部位姿、左右手或手柄位姿、手部模式下的手指关键点，以及手柄模式下的按键或扳机状态。</p>
   <pre><code data-value="snippet-3">https://192.168.123.2:8012/?ws=wss://192.168.123.2:8012</code></pre><h3><span>04</span>从 XR 位姿到 G1 动作</h3><p>头显提供操作者的运动观测。Host 将输入转换到机器人使用的坐标系，经过动作重定向、IK 和配置的关节限幅，再通过 Unitree SDK／DDS 向 G1 发送目标。机器人的关节位置、速度和手部状态沿机器人通信链路返回 Host，VR 预览图像由相机服务提供。</p><p>首次验证时，先检查左右手和各轴方向、参考零位、动作尺度及 IK 输出连续性。根据实际配置确认异常跟踪或断连时的暂停或停止行为，再在安全状态下做低速、限幅测试。</p>
   <pre><code data-value="snippet-4">操作者动作
@@ -107,5 +146,5 @@
  </article></article></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=6c41e9aa41"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=08e090a8fc"></script>
+<script src="entries.js?v=4f5fc8c15f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=9dbcdb02ad"></script>
 </body></html>
