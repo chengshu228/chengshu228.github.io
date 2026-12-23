@@ -3898,8 +3898,8 @@ const portfolio = {
     "System and method for detecting leaks in the water supply network of a residential building"
    ],
    "sub": [
-    "中国发明专利申请 · 202610610104.7",
-    "Chinese invention patent application · 202610610104.7"
+    "中国发明专利申请（已受理） · 202610610104.7",
+    "Chinese invention patent application (accepted for filing) · 202610610104.7"
    ],
    "desc": [
     "参与研发融合物理仿真、深度神经网络与迁移学习的住宅楼供水管网异常识别系统。",
@@ -3951,12 +3951,12 @@ const portfolio = {
     "The application describes generating training examples with a physical model of a residential water network, pretraining a deep neural network and fine-tuning it on measurements from the building."
    ],
    "findings": [
-    "已提交 1 项发明专利申请（202610610104.7），涵盖住宅供水管网泄漏检测系统及其使用方法。申请方案将仿真训练、现场适配与运行监测连接起来。",
-    "One invention patent application (202610610104.7) covers the residential leak detection system and its operating method, linking simulation-based training, local adaptation and operational monitoring."
+    "这项发明专利申请（申请号 202610610104.7）已获受理，涵盖住宅楼供水管网泄漏检测系统及其使用方法。",
+    "Invention patent application No. 202610610104.7 has been accepted for filing. It covers a system and method for detecting leaks in residential water supply networks."
    ],
    "availability": [
-    "香港科技大学于 2026 年 5 月 6 日提交申请。此处按申请号引用，暂无公开说明书链接或 DOI。",
-    "The Hong Kong University of Science and Technology filed this application on May 6, 2026. Cite it by application number. No public specification or DOI has been verified."
+    "香港科技大学于 2026 年 5 月 6 日提出申请，国家知识产权局同日发出《专利申请受理通知书》。",
+    "The Hong Kong University of Science and Technology filed the application on May 6, 2026. The China National Intellectual Property Administration issued a notice of acceptance the same day."
    ],
    "background": [
     "同一类泄漏在不同楼宇中的压力响应可能不同。新楼宇投用时，通常缺少足够的真实故障样本来单独训练模型。",
