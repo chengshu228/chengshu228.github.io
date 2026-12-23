@@ -78,9 +78,10 @@ function projectRole(e,compact=false){
  const role=txt(e.role||studyRoles[e.id]||e.sub)
  return `<span class="projectRole">${esc(compact?role.split(' · ')[0]:role)}</span>`
 }
-function projectByline(e){
+function projectByline(e,study){
  const role=e.group==='projects'?projectRole(e):`<span class="subtitle">${esc(txt(studyRoles[e.id]||e.sub))}</span>`
- return `<div class="affil projectByline">${projectOrg(e,true)}${role}</div>`
+ const category=study?.showCategory?`<span class="projectCategory">${t('项目类别','Category')} · ${esc(txt(study.category))}</span>`:''
+ return `<div class="affil projectByline">${projectOrg(e,true)}${role}${category}</div>`
 }
 function projectSearchTerms(e){
  if(!['projects','studies'].includes(e.group))return []
@@ -422,7 +423,7 @@ function studyContent(e){
   <div class="meta"><span>${esc(txt(e.kind))}</span>${projectPeriod(e)}
   <button class="more" data-copy data-share-study="${e.id}">${icon('link',16)}${t('复制链接','Copy link')}</button></div>
   <h2 id="studyTitle" tabindex="-1">${esc(txt(e.title))}</h2>
-  ${projectByline(e)}${entryKeywords(e)}
+  ${projectByline(e,group)}${entryKeywords(e)}
   <p class="lead">${esc(txt(e.desc))}</p>
  </div>
  ${metricsList(e)}
