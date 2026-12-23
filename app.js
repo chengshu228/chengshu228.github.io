@@ -795,7 +795,16 @@ function benchmarkResults(entry){
  <caption>${t('12 个模型的实测结果，每种场景各 500 回合','12 models, 500 episodes each in clean and randomized scenes')}</caption>
  <thead><tr>${headers.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${modelResults()}${taskResults()}`
 }
-const guideFigures={robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
+function objectReplay(){
+ const headings=[t('物体','Object'),...[0,60,120].map(i=>t(`第 ${i} 帧`,`Frame ${i}`))]
+ const rows=[[t('苹果','Apple'),255,255,255],[t('篮子','Basket'),255,255,255],[t('桌面','Table'),0,0,0],[t('手','Hand'),0,255,0]]
+ return `<object-replay lang="${en?'en':'zh-CN'}"><table>
+  <caption>${t('苹果入篮 · 物体权重（0–255）','Apple into basket · Object weights (0–255)')}</caption>
+  <thead><tr>${headings.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(([name,...weights])=>`<tr><th scope="row">${name}</th>${weights.map(w=>`<td>${w}</td>`).join('')}</tr>`).join('')}</tbody>
+ </table></object-replay>`
+}
+const guideFigures={'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
   const number=entry.id==='robotwin'&&i>entry.figureAt?i+2:i
@@ -836,6 +845,8 @@ function articleDetail(entry){
  </article>`
 }
 function articleChapters(){
+ // If the interactive module is unavailable the three-frame table remains readable.
+ if($('object-replay'))import('./articles/object-segmentation/replay.js?v=b91a0bf1b9').catch(()=>{})
  const panel=$('robotwin-tasks')
  if(panel)import('./articles/robotwin/tasks.js?v=e068a5e1e5').catch(()=>{
   const pairs=$('robotwin-comparison')
@@ -1022,7 +1033,7 @@ const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
 const allTimeline=()=>k==='projects'?!selectedRecord:filter==='all'&&(k==='experience'||hasReader())
 function readerSummary(){
  if(k==='projects')return t('迎宾机器人舞蹈与平衡控制、查房机器人单臂垃圾拾取与投放、迎宾机器人视觉感知与意图判断、查房机器人物品检测。','Reception robot dance and balance, single-arm litter pickup and disposal, visitor intent recognition, and object detection for room inspections.')
- if(k==='articles')return t('大语言模型、VLA/WAM、Agent 与工程实践。','Large language models, VLA/WAM, agents and engineering practice.')
+ if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.')
  return t(`程术在 ${studies.length} 所高校的 ${studyDetails.length} 项研究课题，以及论文、会议报告和授权专利。`,`Shu Cheng’s ${studyDetails.length} research topics at ${studies.length} universities, publications, conference presentations and granted patents.`)
 }
 function timelineChoice(e,active){

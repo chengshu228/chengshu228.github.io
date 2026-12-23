@@ -5075,6 +5075,174 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "object-segmentation",
+   "area": "cv",
+   "project": "arm",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 4,
+   "title": [
+    "物品识别与分割｜篮子没动，为什么权重也是 255？",
+    "Object recognition and segmentation · Why does a stationary basket get 255?"
+   ],
+   "desc": [
+    "从一段苹果入篮的视频出发，用 Qwen3-VL 找物体，补偿镜头运动，再用 SAM 2.1 跟踪轮廓。逐帧查看苹果、篮子、桌面和手的 0–255 任务权重。",
+    "Follow an apple into a basket. See how Qwen3-VL, camera motion compensation and SAM 2.1 turn a video into object roles and a 0–255 weight map."
+   ],
+   "sub": [
+    "操作视频 · 物品识别与分割",
+    "Manipulation video · Recognition and segmentation"
+   ],
+   "tags": [
+    "Qwen3-VL",
+    "QwenVL",
+    "Qwen3-VL-4B-Instruct",
+    "SAM 2.1",
+    "VLM",
+    "物品识别",
+    "物体识别",
+    "实例分割",
+    "移动物体",
+    "目标物体",
+    "背景物体",
+    "视频分割",
+    "光流",
+    "运动补偿",
+    "目标跟踪",
+    "掩码",
+    "任务权重",
+    "热图",
+    "OpenCV",
+    "RANSAC",
+    "object recognition",
+    "video segmentation",
+    "object tracking",
+    "optical flow",
+    "task weights",
+    "mask"
+   ],
+   "keywords": [
+    [
+     "Qwen3-VL",
+     "Qwen3-VL"
+    ],
+    [
+     "相机运动补偿",
+     "Camera motion compensation"
+    ],
+    [
+     "SAM 2.1",
+     "SAM 2.1"
+    ],
+    [
+     "视频实例分割",
+     "Video instance segmentation"
+    ],
+    [
+     "任务权重图",
+     "Task weight map"
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "先找物体，再对齐帧号",
+     "Find the objects and check the frame numbers"
+    ],
+    [
+     "镜头也在动，怎么判断苹果被拿起了？",
+     "How can we tell that the apple moved when the camera moved too?"
+    ],
+    [
+     "桌面覆盖了 100%，为什么选篮子？",
+     "Why does the basket win when the table covers 100%?"
+    ],
+    [
+     "从矩形框到逐帧轮廓",
+     "From boxes to per-frame masks"
+    ],
+    [
+     "两个 0 的区别",
+     "Two meanings of zero"
+    ],
+    [
+     "在自己的视频上复查",
+     "Checking a new clip"
+    ]
+   ],
+   "body": [
+    [
+     "手拿起苹果，放进桌上的篮子。只看哪些像素在动，能找到手和苹果，却容易漏掉篮子。可要判断苹果放对了地方，恰恰得知道篮口在哪里。\n\n我用 0–255 表示每个物体对这次操作的重要程度。苹果是被操作的物体，手负责搬运，篮子是目标。这三者只要在当前帧有有效记录，就取最高权重 255。桌面是背景，权重为 0。\n\n我选了一段 AI 生成的操作视频来验证这个方法。视频共 121 帧，每秒 24 帧，运行前没有指定目标。对比第 0、60 和 120 帧，篮子一直是 255，桌面一直是 0，手的权重却从 0 变成 255，又回到 0。",
+     "A hand lifts an apple and puts it in a basket on a table. A motion detector can find the hand and the apple, yet miss the basket. To check where the apple lands, I need to know where the basket is, too.\n\nI use a 0–255 scale for each object’s importance to the task. When present, the apple being moved, the hand moving it and the basket receiving it all get the maximum weight of 255. The table is background and gets 0.\n\nI tested this on a 121-frame, AI-generated clip at 24 fps without telling the system which object to target. Scrub from frame 0 to frame 60 and then to the last frame. The basket stays at 255 and the table stays at 0. The hand switches between the two."
+    ],
+    [
+     "我把第 0、24、48、72、96、120 帧按时间顺序交给视觉语言模型（VLM）。这里用的是官方的 Qwen/Qwen3-VL-4B-Instruct。对每个能看清的物体，模型返回名称、帧号和一个矩形框。框用左上角和右下角表示，横纵坐标分别归一化到 0–1000。手或夹爪另取最多 12 帧，估计末端位置和可见范围。\n\n这次模型把手标在了第 1 帧。回看输入，送给模型的六张图里根本没有第 1 帧。它返回的是图片序号，从 0 数起的第 1 张对应原视频第 24 帧。把手的框画到原视频第 1 帧，就会框住一块还没有手的桌面。\n\n程序检查整组返回值。如果所有编号都落在图片序号范围内，又有编号不在实际抽帧列表里，就按抽帧列表映射回去。先把时间对齐，后面的分割才有可靠的起点。",
+     "I sent frames 0, 24, 48, 72, 96 and 120 to the official Qwen/Qwen3-VL-4B-Instruct vision-language model (VLM) in chronological order. For each visible object, I asked for a name, a frame number and the upper-left and lower-right corners of a box. Each axis runs from 0 to 1000. A separate pass uses up to 12 frames to locate the hand or gripper and its tip.\n\nThe model placed the hand in frame 1. I had never sent it frame 1. It had numbered the six input images from zero, so index 1 meant video frame 24. Putting that box on video frame 1 would have prompted the segmenter with a patch of table before the hand appeared.\n\nI check the entire set of returned numbers. If all are valid image indices and at least one falls outside the sampled frame numbers, I map them through the sampling list. That puts each box on the image it describes."
+    ],
+    [
+     "相机向右平移时，桌面和篮子也会一起向左滑。我先用 Lucas–Kanade 光流跟踪相邻帧的特征点，再用 RANSAC 估计画面整体的平移、旋转和缩放，把各帧坐标换算到第一帧。\n\n接下来每隔 3 帧做一次模板匹配。如果物体静止，补偿后的预测位置应该还能找到它。我记录预测位置仍在画面内、但匹配失败的比例，同时量出物体中心相对起点的最大位移。\n\n程序先筛出失配比例达到 40% 的物体。其中，位移达到画面对角线的 12%，或初始框面积小于画面 25% 的物体，会被判为移动物体。苹果的失配比例为 59%，最大位移为对角线的 46.9%，判为移动。篮子也有 46% 的失配，但位移只有 1.3%，框面积占 42.4%，因此仍判为静止。",
+     "When the camera pans right, the table and basket slide left together. I track features between neighboring frames with Lucas–Kanade optical flow. RANSAC estimates the shared translation, rotation and scale so I can express positions in the coordinates of the first frame.\n\nEvery third frame I look for the object near the position predicted for a stationary object. I count template matches that fail while the prediction is still in view. I also measure the largest displacement of the center from its starting point after camera compensation.\n\nIn this implementation, at least 40% of those matches must fail. The displacement must also reach 12% of the image diagonal, or the original box must cover less than 25% of the image. The apple missed 59% of the checks and traveled 46.9% of the diagonal. The basket missed 46%, but moved only 1.3% and covered 42.4% of the image. It stayed in the stationary group."
+    ],
+    [
+     "我取每条移动轨迹中最后 3 个有效匹配框，分别计算移动框有多大比例落在候选框里，保留最大值。分母是移动框的面积。这个量回答的是“移过来的物体有多少落在这里”，大框天然占优势。\n\n这次桌面的最高覆盖率是 100%，篮子是 89%。直接取最大值，结果就会是桌面。再看两个静止框，桌面框包住了篮子，面积也大得多，而篮子已经能覆盖绝大部分移动框。程序据此把桌面归为承托面，把篮子选作接收物。篮子从第一帧起就有目标权重，因为角色是根据整段轨迹回看后确定的。\n\n如果任务已指定目的地，可以用 --target 传入名称，例如 --target \"basket\"。程序优先匹配这个名称，忽略英文大小写。匹配不到就留空，便于发现漏检。",
+     "For each moving track, I take its last three valid box matches. For each stationary candidate, I compute how much of each moving box lies inside it and keep the largest fraction. The denominator is the moving box’s area. Large candidates have a built-in advantage.\n\nThe table covered 100% of a moving box. The basket covered 89%. Picking the largest score would have selected the table. But the table’s much larger box also contained the basket, which already covered most of the moving box. The program treated the table as a support surface and selected the basket as the destination. The basket gets its target weight from frame 0 because the system assigns roles after reviewing the full clip.\n\nWhen the destination is known, I can specify a name, for example --target \"basket\". The program gives a case-insensitive exact match priority and leaves the target empty if it finds no match. A missed detection stays visible."
+    ],
+    [
+     "手和苹果接触时，一个矩形框常把两者一起包进去。我把苹果、篮子和手的框分别交给 SAM 2.1 Hiera Small，从提示帧向前、向后传播掩码。手的形状变化快，我在多个时刻补充手框。桌面只用随相机运动变换的框近似。\n\n计算权重图时，我先合并手和苹果的掩码，保留单独的篮子图层。两层分别平滑，再逐像素取较大值，乘以 255，缩小到原宽高的八分之一。最后把背景和未标注区域清零。这样，手和苹果接触时热区可以相连，物体表里仍然保留两条记录。\n\n原视频是 1280 × 720，导出的每帧热图是 160 × 90。第 60 帧有 1,422 个网格的值介于 1 和 254 之间。这些中间值来自轮廓边缘的平滑与缩放，不能当作识别置信度。\n\n我还检查了整个视频的背景。逐像素标签图里，3 代表背景，121 帧中共有 765,544 个这样的网格，热图里的最大值为 0。这个检查能验证被标为背景的区域是否已清零。至于有没有把苹果的一部分误标为背景，还得回看轮廓。",
+     "When the hand touches the apple, a box can include both. I prompt SAM 2.1 Hiera Small separately for the apple, basket and hand, and propagate masks forward and backward from the prompt frames. I give the hand several box prompts because its shape changes quickly. A box transformed with the camera motion approximates the table.\n\nFor the weight map, I combine the hand and apple masks into a moving layer and keep the basket on a target layer. I smooth both layers, take their pixelwise maximum, scale it by 255 and reduce each dimension by a factor of eight. Background and unlabeled cells are set to zero. The hand and apple can form one bright region while keeping distinct rows in the object table.\n\nThe 1280 × 720 input produces a 160 × 90 map per frame. Frame 60 has 1,422 cells between 1 and 254. Smoothing and resampling at the boundaries produce those intermediate values. They carry no estimate of recognition confidence.\n\nI also checked all 765,544 cells labeled as background (label 3) across the 121 frames. Their maximum weight was 0. This confirms that the program cleared the cells it labeled as background. It still takes a mask inspection to see whether those cells include a piece of the apple."
+    ],
+    [
+     "第 0 帧的桌面和手都是 0。桌面有记录，角色是背景。手还没有有效轮廓。到第 60 帧，按苹果、篮子、桌面、手的顺序，权重变成 [255, 255, 0, 255]。把同一列数值单独交给下游程序，第一帧里这两种情况就混在一起了。\n\n所以我同时读取物体表的第 0 列 present 和第 7 列 weight，列号从 0 开始。手在开头 3 帧和最后 5 帧没有有效记录，共有 113 帧可用。这个计数只反映记录覆盖了多少帧。要评价轮廓是否准确，还需要逐帧标注作对照。\n\n下面的 NumPy 代码读取项目自带的苹果入篮样例。对自己的视频，将路径替换为对应的 .matrix.npz 文件。",
+     "The table and hand both read 0 in frame 0. The table has a valid background record. The hand has no valid contour yet. By frame 60, the weights in apple, basket, table and hand order are [255, 255, 0, 255]. A downstream program that reads only the weight column cannot distinguish the two zeros in the first frame.\n\nI read column 0 (present) together with column 7 (weight), using zero-based indexing. The hand has no valid record in the first three or last five frames, leaving 113 frames with a record. That count measures coverage. Measuring mask accuracy would require annotated frames for comparison.\n\nThis NumPy snippet reads the apple-and-basket sample in the project. Substitute the .matrix.npz path for your own video to inspect a different run."
+    ],
+    [
+     "在项目环境里准备好依赖后，运行下面的命令。默认双栏左侧播放原视频，右侧叠加物体轮廓、名称和权重。改用 --layout triple 会在最右侧增加纯热图。这个样例用的是官方 4B 模型，显存充足时，可以在相同的帧和目标上对比官方的 Qwen/Qwen3-VL-8B-Instruct。\n\n排查错误时，我会先看关键帧里的框有没有对准物体，再看镜头补偿后的轨迹，最后检查接触瞬间的掩码。如果画面里有两个同名的篮子，当前按名称去重的规则可能把它们合并。如果任务是把苹果放在空桌面上，自动排除承托面的规则也可能选错。这时应明确指定目标，并核对物体名称和位置。\n\n这套方法适合离线复盘短时抓取与放置。要让机器人在动作开始前就知道该往哪里放，需要提前提供目标，不能等看到结尾再作决定。",
+     "Once the project dependencies are installed, run the commands below. The default two-panel preview plays the input video on the left and overlays contours, names and weights on the right. Use --layout triple to add a separate heat map on the far right. I used the official 4B model here. With more GPU memory, you can test Qwen/Qwen3-VL-8B-Instruct on the same frames and target.\n\nWhen something goes wrong, I check the keyframe boxes first, then the compensated tracks, then the masks at contact. Two baskets with the same name can merge during deduplication. If the task is to put an apple on a bare table, the support-surface heuristic can also lead to a wrong choice. In that case, specify the target and check its name and location.\n\nThis method suits offline review of short pick-and-place clips. A robot that needs a destination before starting the motion must get that information up front. It cannot wait to see how the clip ends."
+    ]
+   ],
+   "code": {
+    "5": [
+     "import numpy as np\n\npath = \"outputs/basket/objects.matrix.npz\"\nwith np.load(path, allow_pickle=False) as data:\n    table = data[\"obj_table\"]\n    for frame in (0, 60, 120):\n        present = table[frame, :, 0].astype(int)\n        weight = table[frame, :, 7].astype(int)\n        print(frame, present.tolist(), weight.tolist())\n\n    heat = data[\"heat\"][60]\n    print(heat.shape)  # (90, 160)\n    print(((heat > 0) & (heat < 255)).sum())  # 1422\n\n    background = data[\"label\"] == 3\n    print(background.sum(), data[\"heat\"][background].max(initial=0))  # 765544 0",
+     "import numpy as np\n\npath = \"outputs/basket/objects.matrix.npz\"\nwith np.load(path, allow_pickle=False) as data:\n    table = data[\"obj_table\"]\n    for frame in (0, 60, 120):\n        present = table[frame, :, 0].astype(int)\n        weight = table[frame, :, 7].astype(int)\n        print(frame, present.tolist(), weight.tolist())\n\n    heat = data[\"heat\"][60]\n    print(heat.shape)  # (90, 160)\n    print(((heat > 0) & (heat < 255)).sum())  # 1422\n\n    background = data[\"label\"] == 3\n    print(background.sum(), data[\"heat\"][background].max(initial=0))  # 765544 0"
+    ],
+    "6": [
+     "python scripts/download_models.py\npython scripts/download_models.py --check\npython video_objects.py input.mp4 --layout dual",
+     "python scripts/download_models.py\npython scripts/download_models.py --check\npython video_objects.py input.mp4 --layout dual"
+    ]
+   },
+   "metrics": [],
+   "figureAt": 0,
+   "links": [
+    [
+     "Objects · 项目仓库（需授权）",
+     "Objects · Project repository (access required)",
+     "https://github.com/chengshu228/objects"
+    ],
+    [
+     "Qwen3-VL · 4B",
+     "Qwen3-VL · 4B",
+     "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct"
+    ],
+    [
+     "Qwen3-VL · 8B",
+     "Qwen3-VL · 8B",
+     "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
+    ],
+    [
+     "SAM 2.1 · Hiera Small",
+     "SAM 2.1 · Hiera Small",
+     "https://huggingface.co/facebook/sam2.1-hiera-small"
+    ]
+   ]
+  },
+  {
    "id": "robotwin",
    "area": "vla-wam",
    "relatedArticle": "robotwin-coverage",

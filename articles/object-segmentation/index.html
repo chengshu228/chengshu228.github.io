@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>物品识别与分割｜篮子没动，为什么权重也是 255？ · 程术 Shu Cheng</title>
+<meta name="description" content="从一段苹果入篮的视频出发，用 Qwen3-VL 找物体，补偿镜头运动，再用 SAM 2.1 跟踪轮廓。逐帧查看苹果、篮子、桌面和手的 0–255 任务权重。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/object-segmentation/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/object-segmentation/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/object-segmentation/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/object-segmentation/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/object-segmentation/">
+<meta property="og:title" content="物品识别与分割｜篮子没动，为什么权重也是 255？ · 程术 Shu Cheng">
+<meta property="og:description" content="从一段苹果入篮的视频出发，用 Qwen3-VL 找物体，补偿镜头运动，再用 SAM 2.1 跟踪轮廓。逐帧查看苹果、篮子、桌面和手的 0–255 任务权重。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-object-segmentation.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="物品识别与分割｜篮子没动，为什么权重也是 255？ · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="物品识别与分割｜篮子没动，为什么权重也是 255？ · 程术 Shu Cheng">
+<meta name="twitter:description" content="从一段苹果入篮的视频出发，用 Qwen3-VL 找物体，补偿镜头运动，再用 SAM 2.1 跟踪轮廓。逐帧查看苹果、篮子、桌面和手的 0–255 任务权重。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-object-segmentation.jpg">
+<meta name="twitter:image:alt" content="物品识别与分割｜篮子没动，为什么权重也是 255？ · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/object-segmentation/#main","url":"https://chengshu228.github.io/articles/object-segmentation/","name":"物品识别与分割｜篮子没动，为什么权重也是 255？ · 程术 Shu Cheng","description":"从一段苹果入篮的视频出发，用 Qwen3-VL 找物体，补偿镜头运动，再用 SAM 2.1 跟踪轮廓。逐帧查看苹果、篮子、桌面和手的 0–255 任务权重。","image":"https://chengshu228.github.io/assets/previews/zh/articles-object-segmentation.jpg","inLanguage":"zh-CN","headline":"物品识别与分割｜篮子没动，为什么权重也是 255？","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/object-segmentation">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>物品识别与分割｜篮子没动，为什么权重也是 255？</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">计算机视觉</span><span>操作视频 · 物品识别与分割</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="关键词"><span>Qwen3-VL</span><span>相机运动补偿</span><span>SAM 2.1</span><span>视频实例分割</span><span>任务权重图</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>手拿起苹果，放进桌上的篮子。只看哪些像素在动，能找到手和苹果，却容易漏掉篮子。可要判断苹果放对了地方，恰恰得知道篮口在哪里。</p><p>我用 0–255 表示每个物体对这次操作的重要程度。苹果是被操作的物体，手负责搬运，篮子是目标。这三者只要在当前帧有有效记录，就取最高权重 255。桌面是背景，权重为 0。</p><p>我选了一段 AI 生成的操作视频来验证这个方法。视频共 121 帧，每秒 24 帧，运行前没有指定目标。对比第 0、60 和 120 帧，篮子一直是 255，桌面一直是 0，手的权重却从 0 变成 255，又回到 0。</p><object-replay lang="zh-CN"><table>
+  <caption>苹果入篮 · 物体权重（0–255）</caption>
+  <thead><tr><th scope="col">物体</th><th scope="col">第 0 帧</th><th scope="col">第 60 帧</th><th scope="col">第 120 帧</th></tr></thead>
+  <tbody><tr><th scope="row">苹果</th><td>255</td><td>255</td><td>255</td></tr><tr><th scope="row">篮子</th><td>255</td><td>255</td><td>255</td></tr><tr><th scope="row">桌面</th><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">手</th><td>0</td><td>255</td><td>0</td></tr></tbody>
+ </table></object-replay><h3><span>01</span>先找物体，再对齐帧号</h3><p>我把第 0、24、48、72、96、120 帧按时间顺序交给视觉语言模型（VLM）。这里用的是官方的 Qwen/Qwen3-VL-4B-Instruct。对每个能看清的物体，模型返回名称、帧号和一个矩形框。框用左上角和右下角表示，横纵坐标分别归一化到 0–1000。手或夹爪另取最多 12 帧，估计末端位置和可见范围。</p><p>这次模型把手标在了第 1 帧。回看输入，送给模型的六张图里根本没有第 1 帧。它返回的是图片序号，从 0 数起的第 1 张对应原视频第 24 帧。把手的框画到原视频第 1 帧，就会框住一块还没有手的桌面。</p><p>程序检查整组返回值。如果所有编号都落在图片序号范围内，又有编号不在实际抽帧列表里，就按抽帧列表映射回去。先把时间对齐，后面的分割才有可靠的起点。</p><h3><span>02</span>镜头也在动，怎么判断苹果被拿起了？</h3><p>相机向右平移时，桌面和篮子也会一起向左滑。我先用 Lucas–Kanade 光流跟踪相邻帧的特征点，再用 RANSAC 估计画面整体的平移、旋转和缩放，把各帧坐标换算到第一帧。</p><p>接下来每隔 3 帧做一次模板匹配。如果物体静止，补偿后的预测位置应该还能找到它。我记录预测位置仍在画面内、但匹配失败的比例，同时量出物体中心相对起点的最大位移。</p><p>程序先筛出失配比例达到 40% 的物体。其中，位移达到画面对角线的 12%，或初始框面积小于画面 25% 的物体，会被判为移动物体。苹果的失配比例为 59%，最大位移为对角线的 46.9%，判为移动。篮子也有 46% 的失配，但位移只有 1.3%，框面积占 42.4%，因此仍判为静止。</p><h3><span>03</span>桌面覆盖了 100%，为什么选篮子？</h3><p>我取每条移动轨迹中最后 3 个有效匹配框，分别计算移动框有多大比例落在候选框里，保留最大值。分母是移动框的面积。这个量回答的是“移过来的物体有多少落在这里”，大框天然占优势。</p><p>这次桌面的最高覆盖率是 100%，篮子是 89%。直接取最大值，结果就会是桌面。再看两个静止框，桌面框包住了篮子，面积也大得多，而篮子已经能覆盖绝大部分移动框。程序据此把桌面归为承托面，把篮子选作接收物。篮子从第一帧起就有目标权重，因为角色是根据整段轨迹回看后确定的。</p><p>如果任务已指定目的地，可以用 --target 传入名称，例如 --target "basket"。程序优先匹配这个名称，忽略英文大小写。匹配不到就留空，便于发现漏检。</p><h3><span>04</span>从矩形框到逐帧轮廓</h3><p>手和苹果接触时，一个矩形框常把两者一起包进去。我把苹果、篮子和手的框分别交给 SAM 2.1 Hiera Small，从提示帧向前、向后传播掩码。手的形状变化快，我在多个时刻补充手框。桌面只用随相机运动变换的框近似。</p><p>计算权重图时，我先合并手和苹果的掩码，保留单独的篮子图层。两层分别平滑，再逐像素取较大值，乘以 255，缩小到原宽高的八分之一。最后把背景和未标注区域清零。这样，手和苹果接触时热区可以相连，物体表里仍然保留两条记录。</p><p>原视频是 1280 × 720，导出的每帧热图是 160 × 90。第 60 帧有 1,422 个网格的值介于 1 和 254 之间。这些中间值来自轮廓边缘的平滑与缩放，不能当作识别置信度。</p><p>我还检查了整个视频的背景。逐像素标签图里，3 代表背景，121 帧中共有 765,544 个这样的网格，热图里的最大值为 0。这个检查能验证被标为背景的区域是否已清零。至于有没有把苹果的一部分误标为背景，还得回看轮廓。</p><h3><span>05</span>两个 0 的区别</h3><p>第 0 帧的桌面和手都是 0。桌面有记录，角色是背景。手还没有有效轮廓。到第 60 帧，按苹果、篮子、桌面、手的顺序，权重变成 [255, 255, 0, 255]。把同一列数值单独交给下游程序，第一帧里这两种情况就混在一起了。</p><p>所以我同时读取物体表的第 0 列 present 和第 7 列 weight，列号从 0 开始。手在开头 3 帧和最后 5 帧没有有效记录，共有 113 帧可用。这个计数只反映记录覆盖了多少帧。要评价轮廓是否准确，还需要逐帧标注作对照。</p><p>下面的 NumPy 代码读取项目自带的苹果入篮样例。对自己的视频，将路径替换为对应的 .matrix.npz 文件。</p>
+  <pre><code data-value="snippet-5">import numpy as np
+
+path = "outputs/basket/objects.matrix.npz"
+with np.load(path, allow_pickle=False) as data:
+    table = data["obj_table"]
+    for frame in (0, 60, 120):
+        present = table[frame, :, 0].astype(int)
+        weight = table[frame, :, 7].astype(int)
+        print(frame, present.tolist(), weight.tolist())
+
+    heat = data["heat"][60]
+    print(heat.shape)  # (90, 160)
+    print(((heat &gt; 0) &amp; (heat &lt; 255)).sum())  # 1422
+
+    background = data["label"] == 3
+    print(background.sum(), data["heat"][background].max(initial=0))  # 765544 0</code></pre><h3><span>06</span>在自己的视频上复查</h3><p>在项目环境里准备好依赖后，运行下面的命令。默认双栏左侧播放原视频，右侧叠加物体轮廓、名称和权重。改用 --layout triple 会在最右侧增加纯热图。这个样例用的是官方 4B 模型，显存充足时，可以在相同的帧和目标上对比官方的 Qwen/Qwen3-VL-8B-Instruct。</p><p>排查错误时，我会先看关键帧里的框有没有对准物体，再看镜头补偿后的轨迹，最后检查接触瞬间的掩码。如果画面里有两个同名的篮子，当前按名称去重的规则可能把它们合并。如果任务是把苹果放在空桌面上，自动排除承托面的规则也可能选错。这时应明确指定目标，并核对物体名称和位置。</p><p>这套方法适合离线复盘短时抓取与放置。要让机器人在动作开始前就知道该往哪里放，需要提前提供目标，不能等看到结尾再作决定。</p>
+  <pre><code data-value="snippet-6">python scripts/download_models.py
+python scripts/download_models.py --check
+python video_objects.py input.mp4 --layout dual</code></pre><h3>相关项目</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/projects/arm/">查房机器人｜垃圾识别与定位、单臂拾取与投放<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/objects">Objects · 项目仓库（需授权）<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct">Qwen3-VL · 4B<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct">Qwen3-VL · 8B<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/facebook/sam2.1-hiera-small">SAM 2.1 · Hiera Small<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=84e0726f7f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=5ed04eb200"></script>
+</body></html>

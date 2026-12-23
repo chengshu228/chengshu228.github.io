@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>Object recognition and segmentation · Why does a stationary basket get 255? · Shu Cheng</title>
+<meta name="description" content="Follow an apple into a basket. See how Qwen3-VL, camera motion compensation and SAM 2.1 turn a video into object roles and a 0–255 weight map.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/object-segmentation/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/object-segmentation/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/object-segmentation/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/object-segmentation/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/object-segmentation/">
+<meta property="og:title" content="Object recognition and segmentation · Why does a stationary basket get 255? · Shu Cheng">
+<meta property="og:description" content="Follow an apple into a basket. See how Qwen3-VL, camera motion compensation and SAM 2.1 turn a video into object roles and a 0–255 weight map.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-object-segmentation.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Object recognition and segmentation · Why does a stationary basket get 255? · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Object recognition and segmentation · Why does a stationary basket get 255? · Shu Cheng">
+<meta name="twitter:description" content="Follow an apple into a basket. See how Qwen3-VL, camera motion compensation and SAM 2.1 turn a video into object roles and a 0–255 weight map.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-object-segmentation.jpg">
+<meta name="twitter:image:alt" content="Object recognition and segmentation · Why does a stationary basket get 255? · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/object-segmentation/#main","url":"https://chengshu228.github.io/en/articles/object-segmentation/","name":"Object recognition and segmentation · Why does a stationary basket get 255? · Shu Cheng","description":"Follow an apple into a basket. See how Qwen3-VL, camera motion compensation and SAM 2.1 turn a video into object roles and a 0–255 weight map.","image":"https://chengshu228.github.io/assets/previews/en/articles-object-segmentation.jpg","inLanguage":"en","headline":"Object recognition and segmentation · Why does a stationary basket get 255?","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/object-segmentation">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>Object recognition and segmentation · Why does a stationary basket get 255?</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Computer Vision</span><span>Manipulation video · Recognition and segmentation</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Qwen3-VL</span><span>Camera motion compensation</span><span>SAM 2.1</span><span>Video instance segmentation</span><span>Task weight map</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>A hand lifts an apple and puts it in a basket on a table. A motion detector can find the hand and the apple, yet miss the basket. To check where the apple lands, I need to know where the basket is, too.</p><p>I use a 0–255 scale for each object’s importance to the task. When present, the apple being moved, the hand moving it and the basket receiving it all get the maximum weight of 255. The table is background and gets 0.</p><p>I tested this on a 121-frame, AI-generated clip at 24 fps without telling the system which object to target. Scrub from frame 0 to frame 60 and then to the last frame. The basket stays at 255 and the table stays at 0. The hand switches between the two.</p><object-replay lang="en"><table>
+  <caption>Apple into basket · Object weights (0–255)</caption>
+  <thead><tr><th scope="col">Object</th><th scope="col">Frame 0</th><th scope="col">Frame 60</th><th scope="col">Frame 120</th></tr></thead>
+  <tbody><tr><th scope="row">Apple</th><td>255</td><td>255</td><td>255</td></tr><tr><th scope="row">Basket</th><td>255</td><td>255</td><td>255</td></tr><tr><th scope="row">Table</th><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Hand</th><td>0</td><td>255</td><td>0</td></tr></tbody>
+ </table></object-replay><h3><span>01</span>Find the objects and check the frame numbers</h3><p>I sent frames 0, 24, 48, 72, 96 and 120 to the official Qwen/Qwen3-VL-4B-Instruct vision-language model (VLM) in chronological order. For each visible object, I asked for a name, a frame number and the upper-left and lower-right corners of a box. Each axis runs from 0 to 1000. A separate pass uses up to 12 frames to locate the hand or gripper and its tip.</p><p>The model placed the hand in frame 1. I had never sent it frame 1. It had numbered the six input images from zero, so index 1 meant video frame 24. Putting that box on video frame 1 would have prompted the segmenter with a patch of table before the hand appeared.</p><p>I check the entire set of returned numbers. If all are valid image indices and at least one falls outside the sampled frame numbers, I map them through the sampling list. That puts each box on the image it describes.</p><h3><span>02</span>How can we tell that the apple moved when the camera moved too?</h3><p>When the camera pans right, the table and basket slide left together. I track features between neighboring frames with Lucas–Kanade optical flow. RANSAC estimates the shared translation, rotation and scale so I can express positions in the coordinates of the first frame.</p><p>Every third frame I look for the object near the position predicted for a stationary object. I count template matches that fail while the prediction is still in view. I also measure the largest displacement of the center from its starting point after camera compensation.</p><p>In this implementation, at least 40% of those matches must fail. The displacement must also reach 12% of the image diagonal, or the original box must cover less than 25% of the image. The apple missed 59% of the checks and traveled 46.9% of the diagonal. The basket missed 46%, but moved only 1.3% and covered 42.4% of the image. It stayed in the stationary group.</p><h3><span>03</span>Why does the basket win when the table covers 100%?</h3><p>For each moving track, I take its last three valid box matches. For each stationary candidate, I compute how much of each moving box lies inside it and keep the largest fraction. The denominator is the moving box’s area. Large candidates have a built-in advantage.</p><p>The table covered 100% of a moving box. The basket covered 89%. Picking the largest score would have selected the table. But the table’s much larger box also contained the basket, which already covered most of the moving box. The program treated the table as a support surface and selected the basket as the destination. The basket gets its target weight from frame 0 because the system assigns roles after reviewing the full clip.</p><p>When the destination is known, I can specify a name, for example --target "basket". The program gives a case-insensitive exact match priority and leaves the target empty if it finds no match. A missed detection stays visible.</p><h3><span>04</span>From boxes to per-frame masks</h3><p>When the hand touches the apple, a box can include both. I prompt SAM 2.1 Hiera Small separately for the apple, basket and hand, and propagate masks forward and backward from the prompt frames. I give the hand several box prompts because its shape changes quickly. A box transformed with the camera motion approximates the table.</p><p>For the weight map, I combine the hand and apple masks into a moving layer and keep the basket on a target layer. I smooth both layers, take their pixelwise maximum, scale it by 255 and reduce each dimension by a factor of eight. Background and unlabeled cells are set to zero. The hand and apple can form one bright region while keeping distinct rows in the object table.</p><p>The 1280 × 720 input produces a 160 × 90 map per frame. Frame 60 has 1,422 cells between 1 and 254. Smoothing and resampling at the boundaries produce those intermediate values. They carry no estimate of recognition confidence.</p><p>I also checked all 765,544 cells labeled as background (label 3) across the 121 frames. Their maximum weight was 0. This confirms that the program cleared the cells it labeled as background. It still takes a mask inspection to see whether those cells include a piece of the apple.</p><h3><span>05</span>Two meanings of zero</h3><p>The table and hand both read 0 in frame 0. The table has a valid background record. The hand has no valid contour yet. By frame 60, the weights in apple, basket, table and hand order are [255, 255, 0, 255]. A downstream program that reads only the weight column cannot distinguish the two zeros in the first frame.</p><p>I read column 0 (present) together with column 7 (weight), using zero-based indexing. The hand has no valid record in the first three or last five frames, leaving 113 frames with a record. That count measures coverage. Measuring mask accuracy would require annotated frames for comparison.</p><p>This NumPy snippet reads the apple-and-basket sample in the project. Substitute the .matrix.npz path for your own video to inspect a different run.</p>
+  <pre><code data-value="snippet-5">import numpy as np
+
+path = "outputs/basket/objects.matrix.npz"
+with np.load(path, allow_pickle=False) as data:
+    table = data["obj_table"]
+    for frame in (0, 60, 120):
+        present = table[frame, :, 0].astype(int)
+        weight = table[frame, :, 7].astype(int)
+        print(frame, present.tolist(), weight.tolist())
+
+    heat = data["heat"][60]
+    print(heat.shape)  # (90, 160)
+    print(((heat &gt; 0) &amp; (heat &lt; 255)).sum())  # 1422
+
+    background = data["label"] == 3
+    print(background.sum(), data["heat"][background].max(initial=0))  # 765544 0</code></pre><h3><span>06</span>Checking a new clip</h3><p>Once the project dependencies are installed, run the commands below. The default two-panel preview plays the input video on the left and overlays contours, names and weights on the right. Use --layout triple to add a separate heat map on the far right. I used the official 4B model here. With more GPU memory, you can test Qwen/Qwen3-VL-8B-Instruct on the same frames and target.</p><p>When something goes wrong, I check the keyframe boxes first, then the compensated tracks, then the masks at contact. Two baskets with the same name can merge during deduplication. If the task is to put an apple on a bare table, the support-surface heuristic can also lead to a wrong choice. In that case, specify the target and check its name and location.</p><p>This method suits offline review of short pick-and-place clips. A robot that needs a destination before starting the motion must get that information up front. It cannot wait to see how the clip ends.</p>
+  <pre><code data-value="snippet-6">python scripts/download_models.py
+python scripts/download_models.py --check
+python video_objects.py input.mp4 --layout dual</code></pre><h3>Related project</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/projects/arm/">Room inspection robot · Litter detection and localization, single-arm pickup and disposal<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/objects">Objects · Project repository (access required)<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct">Qwen3-VL · 4B<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct">Qwen3-VL · 8B<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/facebook/sam2.1-hiera-small">SAM 2.1 · Hiera Small<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=84e0726f7f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=5ed04eb200"></script>
+</body></html>
