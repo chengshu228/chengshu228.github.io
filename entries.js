@@ -4445,11 +4445,6 @@ const portfolio = {
      "Google 学术检索",
      "Google Scholar",
      "https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8ELSTM%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8D%97%E5%8A%A0%E5%B7%9E%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%B5%8B%22"
-    ],
-    [
-     "百度学术检索",
-     "Baidu Scholar",
-     "https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%20LSTM%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8D%97%E5%8A%A0%E5%B7%9E%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%B5%8B"
     ]
    ],
    "group": "papers",
@@ -4587,11 +4582,6 @@ const portfolio = {
      "Google 学术检索",
      "Google Scholar",
      "https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E9%A2%84%E6%B5%8B%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E5%8F%98%E5%8C%96%22"
-    ],
-    [
-     "百度学术检索",
-     "Baidu Scholar",
-     "https://xueshu.baidu.com/s?wd=%E5%9F%BA%E4%BA%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E9%A2%84%E6%B5%8B%E5%A4%AA%E9%98%B3%E9%BB%91%E5%AD%90%E5%8F%98%E5%8C%96"
     ]
    ],
    "group": "papers",
@@ -4734,11 +4724,6 @@ const portfolio = {
      "Google 学术检索",
      "Google Scholar",
      "https://scholar.google.com/scholar?q=%22%E9%95%BF%E7%9F%AD%E6%97%B6%E8%AE%B0%E5%BF%86%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%9C%A8%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%AD%E7%9A%84%E6%8E%A2%E7%B4%A2%E2%80%94%E2%80%94%E4%BB%A5%E5%B7%9D%E6%BB%87%E5%9C%B0%E5%8C%BA%E4%B8%BA%E4%BE%8B%22"
-    ],
-    [
-     "百度学术检索",
-     "Baidu Scholar",
-     "https://xueshu.baidu.com/s?wd=%E9%95%BF%E7%9F%AD%E6%97%B6%E8%AE%B0%E5%BF%86%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%9C%A8%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%8A%A5%E4%B8%AD%E7%9A%84%E6%8E%A2%E7%B4%A2%E2%80%94%E2%80%94%E4%BB%A5%E5%B7%9D%E6%BB%87%E5%9C%B0%E5%8C%BA%E4%B8%BA%E4%BE%8B"
     ]
    ],
    "group": "papers",
@@ -4878,11 +4863,6 @@ const portfolio = {
      "Google 学术检索",
      "Google Scholar",
      "https://scholar.google.com/scholar?q=%22%E8%BF%90%E7%94%A8LSTM%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%AF%B9%E5%B7%9D%E6%BB%87%E5%9C%B0%E5%8C%BA%E7%9A%84%E5%9C%B0%E9%9C%87%E4%B8%AD%E6%9C%9F%E9%A2%84%E6%8A%A5%E2%80%94%E2%80%94%E5%9B%9E%E6%BA%AF%E6%80%A7%E9%A2%84%E6%B5%8B2008%E5%B9%B4%E6%B1%B6%E5%B7%9DMS8.0%E5%9C%B0%E9%9C%87%E7%9A%84%E6%8E%A2%E7%B4%A2%22"
-    ],
-    [
-     "百度学术检索",
-     "Baidu Scholar",
-     "https://xueshu.baidu.com/s?wd=%E8%BF%90%E7%94%A8%20LSTM%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%AF%B9%E5%B7%9D%E6%BB%87%E5%9C%B0%E5%8C%BA%E7%9A%84%E5%9C%B0%E9%9C%87%E4%B8%AD%E6%9C%9F%E9%A2%84%E6%8A%A5%E2%80%94%E2%80%94%E5%9B%9E%E6%BA%AF%E6%80%A7%E9%A2%84%E6%B5%8B%202008%20%E5%B9%B4%E6%B1%B6%E5%B7%9D%20Ms%208.0%20%E5%9C%B0%E9%9C%87%E7%9A%84%E6%8E%A2%E7%B4%A2"
     ]
    ],
    "group": "papers",
