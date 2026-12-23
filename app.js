@@ -869,7 +869,12 @@ function roomAnnotationFlow(){
 }
 
 function articleTable(table){
- const cell=v=>Array.isArray(v)?esc(txt(v)):typeof v==='string'?esc(v):linkOut(v.url,v.text)
+ const cell=value=>{
+  if(Array.isArray(value))return esc(txt(value))
+  if(typeof value==='string')return esc(value)
+  if(value.links)return value.links.map(source=>linkOut(source.url,txt(source.text))).join(' ')
+  return linkOut(value.url,value.text)
+ }
  const headers=table.headers.map(h=>esc(txt(h)))
  const rating=i=>{
   const n=table.ratings?.[i]
@@ -877,10 +882,11 @@ function articleTable(table){
  }
  const row=([name,...values],i)=>`<tr><th scope="row">${cell(name)}${rating(i)}</th>${values.map((value,i)=>
   `<td data-label="${headers[i+1]}">${cell(value)}</td>`).join('')}</tr>`
- return `<table class="articleTable ${table.compact?'compact':'compare'}">
+ const markup=`<table class="articleTable ${table.compact?'compact':'compare'}">
   <caption>${esc(txt(table.title))}</caption>
   <thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
   <tbody>${table.rows.map(row).join('')}</tbody></table>`
+ return table.wide?`<div class="articleTableScroll" tabindex="0" role="region" aria-label="${esc(txt(table.title))}">${markup}</div>`:markup
 }
 // One rigid link, with all centres of mass on the arm axis. Distances are in metres.
 function armGravity(kg,degrees){

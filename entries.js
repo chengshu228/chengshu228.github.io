@@ -5075,6 +5075,2498 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "vla-wam-compute",
+   "area": "vla-wam",
+   "relatedArticle": "robotwin",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 10,
+   "title": [
+    "VLA / WAM 模型算力汇总与 6×A100-80GB 耗时预估",
+    "VLA and WAM Compute Requirements on Six A100-80GB GPUs"
+   ],
+   "desc": [
+    "汇总 26 个机器人策略模型的参数量、训练配置和推理数据，给出六张 A100-80GB 的预训练与微调预算，并标注论文口径、估算假设和实测范围。",
+    "Compare 26 robot policy models and budget pretraining, fine-tuning and inference on six A100-80GB GPUs, with separate source reports and local planning estimates."
+   ],
+   "sub": [
+    "26 个模型 · 训练预算与推理延迟",
+    "26 models · Training budgets and inference latency"
+   ],
+   "keywords": [
+    [
+     "A100-80GB",
+     "A100-80GB"
+    ],
+    [
+     "训练算力",
+     "Training compute"
+    ],
+    [
+     "LoRA 微调",
+     "LoRA fine-tuning"
+    ],
+    [
+     "推理延迟",
+     "Inference latency"
+    ],
+    [
+     "GPU 小时",
+     "GPU-hours"
+    ]
+   ],
+   "tags": [
+    "VLA",
+    "WAM",
+    "A100",
+    "训练算力",
+    "RoboTwin",
+    "LIBERO",
+    "LoRA",
+    "预训练",
+    "推理速度",
+    "GPU-hour",
+    "FSDP",
+    "ZeRO-3",
+    "RTX",
+    "H800",
+    "H200"
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "预训练复现要多久",
+     "How long pretraining could take"
+    ],
+    [
+     "六张 A100-80GB 的训练预算",
+     "Training budgets for six A100-80GB GPUs"
+    ],
+    [
+     "论文和官方仓库公布的配置",
+     "Configurations from papers and official repositories"
+    ],
+    [
+     "预估方法和证据等级",
+     "Estimation methods and evidence"
+    ],
+    [
+     "跨芯片的换算假设",
+     "Cross-accelerator assumptions"
+    ],
+    [
+     "六卡开跑前的检查清单",
+     "Checks before starting a six-GPU run"
+    ]
+   ],
+   "body": [
+    [
+     "这份汇总整理了截至 2026-10-28 收集的公开论文、项目页、官方仓库与配置，以及一条 UniWAM 四卡训练记录。涵盖 26 个模型，其中两篇同名 OpenWAM 按团队和论文编号分别列出。下文按表格分别列出预算和来源配置。参数量、显存、吞吐或延迟的配置与模型版本以所在行及其链接为准。这里的六卡区间主要用于排期，证据强度按每个单元格的标签判断。",
+     "This compilation covers public papers, project pages, repositories and configurations collected through 28 October 2026, plus one user-provided four-GPU UniWAM run. It covers 26 models, including two papers called OpenWAM. The first large table gives planning estimates. The second records source configurations. Model version, parameter count, memory and timing depend on each cited setup. Use cell-level evidence labels when budgeting."
+    ],
+    [
+     "约一个月的候选包括 SmolVLA（4–8 天）、Octo（Small 约 12 天，Base 约 20–24 天）和 VLA-JEPA（约 12–32 天）。VLAct 的继续预训练约 20–60 天，CogACT 约 52 天，X-VLA 约 172 天，DreamZero 约 2–8 个月。继续预训练需要已有权重，训练时长和数据准备也要分开记录。\n\n在附件的换算条件下，UniWAM、OpenVLA、Motus、RDT2、两篇 OpenWAM 和 GR00T N1 需要约一年或更久。π0.5、GO-1、G0/G0.5、GraspVLA、LingBot 系列和 WALL-OSS 等缺少足够的公开硬件或完整耗时。WALL-OSS 的数据规模说明了准备工作量，单凭样本数还无法给它排出一个可复现的训练周期。",
+     "Candidates near one month include SmolVLA (4–8 days), Octo (Small about 12 days, Base about 20–24 days) and VLA-JEPA (about 12–32 days). Continued pretraining for VLAct is estimated at 20–60 days, CogACT at 52 days, X-VLA at 172 days and DreamZero at 2–8 months. Continued pretraining requires existing weights. Budget separately for training and preparing the data.\n\nUnder the source notes’ conversion assumptions, UniWAM, OpenVLA, Motus, RDT2, both OpenWAM variants and GR00T N1 take roughly a year or longer. Public details for π0.5, GO-1, G0/G0.5, GraspVLA, LingBot and WALL-OSS are insufficient for a robust full-pretraining estimate. The WALL-OSS dataset scale indicates the preparation workload. Sample count alone gives no reproducible runtime."
+    ],
+    [
+     "默认六张 A100-80GB 并行训练。表中注明单卡、四卡或单卡推理的项目按对应配置阅读。每 10k 步的数值只对应给定的全局 batch 和动作、视觉输入设置。下载和预处理另计。微调判断按任务和配方给出，约一天、数天和数周以上可以同时出现在同一模型的不同任务中。ACT 的任务效果也需要独立评测。\n\n训练区间沿用附件常用的 ×4 预算系数，部分单元格使用其他近似或用户四卡记录，单独标注。推理表格中的 A100 估算与来源表的原设备实测分别呈现。推理只按相同 chunk 长度、观察输入、精度和计时边界比较，×4 训练预算系数不能用作推理换算。",
+     "The default training target is six A100-80GB GPUs. Read single-GPU, four-GPU and inference entries at their stated device counts. Figures per 10k steps apply to the specified global batch and action and image inputs. Budget downloads and preprocessing separately. A model can have a one-day recipe on one task and a multiweek recipe on another. Evaluate ACT on the target task independently of training runtime.\n\nThe training ranges retain the notes’ common ×4 budget multiplier. Other approximations and the reported four-GPU run are identified separately. Inference estimates and source-device measurements appear in separate tables. Compare latency only at matched chunk length, inputs, precision and timing boundaries. The training multiplier has no role in the inference calculation."
+    ],
+    [
+     "同一行可能引用论文中的预训练配置、仓库中的后训练配置，以及其他版本的推理数据。引用这些数值时保留任务、硬件、输入与版本。表中“未报告”表示本汇总使用的资料未提供相应字段。“无官方配方”表示当前汇总未找到配方。不同架构的推理频率、单次动作块延迟和实际控制循环频率应分别记录。\n\nUniWAM 论文列出 RoboTwin 8×H800、12 小时，README 列出 8×H100、10 小时。论文的 20 万优化步与 12 小时组合约为 0.216 秒/步，需核对配置和计时是否属于同一次运行。四卡约 8 天为用户记录。LIBERO 的四卡时间按论文时长比例给出，属于外推。GraspVLA 的 160 张 RTX 4090 对应合成数据生成。GR00T 的不同版本分别标记。",
+     "Rows can combine pretraining from a paper, post-training from a repository and inference from another version. Keep the task, hardware, inputs and version with each figure. “Unreported” means the cited material does not expose the field. A missing official recipe indicates none was identified for this compilation. Report policy call latency, actions per chunk and the hardware control loop separately.\n\nThe UniWAM paper gives 8×H800 for 12 hours on RoboTwin, while the repository gives 8×H100 for 10 hours. The paper’s 200,000 steps and 12 hours imply about 0.216 s per step. Verify that timing and configuration describe the same run. The four-GPU duration of about eight days is user-provided. The corresponding LIBERO time is extrapolated from reported durations. GraspVLA’s 160 RTX 4090s were used to generate synthetic data. GR00T results identify the version where known."
+    ],
+    [
+     "换算示例。OpenVLA 基座用 64×A100 跑 14 天，等于 21,504 A100 GPU·小时。用六张卡理想线性折算约 149 天，按附件的 ×4 预算则约 597 天，与表中的约 600 天相符。\n\n估算法则可写成「来源 GPU 数 × 来源小时 × 工作负载换算系数 ÷ 目标 GPU 数 × 排期系数」。统一 ×4 只是排期情景，受互联、梯度检查点、数据加载、实现和重跑影响。它没有把所有模型误差校准为同一个比例。以 UniWAM 为旁证，用户记录为 4 × 8 × 24 = 768 A100·小时。论文的 8×H800 × 12 小时按 2.75 折算是 264 A100·小时，相差约 2.9 倍。两次配置和计时可能不同，此例不能推出其他模型的系数。",
+     "OpenVLA’s base run used 64 A100s for 14 days, or 21,504 A100 GPU-hours. Ideal six-GPU scaling gives about 149 days. Applying the notes’ ×4 planning multiplier gives 597 days, rounded to about 600 in the table.\n\nThe conversion is source GPU count × source hours × workload conversion factor ÷ target GPU count × schedule multiplier. Treat ×4 as a budgeting scenario influenced by interconnects, activation checkpoints, data loading, software and reruns. For scale, the reported UniWAM run is 4 × 8 × 24 = 768 A100 GPU-hours. The paper’s 8 H800s for 12 hours correspond to 264 A100 GPU-hours at a 2.75 multiplier, a gap of about 2.9×. Matching run configuration and timing would be needed to use that ratio elsewhere."
+    ],
+    [
+     "下表的峰值用于说明数量级，密集与稀疏口径、设备型号和功耗会改变数字。相对 A100 系数来自附件中的训练预算假设。H100/H800/H200 合并仅用于预算，H20、TPU 和 B200 的换算也随模型、框架、显存带宽和互联变化。采用 FLOPs 时，100 TFLOPS 是单张 A100 的示例有效吞吐，不能把它直接用于冻结骨干、扩散视频模型或多模态混合训练的精确测算。\n\n附件把 A100 对 4090、5090 和 L40S 视为同量级，并给出约 ±30% 类比，也给出对 H100、A6000 的 1.3–1.8 倍换算。这些仅是缺少实测时的初始假设。LoRA 的主要收益通常来自减少可训练参数、优化器状态和显存压力。反向仍可能穿过冻结层，训练加速幅度需实测。",
+     "Peak values below indicate scale. Dense versus sparse modes, SKU and power mode affect the result. A100-equivalent factors are planning assumptions from the notes. The grouped Hopper devices and the H20, TPU and B200 factors vary with the model, framework, memory bandwidth and interconnect. For FLOP-based estimates, 100 TFLOPS is an illustrative effective A100 throughput. Frozen backbones, video diffusion and mixed-modality training deserve their own workload models.\n\nThe source notes compare A100 inference with RTX 4090, RTX 5090 and L40S at roughly ±30%, and use tentative 1.3–1.8× factors against H100 and A6000. Use these only as initial assumptions when timings are missing. LoRA primarily reduces the trainable parameter set, optimizer state and memory footprint. Backpropagation can still pass through frozen layers, so measure the actual speedup."
+    ],
+    [
+     "先固定目标步数、观测分辨率和相机数、动作块长度、全局 batch、精度、分片方式及数据路径。跑通后测 200–500 步，单列编译、缓存预热与 checkpoint 保存，取稳态秒/步的中位数和波动，再乘目标步数。推理走完整输入流水线，报告冷启动、稳态及尾延迟，并记录 GPU 和并行方式。\n\nopenpi 的 JAX 脚本要求 batch 能被参与训练的设备数整除。六设备可将 256 改为 252 或 258，并明确学习率、总样本量及梯度累积配置。其他框架需按其数据并行组、分片和梯度累积定义重算。对显存紧张的 OpenVLA、CogACT、RDT2-VQ 和 DreamZero 14B，先测每卡峰值，按需评估 FSDP、ZeRO-3 与梯度检查点。RDT2-VQ 配置曾标注超过 80GB，不能把单张 80GB 当作普遍保证。\n\n核对 A100 是 PCIe 还是 SXM，并查看实际卡间拓扑。附件中的额外 20–50% 只能当作 PCIe 或跨节点的预算情景，若已计入 ×4，需避免重复叠加。DreamZero、WALL-OSS、G0.5 等的优化延迟需要复现对应硬件与内核。A100 的原生精度支持与 Hopper、Blackwell 不同，FlashAttention-3、FP8 和 NVFP4 相关路径应按项目依赖逐一复核。",
+     "Fix target steps, image resolution and camera count, action chunk, global batch, precision, sharding and data path. After bring-up, run 200–500 steps. Measure compilation, cache warm-up and checkpoint writes separately. Use steady-state median seconds per step and variability to scale to the target steps. For inference, time the full input pipeline and record cold, steady and tail latency along with GPU and parallelism.\n\nopenpi’s JAX training script requires the batch to be divisible by the device count. For six devices, 252 or 258 can replace 256 while keeping learning rate, total samples and accumulation explicit. For other frameworks, account for the data-parallel group, sharding and accumulation rules. Measure peak memory for OpenVLA, CogACT, RDT2-VQ and DreamZero 14B configurations and test FSDP, ZeRO-3 or activation checkpointing as needed. A cited RDT2-VQ configuration exceeds 80 GB.\n\nCheck PCIe versus SXM and the actual GPU interconnect. Treat the notes’ extra 20–50% under slower connectivity as a scenario and avoid counting it again if it is already in the ×4 allowance. DreamZero, WALL-OSS and G0.5 optimised latencies depend on the reported hardware and kernels. A100 has different native precision support from Hopper and Blackwell. Check FlashAttention-3, FP8 and NVFP4 paths against the exact dependencies."
+    ]
+   ],
+   "metrics": [],
+   "tables": {
+    "2": {
+     "title": [
+      "26 个模型在 6×A100-80GB 上的计划区间",
+      "Planning ranges for 26 models on six A100-80GB GPUs"
+     ],
+     "headers": [
+      [
+       "模型",
+       "Model"
+      ],
+      [
+       "类别",
+       "Type"
+      ],
+      [
+       "复现预训练",
+       "Pretraining"
+      ],
+      [
+       "全量微调",
+       "Full fine-tuning"
+      ],
+      [
+       "LoRA 微调",
+       "LoRA"
+      ],
+      [
+       "推理估计",
+       "Inference estimate"
+      ],
+      [
+       "微调预算判断",
+       "Fine-tuning budget"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "π0.5",
+        "π0.5"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "无法复现（预训练数据和代码未开源）",
+        "Pretraining data and recipe unavailable for reproduction"
+       ],
+       [
+        "pi05_libero（30k 步）约 6–10 天【吞吐】。batch 需改成 6 的倍数，如 252 或 258",
+        "pi05_libero, 30k steps, about 6–10 d [throughput]. Example six-device global batches 252 or 258"
+       ],
+       [
+        "仿照 π0 LoRA 配置自建：6 卡约 16–32h，单卡约 4–8 天【吞吐】",
+        "Custom recipe based on π0 LoRA, 16–32 h on six GPUs or 4–8 d on one [throughput]"
+       ],
+       [
+        "约 240–400ms / chunk【推断】",
+        "240–400 ms/chunk [inferred]"
+       ],
+       [
+        "需数天",
+        "Several days"
+       ]
+      ],
+      [
+       [
+        "ACT",
+        "ACT"
+       ],
+       [
+        "轻量",
+        "Lightweight"
+       ],
+       [
+        "不适用",
+        "N/A"
+       ],
+       [
+        "每个任务单卡约 6–12h【换算】。6 张卡可同时训 6 个任务",
+        "6–12 h per task on one GPU [conversion]. Six GPUs can run six independent jobs"
+       ],
+       [
+        "不适用",
+        "N/A"
+       ],
+       [
+        "<40ms",
+        "<40 ms [planning estimate]"
+       ],
+       [
+        "约一天内可训，任务效果按独立评测判断",
+        "About one day for training. Check task-level performance separately"
+       ]
+      ],
+      [
+       [
+        "OpenVLA-OFT",
+        "OpenVLA-OFT"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "约 600 天（约 20 个月），不现实【原文 A100·h】",
+        "About 600 d (20 months), reusing the base OpenVLA compute [reported A100-hours]"
+       ],
+       [
+        "LIBERO 150k 步、bs 64：约 16–24 天【FLOPs】",
+        "LIBERO, 150k steps, batch 64, 16–24 d [FLOPs]"
+       ],
+       [
+        "约 6–14 天【换算】。如果原文用的是 H100，可能长到约 28 天",
+        "6–14 d [conversion]. Could reach about 28 d if the baseline used H100"
+       ],
+       [
+        "约 290–1280ms（原文 A100 实测 73–321ms）",
+        "Planning estimate 290–1,280 ms. Published A100 results 73–321 ms under different inputs"
+       ],
+       [
+        "按配方需数天至数周",
+        "Several days or weeks, depending on recipe"
+       ]
+      ],
+      [
+       [
+        "Octo",
+        "Octo"
+       ],
+       [
+        "轻量",
+        "Lightweight"
+       ],
+       [
+        "Octo-B 约 20–24 天，Octo-S 约 12 天【换算】。另需约 1.2TB OXE 数据",
+        "Octo-B 20–24 d, Octo-S 12 d [conversion]. The notes budget about 1.2 TB for OXE data"
+       ],
+       [
+        "单卡约 8–12h【换算】",
+        "One GPU, 8–12 h [conversion]"
+       ],
+       [
+        "不支持",
+        "No official recipe in the cited setup"
+       ],
+       [
+        "约 200–320ms【推断】",
+        "200–320 ms [inferred]"
+       ],
+       [
+        "可行",
+        "About one day"
+       ]
+      ],
+      [
+       [
+        "TinyVLA",
+        "TinyVLA"
+       ],
+       [
+        "轻量",
+        "Lightweight"
+       ],
+       [
+        "不适用",
+        "N/A for robot pretraining"
+       ],
+       [
+        "原文没给步数和时长，无法估算。单卡就能训",
+        "Steps and duration unavailable. The notes suggest single-GPU training"
+       ],
+       [
+        "单卡可训。时长无法估算",
+        "Single-GPU option. Duration unavailable"
+       ],
+       [
+        "约 40–60ms【换算】",
+        "40–60 ms [conversion]"
+       ],
+       [
+        "可考虑单卡，时长待测",
+        "Single-GPU candidate. Duration unverified"
+       ]
+      ],
+      [
+       [
+        "SmolVLA",
+        "SmolVLA"
+       ],
+       [
+        "轻量",
+        "Lightweight"
+       ],
+       [
+        "约 4–8 天【吞吐】。另需下载 481 个社区数据集",
+        "4–8 d [throughput]. The source notes list 481 community datasets"
+       ],
+       [
+        "20k 步：6 卡约 4h，单卡约 16h【原文 A100】",
+        "20k steps, about 4 h on six GPUs, 16 h on one [reported A100 baseline plus planning margin]"
+       ],
+       [
+        "未找到官方配方",
+        "No official recipe identified"
+       ],
+       [
+        "<200ms【推断】",
+        "<200 ms [inferred]"
+       ],
+       [
+        "可行",
+        "About one day"
+       ]
+      ],
+      [
+       [
+        "RDT2",
+        "RDT2"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "不现实（需 1 万小时 UMI 数据，算力超过 2 年）【FLOPs】",
+        "More than 2 yr [FLOPs], with roughly 10k hours of UMI data required"
+       ],
+       [
+        "VQ 默认（10k 步）约 12–32h。FM 动作专家（论文 bs 96、50k 步）约 2–4 天【FLOPs】",
+        "VQ 10k steps, 12–32 h. FM action expert at batch 96, 50k steps, 2–4 d [FLOPs]"
+       ],
+       [
+        "VQ 默认配置约 8–20h【FLOPs】",
+        "VQ default, 8–20 h [FLOPs]"
+       ],
+       [
+        "约 400ms 量级【推断】",
+        "Around 400 ms [inferred]"
+       ],
+       [
+        "需数天",
+        "Several days"
+       ]
+      ],
+      [
+       [
+        "GR00T N1",
+        "GR00T N1"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "约 10 年，不现实【换算】",
+        "About 10 yr [conversion]"
+       ],
+       [
+        "默认（10k 步）约 12–24h。论文配置（bs 128，20k–60k 步）约 3–10 天【吞吐】",
+        "10k steps, 12–24 h. Paper recipe at batch 128, 20k–60k steps, 3–10 d [throughput]"
+       ],
+       [
+        "默认配置约 8–16h【吞吐】",
+        "Default-scale run, 8–16 h [throughput]"
+       ],
+       [
+        "约 160–280ms【换算】",
+        "160–280 ms [conversion]"
+       ],
+       [
+        "可行",
+        "Default-scale run within about one day"
+       ]
+      ],
+      [
+       [
+        "CogACT",
+        "CogACT"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "约 52 天【原文 A100·h】",
+        "About 52 d [reported A100-hours]"
+       ],
+       [
+        "每 10k 步（bs 256）约 4 天【吞吐】。总时长看数据量",
+        "About 4 d per 10k steps at batch 256 [throughput]"
+       ],
+       [
+        "官方不提供",
+        "No official recipe identified"
+       ],
+       [
+        "约 400–600ms【换算】",
+        "400–600 ms [conversion]"
+       ],
+       [
+        "需数天",
+        "Several days per 10k steps"
+       ]
+      ],
+      [
+       [
+        "X-VLA",
+        "X-VLA"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "约 172 天（约 6 个月）【原文 A100·h】",
+        "About 172 d (six months) [reported A100-hours]"
+       ],
+       [
+        "论文配置约 6 天【吞吐】",
+        "About 6 d with paper settings [throughput]"
+       ],
+       [
+        "论文配置约 2–4 天【吞吐】",
+        "2–4 d [throughput]"
+       ],
+       [
+        "约 100–400ms【推断】",
+        "100–400 ms [inferred]"
+       ],
+       [
+        "需数天",
+        "Several days"
+       ]
+      ],
+      [
+       [
+        "GO-1",
+        "GO-1"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "无法估算",
+        "Insufficient information"
+       ],
+       [
+        "每 10k 步（6 卡×bs 16）约 20–32h。论文配置约 4 周【FLOPs】",
+        "20–32 h per 10k steps at six GPUs × batch 16. Paper recipe about 4 weeks [FLOPs]"
+       ],
+       [
+        "无公开 LoRA 配方。只调动作专家为另一种方案，附件估计约全量一半【推断】",
+        "No documented LoRA. Action-expert-only tuning is a separate estimate at roughly half the full runtime [inferred]"
+       ],
+       [
+        "200–400ms【推断】",
+        "200–400 ms [inferred]"
+       ],
+       [
+        "按配置需数天至数周",
+        "Several days or weeks, depending on recipe"
+       ]
+      ],
+      [
+       [
+        "Galaxea G0",
+        "Galaxea G0"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "无法估算",
+        "Insufficient information"
+       ],
+       [
+        "每 10k 步（全局 bs 96）约 20–32h【FLOPs】",
+        "20–32 h per 10k steps at global batch 96 [FLOPs]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "延迟未报告",
+        "Unreported"
+       ],
+       [
+        "需数天",
+        "Several days"
+       ]
+      ],
+      [
+       [
+        "Galaxea G0.5",
+        "Galaxea G0.5"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "无法估算",
+        "Insufficient information"
+       ],
+       [
+        "真机配置约 1–3 天【换算】",
+        "Hardware recipe 1–3 d [conversion]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "约 520–1000ms【推断】",
+        "520–1,000 ms [inferred]"
+       ],
+       [
+        "需数天",
+        "Several days"
+       ]
+      ],
+      [
+       [
+        "GraspVLA",
+        "GraspVLA"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "无法估算（SynGrasp-1B 数据已开源，不用自己生成）",
+        "Training compute unavailable. SynGrasp-1B is public"
+       ],
+       [
+        "无法估算",
+        "Insufficient information"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "约 600–1000ms【换算】",
+        "600–1,000 ms [conversion]"
+       ],
+       [
+        "微调时长待测",
+        "Fine-tuning duration unverified"
+       ]
+      ],
+      [
+       [
+        "WALL-OSS-0.5",
+        "WALL-OSS-0.5"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "无法可靠估算（附件列出约 33 亿样本，硬件未报告）",
+        "Resource demand undetermined. The notes cite roughly 3.3 billion samples"
+       ],
+       [
+        "每 10k 步（全局 bs 96）约 12–20h【FLOPs】",
+        "12–20 h per 10k steps at global batch 96 [FLOPs]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "约 0.8–1.6s【推断】",
+        "0.8–1.6 s [inferred]"
+       ],
+       [
+        "每 10k 步约一天",
+        "About one day per 10k steps"
+       ]
+      ],
+      [
+       [
+        "LingBot-VA",
+        "LingBot-VA"
+       ],
+       [
+        "WAM",
+        "WAM"
+       ],
+       [
+        "预训练耗时缺少足够公开信息",
+        "Insufficient compute information for a reproduction estimate"
+       ],
+       [
+        "RoboTwin 约 8–24 天。LIBERO 约 16–48h。新本体约 12–36h【吞吐，按同骨干 OpenWAM 折算】",
+        "RoboTwin 8–24 d, LIBERO 16–48 h, new embodiment 12–36 h [throughput proxy based on OpenWAM]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "延迟未报告",
+        "Unreported"
+       ],
+       [
+        "RoboTwin 微调预算较高",
+        "RoboTwin is the costlier fine-tune"
+       ]
+      ],
+      [
+       [
+        "LingBot-VLA",
+        "LingBot-VLA"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "无法估算",
+        "Insufficient information"
+       ],
+       [
+        "RoboTwin 约 1–3.5 天。真机约 2.5–7 天【吞吐】",
+        "RoboTwin 1–3.5 d, hardware 2.5–7 d [throughput]"
+       ],
+       [
+        "未文档化",
+        "Undocumented"
+       ],
+       [
+        "200–600ms【推断】",
+        "200–600 ms [inferred]"
+       ],
+       [
+        "需数天",
+        "Several days"
+       ]
+      ],
+      [
+       [
+        "DreamZero",
+        "DreamZero"
+       ],
+       [
+        "WAM",
+        "WAM"
+       ],
+       [
+        "需 ZeRO-3 + 梯度检查点。约 2–8 个月【FLOPs】",
+        "2–8 months [FLOPs]. Evaluate ZeRO-3 and activation checkpointing"
+       ],
+       [
+        "每 10k 步（bs 32）约 2–6 天。论文 50k 步约 12–60 天【FLOPs】",
+        "2–6 d per 10k steps at batch 32. Paper’s 50k-step scale, 12–60 d [FLOPs and planning margin]"
+       ],
+       [
+        "显存压力较低。附件给出相对全量的 2/3，但未明确指速度还是耗时【待核对】",
+        "Lower memory demand. The notes give a rough two-thirds figure without specifying speed or elapsed time. Verify the metric."
+       ],
+       [
+        "约 20–24s/chunk【推断】，A100 未实测。NVFP4 优化路径需另核对",
+        "20–24 s/chunk [inferred, not measured on A100]. Target the actual hardware timing"
+       ],
+       [
+        "大配方需数周",
+        "Weeks on the larger recipe"
+       ]
+      ],
+      [
+       [
+        "Motus",
+        "Motus"
+       ],
+       [
+        "WAM",
+        "WAM"
+       ],
+       [
+        "约 1.4–3.7 年（原文 GPU 型号未公开：按 A100 计约 500 天，按 H100 计约 3.7 年）【换算】",
+        "1.4–3.7 yr [conversion]. GPU unspecified. About 500 d at A100 equivalence or 3.7 yr at H100 equivalence"
+       ],
+       [
+        "约 12–30 天（原文 GPU·时若为 A100 约 12 天，若为 H100 约 30 天）【换算】",
+        "12–30 d [conversion], assuming the source GPU-hours were on A100 or H100 respectively"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "延迟未报告",
+        "Unreported"
+       ],
+       [
+        "不实用",
+        "Several weeks"
+       ]
+      ],
+      [
+       [
+        "Fast-WAM",
+        "Fast-WAM"
+       ],
+       [
+        "WAM",
+        "WAM"
+       ],
+       [
+        "不适用",
+        "N/A for embodied pretraining"
+       ],
+       [
+        "每 10k 步（全局 bs 64）约 2–4 天【吞吐，按同骨干 OpenWAM 折算】",
+        "2–4 d per 10k steps at global batch 64 [OpenWAM throughput proxy]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "约 400–800ms【换算】",
+        "400–800 ms [conversion]"
+       ],
+       [
+        "需数天",
+        "Several days per 10k steps"
+       ]
+      ],
+      [
+       [
+        "OpenWAM（NUS 等）",
+        "OpenWAM (NUS et al.)"
+       ],
+       [
+        "WAM",
+        "WAM"
+       ],
+       [
+        "约 4.3 年，不现实【换算】",
+        "About 4.3 yr [conversion]"
+       ],
+       [
+        "6k 步约 5 天，119k 步约 104 天【吞吐】",
+        "About 5 d for 6k steps or 104 d for 119k [throughput]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "约 680–1200ms【换算】",
+        "680–1,200 ms [conversion]"
+       ],
+       [
+        "任务之间跨度很大",
+        "Duration varies widely by task"
+       ]
+      ],
+      [
+       [
+        "OpenWAM（Stanford）",
+        "OpenWAM (Stanford)"
+       ],
+       [
+        "WAM",
+        "WAM"
+       ],
+       [
+        "约 3.3–4 年，不现实【换算】",
+        "3.3–4 yr [conversion]"
+       ],
+       [
+        "LIBERO 约 8–24h【吞吐】",
+        "LIBERO, 8–24 h [throughput]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        "所列 LIBERO 配方约一天内",
+        "About one day for this LIBERO recipe"
+       ]
+      ],
+      [
+       [
+        "UniWAM",
+        "UniWAM"
+       ],
+       [
+        "WAM",
+        "WAM"
+       ],
+       [
+        "约 12–16 个月【换算】",
+        "12–16 months [conversion]"
+       ],
+       [
+        "RoboTwin 4 卡约 8 天【用户经验值】。LIBERO 4 卡约 13 天（按论文 20h:12h 比例推算）",
+        "RoboTwin about 8 d on four A100s [user observation]. LIBERO about 13 d on four by the paper’s 20 h:12 h ratio [inferred]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "延迟未报告",
+        "Unreported"
+       ],
+       [
+        "四卡记录单独列出",
+        "Several days. Four-GPU data kept separate"
+       ]
+      ],
+      [
+       [
+        "VLAct",
+        "VLAct"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "继续预训练约 20–60 天【FLOPs】",
+        "Continued pretraining, 20–60 d [FLOPs]"
+       ],
+       [
+        "每 10k 步（bs 96）约 20–40h【FLOPs】",
+        "20–40 h per 10k steps at batch 96 [FLOPs]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "200–600ms【推断】",
+        "200–600 ms [inferred]"
+       ],
+       [
+        "需数天",
+        "Several days"
+       ]
+      ],
+      [
+       [
+        "TurboVLA",
+        "TurboVLA"
+       ],
+       [
+        "轻量",
+        "Lightweight"
+       ],
+       [
+        "不适用",
+        "N/A for embodied pretraining"
+       ],
+       [
+        "LIBERO 约 12–24h。RoboTwin 约 12–24 天【FLOPs】",
+        "LIBERO 12–24 h, RoboTwin 12–24 d [FLOPs]"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "约 40–140ms【换算】",
+        "40–140 ms [conversion]"
+       ],
+       [
+        "LIBERO 约一天内，RoboTwin 需单独排期",
+        "About one day for LIBERO. RoboTwin requires a separate budget"
+       ]
+      ],
+      [
+       [
+        "VLA-JEPA",
+        "VLA-JEPA"
+       ],
+       [
+        "VLA",
+        "VLA"
+       ],
+       [
+        "约 12–32 天【FLOPs】",
+        "12–32 d [FLOPs]"
+       ],
+       [
+        "仿真约 6–12 天。真机约 4–8 天【FLOPs】",
+        "Simulation 6–12 d, hardware 4–8 d [FLOPs]"
+       ],
+       [
+        "无（冻结 Qwen 只训动作头会更快）",
+        "No LoRA timing. Training only the action head with Qwen frozen is a separate recipe"
+       ],
+       [
+        "200–400ms【推断】",
+        "200–400 ms [inferred]"
+       ],
+       [
+        "需数天",
+        "Several days"
+       ]
+      ]
+     ],
+     "wide": true
+    },
+    "3": {
+     "title": [
+      "26 个模型的论文与仓库报告值",
+      "Reported configurations for 26 models"
+     ],
+     "headers": [
+      [
+       "模型",
+       "Model"
+      ],
+      [
+       "机构与时间",
+       "Team and date"
+      ],
+      [
+       "参数量",
+       "Parameters"
+      ],
+      [
+       "预训练",
+       "Pretraining"
+      ],
+      [
+       "全量微调",
+       "Full fine-tuning"
+      ],
+      [
+       "LoRA 微调",
+       "LoRA"
+      ],
+      [
+       "推理",
+       "Inference"
+      ],
+      [
+       "出处",
+       "Sources"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "π0.5",
+        "π0.5"
+       ],
+       [
+        "Physical Intelligence · 2025.04",
+        "Physical Intelligence · Apr 2025"
+       ],
+       [
+        "≈3.3B：PaliGemma 2B VLM + 300M 动作专家（总量按 π0 同构推断）",
+        "~3.3B inferred from π0 architecture. PaliGemma VLM and ~300M action expert"
+       ],
+       [
+        "280k 步 + 80k 步后训练。硬件未公开",
+        "280k steps and 80k post-training steps. Hardware undisclosed"
+       ],
+       [
+        "openpi 通用全量显存建议 >70GB（A100-80GB／H100 等）。附件 pi05_libero 配置 bs 256、30k 步",
+        "openpi generic full tuning >70 GB, examples include A100-80GB/H100. pi05_libero batch 256, 30k steps in the cited config"
+       ],
+       [
+        "openpi 通用 LoRA 建议 >22.5GB（例如 RTX 4090）。附件引用的是 π0 LoRA 配置（bs 32、30k 步），π0.5 以固定版本核对",
+        "openpi generic LoRA >22.5 GB (RTX 4090 example). The cited π0 config uses batch 32 and 30k steps. Check π0.5 recipe availability at the pinned revision"
+       ],
+       [
+        "通用推理建议 >8GB（例如 RTX 4090）。π0.5 的 50 步动作块与 π0 在 RTX 4090 的 73ms 分开记录",
+        "Generic openpi inference >8 GB, RTX 4090 example. π0.5 chunk 50 actions. The 73 ms on RTX 4090 refers to π0"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2504.16054",
+           "arXiv 2504.16054"
+          ],
+          "url": "https://arxiv.org/abs/2504.16054"
+         },
+         {
+          "text": [
+           "openpi",
+           "openpi"
+          ],
+          "url": "https://github.com/Physical-Intelligence/openpi"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "ACT",
+        "ACT"
+       ],
+       [
+        "Stanford 等 · 2023.04",
+        "Stanford et al. · Apr 2023"
+       ],
+       [
+        "≈80M（ResNet-18 + Transformer）",
+        "~80M (ResNet-18 and Transformer)"
+       ],
+       [
+        "无预训练，按任务从零训练：1×RTX 2080 Ti，约 5h",
+        "Per-task training from scratch, 1×RTX 2080 Ti, about 5 h"
+       ],
+       [
+        "即训练本身（bs 8，chunk 100）",
+        "The training run itself, batch 8, chunk 100"
+       ],
+       [
+        "不适用",
+        "N/A"
+       ],
+       [
+        "RTX 2080 Ti 约 10ms，50Hz",
+        "RTX 2080 Ti, about 10 ms inference. 50 Hz control"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2304.13705",
+           "arXiv 2304.13705"
+          ],
+          "url": "https://arxiv.org/abs/2304.13705"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/tonyzhaozh/act"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "OpenVLA-OFT",
+        "OpenVLA-OFT"
+       ],
+       [
+        "Stanford · 2025.02",
+        "Stanford · Feb 2025"
+       ],
+       [
+        "7.5B（Llama-2 7B + 600M 视觉）。LoRA 可训练 279M / 853M",
+        "7.5B (Llama-2 7B and ~600M vision modules). 279M or 853M trainable under cited LoRA settings"
+       ],
+       [
+        "沿用 OpenVLA：64×A100，14 天（21.5k A100·h）",
+        "Base OpenVLA, 64×A100 for 14 d (~21.5k A100-hours)"
+       ],
+       [
+        "所引用的 OFT 评测使用 LoRA 配方",
+        "OFT uses LoRA in the cited benchmark"
+       ],
+       [
+        "r=32：8×A100 或 H100（原文未说明是哪种），1–2 天，50k–150k 步。bs 8/卡约 62GB",
+        "Rank 32, eight A100 or H100 GPUs (which model is unclear in the source), 1–2 d, 50k–150k steps, about 62 GB at batch 8/GPU"
+       ],
+       [
+        "A100 实测：LIBERO 73ms（单图）/ 112ms（加腕部图和本体状态），ALOHA 321ms",
+        "A100, LIBERO 73 ms with one image and 112 ms with wrist image and proprioception. ALOHA 321 ms"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2502.19645",
+           "arXiv 2502.19645"
+          ],
+          "url": "https://arxiv.org/abs/2502.19645"
+         },
+         {
+          "text": [
+           "项目 FAQ",
+           "Project FAQ"
+          ],
+          "url": "https://openvla-oft.github.io/"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "Octo",
+        "Octo"
+       ],
+       [
+        "UC Berkeley 等 · 2024.05",
+        "UC Berkeley et al. · May 2024"
+       ],
+       [
+        "27M（Small）/ 93M（Base）",
+        "Small 27M, Base 93M"
+       ],
+       [
+        "Octo-B：TPU v4-128，300k 步，bs 2048，14h。Octo-S 8h",
+        "TPU v4-128. Base 300k steps, batch 2048, 14 h. Small 8 h"
+       ],
+       [
+        "1×A5000 24GB，约 5h（50k 步）",
+        "1×A5000 24 GB, about 5 h for 50k steps"
+       ],
+       [
+        "不支持",
+        "No official recipe identified"
+       ],
+       [
+        "RTX 4090：Base 13 it/s，Small 17 it/s",
+        "RTX 4090, Base 13 it/s, Small 17 it/s"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2405.12213",
+           "arXiv 2405.12213"
+          ],
+          "url": "https://arxiv.org/abs/2405.12213"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/octo-models/octo"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "TinyVLA",
+        "TinyVLA"
+       ],
+       [
+        "华东师大 / 美的等 · 2024.09",
+        "ECNU, Midea et al. · Sep 2024"
+       ],
+       [
+        "422M / 740M / 1.3B",
+        "422M / 740M / 1.3B"
+       ],
+       [
+        "无机器人数据预训练",
+        "No robot-data pretraining"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        "官方默认 LoRA（约 5% 参数）。GPU 未报告",
+        "Default LoRA (~5% trainable). GPU unreported"
+       ],
+       [
+        "TinyVLA-1B：A6000 上 14ms",
+        "TinyVLA-1B, 14 ms on A6000"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2409.12514",
+           "arXiv 2409.12514"
+          ],
+          "url": "https://arxiv.org/abs/2409.12514"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/liyaxuanliyaxuan/TinyVLA"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "SmolVLA",
+        "SmolVLA"
+       ],
+       [
+        "Hugging Face · 2025.06",
+        "Hugging Face · Jun 2025"
+       ],
+       [
+        "450M（SmolVLM-2 + 约 100M 动作专家）",
+        "450M (SmolVLM-2 and ~100M action expert)"
+       ],
+       [
+        "4 GPU（型号未报告），200k 步，bs 256",
+        "Four GPUs, exact model unspecified in the notes, 200k steps, batch 256"
+       ],
+       [
+        "附件记录单卡 A100、20k 步约 4h（bs 64），复现前核对具体任务和配置",
+        "Source notes cite 1×A100, 20k steps in about 4 h at batch 64. Confirm recipe when reproducing"
+       ],
+       [
+        "未提供",
+        "No documented recipe"
+       ],
+       [
+        "可在 CPU 或消费级 GPU 上运行。延迟未报告",
+        "CPU or consumer GPU supported. Latency unreported in the cited entry"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2506.01844",
+           "arXiv 2506.01844"
+          ],
+          "url": "https://arxiv.org/abs/2506.01844"
+         },
+         {
+          "text": [
+           "LeRobot 文档",
+           "LeRobot docs"
+          ],
+          "url": "https://huggingface.co/docs/lerobot/smolvla"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "RDT2",
+        "RDT2"
+       ],
+       [
+        "清华 thu-ml · 2025.09 / 2026.02",
+        "Tsinghua thu-ml · Sep 2025 / Feb 2026"
+       ],
+       [
+        "≈7.4–8B（推断）：Qwen2.5-VL-7B + 约 400M 动作专家",
+        "7.4–8B inferred, Qwen2.5-VL-7B and ~400M action expert"
+       ],
+       [
+        "两阶段，均为 7×8 GPU（型号未报告）：128k 步 bs 5376。66k 步 bs 2304",
+        "Two stages with 7×8 GPUs each, models unspecified. 128k steps at batch 5376, 66k at batch 2304"
+       ],
+       [
+        "RDT2-VQ >80GB。README 默认 bs 64、10k 步。只调 FM 动作专家约 16GB",
+        "RDT2-VQ >80 GB. Default batch 64, 10k steps. FM action-expert-only setup ~16 GB"
+       ],
+       [
+        "RDT2-VQ 官方脚本：>32GB（A100-40G）",
+        "Official RDT2-VQ script >32 GB, A100-40GB example"
+       ],
+       [
+        "约 16GB（RTX 4090）。UltraFast 约 100ms 反应",
+        "About 16 GB on RTX 4090. UltraFast roughly 100 ms response"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2602.03310",
+           "arXiv 2602.03310"
+          ],
+          "url": "https://arxiv.org/abs/2602.03310"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/thu-ml/RDT2"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "GR00T N1",
+        "GR00T N1"
+       ],
+       [
+        "NVIDIA · 2025.03",
+        "NVIDIA · Mar 2025"
+       ],
+       [
+        "2.2B。N1.5–N1.7 为 3B",
+        "N1 2.2B. Later versions N1.5–N1.7 about 3B in the notes"
+       ],
+       [
+        "最多 1024×H100，约 50k H100·h，bs 16384，200k 步",
+        "Up to 1024×H100. About 50k H100-hours, batch 16384, 200k steps"
+       ],
+       [
+        "默认 bs 64、10k 步。N1.7 要求单卡 ≥40GB。推荐 H100/L40",
+        "Default batch 64, 10k steps. N1.7 single GPU ≥40 GB in the cited configuration, recommended H100/L40"
+       ],
+       [
+        "N1.5 支持（rank 64），用 2×A6000 或 2×4090。官方建议优先全量",
+        "N1.5 rank 64, examples with two A6000 or two RTX 4090. Full tuning is the official preference cited"
+       ],
+       [
+        "N1：L40 63.9ms。N1.6：H100 38ms / 4090 44ms",
+        "N1 L40 63.9 ms. N1.6 H100 38 ms or RTX 4090 44 ms. Version-specific results"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2503.14734",
+           "arXiv 2503.14734"
+          ],
+          "url": "https://arxiv.org/abs/2503.14734"
+         },
+         {
+          "text": [
+           "Isaac-GR00T",
+           "Isaac-GR00T"
+          ],
+          "url": "https://github.com/NVIDIA/Isaac-GR00T"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "CogACT",
+        "CogACT"
+       ],
+       [
+        "微软亚研院 · 2024.11",
+        "Microsoft Research Asia · Nov 2024"
+       ],
+       [
+        "7.6B（VLM 约 7B + DiT-B 89M）",
+        "7.6B, ~7B VLM plus 89M DiT-B"
+       ],
+       [
+        "16×A100 约 5 天（1.9k A100·h），bs 256",
+        "16×A100, about 5 d (~1.9k A100-hours), batch 256"
+       ],
+       [
+        "README 示例：8×A100 FSDP，全局 bs 256，约 30 epoch",
+        "README example 8×A100 with FSDP, global batch 256, about 30 epochs"
+       ],
+       [
+        "官方不提供，推荐全量",
+        "No official recipe identified. Full tuning recommended"
+       ],
+       [
+        "A6000 bf16 约 181ms/次。fp32 约 30GB",
+        "A6000 BF16 ~181 ms per call. FP32 ~30 GB"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2411.19650",
+           "arXiv 2411.19650"
+          ],
+          "url": "https://arxiv.org/abs/2411.19650"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/microsoft/CogACT"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "X-VLA",
+        "X-VLA"
+       ],
+       [
+        "清华 AIR 等 · 2025.10",
+        "Tsinghua AIR et al. · Oct 2025"
+       ],
+       [
+        "0.9B",
+        "0.9B"
+       ],
+       [
+        "64×A100，约 4 天（6.1k A100·h），bs 1024，200k 步",
+        "64×A100 about 4 d (~6.1k A100-hours), batch 1024, 200k steps"
+       ],
+       [
+        "bs 128，60k 步。硬件未报告",
+        "Batch 128, 60k steps. Hardware undisclosed"
+       ],
+       [
+        "官方支持（9M 参数）：bs 128，40k 步",
+        "Official recipe, 9M trainable, batch 128, 40k steps"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2510.10274",
+           "arXiv 2510.10274"
+          ],
+          "url": "https://arxiv.org/abs/2510.10274"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/2toINF/X-VLA"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "GO-1",
+        "GO-1"
+       ],
+       [
+        "智元 AgiBot / HKU · 2025.03",
+        "AgiBot and HKU · Mar 2025"
+       ],
+       [
+        "2.82B（GO-1）/ 2.59B（Air）",
+        "GO-1 2.82B, Air 2.59B"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        "约 70GB @ bs 16。论文配置 bs 768、30k 步。只调动作专家约 24GB",
+        "About 70 GB at batch 16. Paper batch 768 and 30k steps. Action-expert-only ~24 GB"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "约 7GB（RTX 4090）。30Hz，chunk 30",
+        "RTX 4090 ~7 GB. Reported 30 Hz, chunk 30"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2503.06669",
+           "arXiv 2503.06669"
+          ],
+          "url": "https://arxiv.org/abs/2503.06669"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/OpenDriveLab/AgiBot-World"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "Galaxea G0",
+        "Galaxea G0"
+       ],
+       [
+        "星海图 Galaxea · 2025.08",
+        "Galaxea · Aug 2025"
+       ],
+       [
+        "≈3B（G0_3B_base）+ Qwen2.5-VL System2。G0Tiny 250M",
+        "G0_3B_base ~3B plus Qwen2.5-VL System 2. G0Tiny 250M"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        ">70GB（A100-80G / H20-96G）",
+        ">70 GB, A100-80GB or H20-96GB"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        ">8GB（3090/4090）。G0Tiny 在 Orin 上 10Hz",
+        ">8 GB on RTX 3090/4090. G0Tiny 10 Hz on Orin"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2509.00576",
+           "arXiv 2509.00576"
+          ],
+          "url": "https://arxiv.org/abs/2509.00576"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/OpenGalaxea/GalaxeaVLA"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "Galaxea G0.5",
+        "Galaxea G0.5"
+       ],
+       [
+        "星海图 Galaxea · 2026.05/08",
+        "Galaxea · May/Aug 2026"
+       ],
+       [
+        "Qwen3.5-2B 初始化（总量未报告，ckpt 约 11GB）",
+        "Qwen3.5-2B initialisation. Total parameter count undisclosed. Checkpoint about 11 GB"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        "真机：16×H20，4–10h。>70GB。LIBERO 配置 bs 8、100k 步",
+        "Hardware task 16×H20, 4–10 h, >70 GB. LIBERO example batch 8, 100k steps"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        ">8GB。AR 130ms / 带 CoT 192ms / FM 190ms（GPU 未注明）",
+        ">8 GB. AR 130 ms, AR with CoT 192 ms, FM 190 ms. GPU unspecified"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2608.11739",
+           "arXiv 2608.11739"
+          ],
+          "url": "https://arxiv.org/abs/2608.11739"
+         },
+         {
+          "text": [
+           "项目页",
+           "Project page"
+          ],
+          "url": "https://opengalaxea.github.io/G05/"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "GraspVLA",
+        "GraspVLA"
+       ],
+       [
+        "银河通用 / PKU · 2025.05",
+        "Galbot and PKU · May 2025"
+       ],
+       [
+        "InternLM2 1.8B + DINOv2 + SigLIP + 动作专家（ckpt 12.6GB）",
+        "InternLM2 1.8B, DINOv2, SigLIP and action expert. Checkpoint 12.6 GB"
+       ],
+       [
+        "合成数据生成：160×RTX 4090，10 天。模型训练 bs 384，硬件未报告",
+        "Synthetic data generation 160×RTX 4090, 10 d. Model training batch 384, GPU unreported"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        "L40S 约 200ms、约 9GB。论文 5Hz",
+        "L40S ~200 ms and ~9 GB. Paper cites 5 Hz"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2505.03233",
+           "arXiv 2505.03233"
+          ],
+          "url": "https://arxiv.org/abs/2505.03233"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/PKU-EPIC/GraspVLA"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "WALL-OSS-0.5",
+        "WALL-OSS-0.5"
+       ],
+       [
+        "自变量 X Square · 2026.05",
+        "X Square Robot · May 2026"
+       ],
+       [
+        "4.16B",
+        "4.16B"
+       ],
+       [
+        "bs 8192，最多 400k 步。硬件未报告",
+        "Batch 8192, up to 400k steps, hardware unreported"
+       ],
+       [
+        "单卡 ≥48GB。LIBERO 示例：bs 4/卡，梯度累积 4，100 epoch",
+        "Single GPU ≥48 GB. LIBERO example 4/GPU, 4 accumulation steps, 100 epochs"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       [
+        "论文 RTX 5090 加速后 15–21Hz。仓库实测 0.2–0.3s，8–12GB",
+        "RTX 5090 optimised, 15–21 Hz in paper. Repository reports 0.2–0.3 s, 8–12 GB"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2605.30877",
+           "arXiv 2605.30877"
+          ],
+          "url": "https://arxiv.org/abs/2605.30877"
+         },
+         {
+          "text": [
+           "wall-x",
+           "wall-x"
+          ],
+          "url": "https://github.com/X-Square-Robot/wall-x"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "LingBot-VA",
+        "LingBot-VA"
+       ],
+       [
+        "蚂蚁 Robbyant · 2026.01",
+        "Robbyant · Jan 2026"
+       ],
+       [
+        "5.3B（Wan2.2-5B + 约 350M 动作流）",
+        "5.3B, Wan2.2-5B and ~350M action flow"
+       ],
+       [
+        "1.4T tokens。硬件未报告",
+        "1.4T tokens. Hardware unreported"
+       ],
+       [
+        "8 卡 FSDP，bs 32–64。RoboTwin 50k 步 / LIBERO 4k 步 / 新本体 3k 步",
+        "8 GPUs FSDP, batches 32–64. RoboTwin 50k steps, LIBERO 4k, new embodiment 3k"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "约 24GB（VAE 和文本编码器 offload）。延迟未报告",
+        "~24 GB with VAE and text encoder offloaded. Latency unreported"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2601.21998",
+           "arXiv 2601.21998"
+          ],
+          "url": "https://arxiv.org/abs/2601.21998"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/Robbyant/lingbot-va"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "LingBot-VLA",
+        "LingBot-VLA"
+       ],
+       [
+        "蚂蚁 Robbyant · 2026.01",
+        "Robbyant · Jan 2026"
+       ],
+       [
+        "≈4B（Qwen2.5-VL-3B + 动作专家）",
+        "~4B, Qwen2.5-VL-3B and action expert"
+       ],
+       [
+        "2 万小时数据。硬件和步数未报告",
+        "20k h of data. GPU and steps unreported"
+       ],
+       [
+        "8 卡合计 261 samples/s（GPU 型号未公开）。bs 256，RoboTwin 20k 步 / 真机 40k 步",
+        "261 samples/s total on 8 GPUs, models unspecified. Batch 256, RoboTwin 20k steps, hardware 40k"
+       ],
+       [
+        "有代码，但没有文档化",
+        "Code indicated, timing and usage undocumented"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2601.18692",
+           "arXiv 2601.18692"
+          ],
+          "url": "https://arxiv.org/abs/2601.18692"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/Robbyant/lingbot-vla"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "DreamZero",
+        "DreamZero"
+       ],
+       [
+        "NVIDIA GEAR · 2026.02",
+        "NVIDIA GEAR · Feb 2026"
+       ],
+       [
+        "14B（Wan2.1-I2V-14B）。有 5B 变体",
+        "14B, Wan2.1-I2V-14B. A 5B variant exists"
+       ],
+       [
+        "100k 步，bs 128。硬件未报告",
+        "100k steps, batch 128, hardware unreported in the notes"
+       ],
+       [
+        "每任务 50k 步。DeepSpeed ZeRO-2，默认 4 卡",
+        "50k steps per task. Default four GPUs with DeepSpeed ZeRO-2"
+       ],
+       [
+        "官方脚本。论文称效果次优",
+        "Official script. Paper reports lower effectiveness in its comparison"
+       ],
+       [
+        "至少 2 卡。H100 约 3s/chunk。2×GB200 全优化 150ms",
+        "Multi-GPU inference in cited setup. ~3 s/chunk H100 in notes. 150 ms on fully optimised GB200 with DreamZero-Flash"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2602.15922",
+           "arXiv 2602.15922"
+          ],
+          "url": "https://arxiv.org/abs/2602.15922"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/dreamzero0/dreamzero"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "Motus",
+        "Motus"
+       ],
+       [
+        "清华 thu-ml · 2025.12",
+        "Tsinghua thu-ml · Dec 2025"
+       ],
+       [
+        "≈8B（Wan2.2-5B + Qwen3-VL-2B + 动作专家 + 理解专家）",
+        "~8B, Wan2.2-5B, Qwen3-VL-2B, action and understanding experts"
+       ],
+       [
+        "约 8k + 10k GPU·h（型号未报告），bs 256",
+        "~8k + 10k GPU-hours, GPU unspecified, batch 256"
+       ],
+       [
+        "Stage3 约 400 GPU·h。需 ≥80GB/卡",
+        "Stage 3 about 400 GPU-hours, ≥80 GB per GPU"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        ">24GB（预编码 T5）/ 约 41GB。延迟未报告",
+        ">24 GB with pre-encoded T5, about 41 GB otherwise. Latency unreported"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2512.13030",
+           "arXiv 2512.13030"
+          ],
+          "url": "https://arxiv.org/abs/2512.13030"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/thu-ml/Motus"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "Fast-WAM",
+        "Fast-WAM"
+       ],
+       [
+        "清华 IIIS / 星海图 · 2026.03",
+        "Tsinghua IIIS and Galaxea · Mar 2026"
+       ],
+       [
+        "6B（Wan2.2-5B + 1B 动作专家）",
+        "6B, Wan2.2-5B and 1B action expert"
+       ],
+       [
+        "无具身预训练",
+        "No embodied pretraining"
+       ],
+       [
+        "LIBERO：8 卡 20k 步。RoboTwin：64 卡 30k 步。batch 和时长未报告",
+        "LIBERO 8 GPUs and 20k steps, RoboTwin 64 GPUs and 30k steps. Batch and duration unreported"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "RTX 5090D 190ms。4090 编译后 110ms。H20 210ms",
+        "RTX 5090D 190 ms. Compiled RTX 4090 110 ms. H20 210 ms"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2603.16666",
+           "arXiv 2603.16666"
+          ],
+          "url": "https://arxiv.org/abs/2603.16666"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/yuantianyuan01/FastWAM"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "OpenWAM（NUS 等）",
+        "OpenWAM (NUS et al.)"
+       ],
+       [
+        "NUS / 清华 / 北大等 · 2026.09",
+        "NUS, Tsinghua, PKU et al. · Sep 2026"
+       ],
+       [
+        "≈6B（Wan2.2-5B + 1B ActionDiT）",
+        "~6B, Wan2.2-5B and 1B ActionDiT"
+       ],
+       [
+        "128×H200，约 7 天，bs 3072，155,862 步",
+        "128×H200, about 7 d, batch 3072, 155,862 steps"
+       ],
+       [
+        "推荐 8×80GB。bs 256，6k–119k 步（视任务）",
+        "Eight 80 GB GPUs recommended, batch 256, 6k–119k steps by task"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "RTX 5090 约 170ms（compile + CUDA Graph）",
+        "RTX 5090 ~170 ms with compilation and CUDA Graph"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2609.07398",
+           "arXiv 2609.07398"
+          ],
+          "url": "https://arxiv.org/abs/2609.07398"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/OpenWAM-Official/OpenWAM"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "OpenWAM（Stanford）",
+        "OpenWAM (Stanford)"
+       ],
+       [
+        "Stanford · 2026.10",
+        "Stanford · Oct 2026"
+       ],
+       [
+        "Wan2.2-5B 视频专家 + 动作专家",
+        "Wan2.2-5B video expert plus action expert"
+       ],
+       [
+        "32×B200，14 天",
+        "32×B200, 14 d"
+       ],
+       [
+        "LIBERO：4×48GB GPU，有效 bs 10，10k 步",
+        "LIBERO 4×48 GB GPUs, effective batch 10, 10k steps"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2610.07922",
+           "arXiv 2610.07922"
+          ],
+          "url": "https://arxiv.org/abs/2610.07922"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/OpenWAM/OpenWAM"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "UniWAM",
+        "UniWAM"
+       ],
+       [
+        "港科广等 · 2026.10",
+        "HKUST (Guangzhou) et al. · Oct 2026"
+       ],
+       [
+        "8B（Qwen3-VL-2B + Wan2.2-5B + 动作预测器）",
+        "8B, Qwen3-VL-2B, Wan2.2-5B and action predictor"
+       ],
+       [
+        "32×H800，7 天",
+        "32×H800, 7 d"
+       ],
+       [
+        "论文为 RoboTwin 8×H800 12h、bs 40、200k 步，LIBERO 8×H800 20h。README 为 RoboTwin 8×H100 10h。时长与步数需核对配置口径。",
+        "Paper: RoboTwin 8×H800 for 12 h, batch 40 and 200k optimisation steps. LIBERO 8×H800 for 20 h. Repository: RoboTwin 8×H100 for 10 h. Verify whether timings and recipes refer to the same run"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "2–4 步 flow。延迟未报告",
+        "2–4 flow integration steps. Latency unreported"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2610.02054",
+           "arXiv 2610.02054"
+          ],
+          "url": "https://arxiv.org/abs/2610.02054"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/UniWAM/UniWAM"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "VLAct",
+        "VLAct"
+       ],
+       [
+        "StarVLA 团队 · 2026.08",
+        "StarVLA team · Aug 2026"
+       ],
+       [
+        "Qwen3-VL-4B + 动作头",
+        "Qwen3-VL-4B plus action head"
+       ],
+       [
+        "继续预训练：16 GPU（型号未报告），100k 步，bs 16/卡",
+        "Continued pretraining on 16 GPUs, model unspecified, 100k steps, 16 samples/GPU"
+       ],
+       [
+        "真机：8×H800，50k 步",
+        "Hardware run, 8×H800 and 50k steps"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "未报告",
+        "Unreported"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2608.27550",
+           "arXiv 2608.27550"
+          ],
+          "url": "https://arxiv.org/abs/2608.27550"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/starVLA/VLAct"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "TurboVLA",
+        "TurboVLA"
+       ],
+       [
+        "华科 / 华为 · 2026.07",
+        "HUST and Huawei · Jul 2026"
+       ],
+       [
+        "0.2B / 0.4B",
+        "0.2B / 0.4B"
+       ],
+       [
+        "无具身预训练",
+        "No embodied pretraining"
+       ],
+       [
+        "LIBERO：4×4090，40k 步，bs 128。RoboTwin：8×H100，150k 步，bs 512",
+        "LIBERO 4×RTX 4090, 40k steps, batch 128. RoboTwin 8×H100, 150k steps, batch 512"
+       ],
+       [
+        "无",
+        "No documented recipe"
+       ],
+       [
+        "RTX 4090：31.2ms，0.9GB。CUDA Graph 后 7.42ms",
+        "RTX 4090 31.2 ms and 0.9 GB, 7.42 ms using CUDA Graph"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2607.27205",
+           "arXiv 2607.27205"
+          ],
+          "url": "https://arxiv.org/abs/2607.27205"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/H-EmbodVis/TurboVLA"
+         }
+        ]
+       }
+      ],
+      [
+       [
+        "VLA-JEPA",
+        "VLA-JEPA"
+       ],
+       [
+        "中科大等 · 2026.02",
+        "USTC et al. · Feb 2026"
+       ],
+       [
+        "Qwen3-VL-2B + DiT-B 动作头（V-JEPA2 仅训练时使用）",
+        "Qwen3-VL-2B plus DiT-B action head. V-JEPA2 used during training"
+       ],
+       [
+        "8×A100，50k 步，bs 256。时长未报告",
+        "8×A100, 50k steps, batch 256. Runtime unreported"
+       ],
+       [
+        "8×A100：仿真 30k 步，真机 20k 步",
+        "8×A100, simulation 30k steps, hardware 20k steps"
+       ],
+       [
+        "无（LeRobot 版可冻结 Qwen）",
+        "No LoRA recipe in source notes. Qwen can be frozen in the cited LeRobot variant"
+       ],
+       [
+        "未报告（4 步去噪）",
+        "Unreported. Four denoising steps"
+       ],
+       {
+        "links": [
+         {
+          "text": [
+           "arXiv 2602.10098",
+           "arXiv 2602.10098"
+          ],
+          "url": "https://arxiv.org/abs/2602.10098"
+         },
+         {
+          "text": [
+           "GitHub",
+           "GitHub"
+          ],
+          "url": "https://github.com/ginwind/VLA-JEPA"
+         }
+        ]
+       }
+      ]
+     ],
+     "wide": true
+    },
+    "4": {
+     "title": [
+      "表格标签及证据强弱",
+      "Evidence labels"
+     ],
+     "headers": [
+      [
+       "标签",
+       "Label"
+      ],
+      [
+       "怎么算",
+       "Method"
+      ],
+      [
+       "怎么看",
+       "Interpretation"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "原文 A100／A100·h",
+        "Reported A100 / A100-hours"
+       ],
+       [
+        "A100 原硬件上的训练时长或 GPU·小时，按实际设备数缩放。",
+        "Scale source A100 runtime or summed GPU-hours by device counts."
+       ],
+       [
+        "源值可追溯。六卡效率仍需测。",
+        "Traceable source figure. Six-GPU efficiency remains empirical."
+       ]
+      ],
+      [
+       [
+        "换算",
+        "Conversion"
+       ],
+       [
+        "来源 GPU·小时 × 工作负载换算系数 ÷ 六张卡。",
+        "Source GPU-hours × workload factor ÷ six GPUs."
+       ],
+       [
+        "附件按 ±50% 量级做预算，属于假设误差。",
+        "The notes budget roughly ±50%, a heuristic."
+       ]
+      ],
+      [
+       [
+        "吞吐",
+        "Throughput"
+       ],
+       [
+        "利用训练样本数和时间，折算相应 batch 与步数。",
+        "Use samples per second at the relevant batch and number of steps."
+       ],
+       [
+        "同骨干只能给代理值。附件按 ±50% 量级预留。",
+        "Same-backbone figures are proxies. The notes allow roughly ±50%."
+       ]
+      ],
+      [
+       [
+        "FLOPs",
+        "FLOPs"
+       ],
+       [
+        "密集 Transformer 粗略取每 token 训练 FLOPs ≈ 6 × 参数量，再乘样本 token 数和总样本数。",
+        "For a dense Transformer, approximate FLOPs per token as six times parameters, then multiply by tokens per sample and sample count."
+       ],
+       [
+        "按 100 TFLOPS/卡及约两倍不确定性出区间。",
+        "Plan using 100 TFLOPS/GPU and about a factor-of-two uncertainty."
+       ]
+      ],
+      [
+       [
+        "×4 排期",
+        "×4 schedule scenario"
+       ],
+       [
+        "附件常用保守训练排期乘数。",
+        "Training schedule multiplier used in the notes."
+       ],
+       [
+        "与推理延迟和已测耗时单列。",
+        "Keep separate from inference latency and measured runtime."
+       ]
+      ],
+      [
+       [
+        "用户经验值",
+        "User observation"
+       ],
+       [
+        "UniWAM 使用四张 A100 约 8 天。",
+        "UniWAM took about eight days on four A100s in the user record."
+       ],
+       [
+        "只对应那次运行，保留设备数和口径。",
+        "Specific to that run and device count."
+       ]
+      ],
+      [
+       [
+        "推断",
+        "Inferred"
+       ],
+       [
+        "用相近模型、骨干或显卡作类比。",
+        "Use a comparable model, backbone or accelerator as a proxy."
+       ],
+       [
+        "证据最弱，优先验证。",
+        "Prioritise validation."
+       ]
+      ]
+     ]
+    },
+    "5": {
+     "title": [
+      "附件采用的硬件换算情景",
+      "Hardware conversion scenarios in the source notes"
+     ],
+     "headers": [
+      [
+       "设备",
+       "Accelerator"
+      ],
+      [
+       "BF16 标称参考（TFLOPS）",
+       "Indicative BF16 peak (TFLOPS)"
+      ],
+      [
+       "训练预算折合 A100",
+       "A100-equivalent planning factor"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "A100",
+        "A100"
+       ],
+       [
+        "312",
+        "312"
+       ],
+       [
+        "1×",
+        "1×"
+       ]
+      ],
+      [
+       [
+        "H100 / H800 / H200",
+        "H100 / H800 / H200"
+       ],
+       [
+        "989（按 Hopper 代表值）",
+        "989 (representative Hopper value)"
+       ],
+       [
+        "2.5–3×，示例取 2.75×",
+        "2.5–3×, with 2.75× in the example"
+       ]
+      ],
+      [
+       [
+        "B200",
+        "B200"
+       ],
+       [
+        "约 2250（附件取值）",
+        "~2250 (source-note assumption)"
+       ],
+       [
+        "4–5×",
+        "4–5×"
+       ]
+      ],
+      [
+       [
+        "H20",
+        "H20"
+       ],
+       [
+        "148（附件取值）",
+        "148 (source-note assumption)"
+       ],
+       [
+        "0.5–0.7×",
+        "0.5–0.7×"
+       ]
+      ],
+      [
+       [
+        "TPU v4 单芯片",
+        "TPU v4 per chip"
+       ],
+       [
+        "275",
+        "275"
+       ],
+       [
+        "约 0.9×",
+        "~0.9×"
+       ]
+      ]
+     ]
+    }
+   },
+   "sectionLinks": {
+    "3": [
+     [
+      "UniWAM 论文训练配置",
+      "UniWAM training configuration",
+      "https://arxiv.org/html/2610.02054v1"
+     ],
+     [
+      "UniWAM 官方仓库与 RoboTwin 耗时",
+      "UniWAM repository and RoboTwin timing",
+      "https://github.com/UniWAM/UniWAM"
+     ],
+     [
+      "DreamZero 推理优化与计时",
+      "DreamZero inference optimisation and timing",
+      "https://arxiv.org/html/2602.15922v1"
+     ]
+    ],
+    "5": [
+     [
+      "NVIDIA A100 官方规格",
+      "NVIDIA A100 specifications",
+      "https://www.nvidia.com/en-us/data-center/a100/"
+     ],
+     [
+      "NVIDIA H100 官方规格",
+      "NVIDIA H100 specifications",
+      "https://www.nvidia.com/en-us/data-center/h100/"
+     ]
+    ],
+    "6": [
+     [
+      "openpi 训练脚本的设备整除检查",
+      "openpi batch divisibility check",
+      "https://github.com/Physical-Intelligence/openpi/blob/main/scripts/train.py"
+     ],
+     [
+      "FlashAttention GPU 支持说明",
+      "FlashAttention GPU requirements",
+      "https://github.com/Dao-AILab/flash-attention"
+     ]
+    ]
+   },
+   "links": []
+  },
+  {
    "id": "robot-paper-list",
    "area": "frontier-science",
    "relatedArticle": "embodied-data",

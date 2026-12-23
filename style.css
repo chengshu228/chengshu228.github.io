@@ -879,6 +879,13 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .roomFlow .branches div+div{background:color-mix(in srgb,var(--mint) 10%,var(--card))}
 .roomFlow .branches div+div b,.articleBody .roomFlow p{color:var(--mint)}
 .articleBody .roomFlow p{font-size:14px;margin:13px 0 0;line-height:1.65}
+@media(min-width:761px){
+ .articleTableScroll{overflow-x:auto;margin:22px 0;max-width:100%}
+ .articleBody .articleTableScroll .articleTable{min-width:980px;margin:0}
+ .articleTableScroll .articleTable.compare th:first-child{width:11%;min-width:115px}
+ .articleTableScroll .articleTable th,.articleTableScroll .articleTable td{min-width:92px}
+ .articleTableScroll .articleTable td:last-child a{display:block}
+}
 .articleBody .articleTable{margin:22px 0;line-height:1.6;font-size:15px}
 .articleTable caption{text-align:left;padding-bottom:10px}
 .articleTable :is(th,td){vertical-align:top}
