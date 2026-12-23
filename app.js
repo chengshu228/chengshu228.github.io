@@ -62,10 +62,10 @@ const hostLabels={
  personal:['个人项目','Personal project']
 }
 const studyRoles={
- pipes:['博士后研究员 · 子课题负责人','Postdoctoral Researcher · Subproject lead'],
+ pipes:['博士后 · 子课题负责人','Postdoc · Subproject lead'],
  esg:['研究合作 · 参与人','Research collaborator'],
  finance:['独立研究项目 · 核心参与人','Independent research project · Core contributor'],
- wsi:['博士后研究员 · 国家级项目参与人','Postdoctoral Researcher · Contributor to a national research project'],
+ wsi:['博士后 · 国家级项目参与人','Postdoc · Contributor to a national research project'],
  lattice:['核心参与人','Core contributor'],thesis:['博士研究生 · 固体地球物理学','PhD student · Solid Earth Geophysics']
 }
 function projectOrg(e,full=false){
@@ -1698,7 +1698,7 @@ function methodGraphic(id,level=2){
   vision:[['一次观测如何传到下游','Following a single observation'],[['视觉测试台','Vision bench'],['ROS 2 消息','ROS 2 message'],['下游接收端','Receiving service']],['逐项核对同一条观测，区分视觉识别误差与消息传递问题。','Comparing fields at each step separates recognition errors from transport issues.']],
   arm:[['从通用评测到单臂拾取验证','From benchmark to pickup test'],[['RoboTwin 选型','RoboTwin screening'],['MuJoCo 仿真','MuJoCo simulation'],['π0.5 与 GR00T 验证','π0.5 and GR00T testing']],['以 π0.5 为例，标准场景成功 376/500 回合，随机化场景成功 263/500 回合。两者相差 22.6 个百分点。这些分数只反映基准表现，不能推算真机拾取成功率。','In RoboTwin, π0.5 succeeded in 376 of 500 standard episodes and 263 of 500 randomized episodes, a gap of 22.6 percentage points. These scores do not measure pickup success on the physical robot.']],
   robotwin:[['一轮完整评测','One complete run'],[['50 项操作任务','50 tasks'],['2 种场景','2 conditions'],['各 10 回合','10 episodes each']],['每项任务在标准场景和随机化场景中各运行 10 回合，共 1,000 回合。','Ten episodes per task in each of two settings total 1,000 episodes.']],
-  pipes:[['关阀实验 · 传感器配置对比','Closed-valve test · sensor comparison'],[['仅压力 · 0.9851','Pressure · 0.9851'],['压力 + 流量 · 0.9924','Pressure + flow · 0.9924']],['增加流量信号后，F1 提高 0.0073。该对比用于评估额外传感器的部署价值。','Adding flow increased F1 by 0.0073. This comparison informed the decision on whether to install an extra sensor.']],
+  pipes:[['关阀实验 · 传感器配置对比','Closed-valve test · sensor comparison'],[['仅压力 · 0.9851','Pressure · 0.9851'],['压力 + 流量 · 0.9924','Pressure + flow · 0.9924']],['图中两项数值均为关阀实验中的泄漏检测 F1，用于评估是否需要加装流量传感器。','The two F1 scores compare leak detection with the valve closed to help assess whether to add a flow sensor.']],
   inspect:[['人工标注线段的三项检查','Three checks on annotated lines'],[['轴线夹角','Angle'],['交点区间','Intersection range'],['手柄距离','Handle distance']],['分别检查手柄轴线与卡口的几何关系。没有有效标注时返回“未知”。','The test uses annotated handle and holder geometry. Without valid annotations the result is unknown.']],
   esg:[['从招聘文本到分类模型','From job descriptions to a classifier'],[['清洗原始文本','Clean text'],['模型标注与人工复核','Label and review'],['微调 FinBERT','Tune FinBERT']],['分类标签为环境、社会和非 ESG。','Labels cover environmental, social and non-ESG topics.']]
  }
