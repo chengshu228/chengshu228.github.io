@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>From Dance Video to an Autonomous Humanoid Performance in Eight Steps · Shu Cheng</title>
+<meta name="description" content="Eight steps from 3D pose recovery and motion retargeting to reinforcement learning, simulation checks, hardware deployment and music synchronization.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/robot-dance-workflow/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/robot-dance-workflow/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/robot-dance-workflow/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/robot-dance-workflow/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/robot-dance-workflow/">
+<meta property="og:title" content="From Dance Video to an Autonomous Humanoid Performance in Eight Steps · Shu Cheng">
+<meta property="og:description" content="Eight steps from 3D pose recovery and motion retargeting to reinforcement learning, simulation checks, hardware deployment and music synchronization.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-robot-dance-workflow.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="From Dance Video to an Autonomous Humanoid Performance in Eight Steps · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From Dance Video to an Autonomous Humanoid Performance in Eight Steps · Shu Cheng">
+<meta name="twitter:description" content="Eight steps from 3D pose recovery and motion retargeting to reinforcement learning, simulation checks, hardware deployment and music synchronization.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-robot-dance-workflow.jpg">
+<meta name="twitter:image:alt" content="From Dance Video to an Autonomous Humanoid Performance in Eight Steps · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/robot-dance-workflow/#main","url":"https://chengshu228.github.io/en/articles/robot-dance-workflow/","name":"From Dance Video to an Autonomous Humanoid Performance in Eight Steps · Shu Cheng","description":"Eight steps from 3D pose recovery and motion retargeting to reinforcement learning, simulation checks, hardware deployment and music synchronization.","image":"https://chengshu228.github.io/assets/previews/en/articles-robot-dance-workflow.jpg","inLanguage":"en","headline":"From Dance Video to an Autonomous Humanoid Performance in Eight Steps","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=51bd085df7">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/robot-dance-workflow">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>From Dance Video to an Autonomous Humanoid Performance in Eight Steps</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Engineering Practice</span><span>Whole-body control · Dance reproduction</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Motion retargeting</span><span>Reinforcement learning</span><span>Sim-to-Real</span><span>Music synchronization</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>The source video provides the movement and rhythm to imitate. For the robot to perform the whole routine autonomously, it also needs a feasible motion reference and a tracking policy that uses feedback to maintain balance. These eight steps connect video processing to a hardware performance with music.</p>
+<h3>01 Ingest the dance video</h3>
+<p>Choose footage that shows the whole body, both feet and the floor. Keep its frame timestamps, frame rate and audio, and mark the start, transitions, footfalls and ending. Test the pipeline on a short phrase before processing the full routine.</p>
+<p><strong>Deliverable</strong> · A timestamped video with key beats</p>
+<h3>02 Recover the dancer’s 3D pose</h3>
+<p>Estimate 3D joints and the pelvis trajectory frame by frame, then normalize coordinates, facing and scale. Monocular depth and occlusion make turns, crossed steps and footfalls worth checking by hand. Interpolate short gaps and verify that smoothing preserves foot contacts and intentional motion peaks.</p>
+<p><strong>Deliverable</strong> · A human skeleton, pelvis trajectory and contact labels</p>
+<h3>03 Retarget to the robot</h3>
+<p>Reconstruct the motion for the robot’s link lengths, joint ranges and degrees of freedom. Use inverse kinematics to preserve important poses and end-effector paths, prioritizing support-foot contact and weight shifts. Reduce the range or shorten a step when a pose is unreachable.</p>
+<p><strong>Deliverable</strong> · A robot joint reference and support-foot timing</p>
+<h3>04 Optimize and check the motion</h3>
+<p>In simulation, check self-collisions, ground penetration, support-foot slip, joint range, speed and expected torque. Review the start, turns, step changes and finish, leaving time for weight transfer. Include stable transitions into and out of the routine. Rework any motion that exceeds hardware specifications before proceeding.</p>
+<p><strong>Deliverable</strong> · A whole-body reference checked against robot limits</p>
+<h3>05 Train a reinforcement learning policy</h3>
+<p>Train a motion-tracking policy in a simulator such as Isaac Lab. The policy turns feedback and the reference motion into control targets. The reward can measure joint, pelvis, foot and heading errors while penalizing slip and abrupt control changes. Start with individual phrases, then train transitions and the full sequence.</p>
+<p><strong>Deliverable</strong> · A policy, reproducible training configuration and validation clips</p>
+<h3>06 Retest and compare in simulation</h3>
+<p>Compare reference playback with the closed-loop policy from matching starting poses and references. Track completion, pelvis and foot errors, footfall timing and limit violations. An independent MuJoCo replay can help expose simulator-specific assumptions. Align joint order, observation scaling and control periods, and log where any fall or loss of tracking occurs.</p>
+<p><strong>Deliverable</strong> · Comparable results and a failure log</p>
+<h3>07 Transfer from simulation to hardware</h3>
+<p>Check joint directions, zero offsets, timing and actuator limits on the physical platform and use measurements to calibrate simulation. Set perturbation ranges for friction, mass, noise and delay based on observed variation. Use an exclusion zone, a trained operator, emergency stop access and manufacturer-approved safeguards. Validate standing and low-amplitude motion before testing successive phrases.</p>
+<p><strong>Deliverable</strong> · Hardware configuration and staged acceptance records</p>
+<h3>08 Deploy and synchronize the music</h3>
+<p>Mark musical accents and corresponding footfalls. Use a shared monotonic clock to align audio playback and the motion timeline. Measure actual footfalls against the beat markers, compensate measured fixed audio delay and check drift over the routine. Tie playback, pause and stop to the robot’s safety state. Validate timing on short phrases before running the full routine.</p>
+<p><strong>Deliverable</strong> · A repeatable routine, audio track and synchronization log</p>
+<h3>G1 simulation example</h3>
+<p>The current G1 example uses one policy to track 29 joints through a 41.2-second, six-part routine in MuJoCo. It validates full-routine tracking in simulation. Hardware transfer, a complete hardware performance and synchronization with music each require their own validation.</p><h3>Related project</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/projects/g1/">Reception robot · Dance and balance<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2508.08241">Whole-body motion tracking · BeyondMimic<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://isaac-sim.github.io/IsaacLab/v3.1.0/source/concepts/actuators.html">Isaac Lab actuator documentation<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://mujoco.readthedocs.io/en/stable/computation.html">MuJoCo contact and constraint documentation<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=da20314646"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="search.js?v=b211e6a6f6"></script><script src="app.js?v=93eb6836ae"></script>
+</body></html>

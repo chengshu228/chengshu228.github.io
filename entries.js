@@ -5075,6 +5075,69 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "robot-dance-workflow",
+   "area": "practice",
+   "project": "g1",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 4,
+   "title": [
+    "人形机器人如何自主跳舞｜从舞蹈视频到真机执行的八步流程",
+    "From Dance Video to an Autonomous Humanoid Performance in Eight Steps"
+   ],
+   "desc": [
+    "从三维姿态提取、动作重定向到强化学习、仿真复测和音乐同步，说明八个环节的阶段产出与检查项。",
+    "Eight steps from 3D pose recovery and motion retargeting to reinforcement learning, simulation checks, hardware deployment and music synchronization."
+   ],
+   "sub": [
+    "全身运动控制 · 舞蹈复现",
+    "Whole-body control · Dance reproduction"
+   ],
+   "keywords": [
+    [
+     "动作重定向",
+     "Motion retargeting"
+    ],
+    [
+     "强化学习",
+     "Reinforcement learning"
+    ],
+    [
+     "虚实迁移",
+     "Sim-to-Real"
+    ],
+    [
+     "音乐同步",
+     "Music synchronization"
+    ]
+   ],
+   "richBody": [
+    "<p>视频提供的是要模仿的动作和节奏。要让机器人自主跳完整段舞，还需要把人体动作转成机器人可执行的参考轨迹，并训练跟踪策略，在执行中根据状态反馈维持平衡。下面按八步从视频走到带音乐的实机演出。</p>\n<h3>01 导入舞蹈视频</h3>\n<p>选择身体、双脚和地面都可见的片段。保留原始帧的时间戳、帧率和音轨，记录起舞、换步、落脚与收尾的位置。用几个节拍清晰的片段先跑通流程，再处理完整舞序。</p>\n<p><strong>阶段产出</strong> · 带时间轴的视频和重点节拍</p>\n<h3>02 提取人体三维姿态</h3>\n<p>逐帧估计人体关节和骨盆轨迹，统一坐标系、朝向和尺度。单目视频会受遮挡和深度歧义影响，尤其要复核转身、交叉步和落脚。短时缺失可以插值，落脚时刻和明显的踢腿峰值要单独检查，避免被平滑抹掉。</p>\n<p><strong>阶段产出</strong> · 人体骨架、骨盆轨迹和接触标注</p>\n<h3>03 重定向到机器人</h3>\n<p>按目标机器人的骨架、关节范围和肢体比例重建动作。用逆运动学尽量保留关键姿态、手脚轨迹和舞步方向，优先对齐支撑脚和换重心的时机。遇到机器人无法达到的姿态，缩小动作幅度或调整步长。</p>\n<p><strong>阶段产出</strong> · 机器人参考关节轨迹和支撑脚时序</p>\n<h3>04 优化轨迹并做安全检查</h3>\n<p>在仿真中检查自碰撞、脚底穿地、支撑脚滑移，以及关节角度、速度和预计力矩。重点处理起舞、转身换步和收尾，给重心转移留出时间。保留能回到站姿的首尾过渡；超出设备规格的动作先改编，再重新检查。</p>\n<p><strong>阶段产出</strong> · 通过约束检查的全身参考动作</p>\n<h3>05 训练强化学习策略</h3>\n<p>用处理后的轨迹做运动跟踪目标。在 Isaac Lab 等仿真环境中训练策略，让它根据机器人当前状态和参考动作输出控制目标。奖励可衡量关节、骨盆、足端和朝向的跟踪误差，并约束打滑和控制动作突变。先练单段，再练段间连接和整段舞序。</p>\n<p><strong>阶段产出</strong> · 可复现的策略、训练配置和验证片段</p>\n<h3>06 仿真复测与对比</h3>\n<p>在相同起始姿态和动作参考下，对比参考轨迹回放与闭环策略。分别记录全程完成率、骨盆和足端跟踪误差、落脚节拍偏差和越限事件。可用 MuJoCo 做独立复测，统一关节顺序、观测尺度和控制周期，并记录跌倒、失跟及落脚错误发生在哪一段。</p>\n<p><strong>阶段产出</strong> · 可复查的对比结果和失败记录</p>\n<h3>07 从仿真迁移到真机</h3>\n<p>先核对实机的关节方向、零位、控制周期和执行器限制，用测量结果校准仿真。根据可测的差异设置摩擦、质量、传感噪声、通信和执行延迟的扰动范围。真机测试应在隔离场地，由受训人员监督，按厂商要求配置急停和防护，先验证站姿和低幅动作，再逐段验收。</p>\n<p><strong>阶段产出</strong> · 实机配置、分阶段验收记录</p>\n<h3>08 部署并同步音乐</h3>\n<p>提前标记音乐重拍与舞步落脚点，用同一单调时钟对齐音频开始和舞序起点。记录实际落脚与目标节拍的偏差，补偿可测的固定音频延迟，并验证整段是否有漂移。播放、暂停和停止需要和机器人安全状态联动；同步测试先用短片段，逐步扩到整段。</p>\n<p><strong>阶段产出</strong> · 可重复演出的舞序、音轨与同步记录</p>\n<h3>G1 仿真案例</h3>\n<p>现有 G1 案例在 MuJoCo 中用一套策略跟踪 29 个关节，完成了 41.2 秒六段连跳。这个结果验证了仿真中的整段动作跟踪。真机虚实迁移、整段演出和带音乐同步仍需分别验收。</p>",
+    "<p>The source video provides the movement and rhythm to imitate. For the robot to perform the whole routine autonomously, it also needs a feasible motion reference and a tracking policy that uses feedback to maintain balance. These eight steps connect video processing to a hardware performance with music.</p>\n<h3>01 Ingest the dance video</h3>\n<p>Choose footage that shows the whole body, both feet and the floor. Keep its frame timestamps, frame rate and audio, and mark the start, transitions, footfalls and ending. Test the pipeline on a short phrase before processing the full routine.</p>\n<p><strong>Deliverable</strong> · A timestamped video with key beats</p>\n<h3>02 Recover the dancer’s 3D pose</h3>\n<p>Estimate 3D joints and the pelvis trajectory frame by frame, then normalize coordinates, facing and scale. Monocular depth and occlusion make turns, crossed steps and footfalls worth checking by hand. Interpolate short gaps and verify that smoothing preserves foot contacts and intentional motion peaks.</p>\n<p><strong>Deliverable</strong> · A human skeleton, pelvis trajectory and contact labels</p>\n<h3>03 Retarget to the robot</h3>\n<p>Reconstruct the motion for the robot’s link lengths, joint ranges and degrees of freedom. Use inverse kinematics to preserve important poses and end-effector paths, prioritizing support-foot contact and weight shifts. Reduce the range or shorten a step when a pose is unreachable.</p>\n<p><strong>Deliverable</strong> · A robot joint reference and support-foot timing</p>\n<h3>04 Optimize and check the motion</h3>\n<p>In simulation, check self-collisions, ground penetration, support-foot slip, joint range, speed and expected torque. Review the start, turns, step changes and finish, leaving time for weight transfer. Include stable transitions into and out of the routine. Rework any motion that exceeds hardware specifications before proceeding.</p>\n<p><strong>Deliverable</strong> · A whole-body reference checked against robot limits</p>\n<h3>05 Train a reinforcement learning policy</h3>\n<p>Train a motion-tracking policy in a simulator such as Isaac Lab. The policy turns feedback and the reference motion into control targets. The reward can measure joint, pelvis, foot and heading errors while penalizing slip and abrupt control changes. Start with individual phrases, then train transitions and the full sequence.</p>\n<p><strong>Deliverable</strong> · A policy, reproducible training configuration and validation clips</p>\n<h3>06 Retest and compare in simulation</h3>\n<p>Compare reference playback with the closed-loop policy from matching starting poses and references. Track completion, pelvis and foot errors, footfall timing and limit violations. An independent MuJoCo replay can help expose simulator-specific assumptions. Align joint order, observation scaling and control periods, and log where any fall or loss of tracking occurs.</p>\n<p><strong>Deliverable</strong> · Comparable results and a failure log</p>\n<h3>07 Transfer from simulation to hardware</h3>\n<p>Check joint directions, zero offsets, timing and actuator limits on the physical platform and use measurements to calibrate simulation. Set perturbation ranges for friction, mass, noise and delay based on observed variation. Use an exclusion zone, a trained operator, emergency stop access and manufacturer-approved safeguards. Validate standing and low-amplitude motion before testing successive phrases.</p>\n<p><strong>Deliverable</strong> · Hardware configuration and staged acceptance records</p>\n<h3>08 Deploy and synchronize the music</h3>\n<p>Mark musical accents and corresponding footfalls. Use a shared monotonic clock to align audio playback and the motion timeline. Measure actual footfalls against the beat markers, compensate measured fixed audio delay and check drift over the routine. Tie playback, pause and stop to the robot’s safety state. Validate timing on short phrases before running the full routine.</p>\n<p><strong>Deliverable</strong> · A repeatable routine, audio track and synchronization log</p>\n<h3>G1 simulation example</h3>\n<p>The current G1 example uses one policy to track 29 joints through a 41.2-second, six-part routine in MuJoCo. It validates full-routine tracking in simulation. Hardware transfer, a complete hardware performance and synchronization with music each require their own validation.</p>"
+   ],
+   "links": [
+    [
+     "全身动作跟踪论文 · BeyondMimic",
+     "Whole-body motion tracking · BeyondMimic",
+     "https://arxiv.org/abs/2508.08241"
+    ],
+    [
+     "Isaac Lab 执行器文档",
+     "Isaac Lab actuator documentation",
+     "https://isaac-sim.github.io/IsaacLab/v3.1.0/source/concepts/actuators.html"
+    ],
+    [
+     "MuJoCo 接触与约束文档",
+     "MuJoCo contact and constraint documentation",
+     "https://mujoco.readthedocs.io/en/stable/computation.html"
+    ]
+   ]
+  },
+  {
    "id": "paper-doorman",
    "area": "frontier-science",
    "relatedArticle": "robot-paper-list",
