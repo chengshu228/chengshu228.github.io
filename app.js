@@ -1016,14 +1016,18 @@ function timelineChoice(e,active){
  ${experience?`${careerRole(e)}${experienceLocation(e)}`:type==='project'?projectRole(e,true):entryKeywords(e)}</span>
  ${icon('next',16)}</button>`
 }
+function citationText(text,name){
+ // The copy buttons read textContent, so formatting never enters the citation.
+ return esc(text).replace(name,'<strong>$&</strong>')
+}
 function paperCitation(e){
  if(!e.citation)return ''
  const copy=(key,name)=>`<button type="button" class="more" data-reference="${key}" aria-live="polite">${icon('link',15)}${t('复制 ','Copy ')}${name}</button>`
  return `<section class="paperSection paperCitation">
  <h3>${t('引用格式',e.id==='patent'?'Cite this patent':e.id==='thesis'?'Cite this dissertation':'Cite this paper')}</h3>
  <div class="referenceActions">${copy('apa','APA')}${copy('bib','BibTeX')}${e.doi?copy('doi','DOI'):e.applicationNumber?copy('application',t('申请号','application number')):''}</div>
- <p data-value="apa">${esc(e.citation.apa).replace(esc(e.citation.journal),j=>'<em>'+j+'</em>')}</p>
- <details><summary>${t('查看 BibTeX','View BibTeX')}</summary><pre data-value="bib">${esc(e.citation.bib)}</pre></details>
+ <p data-value="apa">${citationText(e.citation.apa,'Cheng, S.').replace(esc(e.citation.journal),j=>'<em>'+j+'</em>')}</p>
+ <details><summary>${t('查看 BibTeX','View BibTeX')}</summary><pre data-value="bib">${citationText(e.citation.bib,'Cheng, Shu')}</pre></details>
  </section>`
 }
 function paperRepository(e){
