@@ -473,8 +473,8 @@ const portfolio = {
     "Nanshan District, Shenzhen"
    ],
    "desc": [
-    "我参与南方科技大学的招聘文本研究，负责将非结构化职位描述整理为可训练的数据，并微调 FinBERT，识别招聘信息中的环境与社会议题。",
-    "I contributed to a study of environmental and social issues in job postings at SUSTech. I prepared unstructured job descriptions for model training and fine-tuned FinBERT to classify the text."
+    "这项研究关注企业如何在招聘信息中描述岗位涉及的环境与社会责任。我参与清洗原始招聘文本，并根据研究团队的分类标准设计提示词，引导大语言模型为抽取的职位描述生成初始标签。标签经人工复核后，我用这些样本微调 FinBERT，将招聘文本批量分为环境、社会和非 ESG 三类。",
+    "The study examined how employers describe environmental and social responsibilities in job postings. I helped clean the source text and designed prompts that guided a large language model in applying the study’s criteria to a sample of job descriptions. After human review of the proposed labels, I fine-tuned FinBERT on those examples to classify passages in batches as environmental, social or non-ESG."
    ],
    "body": [
     [
@@ -544,12 +544,20 @@ const portfolio = {
    ],
    "skills": [
     [
-     "提示词设计",
-     "Prompt design"
+     "大规模语料清洗",
+     "Large-scale corpus cleaning"
+    ],
+    [
+     "提示词设计（Prompt Engineering）",
+     "Prompt Engineering"
     ],
     [
      "大模型辅助标注",
      "LLM-assisted labeling"
+    ],
+    [
+     "人工复核",
+     "Human review"
     ],
     [
      "FinBERT 微调",
@@ -562,14 +570,14 @@ const portfolio = {
    ],
    "outcome": [
     [
-     "参与清洗",
-     "约 3 TB 原始招聘文本",
-     "，用大语言模型辅助标注，经人工复核后微调 FinBERT，自动识别环境、社会和非 ESG 三类文本。"
+     "为识别职位描述中的环境与社会议题，我参与清洗了",
+     "约 3 TB 的原始招聘文本",
+     "。我将研究团队的分类标准写入提示词，让大语言模型为抽取的样本生成初始标签。标签经人工复核后，我用这些样本微调 FinBERT，将招聘文本批量分为环境、社会和非 ESG 三类。"
     ],
     [
-     "I helped clean ",
+     "To identify environmental and social themes in job descriptions, I helped clean ",
      "about 3 TB of raw job postings",
-     " and fine-tuned FinBERT on human-reviewed LLM labels to classify passages as environmental, social or non-ESG."
+     ". I turned the study’s classification criteria into prompts so a large language model could suggest labels for a sample of the text. I then fine-tuned FinBERT on the human-reviewed examples to classify passages in batches as environmental, social or non-ESG."
     ]
    ]
   },
