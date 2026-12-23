@@ -152,8 +152,8 @@ function hero(){return `<section class="hero">
  </section>`}
 // Keep example repositories separate from the full project and its demos.
 const exampleTitles={
- robotwin:['GitHub · 评测示例','GitHub · Evaluation example'],
- g1:['GitHub · 运动分析示例','GitHub · Motion analysis example']
+ robotwin:['GitHub · 评测示例（需授权）','GitHub · Evaluation example (access required)'],
+ g1:['GitHub · 运动分析示例（需授权）','GitHub · Motion analysis example (access required)']
 }
 function exampleLink(e,compact=false){
  const title=exampleTitles[e.id]
