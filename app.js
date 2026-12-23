@@ -426,8 +426,8 @@ function studyMaterials(e){
   !codeUrls.has(link[2])&&all.findIndex(x=>x[2]===link[2])===i)
  const relatedLinks=relatedEntries(e).filter(x=>!links.some(link=>link[2].replace(/index.html$/,'')===href(x).replace(/index.html$/,'')))
  const sources=links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
- const repo=repositoryLinks(e)
- const html=sources||repo?`<div class="studyResources" role="group" aria-label="${t('科研资料','Research resources')}"><div class="resources">${sources}${repo}</div></div>`:''
+ const {code,reference}=repositoryLinks(e)
+ const html=sources||code||reference?`<div class="studyResources" role="group" aria-label="${t('科研资料','Research resources')}"><div class="resources">${sources}${code}${reference}</div></div>`:''
  return {group,relatedLinks,html}
 }
 function studyContent(e){
@@ -730,16 +730,6 @@ function guideDiagram(caption,height,marks){
  <g fill="var(--ink)" text-anchor="middle" font-size="13" font-weight="600">${marks}</g>
  </svg><figcaption class="waveNote">${esc(caption)}</figcaption></figure>`
 }
-function patchMap(){
- const caption=t('每格显示一处像素的平均分。虚框表示未覆盖，0.0 表示已覆盖且得分为零。','Each cell shows the mean score for one pixel. A dashed outline marks a gap. A value of 0.0 means a patch covered the pixel and scored zero.')
- const scores=[[.2,.2,.5,.8,.8,null],[.2,.2,.5,.8,.4,0],[null,null,null,null,0,0]]
- const labels=scores[0].map((_,x)=>`<text x="${61+x*50}" y="23">x${x}</text>`).join('')
- const rows=scores.map((row,y)=>`<g transform="translate(0 ${34+y*37})"><text x="19" y="21">y${y}</text>
-  ${row.map((s,x)=>`<g transform="translate(${38+50*x} 0)">
-   <rect width="46" height="33" rx="5" ${s===null?'fill="none" stroke="var(--quiet)" stroke-dasharray="3 3"':`fill="var(--brand)" fill-opacity="${.07+.4*s}"`}/>
-   <text x="23" y="21">${s===null?'–':s.toFixed(1)}</text></g>`).join('')}</g>`).join('')
- return guideDiagram(caption,155,labels+rows)
-}
 function actionClock(){
  const caption=t('每格是一条持续 20 毫秒的指令，圆点表示两路相机同时取图。60 毫秒处先记录 A2 的结果，再写入 B0。','Each command lasts 20 ms. Dots mark simultaneous captures by both cameras. At 60 ms, the cameras record the result of A2 just before B0 is applied.')
  const commands=['A0','A1','A2','B0','B1','B2'].map((name,i)=>`<g transform="translate(${25+52*i} 16)">
@@ -782,7 +772,7 @@ function benchmarkResults(entry){
  <caption>${t('12 个模型的实测结果，每种场景各 500 回合','12 models, 500 episodes each in clean and randomized scenes')}</caption>
  <thead><tr>${headers.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${modelResults()}${taskResults()}`
 }
-const guideFigures={robotwin:benchmarkResults,'shower-geometry':holderDiagram,'robotwin-coverage':coverageDemo,'wsi-map':patchMap,'action-clock':actionClock}
+const guideFigures={robotwin:benchmarkResults,'shower-geometry':holderDiagram,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
   const number=entry.id==='robotwin'&&i>entry.figureAt?i+2:i
@@ -903,11 +893,11 @@ function outcomeText(e,full=false){
  const text=txt(full&&e.metrics.length?e.desc:e.outcome||e.desc)
  return Array.isArray(text)?text.map((part,i)=>i%2?`<strong>${esc(part)}</strong>`:esc(part)).join(''):esc(text)
 }
-function careerSummary(e,full=false){
+function careerSummary(e,full=false,materials=''){
  const byline=e.group==='projects'?projectByline(e):careerRole(e)
  const skills=e.skills?.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')
  return `${byline}
- <div class="careerSkills">${skills||tagList(e.tags)}</div>
+ <div class="careerSkills" role="group" aria-label="${t('关键词','Keywords')}">${skills||tagList(e.tags)}</div>${materials}
  ${outcomeText(e,full).split('\n\n').map(p=>`<p class="careerOutcome">${p}</p>`).join('')}`
 }
 function schoolBadges(e){
@@ -1318,19 +1308,19 @@ function setupDance(){
  plotDance(danceCondition)
 }
 const related={
- g1:['vision','robotwin','arm'],arm:['robotwin','action-clock','inspect'],vision:['g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi','spectra'],phd:['thesis','fault','nlp','lattice','sun','karst','sichuan']
+ g1:['g1-wave','vision','robotwin','arm'],arm:['robotwin','action-clock','robotwin-coverage','inspect'],
+ vision:['greeting-agent','g1','inspect','zhonglu'],inspect:['shower-geometry','robotwin','arm','vision'],
+ pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi','spectra'],phd:['thesis','fault','nlp','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
  return (related[e.id]||Object.keys(related).filter(id=>related[id].includes(e.id))).map(id=>byId[id]).filter(Boolean)
 }
 function projectEvidence(e){
  if(e.id==='g1')return `${danceResults()}
-  ${(e.milestones||[]).slice(1).map(m=>`${danceMilestone(m)}
-  <a class="more danceClip" href="${esc(m.video)}">${icon('play',15)}${t('观看','Watch')} ${esc(txt(m.title))}</a>`).join('')}
+  ${(e.milestones||[]).slice(1).map(danceMilestone).join('')}
   <section class="waveEvidence">
    <h2>${t('独立真机测试 · 远程挥手','Separate hardware test · Remote waving')}</h2>
    <p>${t('服务器发出一次指令，G1 在板端连续完成 <b>50 次</b>挥手。三轮计时中，从服务器发令到检测到右肘起动平均约需 <b>0.56 秒</b>，完整抬臂耗时 <b>3.5 秒</b>。','With one server command, the G1 completed <b>50 consecutive waves</b> under onboard control. Across three timing trials, the right elbow began moving about <b>0.56 s</b> after the command on average. The full arm lift took <b>3.5 s</b>.')}</p>
-   <a class="more" href="${href(byId['g1-wave'])}">${t('查看控制架构与计时记录','View the control architecture and timing results')}${icon('next',17)}</a>
   </section>`
  return ''
 }
@@ -1344,32 +1334,49 @@ function projectStory(e,embedded){
   return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p>${paper}</section>${graphic}`
  }).join('')}</div>`
 }
-function repositoryLinks(e){
+function repositoryLinks(e,exampleSource=e){
  const anchors=(e.links||[]).filter(link=>link[3]==='code')
- const example=exampleLink(e,true)
+ const example=exampleLink(exampleSource,true)
  const code=(url,name)=>`<a ${ln} href="${esc(url)}">${icon('github',16)}${esc(name)}${icon('arrow',15)}</a>`
  const links=anchors.map(([zh,eng,url])=>code(url,t(zh,eng)))
  if(example)links.push(example)
  if(e.repositoryUrl)links.push(code(e.repositoryUrl,t('GitHub 代码库','GitHub repository')))
+ let reference=''
  if(e.repositoryUrl===null){
   const note=example?t('完整项目代码待核实','Full project link pending verification'):t('项目代码链接待核实','Code link unverified')
   const repos=code(github+'?tab=repositories',t('GitHub 仓库列表','GitHub repositories'))
-  const reference=`${repos}<span class="affil">${note}</span>`
-  links.push(e.group==='studies'?`<span class="repositoryReference">${reference}</span>`:reference)
+  reference=`<span class="repositoryReference">${repos}<span class="affil">${note}</span></span>`
  }
- return links.join('')
+ return {code:links.join(''),reference}
 }
-function projectRepository(e){
- const links=repositoryLinks(e)
- return links?`<div class="paperSources paperAccess projectAccess"><div class="resources">${links}</div></div>`:''
+const guideLabels={
+ 'g1-wave':['G1 远程挥手教程','Remote waving on G1'],
+ 'greeting-agent':['迎宾 Agent 防重复问候','Avoiding repeat greetings'],
+ 'shower-geometry':['花洒归位判定','Shower head placement'],
+ robotwin:['RoboTwin 策略评测','RoboTwin evaluation'],
+ 'action-clock':['VLA 动作执行时长','VLA action timing'],
+ 'robotwin-coverage':['评测覆盖率与成功率','Coverage and success rates']
+}
+function projectMaterials(e){
+ const related=relatedEntries(e)
+ const {code,reference}=repositoryLinks(e,e.id==='arm'?byId.robotwin:e)
+ const videos=(e.milestones||[]).filter(m=>m.video).map(m=>
+  `<a class="projectVideo" ${ln} href="${esc(m.video)}">${icon('play',15)}${t('视频 · ','Video · ')}${esc(txt(m.title))}${icon('arrow',15)}</a>`).join('')
+ const sources=e.links.filter((link,i)=>link[3]!=='code'&&!(i===0&&exampleTitles[e.id]))
+  .map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
+ const guides=related.filter(x=>x.group==='articles').map(x=>
+  `<a ${ln} href="${esc(href(x))}" title="${esc(txt(x.title))}">${esc(txt(guideLabels[x.id]||x.title))}${icon('arrow',15)}</a>`).join('')
+ const links=code+videos+sources+guides+reference
+ const html=links?`<div class="studyResources projectResources" role="group" aria-label="${t('代码、演示与相关资料','Code, demos and resources')}"><div class="resources">${links}</div></div>`:''
+ return {html,relatedLinks:related.filter(x=>x.group!=='articles')}
 }
 function detail(e,embedded=false){
 
  const isStudy=e.group==='studies'
- const materials=isStudy?studyMaterials(e):null
+ const materials=isStudy?studyMaterials(e):e.group==='projects'?projectMaterials(e):null
  const other=materials?.relatedLinks||relatedEntries(e)
  const isProject=isStudy||e.group==='projects'
- const resources=isStudy?[]:isProject?e.links.filter((link,i)=>link[3]!=='code'&&!(i===0&&exampleTitles[e.id])):e.links
+ const resources=isProject?[]:e.links
  const section=e.group==='experience'?experienceCategory(e):null
  const isSchool=!!e.headings,isG=e.id==='g1',visual=isProject&&!isG
  const copy=`<button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button>`
@@ -1380,8 +1387,8 @@ function detail(e,embedded=false){
  <div><div class="meta"><span>${esc(txt(e.kind))}</span>${isProject?projectPeriod(e):`<time>${span(e)}</time>`}${experienceLocation(e)}
  ${embedded&&isStudy?`<a class="more" href="${href(e)}">${t('研究详情','Research details')}${icon('arrow',15)}</a>`:''}${embedded?copy:''}</div>
  ${embedded?`<h2 id="projectTitle">${title}</h2>`:`<h1>${title}</h1>`}
- ${section?careerSummary(e,true):`${isStudy?projectByline(e)+entryKeywords(e):isProject?careerSummary(e):`<div class="affil">${esc(txt(e.sub))}</div>`}
- ${isStudy?materials.html:isProject?projectRepository(e):''}
+ ${section?careerSummary(e,true):`${isStudy?projectByline(e)+entryKeywords(e):isProject?careerSummary(e,false,materials.html):`<div class="affil">${esc(txt(e.sub))}</div>`}
+ ${isStudy?materials.html:''}
  <p class="lead">${isProject?`<span class="projectContext">${isStudy?t('研究背景','Research background'):t('项目背景','Project background')}</span>`:''}${esc(txt(e.desc))}</p>${isProject?'':tagList(e.tags)}`}
  ${isSchool?schoolBadges(e):''}</div>
  ${visual?`<div class="art">${cover(e,true)}</div>`:''}</div>

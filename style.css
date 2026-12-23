@@ -229,7 +229,6 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .milestoneDate{font-size:13px;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
 .danceMilestone h2{font-size:clamp(19px,2vw,22px);line-height:1.4;margin:6px 0}
 .danceMilestone p{font-size:15px;line-height:1.8;color:var(--text)}
-.danceClip{width:fit-content;margin-bottom:28px;overflow-wrap:anywhere}
 .danceReplay{display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:24px;align-items:start}
 .danceSteps h2{font-size:16px;margin-bottom:12px}
 .danceSteps>div{display:grid;gap:7px}
@@ -536,7 +535,6 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .waveEvidence h2{font-size:18px;margin-bottom:8px}
 .waveEvidence p{font-size:15px;line-height:1.8}
 .waveEvidence b{color:var(--ink);white-space:nowrap;font-weight:640;font-variant-numeric:tabular-nums}
-.waveEvidence .more{width:fit-content;margin-top:6px}
 @media(max-width:600px){
  .benchmarkEvidence{padding:16px}
  .benchmarkEvidence dl>div{grid-template-columns:1fr;gap:2px;font-size:13.5px}
@@ -984,6 +982,8 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 #studyTitle{font-size:clamp(22px,2.15vw,30px);line-height:1.38;letter-spacing:-.02em;margin:10px 0}
 #studyPanel .projectByline{line-height:1.55}
 .studyResources{margin:0 0 12px}
+.careerSkills+.projectResources{margin-top:10px}
+.projectResources .projectVideo svg:first-child{color:var(--hi)}
 .studyResources>.resources,.studyResources .projectAccess .resources,.studyResources.paperAccess .resources{gap:3px 18px;margin:0}
 .studyResources .resources a{max-width:100%;min-height:35px;line-height:1.45;overflow-wrap:anywhere}
 .studyResources .resources a svg{flex:none}

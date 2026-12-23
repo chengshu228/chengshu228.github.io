@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/projects/arm/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=c14b9ac264">
+<link rel="stylesheet" href="style.css?v=54eb262945">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -29,11 +29,13 @@
 <p>研发时期 · 2026.10 – 至今</p>
 <div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="projectRole">算法工程师 · 垃圾识别与定位、模型选型及单臂抓取</span></div>
 <div class="careerSkills"><span>垃圾识别与定位</span><span>VLA/WAM 评测</span><span>单臂抓取</span><span>夹爪接触建模</span><span>双相机验证</span></div>
+<div class="studyResources projectResources" role="group" aria-label="代码、演示与相关资料"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/robotwin-eval-kit" aria-label="GitHub · 评测示例 · robotwin-eval-kit" title="GitHub · 用合成数据比较评测成功率"><span>GitHub · 评测示例</span></a><a target="_blank" rel="noopener noreferrer" href="articles/robotwin/index.html" title="如何用 RoboTwin 为单臂垃圾拾取筛选策略？">RoboTwin 策略评测</a><a target="_blank" rel="noopener noreferrer" href="articles/action-clock/index.html" title="在 MuJoCo 里，VLA 的一段动作该跑多久？">VLA 动作执行时长</a><a target="_blank" rel="noopener noreferrer" href="articles/robotwin-coverage/index.html" title="RoboTwin 评测中，83.3% 的成功率一定比 70% 好吗？">评测覆盖率与成功率</a><span class="repositoryReference"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub 仓库列表</a><span class="affil">完整项目代码待核实</span></span></div></div>
 <p class="careerOutcome">我用 RoboTwin 2.0 评测了 <strong>19 个 VLA/WAM 模型</strong>，提出选型和 GPU 配置建议。随后在 MuJoCo 中接入 <strong>π0.5 和 GR00T</strong>，用两路相机核对单臂抓取、移动和投放垃圾的过程。</p>
 <details lang="en"><summary>Read in English</summary>
 <h2>Room inspection robot · Litter detection and localization, single-arm pickup and disposal</h2>
 <div class="affil projectByline"><span class="projectOrg" title="Shanghai Zhonglu Technology Group">Shanghai Zhonglu Technology Group</span><span class="projectRole">Algorithm Engineer · Litter detection, localization, policy selection and single-arm grasping</span></div>
 <div class="careerSkills"><span>Litter detection and localization</span><span>VLA/WAM evaluation</span><span>Single-arm grasping</span><span>Gripper contact modeling</span><span>Dual-camera validation</span></div>
+<div class="studyResources projectResources" role="group" aria-label="Code, demos and resources"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/robotwin-eval-kit" aria-label="GitHub · Evaluation example · robotwin-eval-kit" title="GitHub · Compare success rates with synthetic episodes"><span>GitHub · Evaluation example</span></a><a target="_blank" rel="noopener noreferrer" href="articles/robotwin/index.html" title="Using RoboTwin to shortlist policies for single-arm litter pickup">RoboTwin evaluation</a><a target="_blank" rel="noopener noreferrer" href="articles/action-clock/index.html" title="How long should a VLA action chunk run in MuJoCo?">VLA action timing</a><a target="_blank" rel="noopener noreferrer" href="articles/robotwin-coverage/index.html" title="Does 83.3% beat 70% in a RoboTwin evaluation?">Coverage and success rates</a><span class="repositoryReference"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub repositories</a><span class="affil">Full project link pending verification</span></span></div></div>
 <p class="careerOutcome">I evaluated <strong>19 VLA and WAM models</strong> in RoboTwin 2.0 and recommended policies and GPU configurations. I then integrated <strong>π0.5 and GR00T</strong> in MuJoCo and checked each grasp, transfer and release from two camera views.</p>
 <p class="lead"><span class="projectContext">Background</span>The room inspection robot needs to identify and locate litter in a guest-room image, then use one arm to move it to a designated spot. I used RoboTwin to screen policies and a MuJoCo pickup scene to check whether the gripper held the object securely, whether it slipped in transit and where it landed after release.</p>
 <dl class="metrics"><div><dt>Models tested in RoboTwin</dt><dd>19</dd></div><div><dt>Models with comparable full runs</dt><dd>12</dd></div><div><dt>Policies integrated in MuJoCo</dt><dd>2</dd></div></dl>
@@ -44,9 +46,7 @@
 <section class="projectStep"><h3>π0.5 and GR00T · Checking the grasp, transfer and release</h3><p>I integrated π0.5 and GR00T into the same simulation and compared both camera feeds with the simulated object position. I checked when the gripper made contact, whether the object slipped during transfer and where it landed after release.</p></section>
 <section class="projectStep"><h3>Deliverables and hardware testing</h3><p>I verified gripper contact and rendering from both cameras, then delivered the simulation code, scene configuration and operating instructions. I am still testing how litter detection, localization and single-arm grasping work together in real rooms. Hardware pickup success rates have yet to be measured.</p></section>
 </div>
-<section class="related"><h2>Related work</h2><a href="articles/robotwin/index.html">Using RoboTwin to shortlist policies for single-arm litter pickup</a><a href="articles/action-clock/index.html">How long should a VLA action chunk run in MuJoCo?</a></section>
 </details>
-<div class="paperSources paperAccess projectAccess"><div class="resources"><a href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">项目代码链接待核实</span></div></div>
 <p class="lead"><span class="projectContext">项目背景</span>查房机器人需要从客房图像中识别并定位垃圾，再用一只机械臂把它送到指定位置。RoboTwin 评测帮助我筛选候选策略。夹爪能否夹稳垃圾、移动时是否掉落、松开后落在何处，则需要在 MuJoCo 的拾取场景中逐步检查。</p>
 <dl class="metrics"><div><dt>RoboTwin 实测模型</dt><dd>19</dd></div><div><dt>同条件完整评测的模型</dt><dd>12</dd></div><div><dt>MuJoCo 接入策略</dt><dd>2</dd></div></dl>
 <div class="prose projectStory">
@@ -56,9 +56,8 @@
 <section class="projectStep"><h2>π0.5 与 GR00T · 逐步验证抓取、移动和投放</h2><p>我把 π0.5 和 GR00T 接入同一个仿真场景，将两路相机的回放与物体的仿真位置逐步对照。抓取时检查夹爪何时接触垃圾，移动时观察物体是否滑落，投放时确认夹爪松开后物体的落点。</p></section>
 <section class="projectStep"><h2>交付成果与真机联调</h2><p>我验证了夹爪与物体的接触以及双相机渲染，交付了仿真代码、场景配置和操作文档。在真实客房中，我仍在联调垃圾识别、定位与单臂抓取，尚未统计真机拾取成功率。</p></section>
 </div>
-<section class="related"><h2>延伸阅读</h2><a href="articles/robotwin/index.html">如何用 RoboTwin 为单臂垃圾拾取筛选策略？</a><a href="articles/action-clock/index.html">在 MuJoCo 里，VLA 的一段动作该跑多久？</a></section>
 </div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=caa3987b42"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=b91886b3a4"></script>
+<script src="entries.js?v=730e2f9346"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=d69d2769eb"></script>
 </body></html>
