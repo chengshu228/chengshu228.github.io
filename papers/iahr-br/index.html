@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/papers/iahr-br/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=40ed6a3d19">
+<link rel="stylesheet" href="style.css?v=b03ae98d81">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -34,9 +34,12 @@
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>高层建筑供水系统的物理约束混合学习与泄漏诊断</h1>
 <span class="entryKeywords"><small>关键词</small><span>水力瞬变</span><span>小波系数</span><span>物理约束学习</span><span>泄漏量估计</span></span>
-<div class="paperSources paperAccess" role="group" aria-label="原文与代码"><div class="resources"><a href="https://files.abrhidro.org.br/Eventos/Trabalhos/277/IAHR0003-1-20260115-223118.pdf" target="_blank" rel="noopener noreferrer">会议论文 PDF</a><a class="paperRepository" href="https://github.com/chengshu228?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a><span class="affil">研究代码链接待核实</span></div></div>
+<div class="studyResources paperSources paperAccess" role="group" aria-label="原文、代码与相关资料">
+  <div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://files.abrhidro.org.br/Eventos/Trabalhos/277/IAHR0003-1-20260115-223118.pdf">会议论文 PDF</a><a target="_blank" rel="noopener noreferrer" href="https://anais.abrhidro.org.br/job.php?Job=18789">会议记录</a><a target="_blank" rel="noopener noreferrer" href="https://www.iahr.org/library/infor?pid=41053">IAHR 会议数据库</a><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=%22Physics-Informed%20Hybrid%20Learning%20for%20Predictive%20Leak%20Diagnostics%20in%20High-Rise%20Water%20Systems%22">Google 学术检索</a><a target="_blank" rel="noopener noreferrer" href="https://search.crossref.org/search/works?q=Physics-Informed%20Hybrid%20Learning%20for%20Predictive%20Leak%20Diagnostics%20in%20High-Rise%20Water%20Systems">Crossref 检索</a></div>
+  <div class="resources paperPending"><a class="paperRepository" target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub 仓库列表</a><span class="affil">研究代码链接待核实</span></div>
+ </div>
+<p class="paperAvailability">2025 年 11 月 25–26 日，巴西维多利亚。会议论文集已公开全文，IAHR 条目暂未列出 DOI。</p>
 <p lang="en">Physics-Informed Hybrid Learning for Predictive Leak Diagnostics in High-Rise Water Systems</p><p>会议 · 2025 · 第一作者 · IAHR 瞬变流国际会议 · 巴西</p><p><strong>程术</strong>（<strong>Shu Cheng</strong>）、Oussama Choura、Moez Louati</p><h2>研究背景</h2><p>正常用水也会引起压力波动，微小泄漏产生的信号容易被淹没。仅靠现场标签训练网络，又难以覆盖高层建筑中不同楼层和用水状态。如何利用管道内的瞬变流动信息，同时判断是否泄漏、泄漏位置和泄漏量？</p>
-<p>2025 年 11 月 25–26 日，巴西维多利亚。会议论文集已公开全文，IAHR 条目暂未列出 DOI。</p><div class="resources"><a href="https://anais.abrhidro.org.br/job.php?Job=18789">会议记录</a> · <a href="https://www.iahr.org/library/infor?pid=41053">IAHR 会议数据库</a> · <a href="https://scholar.google.com/scholar?q=%22Physics-Informed%20Hybrid%20Learning%20for%20Predictive%20Leak%20Diagnostics%20in%20High-Rise%20Water%20Systems%22">Google 学术检索</a> · <a href="https://search.crossref.org/search/works?q=Physics-Informed%20Hybrid%20Learning%20for%20Predictive%20Leak%20Diagnostics%20in%20High-Rise%20Water%20Systems">Crossref 检索</a></div>
 <h2>个人贡献</h2><p>作为第一作者，我提出把瞬变流水力学与卷积网络结合的诊断方案，将数值模拟、多源传感和数据增强纳入同一框架，并在巴西 IAHR 瞬变流会议上介绍这项工作。</p>
 <h2>技术方法</h2><p>方案用瞬变压力波的小波系数初始化卷积核，再融合以 1 kHz 采样的压力信号与振动信号。多任务输出层分别估计泄漏概率、楼层与住户位置以及泄漏量。</p>
 <h2>创新点</h2><p>在训练损失中加入两项物理约束，分别检查泄漏量与压降的关系，以及预测的波反射系数与理论值是否一致。模型由此可以利用传感器标签之外的水力学信息。</p>
@@ -53,5 +56,5 @@
 }</pre></details></section></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=6e8d4ab30d"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=5a68bf0228"></script>
+<script src="entries.js?v=fe5ca8f046"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9ed1df8646"></script>
 </body></html>

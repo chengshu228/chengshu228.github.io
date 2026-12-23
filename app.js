@@ -1031,26 +1031,34 @@ function paperRepository(e){
  const note=e.repositoryUrl?'':`<span class="affil">${t('研究代码链接待核实','Research code link pending verification')}</span>`
  return `<a class="paperRepository" ${ln} href="${esc(url)}">${icon('github',16)}${esc(label)}${icon('arrow',15)}</a>${note}`
 }
+function paperMaterials(e){
+ const renderLinks=links=>links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
+ const primary=renderLinks(e.links.filter(link=>link[3]==='title'))
+ const extras=renderLinks(e.links.filter(link=>link[3]!=='title'))
+ const repo=paperRepository(e)
+ const doi=e.doi?`<a ${ln} href="https://doi.org/${esc(e.doi)}"><span>${e.id==='percolation'?t('预印本 DOI','Preprint DOI'):'DOI'} <span data-value="doi">${esc(e.doi)}</span></span>${icon('arrow',15)}</a>`:''
+ const resources=primary+(e.repositoryUrl?repo:'')+doi+extras
+ const pending=e.repositoryUrl===null?repo:''
+ if(!resources&&!pending)return ''
+ return `<div class="studyResources paperSources paperAccess" role="group" aria-label="${t('原文、代码与相关资料','Original work, code and resources')}">
+  ${resources?`<div class="resources">${resources}</div>`:''}
+  ${pending?`<div class="resources paperPending">${pending}</div>`:''}
+ </div>`
+}
 function paperDetail(e){
  const other=relatedEntries(e)
  const abstract=e.kind[0]==='会议'?t('会议摘要','Presentation summary'):e.kind[0]==='专利申请'?t('申请概要','Application summary'):t('论文摘要','Abstract')
- const renderLinks=links=>links.map(([zh,eng,url])=>linkOut(url,t(zh,eng))).join('')
- const titleLinks=renderLinks(e.links.filter(link=>link[3]==='title'))+paperRepository(e)
- const sources=renderLinks(e.links.filter(link=>link[3]!=='title'))
  return `<article id="projectPanel" class="detail paperDetail" aria-labelledby="projectTitle">
  <div class="detailIntro"><div class="meta"><span>${esc(txt(e.kind))}</span><time>${span(e)}</time>
  <button class="more" data-copy>${icon('link',17)}${t('复制链接','Copy link')}</button></div>
  <h2 id="projectTitle">${esc(txt(e.title))}</h2>
  ${entryKeywords(e)}
- ${titleLinks?`<div class="paperSources paperAccess" role="group" aria-label="${t('原文与代码','Paper and code')}"><div class="resources">${titleLinks}</div></div>`:''}
+ ${paperMaterials(e)}
+ ${e.availability?`<p class="paperAvailability">${esc(txt(e.availability))}</p>`:''}
  ${e.citation&&!en&&e.title[0]!==e.title[1]?`<p class="paperOriginal" lang="en">${esc(e.title[1])}</p>`:''}
  <div class="affil">${e.applicationNumber?esc(txt(e.sub).split(' · ')[0])+' · <span data-value="application">'+esc(e.applicationNumber)+'</span>':esc(txt(e.sub))}</div>
  ${e.authors?`<p class="byline">${esc(txt(e.authors)).replace(/程术|\bShu Cheng\b/g,'<strong>$&</strong>')}</p>`:''}
- ${e.doi?`<p class="byline">${e.id==='percolation'?t('预印本 DOI','Preprint DOI'):'DOI'} <a ${ln} data-value="doi" href="https://doi.org/${esc(e.doi)}">${esc(e.doi)}</a></p>`:''}
  <div class="paperBackground" data-research="background"><h3>${t('研究背景','Research background')}</h3><p>${esc(txt(e.background))} ${esc(txt(e.question))}</p></div></div>
- ${e.availability||sources?`<section class="paperSources" aria-label="${t('原文与资料','Paper and resources')}">
- ${e.availability?`<p>${esc(txt(e.availability))}</p>`:''}
- ${sources?`<div class="resources">${sources}</div>`:''}</section>`:''}
  ${metricsList(e)}
  <section class="paperSection" data-research="contribution"><h3>${t('个人贡献','My contribution')}</h3><p>${esc(txt(e.contribution))}</p></section>
  <section class="paperSection" data-research="method"><h3>${t('技术方法','Methods')}</h3><p>${esc(txt(e.method))}</p></section>

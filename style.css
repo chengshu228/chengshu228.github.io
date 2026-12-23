@@ -734,7 +734,6 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  #projectPanel.paperDetail .paperBackground p,#projectPanel.paperDetail .paperSection p{font-size:15px}
  #projectPanel.paperDetail .paperSection+.paperSection{margin-top:16px;padding-top:16px}
 }
-.paperDetail .paperSources{border-bottom:1px solid var(--line);padding-bottom:18px;margin-top:-5px}
 .paperSources p{font-size:14px;color:var(--quiet)}
 .paperDetail .paperAccess,.paperAccess{margin:0 0 12px;padding:0;border:0}
 .paperSources.paperAccess .resources{flex-wrap:wrap;gap:4px 14px}
@@ -985,13 +984,16 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 #studyTitle{font-size:clamp(22px,2.15vw,30px);line-height:1.38;letter-spacing:-.02em;margin:10px 0}
 #studyPanel .projectByline{line-height:1.55}
 .studyResources{margin:0 0 12px}
-.studyResources>.resources,.studyResources .projectAccess .resources{gap:3px 18px;margin:0}
+.studyResources>.resources,.studyResources .projectAccess .resources,.studyResources.paperAccess .resources{gap:3px 18px;margin:0}
 .studyResources .resources a{max-width:100%;min-height:35px;line-height:1.45;overflow-wrap:anywhere}
 .studyResources .resources a svg{flex:none}
 .studyResources .projectAccess{margin:0}
 .studyResources>.resources+.projectAccess{margin-top:6px}
-.studyResources .projectAccess .resources a:first-child{padding:0;background:none}
-.studyResources .projectAccess .affil{font-size:12px;color:var(--quiet)}
+.studyResources .resources a:first-child{padding:0;background:none}
+.studyResources .projectAccess .affil,.studyResources .paperPending .affil{font-size:12px;color:var(--quiet)}
+.paperAvailability{margin:0 0 12px;font-size:14px;color:var(--quiet);line-height:1.7}
+.studyResources+.paperAvailability{margin-top:-6px}
+.studyResources.paperAccess .paperPending{gap:2px 12px}
 .studyResources+.lead{margin-top:12px}
 #studyPanel .lead,#studyPanel .prose p{font-size:15.5px;line-height:1.85}
 #studyPanel .metrics{margin:18px 0 20px;gap:16px;padding:18px 0}

@@ -4093,7 +4093,7 @@ const portfolio = {
     "The first three CNNs estimated the physical quantities studied, while the fourth located the transition region through threshold classification. PCA captured information about permeability but did not recover the order parameter. The preprint and code were released in 2021 and 2022, respectively."
    ],
    "availability": [
-    "以下 DOI 和引文对应 2021 年 1 月 22 日公开的 arXiv 预印本。2026 年在审稿尚无可核实的期刊 DOI。",
+    "所列 DOI 和引文对应 2021 年 1 月 22 日公开的 arXiv 预印本。2026 年在审稿尚无可核实的期刊 DOI。",
     "The DOI and citation refer to the arXiv preprint posted on January 22, 2021. No journal DOI has been verified for the manuscript under review in 2026."
    ],
    "background": [
