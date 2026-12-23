@@ -2105,8 +2105,8 @@ const portfolio = {
    ],
    "showCategory": true,
    "role": [
-    "子课题负责人",
-    "Subproject lead"
+    "博士后 · 子课题负责人",
+    "Postdoc · Subproject lead"
    ],
    "points": [
     [
@@ -2131,8 +2131,8 @@ const portfolio = {
     ],
     [
      [
-      "定位与物理约束",
-      "Physics-informed localization"
+      "泄漏定位与物理约束",
+      "Leak localization and physics-informed learning"
      ],
      [
       "在覆盖 **4 层、12 户**的住宅管网仿真中，多任务模型同时预测楼层、住户和泄漏点。无噪声测试中，三项全部判对的样本占 **95.33%**。我还评估了噪声对定位的影响，探索将水力学约束引入神经网络，用于异常检测、故障定位和泄漏量估计。",
@@ -2326,13 +2326,9 @@ const portfolio = {
     "基于大语言模型与 FinBERT 的招聘文本 ESG 信息识别与分类",
     "Identifying and classifying ESG information in job postings with LLMs and FinBERT"
    ],
-   "category": [
-    "其他",
-    "Other"
-   ],
    "role": [
-    "参与人",
-    "Contributor"
+    "研究参与人",
+    "Research Collaborator"
    ],
    "points": [
     [
@@ -2369,8 +2365,8 @@ const portfolio = {
      "Identifying environmental and social themes in job postings"
     ],
     "sub": [
-     "南方科技大学 · 研究合作",
-     "SUSTech · Research collaboration"
+     "南方科技大学 · 研究参与人",
+     "SUSTech · Research Collaborator"
     ],
     "desc": [
      "职位描述把岗位职责、技能要求和企业表述写在一起。为研究企业招聘中的环境与社会议题，需要从大规模非结构化文本中识别相关内容。",
@@ -2843,10 +2839,6 @@ const portfolio = {
     "基于生成式模型与深度学习的复杂物理系统研究",
     "Studying complex physical systems with generative models and deep learning"
    ],
-   "category": [
-    "其他",
-    "Other"
-   ],
    "role": [
     "核心参与人",
     "Core contributor"
@@ -2878,8 +2870,8 @@ const portfolio = {
       "Unsupervised learning"
      ],
      [
-      "我用主成分分析（PCA）和 K-means 聚类研究无标签数据中的临界现象。PCA 提取了与格点占据概率相关的信息，但未能同样有效地恢复描述系统连通性的序参量。论文《Machine Learning Percolation Model》于 2021 年在 arXiv 公开，代码于 2022 年发布。",
-      "I used principal component analysis (PCA) and K-means clustering to study the transition in unlabeled data. PCA captured information about site occupation probability but did not recover the order parameter that describes connectivity as effectively. We posted “Machine Learning Percolation Model” on arXiv in 2021 and released the code in 2022."
+      "我用主成分分析（PCA）和 K-means 聚类研究无标签数据中的临界现象。第一主成分与渗流参数 p 呈显著线性相关，与两个序参量均未呈现显著线性相关性。论文《Machine Learning Percolation Model》于 2021 年在 arXiv 公开，代码于 2022 年发布。",
+      "I used principal component analysis (PCA) and K-means clustering to study the transition in unlabeled data. The first principal component showed a statistically significant linear correlation with the percolation parameter p, but no significant linear correlation with either order parameter. We posted “Machine Learning Percolation Model” on arXiv in 2021 and released the code in 2022."
      ]
     ]
    ],
@@ -2923,8 +2915,8 @@ const portfolio = {
       "I used CNNs for threshold classification and physical parameter prediction. A variational autoencoder (VAE) and a convolutional VAE generated perturbed samples for tests of noise sensitivity and generalization. I also explored unlabelled patterns using PCA and K-means."
      ],
      [
-      "基于阈值分类的卷积网络能够定位相变区间。PCA 可提取与格点占据概率相关的信息，但未能同样恢复描述系统连通性的序参量。研究预印本于 2021 年公开，代码于 2022 年发布。",
-      "Threshold-based CNN classifiers located the transition region. PCA captured information related to site occupation probability but did not recover the order parameter describing connectivity as effectively. The preprint appeared in 2021, and the code was released in 2022."
+      "基于阈值分类的卷积网络能够定位相变区间。第一主成分与渗流参数 p 呈显著线性相关，与两个序参量均未呈现显著线性相关性。研究预印本于 2021 年公开，代码于 2022 年发布。",
+      "Threshold-based CNN classifiers located the transition region. The first principal component showed a statistically significant linear correlation with the percolation parameter p, but no significant linear correlation with either order parameter. The preprint appeared in 2021, and the code was released in 2022."
      ]
     ],
     "tags": [
@@ -3888,7 +3880,7 @@ const portfolio = {
   },
   {
    "id": "patent",
-   "from": "2026",
+   "from": "2026-05",
    "kind": [
     "授权专利",
     "Granted patent"
@@ -3898,8 +3890,8 @@ const portfolio = {
     "System and method for detecting leaks in the water supply network of a residential building"
    ],
    "sub": [
-    "中国发明专利 · 申请号 202610610104.7",
-    "Chinese invention patent · Application No. 202610610104.7"
+    "共同发明人 · 中国发明专利 · 申请号 202610610104.7",
+    "Co-inventor · Chinese invention patent · Application No. 202610610104.7"
    ],
    "desc": [
     "我参与研发的住宅楼供水管网泄漏检测系统及方法已获中国发明专利授权。系统结合水力仿真与迁移学习，用楼宇实测数据校准检测模型。",
@@ -4016,8 +4008,8 @@ const portfolio = {
     "Machine Learning Percolation Model"
    ],
    "sub": [
-    "共同第一作者 · 2021 年公开预印本",
-    "Co-first author · Preprint available since 2021"
+    "共同第一作者 · 2026 年在审稿 · 2021 年 arXiv 预印本",
+    "Co-first author · 2026 manuscript under review · 2021 arXiv preprint"
    ],
    "desc": [
     "用分类器和自编码器研究二维渗流从局部连通到整体贯通的临界点。",
@@ -4089,8 +4081,8 @@ const portfolio = {
     "Monte Carlo simulations generated two-dimensional percolation configurations for four convolutional architectures. Variational autoencoders produced perturbed samples to test extrapolation and noise sensitivity. Principal component analysis provided an unsupervised comparison."
    ],
    "findings": [
-    "前三种卷积网络能够估计论文考察的物理量，第四种网络通过阈值分类定位临界区间。PCA 提取了与渗透率相关的信息，但未能恢复序参量。预印本与代码分别于 2021 年和 2022 年公开。",
-    "The first three CNNs estimated the physical quantities studied, while the fourth located the transition region through threshold classification. PCA captured information about permeability but did not recover the order parameter. The preprint and code were released in 2021 and 2022, respectively."
+    "前三种卷积网络能够估计论文考察的物理量，第四种网络通过阈值分类定位临界区间。第一主成分与渗流参数 p 呈显著线性相关，与两个序参量均未呈现显著线性相关性。预印本与代码分别于 2021 年和 2022 年公开。",
+    "The first three CNNs estimated the physical quantities studied, while the fourth located the transition region through threshold classification. The first principal component showed a statistically significant linear correlation with the percolation parameter p, but no significant linear correlation with either order parameter. The preprint and code were released in 2021 and 2022, respectively."
    ],
    "availability": [
     "所列 DOI 和引文对应 2021 年 1 月 22 日公开的 arXiv 预印本。2026 年在审稿尚无可核实的期刊 DOI。",
@@ -4155,7 +4147,7 @@ const portfolio = {
   },
   {
    "id": "iahr-sg",
-   "from": "2025",
+   "from": "2025-06",
    "kind": [
     "会议",
     "Conference"
@@ -4293,7 +4285,7 @@ const portfolio = {
   },
   {
    "id": "iahr-br",
-   "from": "2025",
+   "from": "2025-11",
    "kind": [
     "会议",
     "Conference"
@@ -4303,8 +4295,8 @@ const portfolio = {
     "Physics-Informed Hybrid Learning for Predictive Leak Diagnostics in High-Rise Water Systems"
    ],
    "sub": [
-    "第一作者 · IAHR 瞬变流国际会议 · 巴西",
-    "First author · International IAHR Meeting on Transient Flows · Brazil"
+    "第一作者 · IAHR 瞬变流国际会议论文 · 巴西",
+    "First author · Paper at the International IAHR Meeting on Transient Flows · Brazil"
    ],
    "desc": [
     "将物理约束与卷积神经网络相结合，探索泄漏检测、定位和定量诊断。",
@@ -4955,8 +4947,8 @@ const portfolio = {
     "Using the 1970–2019 Sichuan–Yunnan catalogue, the study computed 16 indicators in rolling windows and estimated the largest magnitude in the next year. It varied spatial boundaries and sample weights to test the stability of the 2008 Wenchuan hindcast."
    ],
    "findings": [
-    "按时间顺序用前 70% 的数据训练、后 30% 测试，70.2% 的测试样本误差在 ±0.5 级以内，18.7% 高估、11.1% 低估。三项比例描述整个测试集，不能解释为 2008 年汶川地震的发生概率。",
-    "With the first 70% of the data used for training and the remaining 30% for testing, 70.2% of estimates were within ±0.5 magnitude, 18.7% were too high and 11.1% too low. These proportions describe the full test set and do not give the probability of the 2008 Wenchuan earthquake."
+    "按时间顺序用前 70% 的数据训练，后 30% 测试。测试集中，70.2% 的样本震级误差在 ±0.5 级以内，18.7% 的样本高估超过 0.5 级，11.1% 的样本低估超过 0.5 级。三项比例描述整个测试集，不能解释为 2008 年汶川地震的发生概率。",
+    "The first 70% of the time series was used for training and the remaining 30% for testing. Of the test estimates, 70.2% were within ±0.5 magnitude units of the observed value, 18.7% were more than 0.5 units too high, and 11.1% were more than 0.5 units too low. These proportions describe the full test set and do not give the probability of the 2008 Wenchuan earthquake."
    ],
    "authors": [
     "石耀霖、李林芳、程术",
