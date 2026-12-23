@@ -151,13 +151,14 @@ function exampleLink(e,compact=false){
 }
 function tile(x,featured=false){
  const {title,kind}=x
+ const heading=featured&&featuredTitles[x.id]||title
  const skills=x.skills||x.keywords||[]
  const example=featured&&x.id==='g1'?'':exampleLink(x,true)
  const resource=example||(x.links.length&&!featured?linkOut(x.links[0][2],x.links[0][2].includes('github.com')?'GitHub':t('资料','Link')):'')
  return `<article class="tile">
  <a class="tileLink" href="${href(x)}"><div class="art">${cover(x,featured)}${x.id==='g1'?`<span class="timecode">${icon('play',13)} 0:41</span>`:''}</div>
  <div class="tileText"><div class="meta"><span>${esc(txt(kind))}</span>${projectOrg(x)}${projectPeriod(x)}</div>
- <h3>${esc(txt(title))}${icon('arrow',20)}</h3>
+ <h3${featured?` title="${esc(txt(title))}"`:''}>${esc(txt(heading))}${icon('arrow',20)}</h3>
  ${projectRole(x,x.group!=='studies')}<div class="careerSkills">${skills.map(pair=>`<span>${esc(txt(pair))}</span>`).join('')}</div>
  <p>${featured?outcomeText(x):esc(txt(x.desc))}</p></div></a>
  ${!featured||resource?`<div class="tileBottom">${featured?'':tagList(x.tags,3)}${resource}</div>`:''}
@@ -166,7 +167,15 @@ function tile(x,featured=false){
 function sectionHead(key,enTitle,target=''){
  return `<div class="sectionHead"><h2>${label(key)}${en?'':`<small>${enTitle}</small>`}</h2>${target?`<a class="more" href="${go(target)}">${t('全部项目','All projects')}${icon('next',17)}</a>`:''}</div>`
 }
-const featuredIds=['g1','arm','pipes','vision','inspect']
+// Only the homepage carousel uses short labels. Keep the full titles on the records.
+const featuredTitles={
+ g1:["机器人舞蹈与平衡","Robot dance & balance"],
+ arm:["单臂垃圾拾取与投放","Robotic litter pickup"],
+ pipes:["供水管网泄漏检测","Pipe leak detection"],
+ vision:["访客意图识别","Visitor intent detection"],
+ inspect:["客房物品检测","Room item detection"]
+}
+const featuredIds=Object.keys(featuredTitles)
 // Research cards link to their studies without adding them to the engineering directory.
 const projectOrder=[...new Set([...featuredIds.filter(id=>!studyIds.has(id)),...projects.map(e=>e.id)])]
 function selectedProjects(){
