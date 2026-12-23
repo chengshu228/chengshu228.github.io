@@ -1562,8 +1562,8 @@ const portfolio = {
     "Hotel reception · Algorithm Engineer"
    ],
    "desc": [
-    "酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要判断谁在等候服务，并把同一位访客的位置、姿态和停留时间准确传给交互模块。",
-    "In a hotel lobby, several people may approach, pause or walk past at once. The robot needs to identify who is waiting for service and pass each guest’s position, posture and waiting time to the interaction software."
+    "酒店大堂里，多名访客可能同时走近、短暂停步或从机器人身旁经过。机器人需要识别每位访客的基本信息，判断谁在等候服务，并将同一位访客的位置、姿态和停留时间准确传给交互模块。",
+    "In a hotel lobby, several people may approach, pause or walk past at once. The robot needs to recognize each visitor’s basic attributes, determine who is waiting for service and pass the correct position, posture and dwell time for each person to the interaction software."
    ],
    "body": [
     [
@@ -1635,6 +1635,10 @@ const portfolio = {
    ],
    "skills": [
     [
+     "访客属性识别",
+     "Visitor attributes"
+    ],
+    [
      "相机标定",
      "Camera calibration"
     ],
@@ -1643,12 +1647,8 @@ const portfolio = {
      "Ground-plane ranging"
     ],
     [
-     "人体朝向判断",
-     "Body orientation"
-    ],
-    [
-     "停留时间分析",
-     "Dwell time analysis"
+     "朝向与停留时间",
+     "Orientation and dwell time"
     ],
     [
      "等候意图判断",
@@ -1657,14 +1657,14 @@ const portfolio = {
    ],
    "outcome": [
     [
-     "结合访客的距离、朝向和停留时间区分路过与等候，并在",
-     "视觉测试台、ROS 2 消息和接收端",
-     "逐项核对同一次观测。"
+     "我为迎宾机器人开发了",
+     "访客属性识别",
+     "模块，用于估计访客年龄、识别儿童，并分析面部表情和着装。机器人结合距离、身体朝向和停留时间，判断访客是路过还是在等候服务。"
     ],
     [
-     "I used distance, orientation and dwell time to identify waiting visitors, then checked each observation across ",
-     "the vision test bench, ROS 2 messages and receiving service",
-     "."
+     "I built vision modules to ",
+     "estimate visitors’ ages, detect children and recognize facial expressions and clothing",
+     ". The robot uses distance, body orientation and dwell time to distinguish passersby from visitors waiting for assistance."
     ]
    ]
   },
