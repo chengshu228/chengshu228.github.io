@@ -35,18 +35,33 @@ function requestedLocale(){
  const lang=new URLSearchParams(location.search).get('lang')
  return lang==='en'||lang==='zh'?lang:null
 }
-const initialLocale=requestedLocale()
+const siteRoot=new URL('.',document.baseURI)
+const baseTag=document.querySelector('base')
+if(baseTag)baseTag.href=siteRoot.href
+const initialLocale=requestedLocale()||(document.documentElement.lang==='en'?'en':document.body.dataset.route?'zh':null)
 if(initialLocale)en=initialLocale==='en'
 const t=(a,b)=>en?b:a,txt=p=>Array.isArray(p)?p[+en]:p,label=k=>txt(labels[k]||[k,k])
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const ln='target="_blank" rel="noopener noreferrer"'
 const direct=document.body.dataset.route
-const defaultPreview=document.querySelector('meta[property="og:image"]').content
 const github='https://github.com/chengshu228'
-const localizedPath=path=>path+(en?'?lang=en':requestedLocale()?'?lang=zh':'')
-const go=key=>(direct?localizedPath('index.html'):'')+'#'+key
+// Clean paths can be read by link preview crawlers without running the app.
+function pagePath(entry,section='home'){
+ if(!entry)return section==='home'?'':section+'/'
+ return (entry.group==='studies'?'projects':entry.group)+'/'+entry.id+'/'
+}
+function pageAddress(path,english=en){
+ return new URL((english?'en/':'')+path,siteRoot).href
+}
+const localizedPath=path=>pageAddress(path.replace(/index\.html$/,''))
+const go=key=>{
+ const root=new URL(pageAddress(''))
+ if(requestedLocale())root.searchParams.set('lang',en?'en':'zh')
+ root.hash=key
+ return root.href
+}
 const href=e=>e.group==='studies'?go('papers/study/'+e.id):e.group==='experience'&&e.kind[0]==='教育'?go('experience/education/'+e.id):localizedPath(e.group+'/'+e.id+'/index.html')
-const onSite=x=>x.startsWith('#')?go(x.slice(1)):x
+const onSite=x=>x.startsWith('#')?go(x.slice(1)):/^(?:articles|experience|projects|papers)\/[\w-]+\/(?:index\.html)?$/.test(x)?localizedPath(x):x
 const linkOut=(url,name)=>`<a ${ln} href="${esc(onSite(url))}">${esc(name)}${icon('arrow',15)}</a>`
 const social=[['GitHub',github],['LinkedIn','https://www.linkedin.com/in/shu-cheng-06986b335/']]
 function date(d){
@@ -490,15 +505,32 @@ function revealStudyChoice(){
  if(row.top<box.top)rail.scrollTop+=row.top-box.top-8
  else if(row.bottom>lower)rail.scrollTop+=row.bottom-lower+8
 }
+function pageMetadata(entry,section,title,summary){
+ const path=pagePath(entry,section)
+ const url=pageAddress(path)
+ const image=new URL('assets/previews/'+(en?'en/':'zh/')+(path.slice(0,-1).replace('/','-')||'home')+'.jpg',siteRoot).href
+ document.title=title
+ const meta=(key,value)=>{
+  const tag=document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]')
+  if(tag&&value)tag.content=value
+ }
+ meta('description',summary)
+ meta('og:url',url)
+ meta('og:type',entry?'article':'website')
+ meta('og:locale',t('zh_CN','en_US'))
+ meta('og:locale:alternate',t('en_US','zh_CN'))
+ for(const prefix of ['og:','twitter:']){
+  meta(prefix+'title',title)
+  meta(prefix+'description',summary)
+  meta(prefix+'image',image)
+  meta(prefix+'image:alt',title)
+ }
+ $('link[rel="canonical"]').href=url
+ for(const link of document.querySelectorAll('link[hreflang]'))link.href=pageAddress(path,link.hreflang==='en')
+}
 function studyMetadata(){
  const entry=byId[activeStudy]
- document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(entry?studyFullTitle(entry):label('papers'))
- $('meta[property="og:title"]').content=document.title
- $('meta[property="og:url"]').content=location.href
- $('meta[property="og:image"]').content=entry?new URL('assets/scene-'+entry.image+'.webp',document.baseURI).href:defaultPreview
- const summary=entry?txt(entry.desc):readerSummary()
- $('meta[name="description"]').content=summary
- $('meta[property="og:description"]').content=summary
+ pageMetadata(entry,'papers',t('程术 Shu Cheng','Shu Cheng')+' · '+(entry?studyFullTitle(entry):label('papers')),entry?txt(entry.desc):readerSummary())
 }
 function researchPage(publications){
  const sections=[
@@ -805,7 +837,7 @@ function articleDetail(entry){
 }
 function articleChapters(){
  const panel=$('robotwin-tasks')
- if(panel)import('./articles/robotwin/tasks.js?v=c054bf22e6').catch(()=>{
+ if(panel)import('./articles/robotwin/tasks.js?v=e068a5e1e5').catch(()=>{
   const pairs=$('robotwin-comparison')
   if(pairs)pairs.textContent=t('逐项对照加载失败，请刷新页面重试。','Could not load per-task comparisons. Refresh to try again.')
   const comparison=$('robotwin-models')
@@ -934,6 +966,7 @@ function experienceReader(list){
  if(!active&&(!mobile||list.length===1&&selected!==''))active=list[0]
  selectedExperience[filter]=active?.id??selected
  if(filter==='job')syncWorkLink(active)
+ pageMetadata(active,'experience',(active?txt(active.title):label('experience'))+t(' · 程术',' · Shu Cheng'),active?txt(active.desc):t('工作、研究合作与教育经历。','Work, research collaborations and education.'))
  const panel=experiencePanel(active)
  const choices=list.map(e=>timelineChoice(e,active)+(mobile&&active===e?panel:'')).join('')
  const group=filter==='education'?t('选择学校','Select a university'):t('选择工作或合作单位','Select an organization')
@@ -1148,13 +1181,7 @@ function syncRecordLink(){
  const atOutputs=k==='papers'&&route==='papers/publications'&&filter==='all'&&!q&&year==='all'&&(!chosen||chosen===research[0])
  const next=atOutputs?route:chosen?k+'/'+chosen.id:k
  if(route!==next)history.replaceState(null,'',go(next))
- document.title=t('程术 Shu Cheng','Shu Cheng')+' · '+(chosen?txt(chosen.title):label(k))
- $('meta[property="og:title"]').content=document.title
- $('meta[property="og:url"]').content=location.href
- const summary=chosen?txt(chosen.desc):readerSummary()
- $('meta[name="description"]').content=summary
- $('meta[property="og:description"]').content=summary
- $('meta[property="og:image"]').content=new URL('assets/'+(chosen?(chosen.id==='g1'?'g1-six-cover':'scene-'+chosen.image):'hero-1680')+'.webp',document.baseURI).href
+ pageMetadata(chosen,k,t('程术 Shu Cheng','Shu Cheng')+' · '+(chosen?txt(chosen.title):label(k)),chosen?txt(chosen.desc):readerSummary())
 }
 
 function timelineRow(e){
@@ -1491,7 +1518,7 @@ function render(reset=false){
  if(page==='projects'&&studyIds.has(id)){recordId=id;id='study';page='papers'}
  const study=page==='papers'&&studyIds.has(recordId)?byId[recordId]:null
  if(page==='projects'&&id==='robotwin'&&byId[id]?.group==='articles')page='articles'
- if(page==='experience'&&byId[id]?.kind[0]==='教育'){recordId=id;id='education'}
+ if(page==='experience'&&byId[id]?.group==='experience'){recordId=id;id=experienceCategory(byId[id])}
  if(articles.some(e=>e.id===page)){id=page;page='articles'}
 
  k=navKeys.includes(page)?page:'home'
@@ -1519,14 +1546,7 @@ function render(reset=false){
   about:t(`程术的研究与工程经历、${technologyTopics.length} 个核心技术方向及联系方式。`,`Research, engineering experience, ${technologyTopics.length} core technology areas and contact details for Shu Cheng.`),
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.')
  })[k]
- $('meta[property="og:title"]').content=document.title
- if(item?.group==='studies')$('meta[property="og:image"]').content=new URL('assets/scene-'+item.image+'.webp',document.baseURI).href
- else if(!hasReader())$('meta[property="og:image"]').content=defaultPreview
- if(summary){
-  $('meta[name="description"]').content=summary
-  $('meta[property="og:description"]').content=summary
- }
- $('meta[property="og:url"]').content=location.href
+ pageMetadata(item,k,document.title,summary)
  $('#nav').innerHTML=navKeys.map(v=>`<a ${v===k?'aria-current="page"':''} href="${go(v)}">${label(v)}</a>`).join('')
  for(const link of document.querySelectorAll('a.brand'))link.href=go('home')
  $('#nav').ariaLabel=t('主导航','Main navigation')
@@ -1605,7 +1625,9 @@ $('#language').onclick=()=>{
  const openNotes=[...document.querySelectorAll('main details')].map(d=>d.open)
  en=!en
  const currentURL=new URL(location.href)
- currentURL.searchParams.set('lang',en?'en':'zh')
+ const relative=currentURL.pathname.slice(siteRoot.pathname.length).replace(/^en\//,'')
+ currentURL.pathname=new URL(pageAddress(relative)).pathname
+ if(currentURL.searchParams.has('lang'))currentURL.searchParams.set('lang',en?'en':'zh')
  history.replaceState(history.state,'',currentURL)
  try{localStorage.setItem('shu-locale',en?'en':'zh')}catch{}
  render()
@@ -1696,13 +1718,9 @@ document.addEventListener('click',async ev=>{
   return
  }
  if(el.hasAttribute('data-copy')){
-  const exp=byId[el.dataset.shareExperience]
-  const path=exp?'index.html#experience/'+experienceCategory(exp)+'/'+exp.id:
-   el.dataset.shareStudy?'index.html#papers/study/'+el.dataset.shareStudy:
-   (k==='home'||hasReader())&&selectedRecord?href(byId[selectedRecord]):location.href
-  const shared=new URL(path,document.baseURI)
-  shared.searchParams.set('lang',en?'en':'zh')
-  const shareURL=shared.href
+  const entry=byId[el.dataset.shareExperience||el.dataset.shareStudy]||
+   ((k==='home'||hasReader())&&byId[selectedRecord])||item
+  const shareURL=pageAddress(pagePath(entry,k))
   try{
    await navigator.clipboard.writeText(shareURL)
    el.innerHTML=icon('check',17)+t('已复制','Copied')
@@ -1745,8 +1763,8 @@ document.addEventListener('click',event=>{
 },true)
 window.addEventListener('pagehide',saveResearch)
 window.addEventListener('popstate',()=>{
- const lang=requestedLocale()
- if(lang&&en!==(lang==='en')){
+ const lang=requestedLocale()||(location.pathname.startsWith(siteRoot.pathname+'en/')?'en':'zh')
+ if(en!==(lang==='en')){
   en=lang==='en'
   render(true)
  }

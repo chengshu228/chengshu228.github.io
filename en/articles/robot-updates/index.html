@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>Two ways to update robot software · Shu Cheng</title>
+<meta name="description" content="Trace a duplicate greeting, test a ROS 2 package and rehearse full releases, single-module updates and rollback in a temporary directory.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/robot-updates/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/robot-updates/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/robot-updates/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/robot-updates/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/robot-updates/">
+<meta property="og:title" content="Two ways to update robot software · Shu Cheng">
+<meta property="og:description" content="Trace a duplicate greeting, test a ROS 2 package and rehearse full releases, single-module updates and rollback in a temporary directory.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-robot-updates.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two ways to update robot software · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two ways to update robot software · Shu Cheng">
+<meta name="twitter:description" content="Trace a duplicate greeting, test a ROS 2 package and rehearse full releases, single-module updates and rollback in a temporary directory.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-robot-updates.jpg">
+<meta name="twitter:image:alt" content="Two ways to update robot software · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/robot-updates/#main","url":"https://chengshu228.github.io/en/articles/robot-updates/","name":"Two ways to update robot software · Shu Cheng","description":"Trace a duplicate greeting, test a ROS 2 package and rehearse full releases, single-module updates and rollback in a temporary directory.","image":"https://chengshu228.github.io/assets/previews/en/articles-robot-updates.jpg","inLanguage":"en","headline":"Two ways to update robot software","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/robot-updates">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>Two ways to update robot software</h1><article id="projectPanel" class="tutorial articleDetail waveGuide releaseGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Engineering Practice</span><span>Robot deployment · Version management</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>ROS 2</span><span>Full deployment</span><span>Single-module updates</span><span>Rollback</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><div class="guideHead">
+  <p>A visitor stops once, but the robot greets them twice. If the tracker briefly loses the visitor, a tracker fix may be enough. If the meaning of a target ID changes, the program that decides when to greet someone must change too.</p>
+  <p>First edit, build and test the source in a development workspace. When deploying to the robot, use the interfaces and dependencies to choose between a <strong>full release</strong> and a <strong>single-module update</strong>.</p>
+ </div>
+ <p class="waveNote">Module names, scripts and paths are illustrative. To try the release switch without a robot or ROS 2, jump to section 7.</p>
+ <div class="demoBoard">
+  <div class="demoHead"><strong><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"></path></svg>Release comparison</strong>
+   <div class="demoChoices" role="group" aria-label="Compare update scopes">
+
+   </div>
+  </div>
+  <figure aria-live="polite" aria-atomic="true"><div class="versionDiagram">
+  <div class="vRoot">
+   <div><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 1-2 2a4 4 0 0 0 6 6l2-2m2-4 2-2a4 4 0 0 0-6-6l-2 2"></path></svg><small>Stable path</small><b>/home/cs/cs_ws</b></div>
+   <i aria-hidden="true"></i>
+   <div class="updated"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 7V5q0-2 2-2h5l3 3h8q2 0 2 2v10q0 2-2 2H4q-2 0-2-2zm0 2h20"></path></svg><small>Release directory</small><b>cs_ws_v0.2</b></div>
+  </div>
+  <div class="vTree"><div class="vModule updated"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="2" y="5" width="14" height="14" rx="3"></rect><path d="m16 10 6-4v12l-6-4z"></path></svg><b>demo_camera</b><span>v0.2</span></div><div class="vModule updated"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3M8 16q4-3 8 0"></path><circle cx="12" cy="9" r="3"></circle></svg><b>demo_tracker</b><span>v0.2</span></div><div class="vModule updated"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="9" y="2" width="6" height="13" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"></path></svg><b>demo_mic</b><span>v0.2</span></div><div class="vModule updated"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"></path></svg><b>demo_speaker</b><span>v0.2</span></div></div>
+ </div>
+ <figcaption><strong>Full release</strong>The entry points to v0.2. All four modules move together when message formats, shared libraries or configuration must change in step.</figcaption></figure>
+ </div>
+ <p class="demoHint">Both updates start from v0.1. Select a mode to compare the target directory and the four module versions. All paths and versions are illustrative.</p>
+
+ <h3><span>01</span>How it works · from camera to greeting</h3>
+ <p>The camera captures frames. Perception estimates position, orientation and distance, and a tracker uses an ID to associate the same visitor across frames. A decision process subscribes to ROS 2 topics, considers dwell time and chooses whether to greet the visitor through speech, a head movement or a gesture.</p>
+ <div class="layers">
+  <div><strong>System</strong><span>Reception, conversation, guidance and performances share vision, audio and motion modules.</span></div>
+  <div><strong>Data flow</strong><div class="signals"><b>Camera</b><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg><b>Tracking</b><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg><b>ROS 2 topic</b><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg><b>Decision</b><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg><b>Response</b></div></div>
+  <div><strong>Deployment</strong><div class="systems">
+   <span>Applications · Tracking, audio processing and decisions</span>
+   <span>ROS 2 nodes and communication</span>
+   <span>Operating system and device drivers</span>
+   <span>Camera, microphone, speaker and joints</span>
+  </div></div>
+ </div>
+ <p>Audio has separate input and output paths. <code>demo_mic</code> captures the microphone signal. Processing may include acoustic echo cancellation (AEC) and voice activity detection (VAD). <code>demo_speaker</code> plays the greeting through the speaker.</p>
+ <p>Replay the same clip. If the ID changes while the visitor stays in place, inspect the tracker first. If the ID stays stable but two greetings are issued, inspect the decision logic.</p>
+ <h3><span>02</span>Steps · build and test the package</h3>
+ <p>Keep <code>cs_ws_dev/</code> alongside the release directories. Edit source files and Python scripts there, then load the built environment from <code>install/</code>. The robot’s stable path still points to a tested release, keeping development changes separate.</p>
+ <pre class="shellSample"><code>/home/cs/
+├── cs_ws_dev/       ← src/ · install/
+├── cs_ws_v0.1/
+├── cs_ws_v0.2/
+└── cs_ws → cs_ws_v0.2</code></pre>
+ <p>Assume the tracker is a ROS 2 package named <code>demo_tracker</code> under <code>cs_ws_dev/src/</code>. In this ROS 2 Jazzy example, use Bash to build the package and its workspace dependencies, then run the tracker’s own tests.</p>
+ <p class="cmdLabel">Terminal 1 · Build and test</p>
+ <pre class="shellSample"><code>source /opt/ros/jazzy/setup.bash
+cd /home/cs/cs_ws_dev
+colcon build --packages-up-to demo_tracker
+colcon test --packages-select demo_tracker
+colcon test-result --verbose</code></pre>
+ <p class="cmdLabel">Terminal 2 · Load the new build</p>
+ <pre class="shellSample"><code>source /opt/ros/jazzy/setup.bash
+cd /home/cs/cs_ws_dev
+source install/setup.bash
+ros2 pkg prefix demo_tracker</code></pre>
+ <p>With the default isolated install, expect <code>/home/cs/cs_ws_dev/install/demo_tracker</code>. If you see an older release, check which environment the shell loaded. Then replay the sample and compare tracking IDs, timestamps and greeting counts frame by frame.</p>
+
+ <h3><span>03</span>From a development build to a release</h3>
+ <p>Package executables, libraries, configuration and scripts in a versioned directory. The example expands <code>demo_tracker</code> and shows only the names of its siblings. A separate packaging step creates this layout, which can be reused for future releases such as v1.0.</p>
+ <div class="deployTree"><div class="folder"><b><small></small>cs_ws_v0.2/</b><span>One complete release</span></div><div class="folder"><b><small>├─ </small>install/</b><span>Runtime modules</span></div><div class="folder"><b><small>│  ├─ </small>demo_tracker/</b><span>Face tracking</span></div><div class="folder"><b><small>│  │  ├─ </small>bin/</b><span>Executables</span></div><div class="folder"><b><small>│  │  ├─ </small>lib/</b><span>Libraries</span></div><div class="folder"><b><small>│  │  ├─ </small>conf/</b><span>Module configuration</span></div><div class="folder"><b><small>│  │  └─ </small>script/</b><span>Service scripts</span></div><div class=""><b><small>│  │     ├─ </small>start.sh</b><span>Start</span></div><div class=""><b><small>│  │     ├─ </small>stop.sh</b><span>Stop</span></div><div class=""><b><small>│  │     └─ </small>check.sh</b><span>Check service health</span></div><div class="folder"><b><small>│  ├─ </small>demo_camera/</b><span>Camera input</span></div><div class="folder"><b><small>│  ├─ </small>demo_mic/</b><span>Microphone input</span></div><div class="folder"><b><small>│  └─ </small>demo_speaker/</b><span>Speaker output</span></div><div class="folder"><b><small>├─ </small>tools/</b><span>Deployment and diagnostics</span></div><div class=""><b><small>└─ </small>start_all.sh</b><span>Start modules in dependency order</span></div></div>
+ <p>For a full startup, <code>start_all.sh</code> can coordinate several modules in dependency order. An individual module can also run under systemd, with its service unit pointing to the stable path.</p>
+ <pre class="shellSample"><code>[Service]
+ExecStart=/home/cs/cs_ws/install/demo_tracker/script/start.sh</code></pre>
+ <p>This fragment shows only the start command. For a service managed by systemd, the script can use <code>exec</code> to run the main process in the foreground. Have the orchestration script use the same service manager so it cannot start a duplicate tracker.</p>
+
+ <h3><span>04</span>Method 1 · Switch the whole workspace</h3>
+ <p>Suppose a topic changes its distance unit from centimetres to metres. Even if the field type is unchanged, an older consumer will misread the distance. Test and ship the publisher, consumers and matching configuration together.</p>
+ <ol>
+  <li><strong>Stage the release.</strong> Prepare <code>cs_ws_v0.2/</code> alongside <code>cs_ws_v0.1/</code>. Record the current target, source revision, configuration and startup order.</li>
+  <li><strong>Switch the entry.</strong> Put the robot in a safe maintenance state. Stop consumers before their data sources. With a symbolic link as the stable entry, point <code>cs_ws</code> from v0.1 to the staged v0.2 directory.</li>
+  <li><strong>Restart.</strong> Bring up sources before tracking and decision services. Changing the link affects subsequent path lookups. Restart existing processes to load the new executables.</li>
+ </ol>
+ <p><strong>Rollback.</strong> If a consumer reports an implausible distance, stop affected services, restore the v0.1 target and configuration, then restart and retest in the same order.</p>
+
+ <h3><span>05</span>Method 2 · Update one module</h3>
+ <p>A change to the tracker’s association algorithm may be suitable for an isolated release if topic names, schemas, ID semantics, configuration and libraries remain compatible. The tracker must support independent packaging, shutdown and recovery.</p>
+ <p>One implementation gives the module its own symbolic link. Starting independently from v0.1, leave the workspace entry in place and change only the tracker target.</p>
+ <pre class="shellSample"><code>cs_ws → cs_ws_v0.1
+cs_ws/install/demo_tracker
+    → /home/cs/modules/demo_tracker/v0.2</code></pre>
+ <ol>
+  <li>Record the old module target and configuration. Stage the new module separately and check its libraries and model files.</li>
+  <li>Confirm that consumers can safely handle a short gap in observations. Stop the tracker, switch its link and restart it. Camera and audio services can keep running.</li>
+  <li>Check ID continuity and record the mix of versions on the device. If the problem persists, stop the tracker, restore its old link and configuration, restart and retest.</li>
+ </ol>
+ <aside><strong>When should you use a full release?</strong>Build a complete release if the release directory is immutable, several packages share a library that must change, or consumers need new code to interpret the messages. Overwriting live files makes rollback harder.</aside>
+
+ <h3><span>06</span>How do you verify a release?</h3>
+ <dl class="steps">
+  <div><dt>Check paths and processes</dt><dd>Use these read-only checks to resolve both targets. Then check the process with <code>check.sh</code> or the service manager and compare the version in the startup log.</dd></div>
+ </dl>
+ <pre class="shellSample"><code>readlink -f /home/cs/cs_ws
+readlink -f /home/cs/cs_ws/install/demo_tracker</code></pre>
+ <dl class="steps">
+  <div><dt>Inspect live observations</dt><dd>Match input and output frames. Check advancing timestamps, continuous target IDs and correct distance units, then confirm the consumer interprets the data correctly.</dd></div>
+  <div><dt>Replay the original scenario</dt><dd>Replay the same walk-by, stop and departure. If the requirement is one greeting per visit, check for false triggers, duplicate greetings and a state reset after departure.</dd></div>
+ </dl>
+ <h3><span>07</span>Results · rehearse rollback in a temporary directory</h3>
+ <p>I built a minimal ament_cmake package on ROS 2 Jazzy, ran its test and loaded the workspace. One smoke test passed with no failures. A fresh shell resolved the package to <code>install/demo_tracker</code> in that workspace. Tracking quality requires a separate replay test.</p>
+ <p>The next experiment needs only Linux and Python 3. It models two releases using empty directories. Each switch stages a link and replaces it in the same directory. The script checks both resolved paths at every step and cleans up automatically.</p>
+ <details open=""><summary>Show the runnable rollback experiment</summary><pre class="shellSample"><code>python3 - &lt;&lt;'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+def switch(link, target):
+    staged = link.with_name(link.name + ".next")
+    staged.symlink_to(target, target_is_directory=True)
+    staged.replace(link)
+
+with TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    current = root / "cs_ws"
+    tracker = Path("install/demo_tracker")
+    for v in ("v0.1", "v0.2"):
+        module = root / "modules" / "demo_tracker" / v
+        module.mkdir(parents=True)
+        pkg = root / ("cs_ws_" + v) / tracker
+        pkg.parent.mkdir(parents=True)
+        switch(pkg, module)
+
+    def check(step, release, version):
+        actual = (current.resolve(strict=True).name,
+                  (current / tracker).resolve(strict=True).name)
+        assert actual == ("cs_ws_" + release, version)
+        print(step, *actual)
+
+    old = root / "cs_ws_v0.1"
+    switch(current, old)
+    check("baseline", "v0.1", "v0.1")
+    switch(current, root / "cs_ws_v0.2")
+    check("full", "v0.2", "v0.2")
+    switch(current, old)
+    check("restore", "v0.1", "v0.1")
+    for step, v in [("single", "v0.2"), ("rollback", "v0.1")]:
+        switch(old / tracker, root / "modules" / "demo_tracker" / v)
+        check(step, "v0.1", v)
+PY</code></pre></details>
+ <p class="cmdLabel">Observed output · operation, workspace, tracker</p>
+ <pre class="shellSample"><code>baseline cs_ws_v0.1 v0.1
+full cs_ws_v0.2 v0.2
+restore cs_ws_v0.1 v0.1
+single cs_ws_v0.1 v0.2
+rollback cs_ws_v0.1 v0.1</code></pre>
+ <p>All five checks passed. Compare <code>full</code> and <code>single</code>. Both moved the tracker to v0.2, but only the full update changed the workspace. The last row confirms both paths returned to v0.1.</p>
+ <p class="waveNote">No robot services were started. Link replacement affects later path lookups. It cannot establish that a process restarted or a greeting bug was fixed.</p>
+ <h3><span>08</span>FAQ · the version looks right, but behavior is wrong</h3>
+ <details class="guideQuestion" open=""><summary>Why does an old process survive a link change?</summary><p>Check the effective service command, process start time and configuration path. Correct any path that bypasses the stable entry. During maintenance, restart in dependency order and verify the build reported by the new process.</p></details><details class="guideQuestion" open=""><summary>Why do valid messages produce bad decisions?</summary><p>Compare units, coordinate frames, timestamps and ID lifetimes for the same frame. If semantics differ, restore the known-good combination and test and release the affected modules together.</p></details><details class="guideQuestion" open=""><summary>How do I verify the greeting fix?</summary><p>Replay the same clips on both versions. Count false greetings for passers-by, duplicates within one visit and missed greetings on a return visit. Share case numbers and counts without faces, raw footage or device identifiers.</p></details>
+
+ <footer class="guideFooter">
+  <a class="more" href="https://chengshu228.github.io/en/projects/vision/">Related project · On-device perception for a reception robot<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+  <h4>Command and service references</h4>
+  <div class="waveRefs">
+   <a target="_blank" rel="noopener noreferrer" href="https://colcon.readthedocs.io/en/released/reference/package-selection-arguments.html">colcon package selection<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+   <a target="_blank" rel="noopener noreferrer" href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html">systemd.service <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+  </div>
+ </footer></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=900e26d707"></script>
+</body></html>

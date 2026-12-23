@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>How long should a VLA action chunk run in MuJoCo? · Shu Cheng</title>
+<meta name="description" content="Trace two action chunks and two camera feeds to spot early command changes and identify which action produced each frame.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/action-clock/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/action-clock/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/action-clock/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/action-clock/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/action-clock/">
+<meta property="og:title" content="How long should a VLA action chunk run in MuJoCo? · Shu Cheng">
+<meta property="og:description" content="Trace two action chunks and two camera feeds to spot early command changes and identify which action produced each frame.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-action-clock.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How long should a VLA action chunk run in MuJoCo? · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How long should a VLA action chunk run in MuJoCo? · Shu Cheng">
+<meta name="twitter:description" content="Trace two action chunks and two camera feeds to spot early command changes and identify which action produced each frame.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-action-clock.jpg">
+<meta name="twitter:image:alt" content="How long should a VLA action chunk run in MuJoCo? · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/action-clock/#main","url":"https://chengshu228.github.io/en/articles/action-clock/","name":"How long should a VLA action chunk run in MuJoCo? · Shu Cheng","description":"Trace two action chunks and two camera feeds to spot early command changes and identify which action produced each frame.","image":"https://chengshu228.github.io/assets/previews/en/articles-action-clock.jpg","inLanguage":"en","headline":"How long should a VLA action chunk run in MuJoCo?","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/action-clock">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>How long should a VLA action chunk run in MuJoCo?</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">VLA/WAM</span><span>Arm simulation · Action timing</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>MuJoCo</span><span>VLA</span><span>Action chunking</span><span>Control interval</span><span>Camera timestamps</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>Suppose the gripper starts to lift as soon as it touches a piece of litter, leaving the object behind. Did the policy command the lift too soon, or did the controller run through the grasp too quickly? Replay a fixed sequence and check when each command takes effect.</p><h3><span>01</span>How many steps should one command last?</h3><p>I integrated π0.5 and GR00T in a MuJoCo simulation of single-arm litter pickup and disposal for a room inspection robot. I compared both camera views with object motion. The timings and action IDs in this grasp-and-lift example are illustrative. Check the configuration of the policy you are integrating.</p><p>Suppose physics advances by 2 ms per step and the controller changes its target every 20 ms. Each target must remain active for 10 physics steps. Advancing to the next target at every step would consume three commands in 6 ms instead of 60.</p><h3><span>02</span>Switch chunks at 60 ms</h3><p>Assume a vision-language-action (VLA) policy predicts four targets from one observation. The controller executes the first three, then replans from a fresh observation. For this exercise, simulation pauses during inference. Each interval below includes its start and excludes its end.</p><figure class="holderFigure"><svg viewBox="0 0 360 124" role="img" aria-label="Each command lasts 20 ms. Dots mark simultaneous captures by both cameras. At 60 ms, the cameras record the result of A2 just before B0 is applied.">
+ <g fill="var(--ink)" text-anchor="middle" font-size="13" font-weight="600"><g transform="translate(25 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"></rect>
+  <text x="25" y="21">A0</text></g><g transform="translate(77 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"></rect>
+  <text x="25" y="21">A1</text></g><g transform="translate(129 16)">
+  <rect width="50" height="32" rx="5" fill="var(--brand)" fill-opacity=".22"></rect>
+  <text x="25" y="21">A2</text></g><g transform="translate(181 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"></rect>
+  <text x="25" y="21">B0</text></g><g transform="translate(233 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"></rect>
+  <text x="25" y="21">B1</text></g><g transform="translate(285 16)">
+  <rect width="50" height="32" rx="5" fill="var(--mint)" fill-opacity=".22"></rect>
+  <text x="25" y="21">B2</text></g><path d="M24 70H336" stroke="var(--quiet)"></path><g transform="translate(24 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"></path>
+  <circle r="4" fill="var(--ink)"></circle><text y="24">0</text></g><g transform="translate(102 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"></path>
+  <circle r="4" fill="var(--ink)"></circle><text y="24">30</text></g><g transform="translate(180 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"></path>
+  <circle r="4" fill="var(--ink)"></circle><text y="24">60</text></g><g transform="translate(258 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"></path>
+  <circle r="4" fill="var(--ink)"></circle><text y="24">90</text></g><g transform="translate(336 70)">
+  <path d="M0 0V-22" stroke="var(--quiet)" stroke-dasharray="3 3"></path>
+  <circle r="4" fill="var(--ink)"></circle><text y="24">120</text></g><text x="180" y="114" font-weight="400">Simulation time (ms)</text></g>
+ </svg><figcaption class="waveNote">Each command lasts 20 ms. Dots mark simultaneous captures by both cameras. At 60 ms, the cameras record the result of A2 just before B0 is applied.</figcaption></figure><dl class="guideChecks"><div><dt>0–40 ms</dt><dd>A0 and A1 each last 20 ms. The gripper approaches the piece of litter and closes around it.</dd></div><div><dt>40–60 ms</dt><dd>A2 begins the lift. After 30 physics steps in total, capture a new observation and discard the unused A3.</dd></div><div><dt>60–120 ms</dt><dd>Use the new observation to keep lifting and move toward the drop-off point. B0, B1 and B2 take effect at 60, 80 and 100 ms respectively.</dd></div></dl><h3><span>03</span>Trace the schedule in Python</h3><p>Both cameras capture the same simulation state every 30 ms. This standalone Python 3 script traces the schedule. The first column gives simulation time in milliseconds. A view line names the most recent target before capture. A set line names the target about to take effect.</p>
+  <pre><code data-value="snippet-3">dt, hold, camera = 2, 20, 30
+assert hold % dt == camera % dt == 0
+chunks = ("A0 A1 A2 A3", "B0 B1 B2 B3")
+run = [a for c in chunks for a in c.split()[:3]]
+end = len(run) * hold
+last = "start"
+for step in range(end // dt + 1):
+    t = step * dt
+    if t % camera == 0:
+        print(t, "view", last)
+    if t &lt; end and t % hold == 0:
+        last = run[t // hold]
+        print(t, "set", last)</code></pre><h3><span>04</span>At a boundary, which action does the frame show?</h3><p>At 30 ms, A1 has run for five physics steps. At 60 ms, the script prints 60 view A2 followed by 60 set B0. Both cameras see the state after A2 finishes. B0 has yet to move the arm. A log that keeps only the last command written in each millisecond could incorrectly attribute that frame to B0.</p><p>The last line is 120 view B2. The two chunks span six targets and 60 physics steps. Each camera captures five frames, including the initial and final states.</p><h3><span>05</span>Find the first timing error in simulation</h3><p>For a repeatable check, replay the fixed targets from the same starting pose. Log simulation time, command ID, both capture times gripper opening and object position at each step. If targets change too fast, inspect where the command index advances. If the views correspond to different physics steps, check whether the simulation advanced between renders.</p><p>Once the timestamps agree, compare gripper closure with the moment the object leaves the ground to check contact and grip stability. If simulation keeps running during inference, also count the physics steps between image capture and application of the new target.</p><h3>Related project</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/projects/arm/">Room inspection robot · Litter detection and localization, single-arm pickup and disposal<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ </div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=900e26d707"></script>
+</body></html>

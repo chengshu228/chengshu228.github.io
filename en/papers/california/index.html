@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>Medium-term prediction of earthquakes in Southern California using LSTM neural network · Shu Cheng</title>
+<meta name="description" content="We derived 11 spatiotemporal features from the 1932–2021 Southern California catalog and evaluated an LSTM retrospectively.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/papers/california/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/papers/california/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/papers/california/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/papers/california/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/papers/california/">
+<meta property="og:title" content="Medium-term prediction of earthquakes in Southern California using LSTM neural network · Shu Cheng">
+<meta property="og:description" content="We derived 11 spatiotemporal features from the 1932–2021 Southern California catalog and evaluated an LSTM retrospectively.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/papers-california.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Medium-term prediction of earthquakes in Southern California using LSTM neural network · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Medium-term prediction of earthquakes in Southern California using LSTM neural network · Shu Cheng">
+<meta name="twitter:description" content="We derived 11 spatiotemporal features from the 1932–2021 Southern California catalog and evaluated an LSTM retrospectively.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/papers-california.jpg">
+<meta name="twitter:image:alt" content="Medium-term prediction of earthquakes in Southern California using LSTM neural network · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","@id":"https://chengshu228.github.io/en/papers/california/#main","url":"https://chengshu228.github.io/en/papers/california/","name":"Medium-term prediction of earthquakes in Southern California using LSTM neural network · Shu Cheng","description":"We derived 11 spatiotemporal features from the 1932–2021 Southern California catalog and evaluated an LSTM retrospectively.","image":"https://chengshu228.github.io/assets/previews/en/papers-california.jpg","inLanguage":"en","identifier":"10.7523/j.ucas.2023.068"}</script>
+<meta name="citation_title" content="Medium-term prediction of earthquakes in Southern California using LSTM neural network">
+<meta name="citation_author" content="Yixuan Wang">
+<meta name="citation_author" content="Huai Zhang">
+<meta name="citation_author" content="Yaolin Shi">
+<meta name="citation_author" content="Shu Cheng">
+<meta name="citation_doi" content="10.7523/j.ucas.2023.068">
+<meta name="citation_journal_title" content="Journal of University of Chinese Academy of Sciences">
+<meta name="citation_publication_date" content="2025">
+<meta name="citation_volume" content="42">
+<meta name="citation_issue" content="2">
+<meta name="citation_firstpage" content="199">
+<meta name="citation_lastpage" content="208">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="papers/california">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>Medium-term prediction of earthquakes in Southern California using LSTM neural network</h1><article id="projectPanel" class="detail paperDetail">
+ <div class="detailIntro"><div class="meta"><span>Published</span><time>Mar 2025</time>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Southern California earthquakes</span><span>Spatiotemporal features</span><span>LSTM</span><span>Retrospective testing</span></span>
+ <div class="studyResources paperSources paperAccess" role="group" aria-label="Original work, code and resources">
+  <div class="resources"><a target="_blank" rel="noopener noreferrer" href="https://html.rhhz.net/ZGKXYDXXB/1689212769576-766955186.htm">Read full text<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a class="paperRepository" target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/Earthquake_LSTM/tree/main/California_V2"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.1.8-.25.8-.55v-2.12c-3.22.7-3.89-1.36-3.89-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.76 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.1-.12-.3-.51-1.47.12-3.06 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.14c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"></path></svg>GitHub · Southern California code<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><span class="paperDOI">DOI <span data-value="doi">10.7523/j.ucas.2023.068</span></span><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=%22%E5%9F%BA%E4%BA%8ELSTM%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8D%97%E5%8A%A0%E5%B7%9E%E4%B8%AD%E6%9C%9F%E5%9C%B0%E9%9C%87%E9%A2%84%E6%B5%8B%22">Google Scholar<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+
+ </div>
+
+
+ <div class="affil">Co-author · Journal of University of Chinese Academy of Sciences 42(2), 199–208</div>
+ <p class="byline">Yixuan Wang, Huai Zhang, Yaolin Shi and <strong>Shu Cheng</strong></p>
+ <div class="paperBackground" data-research="background"><h3>Research background</h3><p>Small events dominate earthquake catalogues. A few large earthquakes can strongly affect both training and evaluation, and changing the time window or geographic boundary changes which events the model sees. What can patterns in the Southern California earthquake catalogue tell us about medium-term magnitude forecasting?</p></div></div>
+ <dl class="metrics"><div><dt>Seismicity indicators</dt><dd>11</dd></div><div><dt>Input months, model 2</dt><dd>24</dd></div><div><dt>Test R score, model 2 (M ≥ 6)</dt><dd>0.62</dd></div></dl>
+ <section class="paperSection" data-research="contribution"><h3>My contribution</h3><p>As a co-author, I contributed to spatiotemporal feature modelling and retrospective LSTM analysis of the Southern California catalogue. We examined how the time window and study boundary affected magnitude estimates.</p></section>
+ <section class="paperSection" data-research="method"><h3>Methods</h3><p>We derived 11 seismicity indicators and targeted the largest magnitude over the following year. Three configurations compared 12- and 24-month input windows and tested an expanded study area.</p></section>
+ <section class="paperSection" data-research="innovation"><h3>What was new</h3><p>Changing the time window and the geographic boundary in separate steps distinguished a longer input history from the inclusion of more large events. Confusion matrices and R scores covered the whole test period as well as individual cases.</p></section>
+ <section class="paperSection" data-research="findings"><h3>Findings</h3><p>For events of magnitude 6 or higher, model 2 achieved a retrospective R score of 0.62 on the March 2002 to September 2021 test period. The study also examined the April 2010 magnitude 7.2 event. These historical results do not establish real-time forecasting skill.</p></section>
+ <section class="paperSection paperAbstract" data-research="abstract"><h3>Abstract</h3><p>The study derived 11 spatiotemporal indicators from the 1932–2021 Southern California catalogue. An LSTM trained on data through March 2002 was then tested retrospectively on records through September 2021.</p></section>
+ <section class="paperSection"><h3>What does one successful case show?</h3><p>The magnitude 7.2 earthquake in April 2010 offers a case that can be examined month by month. The evaluation also accounts for false alarms and missed events over the full test period. Model 2’s R score of 0.62 applies to a magnitude threshold of 6 and does not estimate the probability of a particular earthquake.</p></section>
+ <section class="paperSection paperCitation">
+ <h3>Cite this paper</h3>
+ <div class="referenceActions"></div>
+ <p data-value="apa">Wang, Y., Zhang, H., Shi, Y., &amp; <strong>Cheng, S.</strong> (2025). Medium-term prediction of earthquakes in Southern California using LSTM neural network. <em>Journal of University of Chinese Academy of Sciences, 42</em>(2), 199–208. https://doi.org/10.7523/j.ucas.2023.068</p>
+ <details open=""><summary>View BibTeX</summary><pre data-value="bib">@article{Wang2025California,
+  author = {Wang, Yixuan and Zhang, Huai and Shi, Yaolin and <strong>Cheng, Shu</strong>},
+  title = {{Medium-term prediction of earthquakes in Southern California using LSTM neural network}},
+  journal = {Journal of University of Chinese Academy of Sciences},
+  year = {2025},
+  volume = {42},
+  number = {2},
+  pages = {199--208},
+  doi = {10.7523/j.ucas.2023.068},
+  language = {Chinese}
+}</pre></details>
+ </section>
+ <section class="related"><h3>Related research and projects</h3><a href="en/projects/fault/">Fault inversion and earthquake sequence modeling<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></section>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=900e26d707"></script>
+</body></html>

@@ -7,14 +7,29 @@
 <title>Agent 如何做决策？从视觉模型评测到机器人抓取 · 程术 Shu Cheng</title>
 <meta name="description" content="用三组检测结果追查召回率下降的原因，拆解 Agent 的规划、记忆和工具调用，再用 Microsoft Agent Framework 接入一个只读 Python 工具。">
 <meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/agent-loop/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/agent-loop/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/agent-loop/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/agent-loop/">
+<meta property="og:site_name" content="Shu Cheng">
 <meta property="og:type" content="article">
-<meta property="article:section" content="Agent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/agent-loop/">
 <meta property="og:title" content="Agent 如何做决策？从视觉模型评测到机器人抓取 · 程术 Shu Cheng">
 <meta property="og:description" content="用三组检测结果追查召回率下降的原因，拆解 Agent 的规划、记忆和工具调用，再用 Microsoft Agent Framework 接入一个只读 Python 工具。">
-<meta property="og:image" content="https://chengshu228.github.io/assets/scene-9.webp">
-<meta property="og:url" content="https://chengshu228.github.io/articles/agent-loop/">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-agent-loop.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent 如何做决策？从视觉模型评测到机器人抓取 · 程术 Shu Cheng">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://chengshu228.github.io/articles/agent-loop/">
+<meta name="twitter:title" content="Agent 如何做决策？从视觉模型评测到机器人抓取 · 程术 Shu Cheng">
+<meta name="twitter:description" content="用三组检测结果追查召回率下降的原因，拆解 Agent 的规划、记忆和工具调用，再用 Microsoft Agent Framework 接入一个只读 Python 工具。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-agent-loop.jpg">
+<meta name="twitter:image:alt" content="Agent 如何做决策？从视觉模型评测到机器人抓取 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/agent-loop/#main","url":"https://chengshu228.github.io/articles/agent-loop/","name":"Agent 如何做决策？从视觉模型评测到机器人抓取 · 程术 Shu Cheng","description":"用三组检测结果追查召回率下降的原因，拆解 Agent 的规划、记忆和工具调用，再用 Microsoft Agent Framework 接入一个只读 Python 工具。","image":"https://chengshu228.github.io/assets/previews/zh/articles-agent-loop.jpg","inLanguage":"zh-CN","headline":"Agent 如何做决策？从视觉模型评测到机器人抓取","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=67ce6b3ebb">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
@@ -22,8 +37,8 @@
 </head>
 <body data-route="articles/agent-loop">
 <header><div class="wrap bar">
-<a class="brand" href="index.html#home"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
-<nav id="nav" aria-label="主导航"></nav>
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
 <main id="main" tabindex="-1"><article class="wrap page waveGuide agentGuide"><span class="kicker">Agent</span><h1>Agent 如何做决策？从视觉模型评测到机器人抓取</h1>
@@ -124,7 +139,7 @@ if __name__ == &quot;__main__&quot;:
  <p>“调用成功”只说明接口完成了一次请求。评测里要确认比较条件一致，抓取时要确认杯子真的被拿起。设计 Agent 时，先写清楚什么证据足以结束任务，再决定它需要哪些工具，以及证据不足时该在哪里停下。</p>
  <h3>参考资料与源码</h3>
  <div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/microsoft/agent-framework">MAF · GitHub 源码</a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/overview/">微软 · 框架概览</a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/get-started/your-first-agent">微软 · 第一个 Agent</a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/get-started/add-tools">微软 · 添加工具</a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/agents/tools/">微软 · 工具与审批</a><a target="_blank" rel="noopener noreferrer" href="https://lilianweng.github.io/posts/2023-06-23-agent/">Lilian Weng · LLM Powered Autonomous Agents</a></div></div></article></main>
-<footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9af243a6fd"></script>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=900e26d707"></script>
 </body></html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>Does 83.3% beat 70% in a RoboTwin evaluation? · Shu Cheng</title>
+<meta name="description" content="A synthetic example with two manipulation tasks shows how four missing episodes can change the ranking of VLA and WAM policies.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/robotwin-coverage/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/robotwin-coverage/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/robotwin-coverage/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/robotwin-coverage/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/robotwin-coverage/">
+<meta property="og:title" content="Does 83.3% beat 70% in a RoboTwin evaluation? · Shu Cheng">
+<meta property="og:description" content="A synthetic example with two manipulation tasks shows how four missing episodes can change the ranking of VLA and WAM policies.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-robotwin-coverage.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Does 83.3% beat 70% in a RoboTwin evaluation? · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Does 83.3% beat 70% in a RoboTwin evaluation? · Shu Cheng">
+<meta name="twitter:description" content="A synthetic example with two manipulation tasks shows how four missing episodes can change the ranking of VLA and WAM policies.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-robotwin-coverage.jpg">
+<meta name="twitter:image:alt" content="Does 83.3% beat 70% in a RoboTwin evaluation? · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/robotwin-coverage/#main","url":"https://chengshu228.github.io/en/articles/robotwin-coverage/","name":"Does 83.3% beat 70% in a RoboTwin evaluation? · Shu Cheng","description":"A synthetic example with two manipulation tasks shows how four missing episodes can change the ranking of VLA and WAM policies.","image":"https://chengshu228.github.io/assets/previews/en/articles-robotwin-coverage.jpg","inLanguage":"en","headline":"Does 83.3% beat 70% in a RoboTwin evaluation?","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/robotwin-coverage">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>Does 83.3% beat 70% in a RoboTwin evaluation?</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">VLA/WAM</span><span>RoboTwin 2.0 · Evaluation coverage</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>RoboTwin 2.0</span><span>Evaluation coverage</span><span>Missing episodes</span><span>Success rate ranking</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>While choosing a policy for single-arm litter pickup on a room inspection robot, I ran into a practical problem. Some models had public checkpoints for only a few tasks. Others could run the whole suite. A single column of average scores hid which tasks each policy had actually attempted.</p><p>Consider a synthetic example. In randomized scenes, Jade recorded five successes and Amber recorded seven. Why did Jade top the table?</p><h3><span>01</span>Define a complete run</h3><p>I tested 19 candidate VLA/WAM models in RoboTwin 2.0. Twelve completed 1,000 episodes each, with 10 trials per task in each of two conditions across all 50 tasks. I reported the actual task and episode counts for the others separately.</p><p>Identify each attempt by policy, task, scene condition and episode number. Check for duplicates, then compare those identifiers against the plan. This separates a recorded failure from a missing result.</p><h3><span>02</span>Reproduce the scores with synthetic data</h3><p>Access to the RoboTwin Eval Kit repository requires authorization. The example illustrates the calculation with fictional policies and tasks. Each policy has 20 planned episodes across two tasks and two conditions, with five attempts per task and condition. These figures are independent of the results for the 19 candidate VLA/WAM models.</p><p>Once you have access, download the example repository and run these commands from its root with Python 3.10 or later. The first reads the plan and episode log. The second runs 12 tests. Both use only the Python standard library and run without a GPU.</p>
+  <pre><code data-value="snippet-2">python3 -B evaluate.py
+python3 -B -m unittest -v</code></pre><h3><span>03</span>Trace the missing episodes to one task</h3><p>Success rate divides wins by recorded attempts. Coverage divides recorded attempts by planned attempts. Jade has 16 of 20 episodes overall, but only 6 of 10 in randomized scenes. Filter examples/episodes.csv to randomized and group the rows by task to locate the four omissions.</p><dl class="guideChecks"><div><dt>stack_tiles</dt><dd>Jade and Amber both scored 4/5 on this task.</dd></div><div><dt>sort_rings</dt><dd>Amber scored 3/5. Jade won its only recorded attempt, episode 1. Episodes 2 through 5 are missing.</dd></div><div><dt>Across both tasks</dt><dd>Jade scored 5/6 (83.3%) and Amber 7/10 (70%). Their denominators differ by four attempts.</dd></div></dl><h3><span>04</span>What would change the ranking?</h3><p>If Jade wins k of the four outstanding episodes, its final randomized score will be (5 + k) / 10. Two more wins would tie Amber, and at least three would put Jade ahead. The observed 5/6 leaves both outcomes open.</p><p>The tool reports the gap between standard and randomized success rates only for complete runs. Jade scored 7/10 in standard scenes. Depending on the missing outcomes, even the sign of its gap could change.</p><aside class="coverageDemo"><label for="extraWins">Try it. How many of the four missing episodes succeed?</label>
+
+ <output for="extraWins">2 more wins would put Jade at 7/10 (70%), tied with Amber’s 70%.</output></aside><dl class="guideChecks"><div><dt>Four losses</dt><dd>The randomized score falls to 50%, giving a gap of +20 percentage points.</dd></div><div><dt>Four wins</dt><dd>The randomized score rises to 90%, giving a gap of −20 percentage points.</dd></div></dl><h3><span>05</span>Choose which policies to test next</h3><p>With a budget for four more episodes, I would run Jade on the four missing randomized sort_rings trials and then inspect both tasks separately. If a checkpoint is unavailable, compare the policies on the subset of tasks that both completed and name that subset in the report.</p><p>For the room inspection robot project, I reported complete runs, partial runs and published figures separately. Target tasks and GPU requirements guided the shortlist for arm simulation. Even with all episodes present, a ranking from this small example cannot predict performance on hardware.</p><h3>Related article</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/articles/robotwin/">Using RoboTwin to shortlist policies for single-arm litter pickup<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/robotwin-eval-kit">GitHub · Evaluation example (access required)<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=900e26d707"></script>
+</body></html>

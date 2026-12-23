@@ -372,7 +372,7 @@ function comparisonTable(rows,t,hardware,interactive=true){
   const resources=fields.map((x,j)=>`<td data-label="${labels[j+1]}">${x}</td>`).join('')
   const detail=hardware?'':`<div class="facts">${fields.map((x,j)=>`<div><b>${t(['参数量','训练','推理'],['Parameters','Training','Inference'])[j]}</b> ${x}</div>`).join('')}</div>`
   const totals=r.counts.map((v,j)=>v?t(['标准','随机化'],['Clean','Randomized'])[j]+' '+v.join('/'):'').filter(Boolean).join(' · ')
-  const info=interactive||hardware?`<tr class="detail" id="info-${i}"${interactive?' hidden':''}><td colspan="4">${detail}${totals?`<div class="totals">${t('本次实测','Our runs')} · ${totals}</div>`:''}${r.note} <span class="sources">${sources}</span></td></tr>`:''
+  const info=interactive||hardware?`<tr class="detail" ${interactive?`id="info-${i}" hidden`:''}><td colspan="4">${detail}${totals?`<div class="totals">${t('本次实测','Our runs')} · ${totals}</div>`:''}${r.note} <span class="sources">${sources}</span></td></tr>`:''
   const separator=i===primary?t('其他实测条件','Other evaluation protocols'):i===models.length?t('补充资料 · 不计入 50 项任务排名','Supplementary results · outside the 50-task ranking'):''
   const group=separator?`<tr class="group"><th colspan="4">${separator}</th></tr>`:''
   return `${group}<tr class="model"><th scope="row">${name}${label}</th>${hardware?resources:scores}</tr>${info}`

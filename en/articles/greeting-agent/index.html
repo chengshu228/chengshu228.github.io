@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>How can a reception agent avoid greeting the same visitor twice? · Shu Cheng</title>
+<meta name="description" content="Turn a stream of observations into a single greeting request. A short Python replay tests timing, duplicate triggers and delayed acknowledgments.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/greeting-agent/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/greeting-agent/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/greeting-agent/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/greeting-agent/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/greeting-agent/">
+<meta property="og:title" content="How can a reception agent avoid greeting the same visitor twice? · Shu Cheng">
+<meta property="og:description" content="Turn a stream of observations into a single greeting request. A short Python replay tests timing, duplicate triggers and delayed acknowledgments.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-greeting-agent.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How can a reception agent avoid greeting the same visitor twice? · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How can a reception agent avoid greeting the same visitor twice? · Shu Cheng">
+<meta name="twitter:description" content="Turn a stream of observations into a single greeting request. A short Python replay tests timing, duplicate triggers and delayed acknowledgments.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-greeting-agent.jpg">
+<meta name="twitter:image:alt" content="How can a reception agent avoid greeting the same visitor twice? · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/greeting-agent/#main","url":"https://chengshu228.github.io/en/articles/greeting-agent/","name":"How can a reception agent avoid greeting the same visitor twice? · Shu Cheng","description":"Turn a stream of observations into a single greeting request. A short Python replay tests timing, duplicate triggers and delayed acknowledgments.","image":"https://chengshu228.github.io/assets/previews/en/articles-greeting-agent.jpg","inLanguage":"en","headline":"How can a reception agent avoid greeting the same visitor twice?","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/greeting-agent">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>How can a reception agent avoid greeting the same visitor twice?</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Agent</span><span>Reception robots · State and tool calls</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Reception robot</span><span>Dwell time</span><span>State machine</span><span>Request deduplication</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>Imagine a visitor pausing in a hotel lobby for four seconds. Just after the third second, the robot says hello. In the next frame, the visitor is still there and still qualifies for a greeting. What stops the robot from saying hello again?</p><p>On a reception robot, I used ROS 2 to pass observations of position, orientation and dwell time to the interaction module. The offline example uses a state machine to build a reception agent around the project’s far-field dwell rule. Its job is to decide when to call the greeting tool and when to update its memory.</p><h3><span>01</span>Whose time are we measuring?</h3><p>The far-field rule requires the same person to stay between 1.5 and 2.5 metres from the robot for more than three continuous seconds. If one visitor leaves after two seconds and another stays for two, neither qualifies. Each track needs its own clock. A missed detection, ambiguous match or invalid timestamp restarts the timer.</p><p>The wide-angle and near-field cameras keep separate clocks. In this example, only the wide-angle stream can trigger a greeting. The visit key combines the camera, a temporary track number and an entry counter. The same track number on two cameras cannot accidentally join two observations.</p><h3><span>02</span>One request per visit</h3><p>The visual signal is an observation. Requesting a greeting is an action. The agent looks up the visit before acting. On the first eligible observation it records a pending request before calling the tool. If the next frame arrives before the acknowledgment, the agent can see that a request is already outstanding.</p><h3><span>03</span>Replay five observations offline</h3><p>This Python example uses synthetic timestamps and returns greet when a request is due. The upstream tracker has already computed the continuous dwell time in milliseconds for one valid track. The example processes events sequentially. It runs without an LLM, a robot or audio output.</p>
+  <pre><code data-value="snippet-3">state = {}
+
+def observe(key, ms):
+    if ms &lt;= 3000:
+        return "wait"
+    if key in state:
+        return "wait"
+    state[key] = "pending"
+    return "greet"
+
+def receipt(key):
+    s = state.get(key)
+    if s == "pending":
+        state[key] = "done"
+
+a = ("wide", 7, 1)
+times = (2900, 3000,
+         3100, 3200)
+for ms in times:
+    print(ms, observe(a, ms))
+receipt(a)
+print(state[a])
+print(3300, observe(a, 3300))</code></pre><dl class="guideChecks"><div><dt>2,900 / 3,000 ms</dt><dd>Both calls return wait. Exactly three seconds is still below the trigger condition.</dd></div><div><dt>3,100 / 3,200 ms</dt><dd>The calls return greet and then wait. The request is still pending when the second frame arrives.</dd></div><div><dt>3,300 ms</dt><dd>The acknowledgment has changed the state to done. The final call returns wait. Five observations produced one request.</dd></div></dl><h3><span>04</span>What if the acknowledgment never arrives?</h3><p>A timeout means no acknowledgment arrived before the deadline. The speaker may have finished playing the greeting. In a live integration, give the request a stable identifier and query its status first. A retry is safe from duplicate playback only if the receiving tool also deduplicates that identifier. If the result cannot be verified, leave it unresolved.</p><h3><span>05</span>Trace a duplicate greeting</h3><p>Replay the observations and line up track numbers, visits, tool requests and playback acknowledgments. If the track number changes while the visitor stays put, check occlusion and tracking. Two requests for one visit point to the timing of the state update. One request followed by two playbacks points to the audio service.</p><p>The example covers deduplication within one process for one visit key. A deployment also needs to retire state after confirmed departures, handle restarts and camera handoffs, and measure duplicate greetings on site.</p><h3>Related project</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/projects/vision/">Reception robot · Vision and visitor intent<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ </div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=900e26d707"></script>
+</body></html>

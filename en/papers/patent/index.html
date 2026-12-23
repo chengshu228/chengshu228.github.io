@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>System and method for detecting leaks in the water supply network of a residential building · Shu Cheng</title>
+<meta name="description" content="I co-invented a patented system and method for detecting leaks in residential water networks. The system uses transfer learning to adapt a model trained on hydraulic simulations to field measurements.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/papers/patent/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/papers/patent/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/papers/patent/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/papers/patent/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/papers/patent/">
+<meta property="og:title" content="System and method for detecting leaks in the water supply network of a residential building · Shu Cheng">
+<meta property="og:description" content="I co-invented a patented system and method for detecting leaks in residential water networks. The system uses transfer learning to adapt a model trained on hydraulic simulations to field measurements.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/papers-patent.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="System and method for detecting leaks in the water supply network of a residential building · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="System and method for detecting leaks in the water supply network of a residential building · Shu Cheng">
+<meta name="twitter:description" content="I co-invented a patented system and method for detecting leaks in residential water networks. The system uses transfer learning to adapt a model trained on hydraulic simulations to field measurements.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/papers-patent.jpg">
+<meta name="twitter:image:alt" content="System and method for detecting leaks in the water supply network of a residential building · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://chengshu228.github.io/en/papers/patent/#main","url":"https://chengshu228.github.io/en/papers/patent/","name":"System and method for detecting leaks in the water supply network of a residential building · Shu Cheng","description":"I co-invented a patented system and method for detecting leaks in residential water networks. The system uses transfer learning to adapt a model trained on hydraulic simulations to field measurements.","image":"https://chengshu228.github.io/assets/previews/en/papers-patent.jpg","inLanguage":"en"}</script>
+<meta name="citation_title" content="System and method for detecting leaks in the water supply network of a residential building">
+<meta name="citation_author" content="Moez Louati">
+<meta name="citation_author" content="Oussama Choura">
+<meta name="citation_author" content="Shu Cheng">
+<meta name="citation_author" content="Sen Li">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="papers/patent">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>System and method for detecting leaks in the water supply network of a residential building</h1><article id="projectPanel" class="detail paperDetail">
+ <div class="detailIntro"><div class="meta"><span>Granted patent</span><time>Filed May 2026</time>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Residential water networks</span><span>Leak monitoring</span><span>Simulation pretraining</span><span>Field fine-tuning</span></span>
+
+ <p class="paperAvailability">The Hong Kong University of Science and Technology filed the application on May 6, 2026. The patent has since been granted.</p>
+
+ <div class="affil">Co-inventor · Chinese invention patent · Application No. <span data-value="application">202610610104.7</span></div>
+ <p class="byline">Moez Louati, Oussama Choura, <strong>Shu Cheng</strong> and Sen Li</p>
+ <div class="paperBackground" data-research="background"><h3>Research background</h3><p>A similar leak can produce different pressure responses across buildings. A newly monitored property rarely has enough labelled faults to train a detector from scratch. How can a leak detector be adapted to a residential building when few real leaks have been recorded?</p></div></div>
+ <dl class="metrics"><div><dt>Training stages</dt><dd>2</dd></div><div><dt>Granted invention patent</dt><dd>1</dd></div></dl>
+ <section class="paperSection" data-research="contribution"><h3>My contribution</h3><p>I contributed to the residential water monitoring design, focusing on how to combine hydraulic simulation, deep neural networks and fine-tuning with field measurements.</p></section>
+ <section class="paperSection" data-research="method"><h3>Methods</h3><p>Physical simulations generate labelled operating and leak scenarios for pretraining. Measurements from the target building then adapt the network before it classifies anomalies in operational data.</p></section>
+ <section class="paperSection" data-research="innovation"><h3>What was new</h3><p>The design divides learning into simulation pretraining and building-specific adaptation. Simulations supply general leak signatures, while local measurements capture the response of the target network.</p></section>
+ <section class="paperSection" data-research="findings"><h3>Patent grant</h3><p>China granted an invention patent for the system and method for detecting leaks in residential water supply networks (application No. 202610610104.7).</p></section>
+ <section class="paperSection paperAbstract" data-research="abstract"><h3>Patent summary</h3><p>The patent describes generating training examples with a physical model of a residential water network, pretraining a deep neural network and fine-tuning it on measurements from the building.</p></section>
+ <section class="paperSection"><h3>From simulated examples to building monitoring</h3><p>Simulations supply examples with known operating states. Measurements from the target building then calibrate the model. The calibrated model then monitors the building’s water network for signs of a leak.</p></section>
+ <section class="paperSection paperCitation">
+ <h3>Cite this patent</h3>
+ <div class="referenceActions"></div>
+ <p data-value="apa">Louati, M., Choura, O., <strong>Cheng, S.</strong>, &amp; Li, S. (2026). <em>System and method for detecting leaks in the water supply network of a residential building</em> (Granted Chinese invention patent, application No. 202610610104.7). The Hong Kong University of Science and Technology.</p>
+ <details open=""><summary>View BibTeX</summary><pre data-value="bib">@misc{Louati2026Residential,
+  author = {Louati, Moez and Choura, Oussama and <strong>Cheng, Shu</strong> and Li, Sen},
+  title = {{System and method for detecting leaks in the water supply network of a residential building}},
+  year = {2026},
+  howpublished = {Granted Chinese invention patent, application No. 202610610104.7},
+  note = {Filed May 6, 2026 by The Hong Kong University of Science and Technology}
+}</pre></details>
+ </section>
+ <section class="related"><h3>Related research and projects</h3><a href="en/projects/pipes/">Hong Kong ITF Smart Pipes · Multimodal sensing and leak diagnosis<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a><a href="https://chengshu228.github.io/en/experience/hkust/">The Hong Kong University of Science and Technology<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></section>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=900e26d707"></script>
+</body></html>

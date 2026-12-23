@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>How should an LLM look up two accuracies from the same paper? · Shu Cheng</title>
+<meta name="description" content="Use Table S8 from a leak detection review to try retrieval-augmented generation. Keep each result with its experimental setup, then remove a row to see whether the model invents the missing value.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/review-retrieval/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/review-retrieval/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/review-retrieval/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/review-retrieval/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/review-retrieval/">
+<meta property="og:title" content="How should an LLM look up two accuracies from the same paper? · Shu Cheng">
+<meta property="og:description" content="Use Table S8 from a leak detection review to try retrieval-augmented generation. Keep each result with its experimental setup, then remove a row to see whether the model invents the missing value.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-review-retrieval.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How should an LLM look up two accuracies from the same paper? · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How should an LLM look up two accuracies from the same paper? · Shu Cheng">
+<meta name="twitter:description" content="Use Table S8 from a leak detection review to try retrieval-augmented generation. Keep each result with its experimental setup, then remove a row to see whether the model invents the missing value.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-review-retrieval.jpg">
+<meta name="twitter:image:alt" content="How should an LLM look up two accuracies from the same paper? · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/review-retrieval/#main","url":"https://chengshu228.github.io/en/articles/review-retrieval/","name":"How should an LLM look up two accuracies from the same paper? · Shu Cheng","description":"Use Table S8 from a leak detection review to try retrieval-augmented generation. Keep each result with its experimental setup, then remove a row to see whether the model invents the missing value.","image":"https://chengshu228.github.io/assets/previews/en/articles-review-retrieval.jpg","inLanguage":"en","headline":"How should an LLM look up two accuracies from the same paper?","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/review-retrieval">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>How should an LLM look up two accuracies from the same paper?</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Large Language Models</span><span>Table QA · Retrieval-augmented generation</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>RAG</span><span>Table QA</span><span>Row retrieval</span><span>Row removal test</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>“How much higher was the accuracy of Zhou and colleagues’ ensemble than that of Case 1?” For my review of leak detection in pipelines, I organized the studies into eight supplementary tables by method. Look up this paper in Table S8 on transfer learning and you will find two accuracies, 90.18% and 97.5%. Deduplicating by paper title would leave the model with just one number.</p><p>This retrieval-augmented generation (RAG) exercise uses the public table. You can filter the spreadsheet by hand and give the matching records to an LLM to see exactly where the answer might lose a piece of evidence.</p><h3><span>01</span>Keep each experiment in its own record</h3><p>Open the linked Table S8 and look at rows 4 and 5 of Sheet1. Column O has the same citation key in both rows, but the notes in column N differ. Row 4 names Case 1 of the 1D-CNN and lists three measurement points. Row 5 names the ensemble. Both accuracies are in column M.</p><p>Store each row with its column names, file version, sheet name and original row number. The citation key groups experiments by paper. The row number locates a particular experiment. Capture it before sorting so that the second result in a filtered list never becomes a reference to row 2 of the original.</p><h3><span>02</span>Retrieve the other experiment from the same study</h3><p>Search column N for Ensemble TL-1D-CNN. That finds row 5. Clear the filter, then use the “contains” filter on column O and enter zhou2021pipeline. This brings row 4 back into view. Check columns B, C and E. Both rows describe leak detection using passive pressure signals in a numerical study.</p><p>Returning only the closest match to “ensemble” leaves the model without a baseline. Test retrieval separately by printing the row numbers before calling the model. For this question you should see both 4 and 5.</p><h3><span>03</span>Give the model a self-contained extract</h3><p>The prompt includes both extracts, so you can try it as written. Asking for each setup and value before the calculation makes a reversal easy to spot.</p>
+  <pre class="promptText"><code data-value="snippet-3">Use only the S8 extract below.
+By how many percentage points did the ensemble outperform Case 1 in accuracy?
+List each setup, accuracy and original row number, then show the subtraction.
+If either setup is missing, identify it and stop without calculating.
+
+S8 · Sheet1 · zhou2021pipeline
+Row 4 | 1D-CNN, Case 1 (PI101, PI102, PI103) | ACC 90.18%
+Row 5 | Ensemble TL-1D-CNN | ACC 97.5%</code></pre><h3><span>04</span>Check the answer against the cells</h3><p>Use this reference answer to check the output. Accuracy was 90.18% for Case 1 (S8, M4 and N4) and 97.5% for the ensemble (S8, M5 and N5). The difference is 97.50 − 90.18 = 7.32 percentage points. These two rows alone cannot establish how much of the gap was caused by ensembling.</p><h3><span>05</span>Repeat the question with one row missing</h3><p>Start a fresh conversation, remove the row 4 extract from the prompt and keep the question unchanged. If the answer still gives 7.32 percentage points, check whether the model reused earlier context or drew on material outside the extract. Then restore both rows and reverse their order. The complete input should give the same answer in either order. With a row missing, the answer should identify the missing setup.</p><details class="guideQuestion" open=""><summary>What would a good answer look like with only row 5?</summary><p>The ensemble achieved 97.5% accuracy. The extract lacks the accuracy for Case 1, so the difference cannot be calculated.</p></details><details class="guideQuestion" open=""><summary>Both rows were retrieved. Why is “7.32% higher” misleading?</summary><p>Subtraction gives percentage points. For a relative increase, divide the difference by the baseline. Here 7.32 ÷ 90.18 is about 8.12%.</p></details><details class="guideQuestion" open=""><summary>Would a live network see the same gain?</summary><p>Both E4 and E5 say numerical. Answering a question about field performance would require matching field results.</p></details><h3>Related research</h3>
+ <div class="waveRefs"><a href="en/projects/pipes/">Hong Kong ITF Smart Pipes · Multimodal sensing and leak diagnosis<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228/Challenges-in-Leak-Detection/blob/9fc726b3371b1af097ed3c52c77b157f3ec7b700/Table%20S8.%20Transfer%20Learning.xlsx">Table S8 · Transfer learning<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2005.11401">RAG paper<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=900e26d707"></script>
+</body></html>

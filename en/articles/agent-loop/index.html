@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>How agents make decisions in vision testing and robot grasping · Shu Cheng</title>
+<meta name="description" content="Investigate a drop in recall with three detection runs, then connect a read-only Python tool to Microsoft Agent Framework and follow the same decision loop in a robot grasp.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/agent-loop/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/agent-loop/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/agent-loop/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/agent-loop/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/agent-loop/">
+<meta property="og:title" content="How agents make decisions in vision testing and robot grasping · Shu Cheng">
+<meta property="og:description" content="Investigate a drop in recall with three detection runs, then connect a read-only Python tool to Microsoft Agent Framework and follow the same decision loop in a robot grasp.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-agent-loop.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How agents make decisions in vision testing and robot grasping · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How agents make decisions in vision testing and robot grasping · Shu Cheng">
+<meta name="twitter:description" content="Investigate a drop in recall with three detection runs, then connect a read-only Python tool to Microsoft Agent Framework and follow the same decision loop in a robot grasp.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-agent-loop.jpg">
+<meta name="twitter:image:alt" content="How agents make decisions in vision testing and robot grasping · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/agent-loop/#main","url":"https://chengshu228.github.io/en/articles/agent-loop/","name":"How agents make decisions in vision testing and robot grasping · Shu Cheng","description":"Investigate a drop in recall with three detection runs, then connect a read-only Python tool to Microsoft Agent Framework and follow the same decision loop in a robot grasp.","image":"https://chengshu228.github.io/assets/previews/en/articles-agent-loop.jpg","inLanguage":"en","headline":"How agents make decisions in vision testing and robot grasping","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/agent-loop">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>How agents make decisions in vision testing and robot grasping</h1><article id="projectPanel" class="tutorial articleDetail waveGuide agentGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Agent</span><span>Agent architecture · MAF</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Agent decisions</span><span>Tool calling</span><span>Vision model evaluation</span><span>Robot grasping</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><div class="guideHead"><p>On the same images, the old detector has 90% recall and the new one has 82%. Before deciding whether to ship, would you inspect the 18 misses or compare the two evaluation settings?</p><p>An agent pursues a goal by choosing actions, observing results and revising its next step. A language model proposes an action. Application code validates and executes it. The result of one tool call can change the whole investigation.</p>
+ <p class="waveNote">The detection counts and robot scenario below are illustrative. They show how to test a claim.</p></div>
+ <h3><span>01</span>What goes into a decision?</h3>
+ <figure>
+  <a target="_blank" rel="noopener noreferrer" href="articles/agent-loop/architecture.svg"><img src="articles/agent-loop/architecture.svg" width="869" height="341" style="width:100%;height:auto;border-radius:10px" alt="An agent connects planning, memory, tools and action. Memory spans short and long time horizons. Planning includes decomposition and reflection."></a>
+  <figcaption class="waveNote">Fig. 1　Agent architecture. Open the image to enlarge. See <a target="_blank" rel="noopener noreferrer" href="https://lilianweng.github.io/posts/2023-06-23-agent/">Lilian Weng · Fig. 1<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+ </figure>
+ <p>Read the diagram from the center. A language model, planning, memory and tools each play a distinct role in the investigation.</p>
+ <dl class="guideChecks"><div><dt>Model and goal</dt><dd>The user asks whether the new model got worse. The model identifies what must match across runs, including labels, matching rules and thresholds.</dd></div><div><dt>Planning</dt><dd>Check settings, compare metrics and inspect samples. When the thresholds differ, obtain a comparable run before revisiting the initial claim.</dd></div><div><dt>Memory</dt><dd>Track which runs have already been read in this session. To reuse a baseline later, persist its dataset version, model ID and configuration, then check that they still apply.</dd></div><div><dt>Tools and actions</dt><dd>The model requests <code>read_run("B")</code>. Code checks the ID and reads the record. A failed tool call must preserve the error. A missing measurement cannot be treated as zero.</dd></div></dl>
+ <h3><span>02</span>Why compare three runs?</h3>
+ <p>Assume 100 labeled objects, with fixed class, intersection-over-union (IoU) matching and duplicate handling rules. A is the old detector. B is the new one. B30 rescores the same raw predictions as B at a confidence threshold of 0.30 instead of 0.50.</p>
+ <table><thead><tr><th scope="col">Run</th><th scope="col">Cutoff</th><th scope="col">TP / FP / FN</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+ <tbody><tr><th scope="row">A</th><td>0.30</td><td>90 / 10 / 10</td><td>90.0%</td><td>90%</td></tr><tr><th scope="row">B</th><td>0.50</td><td>82 / 8 / 18</td><td>91.1%</td><td>82%</td></tr><tr><th scope="row">B30</th><td>0.30</td><td>89 / 12 / 11</td><td>88.1%</td><td>89%</td></tr></tbody></table>
+ <p>Precision measures the share of reported detections that are correct. Recall measures the share of labeled objects found. For B, precision is 82 ÷ (82 + 8) ≈ 91.1% and recall is 82 ÷ (82 + 18) = 82%.</p>
+ <figure class="waveMap">
+  <div><strong>Agent</strong><span>Compare A with B</span></div>
+  <div class="wavePath"><span>Read runs <i aria-hidden="true">→</i></span><b>Threshold mismatch</b><span><i aria-hidden="true">←</i> Check B30</span></div>
+  <div><strong>Evaluation tool</strong><span>Return settings and counts</span></div>
+ </figure>
+ <p>This is an agent loop. Reading A and B reveals that their settings differ. That observation triggers a lookup of B30. Only then can the comparison at a shared threshold finish.</p>
+ <p><strong>At the same confidence threshold, the recall gap shrinks from eight percentage points to one. That is why an evaluation tool should return settings alongside scores.</strong></p>
+ <p>Lowering B’s threshold recovers seven true positives and adds four false positives. Against A, B30 finds one fewer object and reports two more false positives. The counts do not prove that just one extra object was missed. The two sets of misses could be disjoint.</p>
+ <aside><strong>Which tool should run next?</strong>Compare missed objects by image and annotation ID. Separate new misses from recovered objects and group them by size and occlusion. If only scores above 0.50 were saved for B, rerun inference to obtain B30.</aside>
+ <h3><span>03</span>Add a Python tool with Microsoft Agent Framework</h3>
+ <p>Microsoft Agent Framework (MAF) is an open-source framework for model access, tools, sessions and workflows. Here the agent selects a record and a read-only Python function computes its metrics.</p>
+ <figure class="waveMap">
+  <div><strong>Application</strong><span>Goal and permissions</span></div>
+  <div class="wavePath"><span>Request <i aria-hidden="true">→</i></span><b>MAF · Agent</b><span><i aria-hidden="true">←</i> Answer and evidence</span></div>
+  <div><strong>Model and tools</strong><span>Foundry · read_run()</span></div>
+ </figure>
+ <p>Use a Microsoft Foundry deployment that supports tool calls. Install the packages, sign in with <code>az login</code> through the Azure CLI and set <code>FOUNDRY_PROJECT_ENDPOINT</code> and <code>FOUNDRY_MODEL</code> to your project endpoint and deployment name. Model calls may incur charges.</p>
+ <pre><code>python -m pip install agent-framework-foundry azure-identity</code></pre>
+ <pre><code>import asyncio
+import os
+from agent_framework import Agent
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+# (confidence threshold, TP, FP, FN)
+runs = {
+    "A": (0.30, 90, 10, 10),
+    "B": (0.50, 82, 8, 18),
+    "B30": (0.30, 89, 12, 11),
+}
+
+def read_run(run_id: str) -&gt; str:
+    """Read a recorded evaluation by ID: A, B or B30."""
+    if run_id not in runs:
+        return "Unknown run ID"
+    threshold, tp, fp, fn = runs[run_id]
+    return (f"{run_id}: threshold={threshold:.2f}, "
+            f"precision={tp / (tp + fp):.1%}, "
+            f"recall={tp / (tp + fn):.1%}")
+
+async def main():
+    client = FoundryChatClient(
+        project_endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],
+        model=os.environ["FOUNDRY_MODEL"],
+        credential=AzureCliCredential(),
+    )
+    agent = Agent(
+        client=client,
+        instructions=(
+            "Use read_run for all figures. Compare A and B. "
+            "If thresholds differ, check B30 against A. "
+            "Separate observations from hypotheses."
+        ),
+        tools=[read_run],
+    )
+    print(await agent.run("Why did recall drop in run B?"))
+
+if __name__ == "__main__":
+    asyncio.run(main())</code></pre>
+ <p>Save this as <code>vision_agent.py</code> and run <code>python vision_agent.py</code>. To check the arithmetic separately, call <code>read_run("B30")</code> and compare it with the line below. The three records are embedded in the example. The tool does not train a model or run a detector.</p>
+ <pre><code>B30: threshold=0.30, precision=88.1%, recall=89.0%</code></pre>
+ <p class="waveNote">Local checks used agent-framework-core 1.29.0 and agent-framework-foundry 2.1.0. They covered agent initialization, tool registration, the three records and an unknown ID. No cloud inference was run.</p>
+ <p>Inspect the tool trace. Did the agent read A and B and request B30 after finding the mismatch? Remove B30 as a negative test. The agent should report the missing comparison and withhold its verdict.</p>
+ <h3><span>04</span>Where should a workflow end and an agent take over?</h3>
+ <p>Loading data, matching boxes and computing metrics follow explicit rules. Put these steps in functions or a workflow. When a result looks wrong, an agent can choose between rescoring, checking annotations and replaying failures based on the evidence.</p>
+ <figure class="waveMap">
+  <div><strong>Coordinator</strong><span>Assign and review</span></div>
+  <div class="wavePath"><span>Delegate <i aria-hidden="true">→</i></span><b>Parallel work or handoff</b><span><i aria-hidden="true">←</i> Return records</span></div>
+  <div><strong>Specialists</strong><span>Vision, planning, testing</span></div>
+ </figure>
+ <p>Separate agents become useful when roles, permissions or context differ. A vision agent might inspect images while a testing agent sees only anonymized counts. A coordinator joins their findings by sample ID. MAF supports sequential and concurrent workflows, handoffs, group collaboration and human approval.</p>
+ <h3><span>05</span>From model evaluation to robot grasping</h3>
+ <p>Now ask a robot to pick up a red cup. The camera detects it, but reflections leave gaps in the depth map. A bounding box gives a position in the image. The arm still needs a target in physical space.</p>
+ <figure class="waveMap">
+  <div><strong>Task layer</strong><span>Agent · LLM</span></div>
+  <div class="wavePath"><span>Request action <i aria-hidden="true">→</i></span><b>Perception and policy</b><span><i aria-hidden="true">←</i> Return observations</span></div>
+  <div><strong>ROS 2 · Controller</strong><span>Execute and verify</span></div>
+ </figure>
+ <dl class="guideChecks"><div><dt>Perception</dt><dd>Computer vision (CV) localizes the cup. A vision-language model (VLM) can help distinguish the red cup from nearby objects. The pose tool must also report uncertainty.</dd></div><div><dt>Decision</dt><dd>If pose quality is poor, the agent can request another observation from an approved viewpoint. Stop and report the missing evidence when the retry limit is reached.</dd></div><div><dt>Action and prediction</dt><dd>A vision-language-action model (VLA) can propose actions from images and instructions. Some world action models (WAMs) jointly predict actions and future observations. A geometric planner may suffice for a simple scene.</dd></div><div><dt>Execution</dt><dd>Submit a validated task over ROS 2. Independent control and safety systems enforce limits, collision checks and emergency stops. Confirm with the gripper and camera that the cup actually left the table.</dd></div></dl>
+ <p>A successful call only confirms that a request completed. An evaluation needs comparable settings. A grasp needs evidence that the cup was lifted. Define completion evidence first, then select tools and decide when to stop if the evidence is missing.</p>
+ <h3>References and source code</h3>
+ <div class="waveRefs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/microsoft/agent-framework">MAF · GitHub repository<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft · Framework overview<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/get-started/your-first-agent">Microsoft · Your first agent<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/get-started/add-tools">Microsoft · Add tools<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/agent-framework/agents/tools/">Microsoft · Tools and approval<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a target="_blank" rel="noopener noreferrer" href="https://lilianweng.github.io/posts/2023-06-23-agent/">Lilian Weng · LLM Powered Autonomous Agents<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=b6e29336a2"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=900e26d707"></script>
+</body></html>

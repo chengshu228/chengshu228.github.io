@@ -1,0 +1,11 @@
+{
+  "name": "shu-cheng-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "node scripts/check.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.51.1"
+  }
+}
