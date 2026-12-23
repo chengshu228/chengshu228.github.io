@@ -1325,8 +1325,7 @@ function projectStory(e,embedded){
   const graphic=i===1?methodGraphic(e.id,level):''
   const section=e.projectSections[i]
   const anchor=section[2]?` id="${esc(section[2])}" tabindex="-1"`:''
-  const paper=section[2]==='spring'?`<a class="more" ${ln} href="${href(byId.karst)}">${t('龙子祠泉研究论文与引用','Longzici Spring paper and citation')}${icon('next',16)}</a>`:''
-  return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p>${paper}</section>${graphic}`
+  return `<section class="projectStep"${anchor}><h${level}>${esc(txt(section))}</h${level}><p>${esc(txt(paragraph))}</p></section>${graphic}`
  }).join('')}</div>`
 }
 function repositoryLinks(e,exampleSource=e){
