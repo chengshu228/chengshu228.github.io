@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>用于检测住宅楼供水管网泄漏的系统及方法 · 程术 Shu Cheng</title>
-<meta name="description" content="参与研发融合物理仿真、深度神经网络与迁移学习的住宅楼供水管网异常识别系统。">
+<meta name="description" content="我参与研发的住宅楼供水管网泄漏检测系统及方法已获中国发明专利授权。系统结合水力仿真与迁移学习，用楼宇实测数据校准检测模型。">
 <meta name="theme-color" content="#070e1a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="用于检测住宅楼供水管网泄漏的系统及方法 · 程术 Shu Cheng">
-<meta property="og:description" content="参与研发融合物理仿真、深度神经网络与迁移学习的住宅楼供水管网异常识别系统。">
+<meta property="og:description" content="我参与研发的住宅楼供水管网泄漏检测系统及方法已获中国发明专利授权。系统结合水力仿真与迁移学习，用楼宇实测数据校准检测模型。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/scene-9.webp">
 <meta property="og:url" content="https://chengshu228.github.io/papers/patent/">
 <meta name="citation_title" content="System and method for detecting leaks in the water supply network of a residential building">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chengshu228.github.io/papers/patent/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=b03ae98d81">
+<link rel="stylesheet" href="style.css?v=0cf7bea8f6">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -31,22 +31,22 @@
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
 <main id="main" tabindex="-1"><div class="wrap page"><h1>用于检测住宅楼供水管网泄漏的系统及方法</h1>
-<span class="entryKeywords"><small>关键词</small><span>住宅供水管网</span><span>泄漏监测</span><span>仿真预训练</span><span>现场微调</span></span><p lang="en">System and method for detecting leaks in the water supply network of a residential building</p><p>专利申请 · 2026 · 中国发明专利申请（已受理） · 202610610104.7</p><p>M·卢埃提、O·乔拉、<strong>程术</strong>、李森</p><h2>研究背景</h2><p>同一类泄漏在不同楼宇中的压力响应可能不同。新楼宇投用时，通常缺少足够的真实故障样本来单独训练模型。住宅楼很少发生可供标注的真实泄漏，如何训练适应具体楼宇的检测系统？</p>
-<p>香港科技大学于 2026 年 5 月 6 日提出申请，国家知识产权局同日发出《专利申请受理通知书》。</p>
+<span class="entryKeywords"><small>关键词</small><span>住宅供水管网</span><span>泄漏监测</span><span>仿真预训练</span><span>现场微调</span></span><p lang="en">System and method for detecting leaks in the water supply network of a residential building</p><p>授权专利 · 2026 · 中国发明专利 · 申请号 202610610104.7</p><p>M·卢埃提、O·乔拉、<strong>程术</strong>、李森</p><h2>研究背景</h2><p>同一类泄漏在不同楼宇中的压力响应可能不同。新楼宇投用时，通常缺少足够的真实故障样本来单独训练模型。住宅楼很少发生可供标注的真实泄漏，如何训练适应具体楼宇的检测系统？</p>
+<p>香港科技大学于 2026 年 5 月 6 日提出申请。该专利现已获授权。</p>
 <h2>个人贡献</h2><p>我参与了住宅供水管网异常识别方案的研发，重点研究如何将水力仿真、深度神经网络与现场数据微调结合起来。</p>
 <h2>技术方法</h2><p>用物理仿真生成带标签的运行与泄漏样本，训练基础网络。部署到目标建筑前，再利用现场观测校准网络参数，随后对运行数据进行异常识别。</p>
 <h2>创新点</h2><p>将训练过程拆成仿真预训练和楼宇适配两个阶段。通用泄漏特征由仿真数据提供，具体管网的响应差异由现场样本校准。</p>
-<h2>申请成果</h2><p>这项发明专利申请（申请号 202610610104.7）已获受理，涵盖住宅楼供水管网泄漏检测系统及其使用方法。</p>
-<h2>申请概要</h2><p>这项发明专利申请提出用物理仿真生成住宅楼供水管网的训练样本，先训练深度神经网络，再用实测数据微调，使模型适应现场供水条件。</p>
-<h2>从仿真样本到楼宇监测</h2><p>仿真阶段提供已知运行状态的样本，现场阶段用楼宇自身的数据调整模型。申请涵盖这套处理流程及其配套系统，申请号用于追踪审查进度。</p>
-<section class="paperCitation"><h2>引用格式</h2><p data-value="apa" lang="en">Louati, M., Choura, O., Cheng, S., &amp; Li, S. (2026). <em>System and method for detecting leaks in the water supply network of a residential building</em> (Chinese patent application No. 202610610104.7). The Hong Kong University of Science and Technology.</p><details><summary>查看 BibTeX</summary><pre data-value="bib">@misc{Louati2026Residential,
+<h2>专利授权</h2><p>这项中国发明专利已获授权，涵盖住宅楼供水管网泄漏检测系统及其使用方法。申请号为 202610610104.7。</p>
+<h2>专利概要</h2><p>这项专利用物理仿真生成住宅楼供水管网的训练样本，先训练深度神经网络，再用实测数据微调，使模型适应现场供水条件。</p>
+<h2>从仿真样本到楼宇监测</h2><p>仿真阶段提供已知运行状态的样本，现场阶段用楼宇自身的数据调整模型。校准后的模型持续监测楼宇供水管网，识别可能的泄漏。</p>
+<section class="paperCitation"><h2>引用格式</h2><p data-value="apa" lang="en">Louati, M., Choura, O., Cheng, S., &amp; Li, S. (2026). <em>System and method for detecting leaks in the water supply network of a residential building</em> (Granted Chinese invention patent, application No. 202610610104.7). The Hong Kong University of Science and Technology.</p><details><summary>查看 BibTeX</summary><pre data-value="bib">@misc{Louati2026Residential,
   author = {Louati, Moez and Choura, Oussama and Cheng, Shu and Li, Sen},
   title = {{System and method for detecting leaks in the water supply network of a residential building}},
   year = {2026},
-  howpublished = {Chinese invention patent application No. 202610610104.7},
+  howpublished = {Granted Chinese invention patent, application No. 202610610104.7},
   note = {Filed May 6, 2026 by The Hong Kong University of Science and Technology}
 }</pre></details></section></div></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=fe5ca8f046"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=9ed1df8646"></script>
+<script src="entries.js?v=7c3c3df67b"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=a601d31ec5"></script>
 </body></html>
