@@ -5085,8 +5085,8 @@ const portfolio = {
    ],
    "image": 4,
    "title": [
-    "机器人强化学习仿真平台综述｜以轮式迎宾机器人为例",
-    "Robot RL simulators for a wheeled receptionist"
+    "机器人强化学习仿真平台综述",
+    "A Review of Simulators for Robot Reinforcement Learning"
    ],
    "desc": [
     "比较 mjlab、Isaac Lab、Genesis、MuJoCo Playground 和 Newton，并为 RobotsFan 17 自由度轮式迎宾机器人设计双后端训练、评测和迁移方案。",
