@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../../">
 <title>AI-assisted annotation with X-AnyLabeling and YOLO model training · Shu Cheng</title>
-<meta name="description" content="How to turn 87 room checks into annotation tasks using X-AnyLabeling, Grounding DINO and SAM 2. Includes a 12-class starter list, a text prompt and a review plan for YOLO11s.">
+<meta name="description" content="Use Grounding DINO and SAM 2 in X-AnyLabeling to generate boxes and masks. Review the labels, export them in YOLO format, train a detection or segmentation model, and pre-label the next batch.">
 <meta name="theme-color" content="#070e1a">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://chengshu228.github.io/en/articles/room-annotation/">
@@ -18,7 +18,7 @@
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://chengshu228.github.io/en/articles/room-annotation/">
 <meta property="og:title" content="AI-assisted annotation with X-AnyLabeling and YOLO model training · Shu Cheng">
-<meta property="og:description" content="How to turn 87 room checks into annotation tasks using X-AnyLabeling, Grounding DINO and SAM 2. Includes a 12-class starter list, a text prompt and a review plan for YOLO11s.">
+<meta property="og:description" content="Use Grounding DINO and SAM 2 in X-AnyLabeling to generate boxes and masks. Review the labels, export them in YOLO format, train a detection or segmentation model, and pre-label the next batch.">
 <meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-room-annotation.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -26,10 +26,10 @@
 <meta property="og:image:alt" content="AI-assisted annotation with X-AnyLabeling and YOLO model training · Shu Cheng">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI-assisted annotation with X-AnyLabeling and YOLO model training · Shu Cheng">
-<meta name="twitter:description" content="How to turn 87 room checks into annotation tasks using X-AnyLabeling, Grounding DINO and SAM 2. Includes a 12-class starter list, a text prompt and a review plan for YOLO11s.">
+<meta name="twitter:description" content="Use Grounding DINO and SAM 2 in X-AnyLabeling to generate boxes and masks. Review the labels, export them in YOLO format, train a detection or segmentation model, and pre-label the next batch.">
 <meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-room-annotation.jpg">
 <meta name="twitter:image:alt" content="AI-assisted annotation with X-AnyLabeling and YOLO model training · Shu Cheng">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/room-annotation/#main","url":"https://chengshu228.github.io/en/articles/room-annotation/","name":"AI-assisted annotation with X-AnyLabeling and YOLO model training · Shu Cheng","description":"How to turn 87 room checks into annotation tasks using X-AnyLabeling, Grounding DINO and SAM 2. Includes a 12-class starter list, a text prompt and a review plan for YOLO11s.","image":"https://chengshu228.github.io/assets/previews/en/articles-room-annotation.jpg","inLanguage":"en","headline":"AI-assisted annotation with X-AnyLabeling and YOLO model training","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/room-annotation/#main","url":"https://chengshu228.github.io/en/articles/room-annotation/","name":"AI-assisted annotation with X-AnyLabeling and YOLO model training · Shu Cheng","description":"Use Grounding DINO and SAM 2 in X-AnyLabeling to generate boxes and masks. Review the labels, export them in YOLO format, train a detection or segmentation model, and pre-label the next batch.","image":"https://chengshu228.github.io/assets/previews/en/articles-room-annotation.jpg","inLanguage":"en","headline":"AI-assisted annotation with X-AnyLabeling and YOLO model training","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=ba1b0702f5">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
@@ -42,15 +42,15 @@
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
 </div></header>
 <main id="main" tabindex="-1"><article class="wrap page"><h1>AI-assisted annotation with X-AnyLabeling and YOLO model training</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
- <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Computer Vision</span><span>Guest rooms · AI-assisted annotation</span>
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Computer Vision</span><span>AI-assisted annotation · YOLO training</span>
  </div>
 
  <span class="entryKeywords" role="group" aria-label="Keywords"><span>X-AnyLabeling</span><span>Grounding DINO</span><span>SAM 2</span><span>YOLO11s</span><span>Data annotation</span></span>
 
- <div class="articleBody"><h3 class="guideBackground">Background</h3><p>How many room checks can one bath towel support? A box around each towel gives a count. Checking placement also requires the location of the rack. Judging the fold takes a reference for that room type. Even a perfect towel box tells us little about the size of a small stain in one corner.</p><p>For the robot’s 87 visual checks, I start by asking what evidence each decision needs. My first dataset will cover 12 common object classes for identification and counting. Orientation, cleanliness, fill levels and dates call for additional keypoints, masks, attributes or text.</p><p>This is a dataset design plan. The two paths below keep boxes and masks separate and bring both through human review.</p><figure class="roomFlow">
-  <figcaption>X-AnyLabeling · From photos to field checks</figcaption>
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>Counting objects in an image usually takes one box per object. Measuring how much of the image each object covers requires an outline. The output you want from YOLO determines which labels to create.</p><p>In X-AnyLabeling, I use English text prompts to tell Grounding DINO which objects to find. For detection, I can review the proposed boxes directly. For instance segmentation, I pass the boxes to SAM 2, then inspect the mask boundaries and separate any objects that were merged.</p><p>After review, I export boxes in YOLO detection format to train YOLO11s and polygons in YOLO segmentation format to train YOLO11s-seg. Once the model passes validation, I can load it back into X-AnyLabeling to pre-label the next batch of images.</p><figure class="roomFlow">
+  <figcaption>From X-AnyLabeling to YOLO training</figcaption>
   <ol>
-   <li>Collect photos and group by room and session</li>
+   <li>Split training and validation images by scene and session</li>
    <li>Grounding DINO proposes boxes from text</li>
    <li class="branches">
     <div><b>Identify and count</b>Keep one box per object</div>
@@ -58,7 +58,7 @@
    </li>
    <li>Correct annotations and export by task</li>
    <li class="branches"><div><b>YOLO11s</b>Train with boxes</div><div><b>YOLO11s-seg</b>Train with polygons</div></li>
-   <li>Check counts, false alarms and misses on the robot</li>
+   <li>Check for misses, false positives and mask errors on the validation set</li>
   </ol>
   <p>Use the trained model to pre-label the next batch, then review it again.</p>
  </figure><h3><span>01</span>Local annotation or team review?</h3><p>For the first batch I would run X-AnyLabeling on Ubuntu, with its Chinese interface and a GPU build compatible with the local environment. It supports boxes, polygons, keypoints and image classification. I can locate objects with text, refine contours with clicks, load a custom model for pre-labeling, and export YOLO or COCO data for the relevant task.</p><p>If several annotators divide the images by floor and a separate reviewer signs off, I would try CVAT first. All five tools below can run locally. The five-star ratings in both tables reflect my preferences for this project. They do not measure accuracy.</p><table class="articleTable compare">
@@ -94,5 +94,5 @@
  </article></article></main>
 <footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=4f5fc8c15f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=9dbcdb02ad"></script>
+<script src="entries.js?v=6bf8c24b5e"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=508912e234"></script>
 </body></html>

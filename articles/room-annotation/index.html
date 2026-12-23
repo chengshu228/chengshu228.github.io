@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../../">
 <title>基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng</title>
-<meta name="description" content="从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。">
+<meta name="description" content="在 X-AnyLabeling 中用 Grounding DINO 按文字提示定位物体，用 SAM 2 生成分割轮廓。人工复核后，导出 YOLO 格式的标注，训练目标检测或实例分割模型，再用训练好的模型预标注下一批图片。">
 <meta name="theme-color" content="#070e1a">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://chengshu228.github.io/articles/room-annotation/">
@@ -18,7 +18,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://chengshu228.github.io/articles/room-annotation/">
 <meta property="og:title" content="基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng">
-<meta property="og:description" content="从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。">
+<meta property="og:description" content="在 X-AnyLabeling 中用 Grounding DINO 按文字提示定位物体，用 SAM 2 生成分割轮廓。人工复核后，导出 YOLO 格式的标注，训练目标检测或实例分割模型，再用训练好的模型预标注下一批图片。">
 <meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -26,10 +26,10 @@
 <meta property="og:image:alt" content="基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng">
-<meta name="twitter:description" content="从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。">
+<meta name="twitter:description" content="在 X-AnyLabeling 中用 Grounding DINO 按文字提示定位物体，用 SAM 2 生成分割轮廓。人工复核后，导出 YOLO 格式的标注，训练目标检测或实例分割模型，再用训练好的模型预标注下一批图片。">
 <meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg">
 <meta name="twitter:image:alt" content="基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/room-annotation/#main","url":"https://chengshu228.github.io/articles/room-annotation/","name":"基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng","description":"从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。","image":"https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg","inLanguage":"zh-CN","headline":"基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/room-annotation/#main","url":"https://chengshu228.github.io/articles/room-annotation/","name":"基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练 · 程术 Shu Cheng","description":"在 X-AnyLabeling 中用 Grounding DINO 按文字提示定位物体，用 SAM 2 生成分割轮廓。人工复核后，导出 YOLO 格式的标注，训练目标检测或实例分割模型，再用训练好的模型预标注下一批图片。","image":"https://chengshu228.github.io/assets/previews/zh/articles-room-annotation.jpg","inLanguage":"zh-CN","headline":"基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=ba1b0702f5">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
@@ -42,15 +42,15 @@
 <div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
 </div></header>
 <main id="main" tabindex="-1"><article class="wrap page"><h1>基于 X-AnyLabeling 的 AI 辅助标注与 YOLO模型训练</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
- <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">计算机视觉</span><span>客房图像 · AI 辅助标注</span>
+ <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">计算机视觉</span><span>AI 辅助标注 · YOLO 模型训练</span>
  </div>
 
  <span class="entryKeywords" role="group" aria-label="关键词"><span>X-AnyLabeling</span><span>Grounding DINO</span><span>SAM 2</span><span>YOLO11s</span><span>数据标注</span></span>
 
- <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>拍到一条浴巾，机器人能回答几个查房问题？画一个框，可以数清有几条浴巾。要判断它是否放对了位置，还得知道毛巾架在哪。要看折叠是否规范，需要对照房型标准。至于边角的一小块污渍，再准确的浴巾框也说不清它有多大。</p><p>整理查房机器人的 87 项视觉检查时，我把“要检查什么”和“照片上要标什么”分开。第一批准备标 12 类常见物品，先验证识别和计数。需要判断方向、洁净度、剩余量和日期的项目，再按任务补充关键点、轮廓、属性或文字。</p><p>这篇文章记录的是数据集建设方案。图中两条路线分别保留检测框和分割轮廓，人工审核是两条路线共同的出口。</p><figure class="roomFlow">
-  <figcaption>X-AnyLabeling · 从照片到查房验证</figcaption>
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>同一张图片，如果只需要统计物体数量，给每个物体画一个框就够了。如果还要测量它在图像中占了多大面积，就需要沿边缘标出轮廓。训练 YOLO 模型前，先确定模型要输出什么，才能选对标注方式。</p><p>在 X-AnyLabeling 中，我用英文提示词告诉 Grounding DINO 要找哪些物体。它给出候选框后，检测任务可以直接进入人工复核。需要精确轮廓时，再把框交给 SAM 2 生成掩码，逐个检查边界，分开粘连的物体。</p><p>复核完成后，将矩形框导出为 YOLO 检测标注，用于训练 YOLO11s。将轮廓导出为分割多边形，用于训练 YOLO11s-seg。第一版模型通过验证后，就可以把它加载回 X-AnyLabeling，为下一批图片生成初始标注。</p><figure class="roomFlow">
+  <figcaption>从 X-AnyLabeling 标注到 YOLO 训练</figcaption>
   <ol>
-   <li>采集客房图片，按房间和批次分组</li>
+   <li>按场景和批次划分训练集与验证集</li>
    <li>Grounding DINO 按提示词找物体</li>
    <li class="branches">
     <div><b>识别与计数</b>每件物品一个框</div>
@@ -58,7 +58,7 @@
    </li>
    <li>人工审核，导出 YOLO 数据</li>
    <li class="branches"><div><b>YOLO11s</b>用检测框训练</div><div><b>YOLO11s-seg</b>用分割多边形训练</div></li>
-   <li>在机器人上复查数量、误报和漏检</li>
+   <li>在验证集上检查漏检、误报和轮廓偏差</li>
   </ol>
   <p>用自训练模型预标下一批，再交人工审核。</p>
  </figure><h3><span>01</span>在本机标注，还是分给团队？</h3><p>第一批图片我会在 Ubuntu 上用 X-AnyLabeling 的中文界面，按安装环境选择支持 GPU 加速的版本。它能处理矩形框、多边形、关键点和图像分类，可以按文字找物体、用点击修正轮廓，也能导入自训练模型做预标注，按任务导出 YOLO 或 COCO 数据。</p><p>如果后续要把不同楼层的图片分给多人，再由另一人集中复核，我会优先试用 CVAT。下表按这次客房项目的工作方式选型，五种工具都可以本地部署。下文的星级表示我对本项目的选型偏好，满分五星，不代表实测精度。</p><table class="articleTable compare">
@@ -94,5 +94,5 @@
  </article></article></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=4f5fc8c15f"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=9dbcdb02ad"></script>
+<script src="entries.js?v=6bf8c24b5e"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=508912e234"></script>
 </body></html>

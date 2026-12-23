@@ -7305,22 +7305,19 @@ const portfolio = {
     "AI-assisted annotation with X-AnyLabeling and YOLO model training"
    ],
    "desc": [
-    "从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。",
-    "How to turn 87 room checks into annotation tasks using X-AnyLabeling, Grounding DINO and SAM 2. Includes a 12-class starter list, a text prompt and a review plan for YOLO11s."
+    "在 X-AnyLabeling 中用 Grounding DINO 按文字提示定位物体，用 SAM 2 生成分割轮廓。人工复核后，导出 YOLO 格式的标注，训练目标检测或实例分割模型，再用训练好的模型预标注下一批图片。",
+    "Use Grounding DINO and SAM 2 in X-AnyLabeling to generate boxes and masks. Review the labels, export them in YOLO format, train a detection or segmentation model, and pre-label the next batch."
    ],
    "sub": [
-    "客房图像 · AI 辅助标注",
-    "Guest rooms · AI-assisted annotation"
+    "AI 辅助标注 · YOLO 模型训练",
+    "AI-assisted annotation · YOLO training"
    ],
    "tags": [
-    "客房巡检",
-    "查房机器人",
     "物品检测",
     "目标检测",
     "AI 辅助标注",
     "图片标注",
     "预标注",
-    "87 项",
     "12 类",
     "X-AnyLabeling",
     "Grounding DINO",
@@ -7340,11 +7337,12 @@ const portfolio = {
     "数据集",
     "实例分割",
     "OCR",
-    "room inspection",
     "image annotation",
     "object detection",
     "pre-labeling",
-    "segmentation"
+    "segmentation",
+    "YOLO 模型训练",
+    "YOLO training"
    ],
    "keywords": [
     [
@@ -7400,8 +7398,8 @@ const portfolio = {
    ],
    "body": [
     [
-     "拍到一条浴巾，机器人能回答几个查房问题？画一个框，可以数清有几条浴巾。要判断它是否放对了位置，还得知道毛巾架在哪。要看折叠是否规范，需要对照房型标准。至于边角的一小块污渍，再准确的浴巾框也说不清它有多大。\n\n整理查房机器人的 87 项视觉检查时，我把“要检查什么”和“照片上要标什么”分开。第一批准备标 12 类常见物品，先验证识别和计数。需要判断方向、洁净度、剩余量和日期的项目，再按任务补充关键点、轮廓、属性或文字。\n\n这篇文章记录的是数据集建设方案。图中两条路线分别保留检测框和分割轮廓，人工审核是两条路线共同的出口。",
-     "How many room checks can one bath towel support? A box around each towel gives a count. Checking placement also requires the location of the rack. Judging the fold takes a reference for that room type. Even a perfect towel box tells us little about the size of a small stain in one corner.\n\nFor the robot’s 87 visual checks, I start by asking what evidence each decision needs. My first dataset will cover 12 common object classes for identification and counting. Orientation, cleanliness, fill levels and dates call for additional keypoints, masks, attributes or text.\n\nThis is a dataset design plan. The two paths below keep boxes and masks separate and bring both through human review."
+     "同一张图片，如果只需要统计物体数量，给每个物体画一个框就够了。如果还要测量它在图像中占了多大面积，就需要沿边缘标出轮廓。训练 YOLO 模型前，先确定模型要输出什么，才能选对标注方式。\n\n在 X-AnyLabeling 中，我用英文提示词告诉 Grounding DINO 要找哪些物体。它给出候选框后，检测任务可以直接进入人工复核。需要精确轮廓时，再把框交给 SAM 2 生成掩码，逐个检查边界，分开粘连的物体。\n\n复核完成后，将矩形框导出为 YOLO 检测标注，用于训练 YOLO11s。将轮廓导出为分割多边形，用于训练 YOLO11s-seg。第一版模型通过验证后，就可以把它加载回 X-AnyLabeling，为下一批图片生成初始标注。",
+     "Counting objects in an image usually takes one box per object. Measuring how much of the image each object covers requires an outline. The output you want from YOLO determines which labels to create.\n\nIn X-AnyLabeling, I use English text prompts to tell Grounding DINO which objects to find. For detection, I can review the proposed boxes directly. For instance segmentation, I pass the boxes to SAM 2, then inspect the mask boundaries and separate any objects that were merged.\n\nAfter review, I export boxes in YOLO detection format to train YOLO11s and polygons in YOLO segmentation format to train YOLO11s-seg. Once the model passes validation, I can load it back into X-AnyLabeling to pre-label the next batch of images."
     ],
     [
      "第一批图片我会在 Ubuntu 上用 X-AnyLabeling 的中文界面，按安装环境选择支持 GPU 加速的版本。它能处理矩形框、多边形、关键点和图像分类，可以按文字找物体、用点击修正轮廓，也能导入自训练模型做预标注，按任务导出 YOLO 或 COCO 数据。\n\n如果后续要把不同楼层的图片分给多人，再由另一人集中复核，我会优先试用 CVAT。下表按这次客房项目的工作方式选型，五种工具都可以本地部署。下文的星级表示我对本项目的选型偏好，满分五星，不代表实测精度。",

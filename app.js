@@ -856,9 +856,9 @@ function objectReplay(){
 function roomAnnotationFlow(){
  const stage=(zh,eng)=>`<li>${t(zh,eng)}</li>`
  return `<figure class="roomFlow">
-  <figcaption>${t('X-AnyLabeling · 从照片到查房验证','X-AnyLabeling · From photos to field checks')}</figcaption>
+  <figcaption>${t('从 X-AnyLabeling 标注到 YOLO 训练','From X-AnyLabeling to YOLO training')}</figcaption>
   <ol>
-   ${stage('采集客房图片，按房间和批次分组','Collect photos and group by room and session')}
+   ${stage('按场景和批次划分训练集与验证集','Split training and validation images by scene and session')}
    ${stage('Grounding DINO 按提示词找物体','Grounding DINO proposes boxes from text')}
    <li class="branches">
     <div><b>${t('识别与计数','Identify and count')}</b>${t('每件物品一个框','Keep one box per object')}</div>
@@ -866,7 +866,7 @@ function roomAnnotationFlow(){
    </li>
    ${stage('人工审核，导出 YOLO 数据','Correct annotations and export by task')}
    <li class="branches"><div><b>YOLO11s</b>${t('用检测框训练','Train with boxes')}</div><div><b>YOLO11s-seg</b>${t('用分割多边形训练','Train with polygons')}</div></li>
-   ${stage('在机器人上复查数量、误报和漏检','Check counts, false alarms and misses on the robot')}
+   ${stage('在验证集上检查漏检、误报和轮廓偏差','Check for misses, false positives and mask errors on the validation set')}
   </ol>
   <p>${t('用自训练模型预标下一批，再交人工审核。','Use the trained model to pre-label the next batch, then review it again.')}</p>
  </figure>`
