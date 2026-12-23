@@ -2,7 +2,7 @@
 
 **机器人运动控制、视觉感知与机器学习研究的中英文个人网站。** 这里可以看机器人动作演示、查阅论文与配套代码，也可以从工程案例进入技术文章。
 
-[浏览网站](https://chengshu228.github.io/) · [工程项目](https://chengshu228.github.io/#projects) · [学术研究](https://chengshu228.github.io/#papers) · [技术文章](https://chengshu228.github.io/#articles) · [GitHub 主页](https://github.com/chengshu228)
+[中文首页](https://chengshu228.github.io/) · [English](https://chengshu228.github.io/en/) · [工程项目](https://chengshu228.github.io/#projects) · [学术研究](https://chengshu228.github.io/#papers) · [技术文章](https://chengshu228.github.io/#articles) · [GitHub 主页](https://github.com/chengshu228)
 
 *Bilingual portfolio for robotics and applied machine learning. The site is served as static HTML, CSS and JavaScript.*
 
@@ -29,3 +29,16 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 打开 [本地首页](http://127.0.0.1:8000/)，切换中英文并检查窄屏布局。修改内容后，也可以直接打开对应的详情页，核对视频、图片与外部链接。
+
+## 更新中英文静态页面
+
+上面的本地服务器可直接预览已生成的版本。修改条目或公共布局后，使用 [构建脚本](scripts/build.cjs) 重新生成中英文页面、预览卡片与 [站点地图](sitemap.xml)，再运行 [站点检查](scripts/check.cjs)。
+
+```bash
+npm ci
+npx playwright install chromium
+npm run build
+npm run check
+```
+
+如果已有可用的 Chrome，可以设置 `CHROME_PATH` 指向浏览器可执行文件，跳过浏览器下载。发布前检查 [中文首页](index.html)、[英文首页](en/index.html)和改动条目的直达链接，确认两种语言的图片与导航都能正常打开。
