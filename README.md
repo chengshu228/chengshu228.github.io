@@ -1,10 +1,10 @@
+[**简体中文**](https://github.com/chengshu228/chengshu228.github.io/blob/main/README.md)　|　[English](https://github.com/chengshu228/chengshu228.github.io/blob/main/README.en.md)
+
 # 程术 · Shu Cheng
 
 **机器人运动控制、视觉感知与机器学习研究的中英文个人网站。** 这里可以看机器人动作演示、查阅论文与配套代码，也可以从工程案例进入技术文章。
 
-[中文首页](https://chengshu228.github.io/) · [English](https://chengshu228.github.io/en/) · [工程项目](https://chengshu228.github.io/#projects) · [学术研究](https://chengshu228.github.io/#papers) · [技术文章](https://chengshu228.github.io/#articles) · [GitHub 主页](https://github.com/chengshu228)
-
-*Bilingual portfolio for robotics and applied machine learning. The site is served as static HTML, CSS and JavaScript.*
+[中文首页](https://chengshu228.github.io/) · [英文首页](https://chengshu228.github.io/en/) · [工程项目](https://chengshu228.github.io/#projects) · [学术研究](https://chengshu228.github.io/#papers) · [技术文章](https://chengshu228.github.io/#articles) · [GitHub 主页](https://github.com/chengshu228)
 
 ## 先看三个例子
 
