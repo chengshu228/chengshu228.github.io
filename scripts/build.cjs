@@ -63,7 +63,7 @@ function documentFor(e,english,baseHTML,source){
 <script type="application/ld+json">${schema(e,url,lang,title,description,image,base)}</script>`
  // Preserve the manually curated Chinese fallbacks and the original scholarly citation tags.
  const citation=(source.match(/<meta name="citation_[^>]+>/g)||[]).join('\n')
- const keep=!english&&(!e.path||e.id&&!['phd','masters','bachelors'].includes(e.id))
+ const keep=!english&&(!e.path||e.id&&!['phd','masters','bachelors','robotwin'].includes(e.id))
  const main=keep&&source.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1]||e.main
  const intro=baseHTML.slice(baseHTML.indexOf('<link rel="icon"'),baseHTML.indexOf('<main '))
  const outro=baseHTML.slice(baseHTML.indexOf('<footer>')).trimEnd()

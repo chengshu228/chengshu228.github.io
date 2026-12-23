@@ -1,5 +1,7 @@
 // This function runs in the site so page titles, localized copy and taxonomy use the same data as the readers.
-module.exports=function catalog(){
+module.exports=async function catalog(){
+ const {robotwinStaticResults}=await import(new URL('articles/robotwin/tasks.js',document.baseURI))
+ const benchmark=robotwinStaticResults(en)
  const sections={home:t('首页','Home'),experience:label('experience'),projects:label('projects'),papers:label('papers'),articles:label('articles'),about:label('about')}
  const summaries={
   home:t('程术，中国科学院大学博士，具身智能算法工程师。在上海从事机器人学习、视觉感知和运动控制研发，研究 VLA、世界模型与机器人在真实场景中的应用。','Shu Cheng is an embodied AI engineer in Shanghai with a PhD from UCAS. Explore his work on robot learning, perception, motion control, VLA policies and world models.'),
@@ -21,9 +23,15 @@ module.exports=function catalog(){
  function clean(html,title){
   const box=document.createElement('div')
   box.innerHTML=html
-  box.querySelectorAll('button,select,input,textarea,dialog,script,.chapterPicker,.articleEnd,.projectReturn,.detailNav,.meta .more,.actions,.showcase,.slidePages,robotwin-models,robotwin-comparison,robotwin-tasks,[hidden]').forEach(n=>n.remove())
+  box.querySelectorAll('button,select,input,textarea,dialog,script,.chapterPicker,.articleEnd,.projectReturn,.detailNav,.meta .more,.actions,.showcase,.slidePages,robotwin-tasks,[hidden]').forEach(n=>n.remove())
   box.querySelectorAll('h1,#projectTitle,#studyTitle,#experienceTitle').forEach(n=>n.remove())
   box.querySelectorAll('details').forEach(n=>n.open=true)
+  for(const [selector,html] of [['robotwin-models',benchmark.models],['robotwin-comparison',benchmark.tasks]]){
+   const node=box.querySelector(selector)
+   if(!node)continue
+   node.insertAdjacentHTML('beforebegin',html)
+   node.remove()
+  }
   box.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.preload='none'})
   box.querySelectorAll('a[href]').forEach(a=>{
    const u=new URL(a.href)

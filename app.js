@@ -814,16 +814,19 @@ function actionClock(){
   `<text x="180" y="114" font-weight="400">${t('仿真时间 (ms)','Simulation time (ms)')}</text>`)
 }
 function modelResults(){
- return `${guideHeading(2,'模型参数量、训练算力、推理速度与论文对比','Model size, training compute, inference speed and published results')}
+ return `${guideHeading(2,'评测总览、公开对照与推理耗时','Evaluation scope, published comparisons and inference latency')}
  <p>${t('VLAct 的两场景均值为 91.50%，只比论文低 0.15 个百分点。分开看，标准场景高 1.30 个百分点，随机化场景低 1.60 个百分点。Motus 在两种场景下都低于论文，差距分别为 8.26 和 7.02 个百分点。','VLAct averaged 91.50%, just 0.15 percentage points below the paper. The split scores tell a different story. Our clean score was 1.30 points higher and our randomized score was 1.60 points lower. Motus fell short by 8.26 and 7.02 points respectively.')}</p>
  <p>${t('差值为实测减公开值，单位为百分点（pp）。两场景均值按标准和随机化等权计算。每项任务我们通常测 10 回合，一些论文测 100 回合。样本量、种子或权重不同，差值只作参考。横线表示未测、未报告或没有可比结果。','Gaps are our success rates minus published rates in percentage points (pp). The mean gives equal weight to clean and randomized scenes. We usually ran 10 trials per task and condition, while some papers ran 100. Sample counts, seeds or checkpoints can differ. A dash means untested, unreported or not comparable.')}</p>
+ <p>${t('12 个模型在 50 项任务上按标准、随机化各 10 回合评测，每模型 1,000 回合。ACT 只有 500 个标准场景回合，CogACT 只覆盖 4 项共 80 回合，LingBot-VLA 2.0 每项每场景 100 回合，共 10,000 回合。DreamZero 是 3 项共 30 回合的试测。TurboWAM 只有论文结果。','Twelve models completed 50 tasks with ten clean and ten randomized episodes per task, or 1,000 per policy. ACT has 500 clean-only episodes, CogACT has 80 across four tasks, and LingBot-VLA 2.0 has 10,000 with 100 per task per condition. DreamZero is a three-task pilot with 30 episodes. TurboWAM has paper results only.')}</p>
  <robotwin-models lang="${en?'en':'zh-CN'}">${t('正在汇总模型对比…','Loading model comparisons…')}</robotwin-models>
+ <p>${t('LingBot-VA 的 8,623 次预测请求包含预热与慢请求。服务端 P50 在标准和随机化场景分别为 8.006 s、8.489 s。客户端还包含往返，KV 缓存更新另计。两次跑批的 GPU 分配和共享负载不同，不能把延迟差归因于场景难度。LingBot-VLA 2.0 的 50 步动作块也采用顺序请求与执行。','LingBot-VA’s 8,623 prediction calls include warm-up and slow requests. Server medians were 8.006 s clean and 8.489 s randomized. Client timing includes round trips, and KV-cache updates are timed separately. GPU allocation and shared load changed between runs, so the latency difference cannot be attributed to scene difficulty. LingBot-VLA 2.0 also requests and executes its 50-action chunks sequentially.')}</p>
  <p class="waveNote">${t('训练步数和批量用于说明训练规模，不能直接换算成 GPU·时。推理速度按一次预测或一个动作块的耗时记录。设备、动作块长度和计时范围不同，延迟无法直接换算为机械臂的闭环控制频率。','Steps and batch sizes describe training scale. GPU-hours require a runtime measurement. Inference latency covers one call or action chunk. Hardware, chunk length and timing boundaries vary, so these figures do not establish a closed-loop control rate.')}</p>`
 }
 function taskResults(){
  return `${guideHeading(3,'50 项任务逐项对比 · 实测与论文','All 50 tasks · our results vs. published scores')}
  <p>${t('FastWAM 的总成功率为 91.4%，比论文两场景均值低 0.43 个百分点。具体到把瓶子放入垃圾桶（put_bottles_dustbin），实测为 14/20，论文标准和随机化场景分别为 95% 和 90%，实测比两者均值低 22.5 个百分点。换成把物体放进篮子（place_object_basket），实测为 19/20，反而比论文均值高 6.5 个百分点。','FastWAM scored 91.4% overall, 0.43 percentage points below the published split mean. On put_bottles_dustbin we recorded 14/20, or 70%. The paper reports 95% clean and 90% randomized, a mean of 92.5%. That leaves a 22.5-point shortfall. On place_object_basket, our 19/20 was 6.5 points above the published mean.')} ${linkOut('https://arxiv.org/pdf/2603.16666v2#page=13',t('Fast-WAM 论文表 3','Fast-WAM, Table 3'))}</p>
  <p>${t('19 个候选模型中，15 个有逐任务记录。下表包含 12 个同条件完成全部任务的模型，以及测试范围或回合数不同的 ACT、CogACT 和 LingBot-VLA 2.0。未测试的项目用横线表示。选一个模型查看 50 项任务，或点击任务名对比模型。两场景均值只在标准和随机化成绩齐全时计算。差值为实测减对照，单位为百分点（pp）。','Task-level records are available for 15 of the 19 candidates. The table includes the 12 evaluated under identical conditions plus ACT, CogACT and LingBot-VLA 2.0, which differ in task coverage or episode counts. A dash marks missing results. Choose a model to see all 50 tasks, or select a task to compare models. A mean requires both conditions. Gaps are measured minus published success rates in percentage points (pp).')}</p>
+ <p class="waveNote">${t('带 * 的 LingBot-VLA 2.0 瓶子入桶数据为推算值：标准 58/100、随机化 53/100，由各场景最终成功总数减去其余 49 项所得。最终逐回合记录仍需核对。','An asterisk marks the inferred LingBot-VLA 2.0 bottle-disposal counts: 58/100 clean and 53/100 randomized. They are the residual after subtracting the other 49 tasks from each final split total. Final episode logs are needed for confirmation.')}</p>
  <robotwin-comparison lang="${en?'en':'zh-CN'}">${t('正在加载逐任务对照…','Loading per-task comparisons…')}</robotwin-comparison>
  <p class="waveNote">${t('7 篇论文和 LingBot-VLA 2.0 官方模型卡给出了完整的 50 项成绩。Zero-WAM 另有 7 项未见任务。π0.5、ACT、CogACT 的对照来自第三方，已单独标明。VLAct、OpenWAM 和 SmolVLA 尚未核实到对应的逐项公开值。少量试测的 DreamZero 和仅有论文汇总的 TurboWAM 见上一节。','Seven papers and the official LingBot-VLA 2.0 model card provide all 50 task scores. Zero-WAM adds seven held-out tasks. References for π0.5, ACT and CogACT are labeled third-party results. No matching breakdown was verified for VLAct, OpenWAM or SmolVLA. The preceding section covers the DreamZero pilot and the TurboWAM paper totals.')}</p>
  <p class="waveNote">${t('逐项保留公开表格原值。X-VLA 的 50 项重算均值为 70.1% 和 38.2%，论文汇总行为 70.0% 和 39.0%。LingBot-VA 的逐项均值为 92.90% 和 91.50%，原文汇总为 92.93% 和 91.55%。上一节沿用原文汇总值。','We preserve the published rows. The 50 X-VLA tasks average 70.1% and 38.2%, while the summary reports 70.0% and 39.0%. The LingBot-VA rows average 92.90% and 91.50%, versus 92.93% and 91.55% in the paper. The preceding section keeps the published totals.')} ${linkOut('https://arxiv.org/pdf/2510.10274v1#page=32',t('X-VLA 表 16','X-VLA Table 16'))} · ${linkOut('https://arxiv.org/pdf/2601.21998v2#page=25',t('LingBot-VA 表 S1','LingBot-VA Table S1'))}</p>
@@ -835,14 +838,7 @@ function taskResults(){
  </details>`
 }
 function benchmarkResults(entry){
- const headers=t(['模型','标准','随机化','成功率'],['Model','Clean','Rand.','Overall'])
- const rows=entry.results.map(([model,clean,random])=>
-  `<tr><th scope="row">${esc(model)}</th><td>${clean}</td><td>${random}</td><td><strong>${((clean+random)/10).toFixed(1)}%</strong></td></tr>`).join('')
- return `<div class="benchmarkEvidence">${methodGraphic(entry.id,4)}</div>
- <div style="overflow-x:auto" tabindex="0" role="region" aria-label="${t('RoboTwin 实测结果','RoboTwin results')}">
- <table style="font-variant-numeric:tabular-nums">
- <caption>${t('12 个模型的实测结果，每种场景各 500 回合','12 models, 500 episodes each in clean and randomized scenes')}</caption>
- <thead><tr>${headers.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${modelResults()}${taskResults()}`
+ return `<div class="benchmarkEvidence">${methodGraphic(entry.id,4)}</div>${modelResults()}${taskResults()}`
 }
 function objectReplay(){
  const headings=[t('物体','Object'),...[0,60,120].map(i=>t(`第 ${i} 帧`,`Frame ${i}`))]
@@ -1065,7 +1061,7 @@ function articleChapters(){
  // If the interactive module is unavailable the three-frame table remains readable.
  if($('object-replay'))import('./articles/object-segmentation/replay.js?v=b91a0bf1b9').catch(()=>{})
  const panel=$('robotwin-tasks')
- if(panel)import('./articles/robotwin/tasks.js?v=e068a5e1e5').catch(()=>{
+ if(panel)import('./articles/robotwin/tasks.js?v=f6ee89664b').catch(()=>{
   const pairs=$('robotwin-comparison')
   if(pairs)pairs.textContent=t('逐项对照加载失败，请刷新页面重试。','Could not load per-task comparisons. Refresh to try again.')
   const comparison=$('robotwin-models')

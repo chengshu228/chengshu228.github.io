@@ -8578,8 +8578,8 @@ const portfolio = {
      "The room inspection robot needs to pick up litter with one arm and carry it to a designated spot. I used the general manipulation tasks in RoboTwin 2.0 to shortlist policies for single-arm litter pickup. Benchmark scores do not measure pickup success on the physical robot.\n\nVLAct recorded 915 successes and FastWAM recorded 914. Which should I try first? Breaking down a benchmark task such as sorting blocks by color shows what the totals hide.\n\nI began building the RoboTwin 2.0 benchmark in October 2026. I tested 19 candidate VLA/WAM models across two families, vision-language-action models and world action models. Using the team’s episode logs, I compared the 12 that completed all 50 tasks under the same conditions."
     ],
     [
-     "每个模型跑 50 项任务。每项在标准场景（demo_clean）和随机化场景（demo_randomized）各跑 10 回合。表中两列分别记录 500 回合中的成功次数，合计成功率等于两列之和除以 1,000。以 OpenWAM 为例，(455 + 453) ÷ 1,000 = 90.8%。",
-     "Each model attempted 50 tasks, with 10 episodes per task in each of two conditions, demo_clean and demo_randomized. Each condition contributes 500 episodes. Add the two success counts and divide by 1,000 to get the overall rate. For OpenWAM, (455 + 453) ÷ 1,000 = 90.8%."
+     "这组同口径对照覆盖 50 项任务，每项在标准场景（demo_clean）和随机化场景（demo_randomized）各跑 10 回合。每个场景有 500 回合。下方的整体成功率按实际成功次数除以实测回合数计算，其他评测范围另行标明。",
+     "The matched protocol covers 50 tasks, with ten episodes in each of demo_clean and demo_randomized per task. Each condition contributes 500 episodes. The overview computes success as wins divided by completed episodes and labels runs with different coverage separately."
     ],
     [
      "标准场景里，VLAct 比 FastWAM 多成功 6 次（469 对 463）。换到随机化场景，FastWAM 多成功 5 次（451 对 446）。合并两组，VLAct 只多成功 1 次。\n\n再看按颜色排列积木的任务 blocks_ranking_rgb。两者在标准场景都成功了 10 次。加入随机化后，VLAct 为 0/10，FastWAM 为 10/10。换句话说，这一项就让 FastWAM 多拿到 10 次成功，而其余 49 项合起来，VLAct 多成功了 11 次。\n\n如果目标任务就是排积木，我会先复测 FastWAM，同时回放 VLAct 的失败轨迹，检查抓取、搬运和放置各发生了什么。每个场景只有 10 次尝试，单次成败就能让该项成功率变化 10 个百分点。",

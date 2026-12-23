@@ -54,6 +54,68 @@ const tasks=[
 ]
 
 // The first 12 runs share the 50 × 2 × 10 protocol. The last three are selectable separately.
+// Timing from the evaluation report. Published timing stays in the hardware comparison.
+const localTimings={
+ 'LingBot-VA':[
+  '客户端 P50 / P95 / P99（秒）：标准 8.011 / 45.120 / 47.520，随机化 8.494 / 20.535 / 70.121。共 8,623 次请求，动作块最多 32 步。',
+  'Client P50 / P95 / P99 (s): clean 8.011 / 45.120 / 47.520, randomized 8.494 / 20.535 / 70.121. 8,623 calls, up to 32 actions per chunk.'
+ ],
+ 'LingBot-VLA 2.0':[
+  '客户端 P50 / P95 / P99：804 / 1,744 / 2,223 ms。服务端 P50 约 801 ms，每块 50 步。',
+  'Client P50 / P95 / P99: 804 / 1,744 / 2,223 ms. Server P50 ≈801 ms, 50 actions per chunk.'
+ ],
+ Motus:[
+  'Thor 端侧约 12–15 s/次，16 步。报告不同段落分别写约 12 和 15 s，未统一计时边界。',
+  'Thor notes give ≈12–15 s per call for 16 actions. The report lists about 12 and 15 s in different passages without a common timing boundary.'
+ ],
+ CogACT:[
+  '报告记载 A100、BF16、16 步动作块，单次前向约 230 ms。',
+  'The report records ≈230 ms per forward pass on an A100 with BF16 and 16 actions per chunk.'
+ ],
+ DreamZero:[
+  'Thor 上 228 次动作块预测的 P50 为 27.4 s，其中扩散约 23.5 s。',
+  'Thor P50 of 27.4 s over 228 chunk predictions, with ≈23.5 s attributed to diffusion.'
+ ]
+}
+const dreamZeroPilot=[
+ [['方块入碗','Cube into bowl'],8,10],
+ [['罐子入杯','Can into mug'],4,10],
+ [['香蕉入桶','Banana into bin'],10,10]
+]
+const inferredTask=(model,id)=>model==='LingBot-VLA 2.0'&&id==='put_bottles_dustbin'
+const inferredNote=t=>t(
+ 'LingBot-VLA 2.0 的瓶子入桶分项 58/100、53/100 由最终场景总成功数减去其余 49 项成功数反推，待最终逐回合记录复核。',
+ 'LingBot-VLA 2.0 bottle-disposal counts of 58/100 and 53/100 were inferred by subtracting the other 49 tasks from the final split totals. Final episode logs are needed to confirm them.'
+)
+function evaluationScope(row,t){
+ const model=models.find(([name])=>name===row.name)
+ if(model){
+  const [,clean,randomized]=model
+  const taskCount=row.counts[0][1]/clean
+  const conditions=randomized?t('标准和随机化','clean and randomized'):t('仅标准','clean only')
+  return t(`${taskCount} 项 · ${clean} 回合/项/场景 · ${conditions}`,`${taskCount} tasks · ${clean} per task per condition · ${conditions}`)
+ }
+ return row.name==='DreamZero'
+  ?t('3 项试测 · 每项 10 回合 · 未分场景','3 pilot tasks · 10 per task · no condition split')
+  :t('仅论文 · 50 项，每项回合数未核实','Paper only · 50 tasks, episodes per task unverified')
+}
+function displayCount(value){
+ return value?`${rate(value)}%（${value[0]}/${value[1]}）`:'—'
+}
+function measuredSummary(rows,t){
+ const headers=t(['模型与范围','标准','随机化','实测整体','本次记录的推理耗时'],['Policy and scope','Clean','Randomized','Measured overall','Latency in this report'])
+ return `<table class="overview"><thead><tr>${headers.map(header=>`<th scope="col">${header}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>{
+  const scores=[...row.counts,row.total].map(displayCount)
+  const timing=localTimings[row.name]?t(...localTimings[row.name]):'—'
+  const published=row.name==='TurboWAM'?t('论文 90.4% / 90.5% / 90.5%，47.1 ms；本地未测。','Paper: 90.4% / 90.5% / 90.5%, 47.1 ms. No local run.'):''
+  return `<tr><th scope="row">${row.name}<small>${evaluationScope(row,t)}</small>${published?`<small>${published}</small>`:''}</th>${[...scores,timing].map((value,i)=>`<td data-label="${headers[i+1]}">${value}</td>`).join('')}</tr>`
+ }).join('')}</tbody></table>`
+}
+function pilotTable(t){
+ const headers=t(['DreamZero 试测任务','成功率（成功 / 回合）'],['DreamZero pilot task','Rate (wins / episodes)'])
+ return `<table><thead><tr>${headers.map(text=>`<th scope="col">${text}</th>`).join('')}</tr></thead><tbody>${dreamZeroPilot.map(([label,wins,total])=>`<tr><th scope="row">${t(...label)}</th><td>${displayCount([wins,total])}</td></tr>`).join('')}</tbody></table>`
+}
+
 const primary=12
 const conditions=['overall','clean','randomized']
 function observation(row,i,condition){
@@ -66,12 +128,12 @@ function observation(row,i,condition){
 }
 const rate=([wins,n])=>Number((100*wins/n).toFixed(2))
 function taskCSV(){
- const lines=[['task_id','task_zh','model',...conditions.flatMap(key=>[key+'_successes',key+'_episodes',key+'_percent'])]]
+ const lines=[['task_id','task_zh','model',...conditions.flatMap(key=>[key+'_successes',key+'_episodes',key+'_percent']),'observation_status']]
  for(const row of tasks)models.forEach(([model],i)=>{
   lines.push([row[0],row[1],model,...conditions.flatMap(key=>{
    const value=observation(row,i,key)
    return value?[...value,rate(value)]:['','','']
-  })])
+  }),inferredTask(model,row[0])?'inferred_from_final_split_totals':row[i+2]?'measured':'untested'])
  })
  return '\uFEFF'+lines.map(row=>row.join(',')).join('\r\n')+'\r\n'
 }
@@ -176,7 +238,7 @@ class RoboTwinTasks extends HTMLElement{
   const find=s=>root.querySelector(s)
   const search=find('input'),select=find('select'),buttons=find('.choices'),area=find('.scroll')
   let mode=0,sortKey=0,ascending=true
-  const cell=value=>value?`<td style="--tint:${Math.round(rate(value)*.25)}%">${rate(value)}%<small>${value[0]}/${value[1]}</small></td>`:`<td aria-label="${t('未测','Not tested')}">—</td>`
+  const cell=(value,inferred)=>value?`<td style="--tint:${Math.round(rate(value)*.25)}%">${rate(value)}%<small>${value[0]}/${value[1]}${inferred?'*':''}</small></td>`:`<td aria-label="${t('未测','Not tested')}">—</td>`
   function render(headers=true){
    const all=select.value==='all',model=Number(select.value)
    const names=all?models.slice(0,primary).map(m=>m[0]):singleModes
@@ -199,7 +261,7 @@ class RoboTwinTasks extends HTMLElement{
    find('tbody').innerHTML=rows.map(row=>{
     const id=row[0].replaceAll('_','_<wbr>')
     const name=en?id:`${row[1]}<small>${id}</small>`
-    return `<tr><th scope="row">${name}</th>${names.map((_,j)=>cell(score(row,j))).join('')}</tr>`
+    return `<tr><th scope="row">${name}</th>${names.map((_,j)=>cell(score(row,j),!all&&inferredTask(models[model][0],row[0]))).join('')}</tr>`
    }).join('')||`<tr><td class="empty" colspan="${names.length+1}">${t('未找到任务，请更换或清空关键词。','No tasks match. Change or clear your search.')}</td></tr>`
    find('[role=status]').textContent=t(`${rows.length} / 50 项 · 成功 / 回合`,`${rows.length} / 50 tasks · wins / runs`)
    const note=all?t('可左右滑动比较模型，点击列名排序。选择单个模型可同时查看三列结果。','Scroll across to compare models. Sort by a column or select a single model to see all three scores.')
@@ -207,7 +269,7 @@ class RoboTwinTasks extends HTMLElement{
     :models[model][0]==='CogACT'?t('CogACT 只测了 4 项任务，其余 46 项保留空缺。','CogACT covered four tasks. The other 46 were not tested.')
     :models[model][0]==='LingBot-VLA 2.0'?t('LingBot-VLA 2.0 每项每种场景各测 100 回合，合计 200 回合。','LingBot-VLA 2.0 ran 100 episodes per condition and 200 per task.')
     :t('每项任务在两种场景各测 10 回合，合计 20 回合。','Each task has ten episodes per condition and twenty overall.')
-   find('.note').textContent=note+t(' “—”表示未测。',' A dash means untested.')
+   find('.note').textContent=note+t(' “—”表示未测。',' A dash means untested.')+(!all&&models[model][0]==='LingBot-VLA 2.0'?' * '+inferredNote(t):'')
    area.scrollTop=0
   }
   search.oninput=()=>render(false)
@@ -350,13 +412,16 @@ function comparisonRows(t){
   ours.push(average(ours))
   published.push(average(published))
   const gaps=ours.map((v,i)=>v==null||published[i]==null?null:v-published[i])
-  return {...ref,ours,published,gaps,counts}
+  const measured=counts.filter(Boolean)
+  const total=measured.length?measured.reduce(([w,n],[a,b])=>[w+a,n+b],[0,0])
+   :ref.name==='DreamZero'?dreamZeroPilot.reduce(([w,n],[,a,b])=>[w+a,n+b],[0,0]):null
+  return {...ref,ours,published,gaps,counts,total}
  })
 }
-function comparisonCSV(rows){
- const header=['model','reference','parameters','training','inference',...['clean','randomized','mean'].flatMap(k=>[k+'_ours_pct',k+'_reference_pct',k+'_gap_pp']),'notes','sources']
+function comparisonCSV(rows,t){
+ const header=['model','evaluation_scope','clean_wins','clean_episodes','randomized_wins','randomized_episodes','total_wins','total_episodes','total_success_pct','latency_in_evaluation_report','reference','parameters','training','inference_reference',...['clean','randomized','mean'].flatMap(k=>[k+'_ours_pct',k+'_reference_pct',k+'_gap_pp']),'notes','sources']
  const field=v=>'"'+String(v??'').replaceAll('"','""')+'"'
- const lines=rows.map(r=>[r.name,r.label,r.size,r.train,r.speed,...[0,1,2].flatMap(i=>[r.ours[i],r.published[i],r.gaps[i]].map(n=>n==null?'':n/100)),r.note,r.sources.map(s=>s[1]).join(' ')])
+ const lines=rows.map(r=>[r.name,evaluationScope(r,t),...(r.counts[0]??[null,null]),...(r.counts[1]??[null,null]),...(r.total??[null,null]),r.total?rate(r.total):null,localTimings[r.name]?t(...localTimings[r.name]):'',r.label,r.size,r.train,r.speed,...[0,1,2].flatMap(i=>[r.ours[i],r.published[i],r.gaps[i]].map(n=>n==null?'':n/100)),r.note,r.sources.map(s=>s[1]).join(' ')])
  return '\uFEFF'+[header,...lines].map(row=>row.map(field).join(',')).join('\r\n')+'\r\n'
 }
 function comparisonTable(rows,t,hardware,interactive=true){
@@ -398,6 +463,8 @@ table{width:100%;border-spacing:0;table-layout:fixed;font-size:13.5px;line-heigh
 th,td{border-bottom:1px solid var(--line);text-align:center;padding:10px 6px;overflow-wrap:anywhere}
 thead th{position:sticky;top:0;background:var(--chip);color:var(--ink);z-index:1;font-weight:600}
 th:first-child{text-align:left;width:25%;padding-left:12px}
+.overview th:last-child{width:28%}
+.overview td:last-child{text-align:left}
 tbody th{font-weight:600;color:var(--ink)}
 .model button{font-weight:650;text-align:left;color:var(--ink);padding:3px 0;max-width:100%;overflow-wrap:anywhere}
 .model button:hover,.model button[aria-expanded=true]{color:var(--brand)}
@@ -423,7 +490,13 @@ small{display:block;color:var(--quiet);font-weight:450;font-size:12px;line-heigh
  .facts{display:block}
  .facts b{display:inline}
  .controls{gap:4px}
- .tabs{flex-wrap:nowrap}
+ .tabs{flex-wrap:wrap}
+ .overview,.overview tbody,.overview tr,.overview th,.overview td{display:block;width:auto!important}
+ .overview thead{display:none}
+ .overview tr{padding:9px 12px;border-bottom:1px solid var(--line)}
+ .overview tr>*{padding:3px 0;border:0;text-align:left}
+ .overview td{display:grid;grid-template-columns:34% 1fr;gap:8px}
+ .overview td::before{content:attr(data-label);color:var(--quiet);font-size:12px}
  .tabs button{padding:7px 8px;font-size:13px}
  .hardware,.hardware tbody,.hardware tr:not([hidden]),.hardware th,.hardware td{display:block;width:auto!important}
  .hardware thead{display:none}
@@ -452,7 +525,7 @@ class RoboTwinModels extends HTMLElement{
   const root=this.attachShadow({mode:'open'})
   const t=(zh,english)=>this.lang==='en'?english:zh
   const rows=comparisonRows(t)
-  const tabs=t(['成功率对比','参数量、训练算力与推理速度'],['Success rates','Parameters, training & inference'])
+  const tabs=t(['实测总览','公开结果对比','参数、训练与计时'],['Measured overview','Published comparison','Parameters, training & timing'])
   root.innerHTML=`<style>${modelCSS}</style>
     <div class="controls"><div class="tabs" role="group" aria-label="${t('对比指标','Comparison metrics')}">
     ${tabs.map((label,i)=>`<button type="button" data-tab="${i}">${label}</button>`).join('')}</div>
@@ -462,9 +535,9 @@ class RoboTwinModels extends HTMLElement{
   const legend=root.querySelector('.legend')
   function show(i){
    root.querySelectorAll('[data-tab]').forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.tab)===i))
-   legend.innerHTML=i?t('B 为十亿参数，M 为百万参数。点击模型查看计时条件和原文。','B means billion and M means million. Select a model for timing conditions and sources.'):t('<strong>实测</strong> / 论文或公开值，下方是差值（pp）。点击模型查看算力、实验条件和原文。','<strong>Ours</strong> / published, with the gap in pp below. Select a model for compute, setup and sources.')
+   legend.innerHTML=i===0?t('整体按成功总数除以已测回合数。试测和不同协议单列。推理栏为本次报告的记录，公开计时见第三个标签。','Overall divides total wins by completed episodes. Trials with different protocols are listed with their scope. Latency here comes from the evaluation report. The third tab also includes published timings.'):i===2?t('B 为十亿参数，M 为百万参数。点击模型查看计时条件和原文。','B means billion and M means million. Select a model for timing conditions and sources.'):t('<strong>实测</strong> / 论文或公开值，下方是差值（pp）。点击模型查看算力、实验条件和原文。','<strong>Ours</strong> / published, with the gap in pp below. Select a model for compute, setup and sources.')
    region.setAttribute('aria-label',tabs[i])
-   region.innerHTML=comparisonTable(rows,t,i===1)
+   region.innerHTML=i===0?measuredSummary(rows,t)+pilotTable(t):comparisonTable(rows,t,i===2)
    region.scrollTop=0
   }
   root.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>show(Number(btn.dataset.tab)))
@@ -483,7 +556,7 @@ class RoboTwinModels extends HTMLElement{
   root.querySelector('.download').onclick=()=>{
    const a=document.createElement('a')
    a.download='RoboTwin-models-'+this.lang+'.csv'
-   a.href=URL.createObjectURL(new Blob([comparisonCSV(rows)],{type:'text/csv;charset=utf-8'}))
+   a.href=URL.createObjectURL(new Blob([comparisonCSV(rows,t)],{type:'text/csv;charset=utf-8'}))
    a.click()
    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   }
@@ -571,6 +644,7 @@ function taskSources(t){
 function taskComparison(row,i){
  const id=row[0],name=models[i][0]
  const pair=taskReferences[id][referenceModels.indexOf(name)]??[null,null]
+ const inferred=inferredTask(name,id)
  const changed=name==='Zero-WAM'&&['stamp_seal','move_stapler_pad'].includes(id)
  const data=['clean','randomized'].map((condition,j)=>{
   const observed=observation(row,i,condition)
@@ -578,15 +652,15 @@ function taskComparison(row,i){
  })
  const combined=data.every(x=>x.observed)?observation(row,i,'overall'):null
  data.push({observed:combined,ours:combined?rate(combined):null,ref:pair.every(x=>x!=null)?(pair[0]+pair[1])/2:null})
- return data.map(d=>({...d,gap:d.ours==null||d.ref==null||d.changed?null:Math.round((d.ours-d.ref)*100)/100}))
+ return data.map(d=>({...d,inferred,gap:d.ours==null||d.ref==null||d.changed?null:Math.round((d.ours-d.ref)*100)/100}))
 }
 function taskComparisonCSV(){
  const refs=taskSources((zh,en)=>en)
- const fields=['task_id','task_zh','model','reference_type','reference_name','source_url',...['clean','randomized','mean'].flatMap(k=>['wins','runs','ours_pct','reference_pct','gap_pp'].map(f=>k+'_'+f)),'comparison_note']
+ const fields=['task_id','task_zh','model','reference_type','reference_name','source_url',...['clean','randomized','mean'].flatMap(k=>['wins','runs','ours_pct','reference_pct','gap_pp'].map(f=>k+'_'+f)),'comparison_note','observation_status']
  const lines=[fields]
  for(const row of tasks)models.forEach(([name],i)=>{
   const source=refs[name],scores=taskComparison(row,i)
-  lines.push([row[0],row[1],name,source.type,source.title,source.link,...scores.flatMap(x=>[...(x.observed??[null,null]),x.ours,x.ref,x.gap]),scores[0].changed?'Changed success criteria. No gap calculated.':source.note])
+  lines.push([row[0],row[1],name,source.type,source.title,source.link,...scores.flatMap(x=>[...(x.observed??[null,null]),x.ours,x.ref,x.gap]),scores[0].inferred?inferredNote((zh,en)=>en):scores[0].changed?'Changed success criteria. No gap calculated.':source.note,scores[0].inferred?'inferred_from_final_split_totals':row[i+2]?'measured':'untested'])
  })
  const quote=x=>'"'+String(x??'').replaceAll('"','""')+'"'
  return '\uFEFF'+lines.map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n'
@@ -686,7 +760,7 @@ class RoboTwinComparison extends HTMLElement{
   const cell=d=>{
    const pct=n=>n==null?'—':n+'%'
    const extra=d.gap==null?(d.changed?t('判定不同','Criteria differ'):'—'):signedGap(d.gap)+' pp'
-   const count=d.observed?d.observed.join('/'):''
+   const count=d.observed?d.observed.join('/')+(d.inferred?'*':''):''
    return `<td><strong class="local">${pct(d.ours)}</strong><span class="slash"> / </span><span class="paper">${pct(d.ref)}</span><small>${extra}</small>${count?`<small class="count">${count}</small>`:''}</td>`
   }
   function render(headers=true){
@@ -762,3 +836,28 @@ class RoboTwinComparison extends HTMLElement{
  }
 }
 customElements.define('robotwin-comparison',RoboTwinComparison)
+
+// Static pages share the same counts as the interactive view and CSVs.
+export function robotwinStaticResults(english){
+ const t=(zh,en)=>english?en:zh
+ const rows=comparisonRows(t)
+ const headers=t(['任务','合计','标准','随机化'],['Task','Overall','Clean','Randomized'])
+ const header=`<thead><tr>${headers.map(value=>`<th scope="col">${value}</th>`).join('')}</tr></thead>`
+ const perModel=models.map(([name],index)=>{
+  const scope=evaluationScope(rows.find(row=>row.name===name),t)
+  const values=tasks.map(row=>{
+   const counts=conditions.map(condition=>displayCount(observation(row,index,condition)))
+   const marker=inferredTask(name,row[0])?'*':''
+   const label=english?row[0]:`${row[1]} · ${row[0]}`
+   return `<tr><th scope="row">${label}${marker}</th>${counts.map(value=>`<td>${value}</td>`).join('')}</tr>`
+  }).join('')
+  const footnote=name==='LingBot-VLA 2.0'?`<p>* ${inferredNote(t)}</p>`:''
+  return `<details><summary>${name} · ${scope}</summary><div class="referenceTableScroll"><table>${header}<tbody>${values}</tbody></table></div>${footnote}</details>`
+ }).join('')
+ return {
+  models:`<div class="referenceTableScroll">${measuredSummary(rows,t)}</div>${pilotTable(t)}
+   <details><summary>${t('查看公开结果及各模型的推理条件','View published results and model timing conditions')}</summary>
+   <div class="referenceTableScroll">${comparisonTable(rows,t,false,false)}${comparisonTable(rows,t,true,false)}</div></details>`,
+  tasks:perModel
+ }
+}
