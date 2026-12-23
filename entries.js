@@ -612,8 +612,8 @@ const portfolio = {
     "Yau Tsim Mong District, Hong Kong"
    ],
    "desc": [
-    "作为项目核心参与人，我研究房地产新闻的主题变化与股价波动之间的关联，负责将新闻文本转化为可与金融时间序列共同建模的特征。",
-    "As a core contributor to a study of real estate news and stock price movements, I turned news coverage into features that could be modelled alongside financial time series."
+    "作为项目核心参与人，我用主题模型提取不同时期房地产新闻的报道重点。我将各主题的关注度与同期市场数据按时间对齐，训练并评估 LSTM 多因子预测模型。我逐段对照新闻主题和股价走势，分析报道重点发生转移时股价如何波动。",
+    "As a core member of the research team, I used topic modeling to track shifts in real estate news coverage. I aligned the prominence of each topic with market data from the same period, then trained and evaluated a multifactor LSTM forecasting model. I compared the two time series to identify periods when shifts in coverage coincided with stock price fluctuations."
    ],
    "body": [
     [
@@ -672,6 +672,10 @@ const portfolio = {
    ],
    "skills": [
     [
+     "房地产新闻",
+     "Real estate news"
+    ],
+    [
      "主题建模",
      "Topic modeling"
     ],
@@ -680,24 +684,36 @@ const portfolio = {
      "Semantic features"
     ],
     [
+     "时序对齐",
+     "Temporal alignment"
+    ],
+    [
      "时间序列分析",
      "Time series analysis"
     ],
     [
      "LSTM",
      "LSTM"
+    ],
+    [
+     "多因子建模",
+     "Multifactor modeling"
+    ],
+    [
+     "股价波动分析",
+     "Stock price analysis"
     ]
    ],
    "outcome": [
     [
-     "作为项目核心参与人，将房地产新闻主题与同期市场数据对齐，",
-     "训练并评估 LSTM 多因子模型",
-     "，分析新闻关注点变化与股价波动的关系。"
+     "作为项目核心参与人，我用主题模型提取不同时期房地产新闻的报道重点。我将各主题的关注度与同期市场数据按时间对齐，",
+     "训练并评估 LSTM 多因子预测模型",
+     "。我逐段对照新闻主题和股价走势，分析报道重点发生转移时股价如何波动。"
     ],
     [
-     "As a core contributor, I aligned real estate news topics with market data and ",
-     "trained and evaluated a multifactor LSTM model",
-     " to study how shifts in news coverage related to stock price movements."
+     "As a core member of the research team, I used topic modeling to track shifts in real estate news coverage. I aligned the prominence of each topic with market data from the same period, then ",
+     "trained and evaluated a multifactor LSTM forecasting model",
+     ". I compared the two time series to identify periods when shifts in coverage coincided with stock price fluctuations."
     ]
    ]
   },
@@ -722,8 +738,8 @@ const portfolio = {
     "Yangpu District, Shanghai"
    ],
    "desc": [
-    "我在复旦大学参与国家级医学影像研究项目，开发全视野病理切片自动分析系统。此外，我还研究了如何从质谱推断分子结构。",
-    "At Fudan University, I developed a whole-slide imaging system as part of a national medical imaging project. I also studied how to infer molecular structures from mass spectra."
+    "在国家级医学影像研究项目中，我开发了全视野病理切片分析系统，按图像块分析同一张切片不同区域的中性粒细胞密度。我用迁移学习训练模型，按密度将 5 万余个图像块分为三级，图像块分类准确率达到 96%。我还将质谱峰序列与分子的 SMILES 字符串配对，用 Seq2Seq 和 Transformer 从质谱生成候选分子结构。",
+    "For a national medical imaging project, I built a whole-slide image analysis system that analyzed individual patches to capture local differences in neutrophil density. Using transfer learning, I trained a model to assign over 50,000 image patches to three density grades, achieving 96% patch-level accuracy. In a separate study, I paired mass spectra with SMILES strings and used Seq2Seq and Transformer models to generate candidate molecular structures from spectra."
    ],
    "body": [
     [
@@ -832,22 +848,34 @@ const portfolio = {
     [
      "质谱建模",
      "Mass spectral modeling"
+    ],
+    [
+     "Seq2Seq",
+     "Seq2Seq"
+    ],
+    [
+     "Transformer",
+     "Transformer"
+    ],
+    [
+     "SMILES",
+     "SMILES"
     ]
    ],
    "outcome": [
     [
-     "开发全视野病理切片分析系统，按中性粒细胞密度自动分级 ",
+     "在国家级医学影像研究项目中，我开发了全视野病理切片分析系统，按图像块分析同一张切片不同区域的中性粒细胞密度。我用迁移学习训练模型，按密度将 ",
      "5 万余个图像块",
-     "，图像块三级分类",
-     "准确率达到 96%",
-     "。此外，我用 Seq2Seq 和 Transformer 从质谱生成候选分子结构。"
+     "分为三级，",
+     "图像块分类准确率达到 96%",
+     "。我还将质谱峰序列与分子的 SMILES 字符串配对，用 Seq2Seq 和 Transformer 从质谱生成候选分子结构。"
     ],
     [
-     "I built a whole-slide image analysis system that graded ",
-     "over 50,000 patches",
-     " by neutrophil density. The three-class model achieved ",
-     "96% accuracy at the patch level",
-     ". I also used Seq2Seq and Transformer models to generate candidate molecular structures from mass spectra."
+     "For a national medical imaging project, I built a whole-slide image analysis system that analyzed individual patches to capture local differences in neutrophil density. Using transfer learning, I trained a model to assign ",
+     "over 50,000 image patches",
+     " to three density grades, achieving ",
+     "96% patch-level accuracy",
+     ". In a separate study, I paired mass spectra with SMILES strings and used Seq2Seq and Transformer models to generate candidate molecular structures from spectra."
     ]
    ]
   },
@@ -872,8 +900,8 @@ const portfolio = {
     "Yangpu District, Shanghai"
    ],
    "desc": [
-    "我在复旦大学做博士后期间为中国科学院大学和复旦大学进行在线兼职授课，面向硕士、博士研究生讲授 Python 编程、数据分析与机器学习，负责课程设计和实践案例开发。",
-    "During my postdoctoral fellowship at Fudan University, I taught part-time online courses in Python programming, data analysis and machine learning to master’s and doctoral students at the University of Chinese Academy of Sciences and Fudan University. I designed the curriculum and developed hands-on case studies."
+    "在复旦大学做博士后期间，我为中国科学院大学和复旦大学的 80 余名硕博研究生在线讲授 Python、数据分析与机器学习。我设计了课程和配套编程案例，把算法原理拆解为具体的编程步骤。学生从整理和分析原始数据入手，逐步用 Python 编写并运行机器学习算法。",
+    "During my postdoctoral fellowship at Fudan University, I taught Python, data analysis and machine learning online to more than 80 master’s and doctoral students across Fudan and the University of Chinese Academy of Sciences. I designed the curriculum and wrote exercises that broke each algorithm down into programming steps. Students started with raw data, prepared and analyzed it, then implemented and ran the algorithms in Python."
    ],
    "body": [
     [
@@ -947,6 +975,10 @@ const portfolio = {
      "Python"
     ],
     [
+     "数据处理",
+     "Data preparation"
+    ],
+    [
      "数据分析",
      "Data analysis"
     ],
@@ -955,20 +987,32 @@ const portfolio = {
      "Machine learning"
     ],
     [
+     "算法实现",
+     "Algorithm implementation"
+    ],
+    [
      "课程设计",
      "Curriculum design"
+    ],
+    [
+     "编程案例开发",
+     "Coding exercises"
+    ],
+    [
+     "研究生教学",
+     "Graduate teaching"
     ]
    ],
    "outcome": [
     [
-     "为两所高校的 ",
+     "在复旦大学做博士后期间，我为中国科学院大学和复旦大学的 ",
      "80 余名硕博研究生",
-     "在线授课，设计 Python 编程案例，带领学生从处理原始数据到实现机器学习算法。"
+     "在线讲授 Python、数据分析与机器学习。我设计了课程和配套编程案例，把算法原理拆解为具体的编程步骤。学生从整理和分析原始数据入手，逐步用 Python 编写并运行机器学习算法。"
     ],
     [
-     "I taught ",
-     "more than 80 graduate students",
-     " at two universities and designed Python exercises that took them from preparing raw data to implementing machine learning algorithms."
+     "During my postdoctoral fellowship at Fudan University, I taught Python, data analysis and machine learning online to ",
+     "more than 80 master’s and doctoral students",
+     " across Fudan and the University of Chinese Academy of Sciences. I designed the curriculum and wrote exercises that broke each algorithm down into programming steps. Students started with raw data, prepared and analyzed it, then implemented and ran the algorithms in Python."
     ]
    ]
   },
@@ -993,8 +1037,8 @@ const portfolio = {
     "Shijingshan District, Beijing"
    ],
    "desc": [
-    "在计算地球动力学重点实验室师从石耀霖院士，用机器学习研究复杂系统中的时空变化与多尺度预测。",
-    "I studied spatiotemporal patterns and multiscale forecasting in complex systems under Prof. Yaolin Shi at the Key Laboratory of Computational Geodynamics."
+    "在石耀霖院士指导下，我比较了不同长度的观测记录对太阳黑子活动、泉流量和地震预测结果的影响。以龙子祠泉为例，我分析了 32 年的降水和流量记录，发现仅用前一个月的流量就能较好地预测次月流量。我以第一作者发表了多篇论文，并于 2023 年公开了博士论文的 LaTeX 源码。",
+    "With my doctoral advisor Yaolin Shi, I studied how the length of the observation record affected forecasts of sunspot activity, spring discharge and earthquakes. Using 32 years of rainfall and discharge records from Longzici Spring, I found that the previous month’s discharge alone was a good predictor of the next month’s flow. I published several first-author papers and released the LaTeX source for my dissertation in 2023."
    ],
    "body": [
     [
@@ -1074,6 +1118,10 @@ const portfolio = {
      "Spatiotemporal modeling"
     ],
     [
+     "多尺度预测",
+     "Multiscale forecasting"
+    ],
+    [
      "CNN",
      "CNN"
     ],
@@ -1084,18 +1132,30 @@ const portfolio = {
     [
      "支持向量回归",
      "Support vector regression"
+    ],
+    [
+     "非线性建模",
+     "Nonlinear modeling"
+    ],
+    [
+     "多源数据融合",
+     "Multi-source data fusion"
+    ],
+    [
+     "震级分类",
+     "Earthquake magnitude classification"
     ]
    ],
    "outcome": [
     [
-     "研究太阳黑子、泉流量和地震预报所需的观测历史长度，",
-     "以第一作者发表多篇论文",
-     "，并公开博士论文的 LaTeX 源码。"
+     "在石耀霖院士指导下，我比较了不同长度的观测记录对太阳黑子活动、泉流量和地震预测结果的影响。以龙子祠泉为例，我分析了 ",
+     "32 年的降水和流量记录",
+     "，发现仅用前一个月的流量就能较好地预测次月流量。我以第一作者发表了多篇论文，并于 2023 年公开了博士论文的 LaTeX 源码。"
     ],
     [
-     "I studied how much historical data models need for sunspot, spring discharge and earthquake forecasts. I ",
-     "published multiple first-author papers",
-     " and released the LaTeX source for my dissertation."
+     "With my doctoral advisor Yaolin Shi, I studied how the length of the observation record affected forecasts of sunspot activity, spring discharge and earthquakes. Using ",
+     "32 years of rainfall and discharge records",
+     " from Longzici Spring, I found that the previous month’s discharge alone was a good predictor of the next month’s flow. I published several first-author papers and released the LaTeX source for my dissertation in 2023."
     ]
    ]
   },
@@ -1120,8 +1180,8 @@ const portfolio = {
     "Chaoyang District, Beijing"
    ],
    "desc": [
-    "在中国科学院实习期间，我整理国内多个城市的气象观测记录，利用多年历史数据预测降雨和气温的变化趋势。",
-    "During my internship at the Chinese Academy of Sciences in Beijing, I combined historical weather records from several Chinese cities to study rainfall and temperature trends."
+    "我按城市和观测时间整理了国内多个城市 10 年的降雨和气温记录，统一了数据格式。这套数据集既能用于追踪单个城市的长期变化，也便于比较不同城市同期的降雨和气温。我用 Holt-Winters 指数平滑法刻画趋势和季节性，并结合机器学习方法预测降雨和气温走势。",
+    "I combined 10 years of rainfall and temperature records from several Chinese cities into a single dataset organized by city and observation time. This allowed me to track long-term changes within each city and compare cities over the same period. I used Holt-Winters exponential smoothing to model trends and seasonal patterns, alongside machine learning methods to forecast rainfall and temperature."
    ],
    "body": [
     [
@@ -1191,8 +1251,16 @@ const portfolio = {
    ],
    "skills": [
     [
+     "气象数据整合",
+     "Weather data integration"
+    ],
+    [
      "时空数据分析",
      "Spatiotemporal analysis"
+    ],
+    [
+     "跨城市比较",
+     "Cross-city comparisons"
     ],
     [
      "Holt-Winters",
@@ -1201,18 +1269,30 @@ const portfolio = {
     [
      "季节性建模",
      "Seasonal modeling"
+    ],
+    [
+     "机器学习",
+     "Machine learning"
+    ],
+    [
+     "降雨预测",
+     "Rainfall forecasting"
+    ],
+    [
+     "气温预测",
+     "Temperature forecasting"
     ]
    ],
    "outcome": [
     [
-     "整理多个城市 ",
-     "10 年的气象观测记录",
-     "，构建可跨城市比较的数据集，用 Holt-Winters 指数平滑法预测降雨和气温趋势。"
+     "我按城市和观测时间整理了国内多个城市 ",
+     "10 年的降雨和气温记录",
+     "，统一了数据格式。这套数据集既能用于追踪单个城市的长期变化，也便于比较不同城市同期的降雨和气温。我用 Holt-Winters 指数平滑法刻画趋势和季节性，并结合机器学习方法预测降雨和气温走势。"
     ],
     [
-     "I organized ",
-     "10 years of weather observations",
-     " into a dataset for comparing cities and used Holt-Winters exponential smoothing to forecast rainfall and temperature trends."
+     "I combined ",
+     "10 years of rainfall and temperature records",
+     " from several Chinese cities into a single dataset organized by city and observation time. This allowed me to track long-term changes within each city and compare cities over the same period. I used Holt-Winters exponential smoothing to model trends and seasonal patterns, alongside machine learning methods to forecast rainfall and temperature."
     ]
    ]
   },
@@ -1237,8 +1317,8 @@ const portfolio = {
     "Wuhua District, Kunming"
    ],
    "desc": [
-    "从计算机科学转入劳动经济学，学习用统计模型分析经济数据中多种因素的共同影响。",
-    "I moved from computer science into labor economics and studied how to model the joint effects of multiple factors in economic data."
+    "从计算机科学转入劳动经济学后，我系统学习了计量经济学、概率统计、运筹学以及微观和宏观经济学。在实证研究中，我把劳动经济学问题转化为可以用数据检验的假设。我用多因素统计模型考察各变量与经济指标的关系，再结合观测数据解释模型结果。",
+    "After moving from computer science to labor economics, I studied econometrics, probability and statistics, operations research, microeconomics and macroeconomics. In empirical work, I translated labor economics questions into hypotheses I could test with data. I used multivariable statistical models to examine how several factors jointly related to economic outcomes and interpreted the results in light of the observations."
    ],
    "body": [
     [
@@ -1294,20 +1374,36 @@ const portfolio = {
      "Operations research"
     ],
     [
+     "微观经济学",
+     "Microeconomics"
+    ],
+    [
+     "宏观经济学",
+     "Macroeconomics"
+    ],
+    [
      "统计建模",
      "Statistical modeling"
+    ],
+    [
+     "多因素分析",
+     "Multivariable analysis"
+    ],
+    [
+     "实证研究",
+     "Empirical research"
     ]
    ],
    "outcome": [
     [
-     "用",
+     "从计算机科学转入劳动经济学后，我系统学习了计量经济学、概率统计、运筹学以及微观和宏观经济学。在实证研究中，我把劳动经济学问题转化为可以用数据检验的假设。我用",
      "多因素统计模型",
-     "分析经济数据，学习把劳动经济学问题转化为可检验的数量关系，并结合观测数据解释结果。"
+     "考察各变量与经济指标的关系，再结合观测数据解释模型结果。"
     ],
     [
-     "I used ",
+     "After moving from computer science to labor economics, I studied econometrics, probability and statistics, operations research, microeconomics and macroeconomics. In empirical work, I translated labor economics questions into hypotheses I could test with data. I used ",
      "multivariable statistical models",
-     " to study economic data, translating labor economics questions into testable relationships and interpreting the results."
+     " to examine how several factors jointly related to economic outcomes and interpreted the results in light of the observations."
     ]
    ]
   },
@@ -1332,8 +1428,8 @@ const portfolio = {
     "Huangdao District, Qingdao"
    ],
    "desc": [
-    "从编程与数据结构起步，系统学习计算机网络、数据库原理和数字信号处理。",
-    "I studied programming, data structures, computer networks, database systems and digital signal processing."
+    "在网络工程专业，我学习了计算机网络、数据库原理和数字信号处理。在编程实践中，我用 C、C++ 和 Java 练习程序设计和数据结构，并用 SQL 管理和查询 Oracle 数据库。这些训练为我后来从事软件开发、数据建模和机器人系统联调打下了基础。",
+    "My network engineering coursework covered computer networks, database systems and digital signal processing. I practiced programming and working with data structures in C, C++ and Java, and used SQL to manage and query Oracle databases. I later drew on this training in software development, data modeling and robot systems integration."
    ],
    "body": [
     [
@@ -1383,6 +1479,10 @@ const portfolio = {
      "Java"
     ],
     [
+     "程序设计",
+     "Programming"
+    ],
+    [
      "数据结构",
      "Data structures"
     ],
@@ -1391,20 +1491,28 @@ const portfolio = {
      "Computer networks"
     ],
     [
+     "数据库原理",
+     "Database systems"
+    ],
+    [
      "SQL / Oracle",
      "SQL / Oracle"
+    ],
+    [
+     "数字信号处理",
+     "Digital signal processing"
     ]
    ],
    "outcome": [
     [
-     "在网络工程课程中练习程序设计与数据结构，",
+     "在网络工程专业，我学习了计算机网络、数据库原理和数字信号处理。在编程实践中，我用 C、C++ 和 Java 练习程序设计和数据结构，并",
      "用 SQL 管理和查询 Oracle 数据库",
-     "，为后续软件开发与数据建模打下基础。"
+     "。这些训练为我后来从事软件开发、数据建模和机器人系统联调打下了基础。"
     ],
     [
-     "I studied programming and data structures, and ",
+     "My network engineering coursework covered computer networks, database systems and digital signal processing. I practiced programming and working with data structures in C, C++ and Java, and ",
      "used SQL to manage and query Oracle databases",
-     ". This work prepared me for software development and data modeling."
+     ". I later drew on this training in software development, data modeling and robot systems integration."
     ]
    ]
   }
