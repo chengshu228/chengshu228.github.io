@@ -18,7 +18,8 @@ const navKeys=['home','experience','projects','papers','articles','about']
 const englishMonths='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
 const articleAreas={
  cv:['计算机视觉','Computer Vision'],llm:['大语言模型','Large Language Models'],
- 'vla-wam':['VLA/WAM','VLA/WAM'],agent:['Agent','Agent'],practice:['工程实践','Engineering Practice']
+ 'vla-wam':['VLA/WAM','VLA/WAM'],agent:['Agent','Agent'],practice:['工程实践','Engineering Practice'],
+ 'frontier-science':['前沿科学研究','Frontier Science Research']
 }
 const labels={
   ...articleAreas,
@@ -990,7 +991,7 @@ function categories(page){
  if(page==='home')return ['all','experience','projects','papers','articles']
  if(page==='experience')return ['all','job','education']
  if(page==='projects')return []
- if(page==='articles')return ['all',...Object.keys(articleAreas).filter(area=>articles.some(entry=>entry.area===area))]
+ if(page==='articles')return ['all',...Object.keys(articleAreas).filter(area=>area==='frontier-science'||articles.some(entry=>entry.area===area))]
  return ['all','已发表','已录用','在审','会议',...new Set(research.filter(x=>x.applicationNumber).map(x=>x.kind[0]))].filter(c=>c==='all'||research.some(x=>x.kind[0]===c))
 }
 function groupName(name){
@@ -1154,7 +1155,7 @@ const hasReader=()=>k==='projects'||k==='papers'||k==='articles'
 const allTimeline=()=>k==='projects'?!selectedRecord:filter==='all'&&(k==='experience'||hasReader())
 function readerSummary(){
  if(k==='projects')return t('迎宾机器人舞蹈与平衡控制、查房机器人单臂垃圾拾取与投放、迎宾机器人视觉感知与意图判断、查房机器人物品检测。','Reception robot dance and balance, single-arm litter pickup and disposal, visitor intent recognition, and object detection for room inspections.')
- if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent 与工程实践。','Computer vision, large language models, VLA/WAM, agents and engineering practice.')
+ if(k==='articles')return t('计算机视觉、大语言模型、VLA/WAM、Agent、工程实践与前沿科学研究。','Computer vision, large language models, VLA/WAM, agents, engineering practice and frontier science research.')
  return t(`程术在 ${studies.length} 所高校的 ${studyDetails.length} 项研究课题，以及论文、会议报告和授权专利。`,`Shu Cheng’s ${studyDetails.length} research topics at ${studies.length} universities, publications, conference presentations and granted patents.`)
 }
 function timelineChoice(e,active){
@@ -1312,7 +1313,8 @@ function syncRecordLink(){
  const chosen=byId[selectedRecord]
  const route=location.hash.slice(1)||direct
  const atOutputs=k==='papers'&&route==='papers/publications'&&filter==='all'&&!q&&year==='all'&&(!chosen||chosen===research[0])
- const next=atOutputs?route:chosen?k+'/'+chosen.id:k
+ const articleField=k==='articles'&&filter==='frontier-science'?'articles/field/'+filter:k
+ const next=atOutputs?route:chosen?k+'/'+chosen.id:articleField
  if(route!==next)history.replaceState(null,'',go(next))
  pageMetadata(chosen,k,t('程术 Shu Cheng','Shu Cheng')+' · '+(chosen?txt(chosen.title):label(k)),chosen?txt(chosen.desc):readerSummary())
 }
@@ -1663,6 +1665,7 @@ function render(reset=false){
  }
  if(reset){
   filter=page==='experience'&&['education','job'].includes(id)?id:'all'
+  if(page==='articles'&&id==='field'&&recordId==='frontier-science')filter=recordId
   if(k==='home')selectedRecord=null
   else if(hasReader())selectedRecord=byId[id]?.group===k?id:null
   if(k!=='projects'&&hasReader()&&selectedRecord)filter=readerCategory(byId[selectedRecord])

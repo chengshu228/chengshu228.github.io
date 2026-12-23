@@ -6,7 +6,7 @@ module.exports=function catalog(){
   experience:t('程术的工作与研究合作、博士后经历和教育背景，涵盖机器人算法、科学智能、自然语言处理及机器学习。','Work, research collaborations and education in robotics, AI for science, natural language processing and machine learning.'),
   projects:t('迎宾机器人舞蹈与平衡控制、视觉感知和访客意图判断，以及查房机器人的物品检测、垃圾定位和单臂拾取。','Robotics projects with results and demonstrations, from humanoid dance and balance to visitor perception, object detection and single-arm litter pickup.'),
   papers:t('研究课题、学术论文、会议与专利，涵盖智能管网泄漏检测、地震与时间序列建模、病理影像和自然语言处理。','Research projects, publications, conference presentations and patents in leak detection, seismic modelling, time series, medical imaging and language processing.'),
-  articles:t('机器人学习、VLA/WAM 评测、视觉感知、ROS 2、智能体与工程实践的技术文章和可复现实验。','Practical articles on robot learning, VLA/WAM evaluation, perception, ROS 2, AI agents and reproducible experiments.'),
+  articles:t('机器人学习、VLA/WAM 评测、视觉感知、ROS 2、智能体、工程实践与前沿科学研究。','Technical writing on robot learning, VLA/WAM evaluation, perception, ROS 2, AI agents, engineering practice and frontier science research.'),
   about:t('了解程术的研究背景、技术方向、机器人研发经历和联系方式。','Shu Cheng’s research background, technical interests, work in robotics and contact information.')
  }
  const prefix=en?'en/':''
@@ -47,6 +47,12 @@ module.exports=function catalog(){
   let body=key==='home'?profileIntroduction()+motto:key==='about'?about():'<p>'+esc(summaries[key])+'</p>'
   if(key==='home')body+='<h2>'+esc(label('featured'))+'</h2>'+list([...projects,byId.pipes])
   if(key==='papers')body+='<h2>'+esc(t('科研经历','Research experience'))+'</h2>'+list(studyDetails)+'<h2>'+esc(t('学术成果','Publications'))+'</h2>'+list(research)
+  else if(key==='articles'){
+   const frontier=articles.filter(entry=>entry.area==='frontier-science')
+   body+=list(articles.filter(entry=>entry.area!=='frontier-science'))
+   body+='<h2>'+esc(label('frontier-science'))+'</h2>'
+   body+=frontier.length?list(frontier):'<p>'+t('该板块暂无文章。','No articles in this section yet.')+'</p>'
+  }
   else if(lists[key])body+=list(lists[key])
   return {path,route:key==='home'?'':key,title,card:titleFor(key),section:sections[key],description:summaries[key],main:clean(body,title),items:lists[key]?.map(e=>pagePath(e)),kind:key,nav}
  })
