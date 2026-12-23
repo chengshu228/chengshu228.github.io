@@ -39,12 +39,12 @@
   <div class="resources paperPending"><a class="paperRepository" target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub 仓库列表</a><span class="affil">研究代码链接待核实</span></div>
  </div>
 <p class="paperAvailability">2025 年 11 月 25–26 日，巴西维多利亚。会议论文集已公开全文，IAHR 条目暂未列出 DOI。</p>
-<p lang="en">Physics-Informed Hybrid Learning for Predictive Leak Diagnostics in High-Rise Water Systems</p><p>会议 · 2025 · 第一作者 · IAHR 瞬变流国际会议 · 巴西</p><p><strong>程术</strong>（<strong>Shu Cheng</strong>）、Oussama Choura、Moez Louati</p><h2>研究背景</h2><p>正常用水也会引起压力波动，微小泄漏产生的信号容易被淹没。仅靠现场标签训练网络，又难以覆盖高层建筑中不同楼层和用水状态。如何利用管道内的瞬变流动信息，同时判断是否泄漏、泄漏位置和泄漏量？</p>
+<p lang="en">Physics-Informed Hybrid Learning for Predictive Leak Diagnostics in High-Rise Water Systems</p><p>会议 · 2025.11 · 第一作者 · IAHR 瞬变流国际会议论文 · 巴西</p><p><strong>程术</strong>（<strong>Shu Cheng</strong>）、Oussama Choura、Moez Louati</p><h2>研究背景</h2><p>正常用水也会引起压力波动，微小泄漏产生的信号容易被淹没。仅靠现场标签训练网络，又难以覆盖高层建筑中不同楼层和用水状态。如何利用管道内的瞬变流动信息，同时判断是否泄漏、泄漏位置和泄漏量？</p>
 <h2>个人贡献</h2><p>作为第一作者，我提出把瞬变流水力学与卷积网络结合的诊断方案，将数值模拟、多源传感和数据增强纳入同一框架，并在巴西 IAHR 瞬变流会议上介绍这项工作。</p>
 <h2>技术方法</h2><p>方案用瞬变压力波的小波系数初始化卷积核，再融合以 1 kHz 采样的压力信号与振动信号。多任务输出层分别估计泄漏概率、楼层与住户位置以及泄漏量。</p>
 <h2>创新点</h2><p>在训练损失中加入两项物理约束，分别检查泄漏量与压降的关系，以及预测的波反射系数与理论值是否一致。模型由此可以利用传感器标签之外的水力学信息。</p>
 <h2>研究成果</h2><p>会议论文给出了检测、定位和定量估计的联合诊断方案。文中说明现场验证仍在进行，尚未报告最终的现场准确率。</p>
-<h2>会议摘要</h2><p>针对高层建筑供水系统，研究把水力瞬变模拟与卷积网络结合。用仿真信号补充现场传感器观测，通过数据增强覆盖更多工况，再利用水力学约束指导模型学习。</p>
+<h2>会议论文摘要</h2><p>针对高层建筑供水系统，研究把水力瞬变模拟与卷积网络结合。用仿真信号补充现场传感器观测，通过数据增强覆盖更多工况，再利用水力学约束指导模型学习。</p>
 <h2>怎样验证物理约束的作用</h2><p>会议论文设计了两步验证。先在仿真样本上预训练，再用香港科技大学第 4 座的实测数据进行迁移和验证。方案将现场数据的 30% 用于迁移、70% 留作验证，论文发表时仍在采集和检验现场证据。</p>
 <section class="paperCitation"><h2>引用格式</h2><p data-value="apa" lang="en">Cheng, S., Choura, O., &amp; Louati, M. (2025). Physics-informed hybrid learning for predictive leak diagnostics in high-rise water systems. In <em>Proceedings of the 1st International Meeting on Transient Flows</em>. IAHR. https://anais.abrhidro.org.br/job.php?Job=18789</p><details><summary>查看 BibTeX</summary><pre data-value="bib">@inproceedings{Cheng2025Vitoria,
   author = {Cheng, Shu and Choura, Oussama and Louati, Moez},
