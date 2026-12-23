@@ -355,8 +355,8 @@ const technologyTopics=[
   ['chart','模型评测与选型','Model evaluation & selection',['RoboTwin 2.0','Policy Evaluation','Generalization','GPU Profiling'],'robotwin'],
   ['atom','运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim'],'g1'],
   ['arm','机械臂操作与抓取','Robotic manipulation and grasping',['Robotic Manipulation','Single-arm Grasping','Contact Modeling'],'arm'],
-  ['focus','机器人视觉感知','Robot vision',['OpenCV','OpenCV DNN','Object Detection','YOLO','Instance Segmentation','Pose Estimation','Camera Calibration'],'vision'],
   ['layers','多模态感知与理解','Multimodal perception & understanding',['Qwen3-VL','SAM 2.1','Sensor Fusion'],'vision'],
+  ['focus','机器人视觉感知','Robot vision',['OpenCV','OpenCV DNN','Object Detection','YOLO','Instance Segmentation','Pose Estimation','Camera Calibration'],'vision'],
   ['project','物理仿真与迁移学习','Physics simulation & transfer learning',['Isaac Lab','Isaac Sim','MuJoCo','Sim-to-Real','Transfer Learning','Domain Randomization'],'pipes'],
   ['terminal','机器人系统与部署','Robotic systems & deployment',['ROS 2','ONNX','ONNX Runtime','Linux','SSH','Git','CMake','colcon','Docker'],'g1-wave']
  ]
