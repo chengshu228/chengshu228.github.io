@@ -2248,11 +2248,6 @@ const portfolio = {
       "Field detection F1"
      ],
      [
-      "+0.0073",
-      "关阀时增加流量信号的 F1 增量",
-      "F1 gain with flow, valve closed"
-     ],
-     [
       "95.33%",
       "无噪声仿真联合定位准确率",
       "Joint localization, noise-free simulation"
