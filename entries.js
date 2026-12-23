@@ -2100,9 +2100,10 @@ const portfolio = {
     "AI for Science and multimodal learning for leak detection"
    ],
    "category": [
-    "其他",
-    "Other"
+    "香港科技创新署（ITF）资助的RTH项目",
+    "ITF-funded Research Talent Hub (RTH) project"
    ],
+   "showCategory": true,
    "role": [
     "子课题负责人",
     "Subproject lead"
