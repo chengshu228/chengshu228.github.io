@@ -5075,6 +5075,146 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "decision-prompts",
+   "area": "llm",
+   "relatedArticle": "research-prompts",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "from": "2026-12",
+   "title": [
+    "重大决策前，先让 AI 唱反调",
+    "Before a big decision, ask AI to argue against you"
+   ],
+   "desc": [
+    "做重大决策前，我会让 AI 先反驳、再支持，最后按证据做判断。用一张 GPU 该不该包年的例子，试试这三段提示词，算出什么条件会让结论反转。",
+    "Should you pay for a GPU by the hour or commit to a year? Use three prompts to challenge your choice, make the strongest case for it, and find the threshold that changes the answer."
+   ],
+   "sub": [
+    "提示词设计 · 决策分析",
+    "Prompt design · Decision analysis"
+   ],
+   "tags": [
+    "Prompt",
+    "LLM",
+    "AI",
+    "大语言模型",
+    "提示词",
+    "唱反调",
+    "重大决策",
+    "反方论证",
+    "机会成本",
+    "认知偏差",
+    "确认偏误",
+    "不可逆成本",
+    "风险分析",
+    "决策分析",
+    "GPU",
+    "prompt engineering",
+    "decision making",
+    "opportunity cost",
+    "confirmation bias",
+    "devil’s advocate"
+   ],
+   "keywords": [
+    [
+     "提示词设计",
+     "Prompt design"
+    ],
+    [
+     "反方论证",
+     "Counterarguments"
+    ],
+    [
+     "机会成本",
+     "Opportunity cost"
+    ],
+    [
+     "确认偏误",
+     "Confirmation bias"
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "先反驳我",
+     "Argue against my choice"
+    ],
+    [
+     "再为这个决定找出最强的理由",
+     "Make the strongest case for my choice"
+    ],
+    [
+     "回到证据，给出判断",
+     "Weigh the evidence and make a call"
+    ]
+   ],
+   "body": [
+    [
+     "“我想把 GPU 租一年，帮我分析一下这样做的好处。”问到这里，我已经替 AI 选好了立场。即使它列出的每条好处都成立，我还是不知道该不该签合同。\n\n做重大决策前，我会在同一段对话里分三轮提问。先让 AI 全力反驳我，再让它为我的选择辩护，最后要求它根据证据明确表态。每轮只发一段提示词，等它回答后再继续。第一段里的方括号可以换成你自己的情况。\n\n下面用一组假设数据演示。租一张 GPU，按需付费每小时 10 元，包年则要一次付清 6 万元，且不能退款。两种方案的性能和可用性相同。过去三个月分别用了 360、420 和 480 小时。团队还在讨论一项新实验，预计每月多用 120 小时，启动时间和持续时间都没定。",
+     "“I want to rent a GPU for a year. What are the benefits?” By the time I finish asking, I have already picked a side for the model. Every benefit it lists could be real, and I still might have no idea whether to sign.\n\nFor a big decision, I use three separate prompts in the same conversation. First I ask AI to challenge my choice, then to defend it, and finally to weigh the evidence and make a call. I send one prompt at a time and wait for the reply. Replace the bracketed text in the first prompt with your own situation.\n\nHere is a hypothetical example. A single GPU costs ¥10 per hour or ¥60,000 upfront for a nonrefundable year. Performance and availability are identical. Usage over the past three months was 360, 420 and 480 hours. A proposed experiment could add 120 hours a month, but its start date and duration are still open."
+    ],
+    [
+     "“你为什么把还没排期的实验算进了全年用量？”这是我希望 AI 先问我的问题。过去三个月平均每月用了 420 小时。假设接下来一年维持这个水平，按需付费只要 50,400 元。现在签约，就得先解释多付的 9,600 元能换来什么。\n\n如果两组实验必须同时运行，省下的 9,600 元够我按相同单价租第二张卡 960 小时。这就是选择包年可能放弃的机会。要是我只看最近最忙的一个月，再把新实验当成已经获批，包年就会显得格外划算。",
+     "The objection I want to hear is “Why did you count an unscheduled experiment as a full year of usage?” The last three months averaged 420 hours. If that rate holds for a year, hourly billing costs ¥50,400. What would the extra ¥9,600 buy?\n\nIf two experiments need to run at once, the ¥9,600 saved could rent a second GPU for 960 hours at the same rate. That is one opportunity I could give up by prepaying. The annual plan looks especially attractive if I focus on the busiest month and treat the proposed work as approved."
+    ],
+    [
+     "第二轮只换立场，价格和用量记录都不变。支持包年最有力的理由，是新增实验可能让全年用量超过两种方案的成本分界点。\n\n假设新实验从第一个月开始，连续运行 12 个月，月均用量就从 420 小时增至 540 小时。全年按需费用为 540 × 12 × 10 = 64,800 元，包年能省 4,800 元。这个数字值得考虑，前提是实验确实能跑满一年。",
+     "I change sides in the second round and keep the prices and usage records fixed. The strongest case for the annual plan is that the new work could push usage past the break-even point.\n\nIf the experiment starts in month one and runs for all 12 months, average monthly use rises from 420 to 540 hours. Hourly billing would cost 540 × 12 × ¥10 = ¥64,800. The annual plan would save ¥4,800 under that assumption."
+    ],
+    [
+     "按目前的证据，我会先按需付费。已有用量可以从账单核对，新增用量还只是一项计划。最值得查清的是，未来一年里，新实验到底有几个月能用满额外的 120 小时。\n\n包年打平需要 60,000 ÷ 10 = 6,000 小时。按原有任务每月 420 小时估算，全年还差 960 小时。新实验每月多用 120 小时，做满 8 个月刚好打平，超过 8 个月，包年才开始省钱。\n\n所以我会先去核对实验排期和算力预算。一次有用的反驳，最后应该能让我说清楚，拿到哪条新证据，我就愿意改变决定。",
+     "On the evidence available, I would keep paying by the hour. The bills establish past use. The extra work is still a proposal. The most important unknown is how many months in the next year will actually include those 120 extra hours.\n\nThe annual plan breaks even at ¥60,000 ÷ ¥10 = 6,000 hours. At 420 hours a month, existing work leaves a gap of 960 hours. Eight full months of the new experiment would close it exactly. Any use beyond that threshold would put the annual plan ahead.\n\nI would check the experiment schedule and compute budget next. A useful challenge leaves me able to name the evidence that would change my mind."
+    ]
+   ],
+   "code": {
+    "1": [
+     "这一轮请只做反方。先不要支持我，也不要急着给折中方案。请尽力找出这个决定最可能出错的地方。\n\n我倾向的决定是 [准备做什么，什么时候必须决定]。\n我想达到的目标是 [目标、衡量标准和不能接受的损失]。\n我还可以选择 [其他方案，包括维持现状]。\n我掌握的事实和来源是 [数据、记录、报价或合同条款]。\n我还没证实的判断是 [预测、个人预期或情绪上的顾虑]。\n\n请逐项检查以下六点。\n1. 我漏掉了哪些足以改变结论的信息？\n2. 哪些假设过于乐观？换成保守估计会怎样？\n3. 一旦做了决定，哪些钱、时间或承诺无法收回？\n4. 我会放弃哪个最有价值的替代方案？机会成本有多大？\n5. 最坏的可信结果是什么？什么情况下会发生？\n6. 我是否可能因为焦虑、怕错过或偏爱某个答案而忽略反证？\n\n把最有分量的反对理由放在前面。每条都说明依据、可能后果和核实办法。把推测明确标出来，缺数据就直说。",
+     "For this round, argue against my choice as strongly as you can. Do not endorse it or offer a compromise yet.\n\nMy preferred decision and deadline are [action and deadline].\nMy goal is [success criteria and losses I cannot accept].\nMy alternatives are [options, including keeping things as they are].\nMy evidence is [data, records, prices or contract terms, with sources].\nMy unverified assumptions are [forecasts, expectations or concerns].\n\nCheck six things.\n1. What missing information could change the decision?\n2. Which assumptions look optimistic? What happens with conservative estimates?\n3. Which costs, time commitments or obligations would be irreversible?\n4. What is the best alternative I would give up? Estimate its opportunity cost.\n5. What is the worst credible outcome, and what could trigger it?\n6. Could anxiety, fear of missing out or a preferred answer be making me overlook contrary evidence?\n\nRank the strongest objections first. For each, give the evidence, the possible consequence and a way to check it. Label speculation and flag missing data."
+    ],
+    "2": [
+     "现在切换到支持方。沿用上一轮的目标、事实、期限和备选方案，为我原来的决定提出最有力的论证。\n\n列出这个决定成立的核心理由，按证据强弱排序。逐条说明它比最佳替代方案好在哪里、依据是什么、必须满足哪些条件。能量化的收益请给出算式和单位。\n\n回应上一轮最强的反对理由。哪些能用现有证据回答，哪些依然成立？不要把预测当成已发生的事实，也不要为了支持我而补造数据。",
+     "Now defend my original choice. Keep the same goals, facts, time horizon and alternatives as in the previous round.\n\nRank the core reasons for choosing it by strength of evidence. For each, explain the advantage over the best alternative, the evidence for it and the conditions it requires. Show calculations and units wherever you can quantify the benefit.\n\nAddress the strongest objections from the first round. Which can the evidence answer, and which still stand? Keep forecasts separate from observations. Do not invent data to help my case."
+    ],
+    "3": [
+     "现在退出双方角色，做中立判断。用同一个目标、期限和成本口径，对照两边最关键的证据。区分已核实的事实、待验证的假设和我的个人偏好。前两轮重复出现的说法只算一次。\n\n先用一句话说明你建议我现在怎么做，以及哪一方的证据更强。然后回答三个问题。\n1. 最大的未知风险是什么？它会怎样影响结果？\n2. 哪个条件一变，结论就会反转？能计算时，请给出临界值和算式。\n3. 做决定前，最值得优先核实的一件事是什么？怎么用最低成本验证？\n\n不要强行五五开，也不要刻意平衡。证据不足时，明确指出缺什么，以及在补齐信息前可以采取的可撤回行动。",
+     "Drop both roles and make an independent assessment. Compare the strongest evidence on each side using the same goal, time horizon and cost assumptions. Separate verified facts, untested assumptions and my preferences. Count repeated claims only once.\n\nStart with one sentence saying what you recommend now and which side has stronger evidence. Then answer three questions.\n1. What is the biggest unresolved risk, and how could it affect the outcome?\n2. What change would reverse your recommendation? Where possible, show the threshold and the calculation.\n3. What single fact should I check first, and what is the cheapest useful way to verify it?\n\nDo not force a tie or give the two sides equal weight for appearances. If the evidence is too weak, say exactly what is missing and suggest a reversible step I can take in the meantime."
+    ]
+   },
+   "examples": {
+    "3": [
+     [
+      [
+       "如果新实验只跑 6 个月，还要包年吗？",
+       "What if the experiment runs for only six months?"
+      ],
+      [
+       "按需付费更省。全年用量为 420 × 12 + 120 × 6 = 5,760 小时，费用为 57,600 元，比包年少 2,400 元。",
+       "Hourly billing wins. Total use is 420 × 12 + 120 × 6 = 5,760 hours. At ¥57,600, it costs ¥2,400 less than the annual plan."
+      ]
+     ],
+     [
+      [
+       "如果排期已经确认能跑满 9 个月呢？",
+       "What if nine full months are confirmed?"
+      ],
+      [
+       "假设原有用量不变，全年共用 6,120 小时，按需付费为 61,200 元。此时包年能省 1,200 元。原有任务若比预计少用 120 小时，这点优势就会消失。",
+       "With baseline use unchanged, the total reaches 6,120 hours. Hourly billing costs ¥61,200, so the annual plan saves ¥1,200. If baseline usage falls by 120 hours, that advantage disappears."
+      ]
+     ]
+    ]
+   },
+   "metrics": [],
+   "links": []
+  },
+  {
    "id": "research-prompts",
    "area": "llm",
    "relatedArticle": "object-segmentation",

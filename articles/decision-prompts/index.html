@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../">
+<title>重大决策前，先让 AI 唱反调 · 程术 Shu Cheng</title>
+<meta name="description" content="做重大决策前，我会让 AI 先反驳、再支持，最后按证据做判断。用一张 GPU 该不该包年的例子，试试这三段提示词，算出什么条件会让结论反转。">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/articles/decision-prompts/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/decision-prompts/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/decision-prompts/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/decision-prompts/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://chengshu228.github.io/articles/decision-prompts/">
+<meta property="og:title" content="重大决策前，先让 AI 唱反调 · 程术 Shu Cheng">
+<meta property="og:description" content="做重大决策前，我会让 AI 先反驳、再支持，最后按证据做判断。用一张 GPU 该不该包年的例子，试试这三段提示词，算出什么条件会让结论反转。">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/zh/articles-decision-prompts.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="重大决策前，先让 AI 唱反调 · 程术 Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="重大决策前，先让 AI 唱反调 · 程术 Shu Cheng">
+<meta name="twitter:description" content="做重大决策前，我会让 AI 先反驳、再支持，最后按证据做判断。用一张 GPU 该不该包年的例子，试试这三段提示词，算出什么条件会让结论反转。">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/zh/articles-decision-prompts.jpg">
+<meta name="twitter:image:alt" content="重大决策前，先让 AI 唱反调 · 程术 Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/articles/decision-prompts/#main","url":"https://chengshu228.github.io/articles/decision-prompts/","name":"重大决策前，先让 AI 唱反调 · 程术 Shu Cheng","description":"做重大决策前，我会让 AI 先反驳、再支持，最后按证据做判断。用一张 GPU 该不该包年的例子，试试这三段提示词，算出什么条件会让结论反转。","image":"https://chengshu228.github.io/assets/previews/zh/articles-decision-prompts.jpg","inLanguage":"zh-CN","headline":"重大决策前，先让 AI 唱反调","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/decision-prompts">
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="主导航"><a href="">首页</a><a href="experience/">个人经历</a><a href="projects/">工程项目</a><a href="papers/">学术研究</a><a href="articles/">技术文章</a><a href="about/">关于我</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="English"></button><button id="theme" aria-label="浅色模式"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>重大决策前，先让 AI 唱反调</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">2026.12</time><span class="articleArea">大语言模型</span><span>提示词设计 · 决策分析</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="关键词"><span>提示词设计</span><span>反方论证</span><span>机会成本</span><span>确认偏误</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">技术背景</h3><p>“我想把 GPU 租一年，帮我分析一下这样做的好处。”问到这里，我已经替 AI 选好了立场。即使它列出的每条好处都成立，我还是不知道该不该签合同。</p><p>做重大决策前，我会在同一段对话里分三轮提问。先让 AI 全力反驳我，再让它为我的选择辩护，最后要求它根据证据明确表态。每轮只发一段提示词，等它回答后再继续。第一段里的方括号可以换成你自己的情况。</p><p>下面用一组假设数据演示。租一张 GPU，按需付费每小时 10 元，包年则要一次付清 6 万元，且不能退款。两种方案的性能和可用性相同。过去三个月分别用了 360、420 和 480 小时。团队还在讨论一项新实验，预计每月多用 120 小时，启动时间和持续时间都没定。</p><h3><span>01</span>先反驳我</h3><p>“你为什么把还没排期的实验算进了全年用量？”这是我希望 AI 先问我的问题。过去三个月平均每月用了 420 小时。假设接下来一年维持这个水平，按需付费只要 50,400 元。现在签约，就得先解释多付的 9,600 元能换来什么。</p><p>如果两组实验必须同时运行，省下的 9,600 元够我按相同单价租第二张卡 960 小时。这就是选择包年可能放弃的机会。要是我只看最近最忙的一个月，再把新实验当成已经获批，包年就会显得格外划算。</p>
+  <pre class="promptText"><code data-value="snippet-1">这一轮请只做反方。先不要支持我，也不要急着给折中方案。请尽力找出这个决定最可能出错的地方。
+
+我倾向的决定是 [准备做什么，什么时候必须决定]。
+我想达到的目标是 [目标、衡量标准和不能接受的损失]。
+我还可以选择 [其他方案，包括维持现状]。
+我掌握的事实和来源是 [数据、记录、报价或合同条款]。
+我还没证实的判断是 [预测、个人预期或情绪上的顾虑]。
+
+请逐项检查以下六点。
+1. 我漏掉了哪些足以改变结论的信息？
+2. 哪些假设过于乐观？换成保守估计会怎样？
+3. 一旦做了决定，哪些钱、时间或承诺无法收回？
+4. 我会放弃哪个最有价值的替代方案？机会成本有多大？
+5. 最坏的可信结果是什么？什么情况下会发生？
+6. 我是否可能因为焦虑、怕错过或偏爱某个答案而忽略反证？
+
+把最有分量的反对理由放在前面。每条都说明依据、可能后果和核实办法。把推测明确标出来，缺数据就直说。</code></pre><h3><span>02</span>再为这个决定找出最强的理由</h3><p>第二轮只换立场，价格和用量记录都不变。支持包年最有力的理由，是新增实验可能让全年用量超过两种方案的成本分界点。</p><p>假设新实验从第一个月开始，连续运行 12 个月，月均用量就从 420 小时增至 540 小时。全年按需费用为 540 × 12 × 10 = 64,800 元，包年能省 4,800 元。这个数字值得考虑，前提是实验确实能跑满一年。</p>
+  <pre class="promptText"><code data-value="snippet-2">现在切换到支持方。沿用上一轮的目标、事实、期限和备选方案，为我原来的决定提出最有力的论证。
+
+列出这个决定成立的核心理由，按证据强弱排序。逐条说明它比最佳替代方案好在哪里、依据是什么、必须满足哪些条件。能量化的收益请给出算式和单位。
+
+回应上一轮最强的反对理由。哪些能用现有证据回答，哪些依然成立？不要把预测当成已发生的事实，也不要为了支持我而补造数据。</code></pre><h3><span>03</span>回到证据，给出判断</h3><p>按目前的证据，我会先按需付费。已有用量可以从账单核对，新增用量还只是一项计划。最值得查清的是，未来一年里，新实验到底有几个月能用满额外的 120 小时。</p><p>包年打平需要 60,000 ÷ 10 = 6,000 小时。按原有任务每月 420 小时估算，全年还差 960 小时。新实验每月多用 120 小时，做满 8 个月刚好打平，超过 8 个月，包年才开始省钱。</p><p>所以我会先去核对实验排期和算力预算。一次有用的反驳，最后应该能让我说清楚，拿到哪条新证据，我就愿意改变决定。</p>
+  <pre class="promptText"><code data-value="snippet-3">现在退出双方角色，做中立判断。用同一个目标、期限和成本口径，对照两边最关键的证据。区分已核实的事实、待验证的假设和我的个人偏好。前两轮重复出现的说法只算一次。
+
+先用一句话说明你建议我现在怎么做，以及哪一方的证据更强。然后回答三个问题。
+1. 最大的未知风险是什么？它会怎样影响结果？
+2. 哪个条件一变，结论就会反转？能计算时，请给出临界值和算式。
+3. 做决定前，最值得优先核实的一件事是什么？怎么用最低成本验证？
+
+不要强行五五开，也不要刻意平衡。证据不足时，明确指出缺什么，以及在补齐信息前可以采取的可撤回行动。</code></pre><details class="guideQuestion" open=""><summary>如果新实验只跑 6 个月，还要包年吗？</summary><p>按需付费更省。全年用量为 420 × 12 + 120 × 6 = 5,760 小时，费用为 57,600 元，比包年少 2,400 元。</p></details><details class="guideQuestion" open=""><summary>如果排期已经确认能跑满 9 个月呢？</summary><p>假设原有用量不变，全年共用 6,120 小时，按需付费为 61,200 元。此时包年能省 1,200 元。原有任务若比预计少用 120 小时，这点优势就会消失。</p></details><h3>相关文章</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/articles/research-prompts/">论文汇报与代码库解读｜三组可直接复制的提示词<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ </div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=3415f2012a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=5ed04eb200"></script>
+</body></html>
