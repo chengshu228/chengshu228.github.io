@@ -31,7 +31,7 @@
 <meta name="twitter:image:alt" content="查房机器人｜物品检测 · 程术 Shu Cheng">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://chengshu228.github.io/projects/inspect/#main","url":"https://chengshu228.github.io/projects/inspect/","name":"查房机器人｜物品检测 · 程术 Shu Cheng","description":"酒店客房交付前，工作人员需要确认花洒是否放回支架、洗护用品是否配齐并摆放到位。我为查房机器人开发物品检测算法，识别客房里的物品，并按房型核对数量和位置。","image":"https://chengshu228.github.io/assets/previews/zh/projects-inspect.jpg","inLanguage":"zh-CN"}</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=67ce6b3ebb">
+<link rel="stylesheet" href="style.css?v=38fe742da6">
 <link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
 <script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
 </head>
@@ -45,13 +45,13 @@
 <p>研发时期 · 2026.10 – 至今</p>
 <div class="affil projectByline"><span class="projectOrg" title="上海中露科技集团有限公司">上海中露科技集团有限公司</span><span class="projectRole">算法工程师 · 客房物品检测与归位判断</span></div>
 <div class="careerSkills"><span>花洒归位</span><span>洗护用品清点</span><span>几何判定</span><span>ROS 2 服务</span><span>离线回放</span></div>
-<div class="studyResources projectResources" role="group" aria-label="代码、演示与相关资料"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="articles/robotwin/index.html" title="如何用 RoboTwin 为单臂垃圾拾取筛选策略？">RoboTwin 策略评测</a><span class="repositoryReference"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub 仓库列表</a><span class="affil">项目代码链接待核实</span></span></div></div>
+<div class="studyResources projectResources" role="group" aria-label="代码、演示与相关资料"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="articles/room-annotation/" title="查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？">87 项检查与 12 类标注</a><a target="_blank" rel="noopener noreferrer" href="articles/robotwin/index.html" title="如何用 RoboTwin 为单臂垃圾拾取筛选策略？">RoboTwin 策略评测</a><span class="repositoryReference"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub 仓库列表</a><span class="affil">项目代码链接待核实</span></span></div></div>
 <p class="careerOutcome">将花洒归位规则封装为 ROS 2 服务，离线回放<strong>人工标注的支架样本</strong>，验证集 <strong>16/16、测试集 15/15</strong> 均判定正确。</p>
 <details lang="en"><summary>Read in English</summary>
 <h2>Room inspection robot · Object detection</h2>
 <div class="affil projectByline"><span class="projectOrg" title="Shanghai Zhonglu Technology Group">Shanghai Zhonglu Technology Group</span><span class="projectRole">Algorithm Engineer · Object detection and placement checks</span></div>
 <div class="careerSkills"><span>Shower head placement</span><span>Toiletry counts</span><span>Geometric checks</span><span>ROS 2 service</span><span>Offline replay</span></div>
-<div class="studyResources projectResources" role="group" aria-label="Code, demos and resources"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="articles/robotwin/index.html" title="Using RoboTwin to shortlist policies for single-arm litter pickup">RoboTwin evaluation</a><span class="repositoryReference"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub repositories</a><span class="affil">Code link unverified</span></span></div></div>
+<div class="studyResources projectResources" role="group" aria-label="Code, demos and resources"><div class="resources"><a target="_blank" rel="noopener noreferrer" href="en/articles/room-annotation/" title="Room inspection robots · Why start with 12 object classes for 87 checks?">87 checks and 12 object classes</a><a target="_blank" rel="noopener noreferrer" href="articles/robotwin/index.html" title="Using RoboTwin to shortlist policies for single-arm litter pickup">RoboTwin evaluation</a><span class="repositoryReference"><a target="_blank" rel="noopener noreferrer" href="https://github.com/chengshu228?tab=repositories">GitHub repositories</a><span class="affil">Code link unverified</span></span></div></div>
 <p class="careerOutcome">I built a ROS 2 service to check shower head placement and correctly classified <strong>16/16 validation and 15/15 test cases</strong> in offline replay using <strong>manual annotations</strong>.</p>
 <p class="lead"><span class="projectContext">Background</span>Before a hotel room is ready for the next guest, staff check that the shower head is back in its holder and that all toiletries are in place. I develop object detection algorithms for the room inspection robot to identify items and check their counts and locations against the requirements for each room type.</p>
 <dl class="metrics"><div><dt>Correct on validation</dt><dd>16/16</dd></div><div><dt>Correct on test</dt><dd>15/15</dd></div><div><dt>Toiletry boxes audited</dt><dd>630</dd></div></dl>
@@ -72,5 +72,5 @@
 </div></div></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=3415f2012a"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=5ed04eb200"></script>
+<script src="entries.js?v=fdfd88adac"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=28b214fc12"></script>
 </body></html>

@@ -817,6 +817,46 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
 .chapterPicker option{color:var(--ink);background:var(--card)}
 .chapterPicker svg{position:absolute;left:10px;pointer-events:none}
 .chapterPicker svg:last-child{left:auto;right:10px}
+.articleBody .roomFlow{margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:15px;line-height:1.6;text-align:center}
+.roomFlow figcaption,.articleTable caption{color:var(--ink);font-size:16px;font-weight:650}
+.articleBody .roomFlow ol{list-style:none;margin:15px auto 0;padding:0;max-width:590px}
+.articleBody .roomFlow li,.roomFlow .branches div{padding:9px 12px;border-radius:8px;background:var(--chip);color:var(--ink)}
+.articleBody .roomFlow li{position:relative;margin:0}
+.articleBody .roomFlow li+li{margin-top:26px}
+.roomFlow li+li:before{content:'↓';position:absolute;inset:-26px 0 auto;line-height:26px;font-size:18px;color:var(--quiet)}
+.articleBody .roomFlow .branches{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;padding:0}
+.roomFlow .branches div{background:var(--soft);color:var(--text)}
+.roomFlow .branches b{display:block;color:var(--brand)}
+.roomFlow .branches div+div{background:color-mix(in srgb,var(--mint) 10%,var(--card))}
+.roomFlow .branches div+div b,.articleBody .roomFlow p{color:var(--mint)}
+.articleBody .roomFlow p{font-size:14px;margin:13px 0 0;line-height:1.65}
+.articleBody .articleTable{margin:22px 0;line-height:1.6;font-size:15px}
+.articleTable caption{text-align:left;padding-bottom:10px}
+.articleTable :is(th,td){vertical-align:top}
+.articleTable a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.articleTable a svg{display:none}
+.articleTable.compare th:first-child{width:26%}
+.articleTable.compact :is(th:first-child,td:first-of-type){white-space:nowrap}
+.roomFlow li,.roomFlow .branches div,.roomFlow p{text-wrap:balance}
+.articleTable.compact td:first-of-type{color:var(--mint);font:500 .95em/1.65 ui-monospace,monospace}
+@container (max-width:570px){
+ .articleBody .roomFlow{font-size:14px;padding:12px}
+ .articleBody .roomFlow .branches{gap:6px}
+ .roomFlow .branches div{padding:8px 4px}
+ .articleTable.compare :is(tbody,tr,th,td){display:block;width:100%;border:0;padding:0}
+ .articleTable.compare thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .articleTable.compare th:first-child{width:100%;background:var(--chip);padding:6px 10px;border-radius:6px}
+ .articleTable.compare tr{padding-bottom:12px}
+ .articleTable.compare td{padding:6px 10px 0}
+ .articleTable.compare td:before{content:attr(data-label) ' · ';color:var(--quiet);font-size:.89em}
+ .articleTable.compact :is(th,td){padding:8px 4px;font-size:14px}
+ .articleTable.compact td:first-of-type{font-size:clamp(12px,4cqw,14px)}
+}
+.articleTable .toolRating{display:block;font:14px/1.5 system-ui,sans-serif;color:#996108;letter-spacing:1.5px;white-space:nowrap}
+[data-dark] .articleTable .toolRating{color:#f5c36a}
+@container (max-width:570px){
+ .articleTable .toolRating{display:inline-block;margin-left:9px;font-size:13px}
+}
 .articleDetail .articleBody .guideHead{margin:17px 0 21px}
 .articleBody h3{font-size:clamp(18px,3.25cqw,22px);line-height:1.45}
 .articleBody pre{max-width:100%;tab-size:4}

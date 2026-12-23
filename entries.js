@@ -5075,6 +5075,718 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "room-annotation",
+   "area": "cv",
+   "project": "inspect",
+   "relatedArticle": "object-segmentation",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 2,
+   "from": "2026-12",
+   "title": [
+    "查房机器人｜87 项视觉检查，第一批为什么只标 12 类物品？",
+    "Room inspection robots · Why start with 12 object classes for 87 checks?"
+   ],
+   "desc": [
+    "从浴巾计数、花洒朝向和床单污渍出发，拆分 87 项客房检查。用 X-AnyLabeling、Grounding DINO 和 SAM 2 辅助标注，再用 YOLO11s 训练检测模型。附首批 12 类标签、英文提示词和复核流程。",
+    "How to turn 87 room checks into annotation tasks using X-AnyLabeling, Grounding DINO and SAM 2. Includes a 12-class starter list, a text prompt and a review plan for YOLO11s."
+   ],
+   "sub": [
+    "客房图像 · AI 辅助标注",
+    "Guest rooms · AI-assisted annotation"
+   ],
+   "tags": [
+    "客房巡检",
+    "查房机器人",
+    "物品检测",
+    "目标检测",
+    "AI 辅助标注",
+    "图片标注",
+    "预标注",
+    "87 项",
+    "12 类",
+    "X-AnyLabeling",
+    "Grounding DINO",
+    "GroundingSAM2",
+    "SAM 2",
+    "SAM 2.1 Large",
+    "YOLO11s",
+    "YOLO11s-seg",
+    "YOLO11s-pose",
+    "YOLOE",
+    "CVAT",
+    "Label Studio",
+    "LabelMe",
+    "LabelImg",
+    "PaddleOCR",
+    "RTX 5070 Ti",
+    "数据集",
+    "实例分割",
+    "OCR",
+    "room inspection",
+    "image annotation",
+    "object detection",
+    "pre-labeling",
+    "segmentation"
+   ],
+   "keywords": [
+    [
+     "X-AnyLabeling",
+     "X-AnyLabeling"
+    ],
+    [
+     "Grounding DINO",
+     "Grounding DINO"
+    ],
+    [
+     "SAM 2",
+     "SAM 2"
+    ],
+    [
+     "YOLO11s",
+     "YOLO11s"
+    ],
+    [
+     "数据标注",
+     "Data annotation"
+    ]
+   ],
+   "headings": [
+    [
+     "技术背景",
+     "Background"
+    ],
+    [
+     "在本机标注，还是分给团队？",
+     "Local annotation or team review?"
+    ],
+    [
+     "让模型先找物体，按需描轮廓",
+     "Find objects first and trace outlines when needed"
+    ],
+    [
+     "从检查结果倒推标注方式",
+     "Work backward from the room check"
+    ],
+    [
+     "首批 12 类物品，先约定一框代表什么",
+     "Set a counting unit for each of the first 12 classes"
+    ],
+    [
+     "把英文提示词变成可用的标注",
+     "Turn an English prompt into usable labels"
+    ],
+    [
+     "从第一次导出到机器人复查",
+     "From export to a robot field check"
+    ]
+   ],
+   "body": [
+    [
+     "拍到一条浴巾，机器人能回答几个查房问题？画一个框，可以数清有几条浴巾。要判断它是否放对了位置，还得知道毛巾架在哪。要看折叠是否规范，需要对照房型标准。至于边角的一小块污渍，再准确的浴巾框也说不清它有多大。\n\n整理查房机器人的 87 项视觉检查时，我把“要检查什么”和“照片上要标什么”分开。第一批准备标 12 类常见物品，先验证识别和计数。需要判断方向、洁净度、剩余量和日期的项目，再按任务补充关键点、轮廓、属性或文字。\n\n这篇文章记录的是数据集建设方案。图中两条路线分别保留检测框和分割轮廓，人工审核是两条路线共同的出口。",
+     "How many room checks can one bath towel support? A box around each towel gives a count. Checking placement also requires the location of the rack. Judging the fold takes a reference for that room type. Even a perfect towel box tells us little about the size of a small stain in one corner.\n\nFor the robot’s 87 visual checks, I start by asking what evidence each decision needs. My first dataset will cover 12 common object classes for identification and counting. Orientation, cleanliness, fill levels and dates call for additional keypoints, masks, attributes or text.\n\nThis is a dataset design plan. The two paths below keep boxes and masks separate and bring both through human review."
+    ],
+    [
+     "第一批图片我会在 Ubuntu 上用 X-AnyLabeling 的中文界面，按安装环境选择支持 GPU 加速的版本。它能处理矩形框、多边形、关键点和图像分类，可以按文字找物体、用点击修正轮廓，也能导入自训练模型做预标注，按任务导出 YOLO 或 COCO 数据。\n\n如果后续要把不同楼层的图片分给多人，再由另一人集中复核，我会优先试用 CVAT。下表按这次客房项目的工作方式选型，五种工具都可以本地部署。下文的星级表示我对本项目的选型偏好，满分五星，不代表实测精度。",
+     "For the first batch I would run X-AnyLabeling on Ubuntu, with its Chinese interface and a GPU build compatible with the local environment. It supports boxes, polygons, keypoints and image classification. I can locate objects with text, refine contours with clicks, load a custom model for pre-labeling, and export YOLO or COCO data for the relevant task.\n\nIf several annotators divide the images by floor and a separate reviewer signs off, I would try CVAT first. All five tools below can run locally. The five-star ratings in both tables reflect my preferences for this project. They do not measure accuracy."
+    ],
+    [
+     "数矿泉水时，我只需要每瓶水一个框。Grounding DINO 按文字提示给出候选框，人工可以直接核对。遇到形状不规则的垃圾或床单污渍，再把框或点作为提示交给 SAM 2，检查轮廓有没有越过真实边界。只做计数的图片可以省去分割这一步。\n\nX-AnyLabeling 的组合配置名为 GroundingSAM2。当前配置使用 Grounding DINO Swin-T，并加载 SAM 2.1 Hiera Large 的 ONNX 编码器和解码器。我用的显卡是 RTX 5070 Ti，显存 16 GB。我会先用一小批不同分辨率的照片试跑 Large，记录峰值显存、每张耗时和人工修正时间。这里没有实测速度或显存结论。",
+     "For a water count, I need one box per bottle. Grounding DINO proposes boxes from text and a reviewer can check them directly. For irregular litter or a sheet stain, I would prompt SAM 2 with a box or point and check where the mask crosses the true boundary. Counting can skip segmentation.\n\nX-AnyLabeling lists the combined model as GroundingSAM2. Its current configuration uses Grounding DINO Swin-T and the ONNX encoder and decoder for SAM 2.1 Hiera Large. My workstation has an RTX 5070 Ti with 16 GB of VRAM. I would pilot Large on several image resolutions and record peak VRAM, time per image and correction time. These measurements are still pending."
+    ],
+    [
+     "花洒是个典型例子。要确认它是否在画面里，画框就够了。要判断它朝向哪里，可以标手柄两端的关键点。要检查是否归位，还要标支架卡口边缘，才能计算手柄轴线与卡口的几何关系。关键点被遮住时，结果保留为“待复核”。\n\n下面选了 12 个有代表性的检查场景，展示标注方式和候选模型。下一节的 12 个类别则专门用于第一批物品检测，两张表的行号没有对应关系。",
+     "A box shows whether a shower head is visible. Two ordered points on the handle give its direction. Checking whether it is seated also requires the socket edge so the handle axis can be compared with the holder. If an essential point is hidden, the check stays pending review.\n\nThese 12 examples illustrate how the required evidence changes with the question. The next section lists the 12 object classes for the first detection dataset. The two lists serve different purposes."
+    ],
+    [
+     "我会先约定每个可辨认的实物单独画框。以拖鞋为例，一双拆成两只标，标签都用 slippers。画面里只有一只时，记录一只可见，不能直接断定另一只丢失。核对房间配置时，再结合拍摄覆盖范围和成对摆放规则判断。\n\n下面的编号从 0 开始，固定用于这一版检测数据。复制表格下方的 names 段即可放入 YOLO 数据集 YAML。训练集和验证集的图片路径需要按本地目录填写。",
+     "I would draw one box for each distinguishable physical item. A pair of slippers gets two boxes, both labeled slippers. If only one is visible, record one visible item. Check camera coverage and pairing rules before concluding that its mate is missing.\n\nThese zero-based IDs stay fixed for this version of the detection dataset. Copy the names block below into a YOLO dataset YAML file and supply the training and validation image paths for your own directories."
+    ],
+    [
+     "在 X-AnyLabeling 里打开一张同时有多种物品的客房照片，选择支持文本提示的 Grounding DINO，或在需要轮廓时选择 GroundingSAM2。下面的英文短语用句点分隔，覆盖首批 12 类。若相似类别相互干扰，可以拆成浴室、床铺和茶水区三次试标。\n\n模型返回的短语要映射到固定标签。例如 clothes hanger 对应 hanger，water bottle 对应 water_bottle。提示词顺序不能用作类别编号。复核时先找漏标，再删掉镜中反射和重复框，最后检查类别与边界。浴巾和面巾缺乏尺寸参照时，先保留待确认记录，不把猜测写进训练集。",
+     "Open a room image with several objects in X-AnyLabeling. Choose Grounding DINO for text-guided detection or GroundingSAM2 when you need outlines. The period-separated prompt covers all 12 classes. If related terms interfere, try separate passes for the bathroom, bed and beverage area.\n\nMap returned phrases to the fixed labels. Map clothes hanger to hanger and water bottle to water_bottle. The order of prompt terms does not determine class IDs. Look for misses, remove reflections and duplicates, then check labels and boundaries. If scale cues cannot distinguish a bath towel from a hand towel, hold it for review before training."
+    ],
+    [
+     "以矿泉水为例，假设一间客房应放两瓶，机器人从两个角度都看到了同一对瓶子。两张图各有两个正确的框，直接相加却会得到四瓶。验收时，我会为指定区域选一张覆盖完整的视图，或先在多视角间去重，再把房间计数与房型配置对照。\n\n训练前按房间和采集批次划分数据，避免同一场景的相邻帧分散到训练集和测试集。抽查导出的 YOLO 文件，把类别编号和归一化坐标画回原图。矩形框用于 YOLO11s，经过审核的多边形另建分割数据集，供 YOLO11s-seg 训练。\n\n第一版模型训练后，我会把兼容的模型导回 X-AnyLabeling，给下一批图片预标注。人工修正的漏检、错类和边界错误进入下一轮训练，独立测试集保持不变。现场同时记录每类漏检、误报、房间计数完全正确率以及待复核比例，判断模型改进有没有真正减少查房错误。",
+     "Suppose a room should contain two water bottles. The robot sees the same pair from two angles. Each image has two correct boxes, yet adding them yields four bottles. For acceptance testing I would choose a view covering the whole shelf or deduplicate across views before comparing the room count with its inventory rule.\n\nSplit by room and capture session before training. Keep adjacent frames of the same scene together. Draw a sample of exported YOLO class IDs and normalized coordinates back on the source images. Use boxes for YOLO11s and a separate dataset of reviewed polygons for YOLO11s-seg.\n\nAfter the first training run, I would load a compatible model into X-AnyLabeling to pre-label the next batch. Feed corrected misses, class errors and boundaries back into training while keeping the independent test set fixed. In the room, track per-class misses and false positives, the share of rooms with exact counts, and how often a reviewer is needed."
+    ]
+   ],
+   "code": {
+    "4": [
+     "names:\n  0: bath_towel\n  1: hand_towel\n  2: pillow\n  3: cushion\n  4: water_bottle\n  5: slippers\n  6: hanger\n  7: cup\n  8: remote_control\n  9: electric_kettle\n  10: trash_can\n  11: shower_head",
+     "names:\n  0: bath_towel\n  1: hand_towel\n  2: pillow\n  3: cushion\n  4: water_bottle\n  5: slippers\n  6: hanger\n  7: cup\n  8: remote_control\n  9: electric_kettle\n  10: trash_can\n  11: shower_head"
+    ],
+    "5": [
+     "bath towel . hand towel . pillow . cushion . water bottle . slippers . clothes hanger . cup . remote control . electric kettle . trash can . shower head .",
+     "bath towel . hand towel . pillow . cushion . water bottle . slippers . clothes hanger . cup . remote control . electric kettle . trash can . shower head ."
+    ]
+   },
+   "copyLabels": {
+    "4": [
+     "复制类别配置",
+     "Copy class names"
+    ],
+    "5": [
+     "复制英文提示词",
+     "Copy English prompt"
+    ]
+   },
+   "tables": {
+    "1": {
+     "title": [
+      "标注工具怎么选",
+      "Choosing an annotation tool"
+     ],
+     "headers": [
+      [
+       "工具",
+       "Tool"
+      ],
+      [
+       "AI 辅助方式",
+       "AI assistance"
+      ],
+      [
+       "我会在什么场景用",
+       "When I would use it"
+      ]
+     ],
+     "rows": [
+      [
+       {
+        "text": "X-AnyLabeling",
+        "url": "https://github.com/CVHub520/X-AnyLabeling"
+       },
+       [
+        "文字找物、交互分割、自训练模型",
+        "Text prompts, interactive masks, custom models"
+       ],
+       [
+        "单机首选，快速试标客房图片",
+        "First choice for a local pilot"
+       ]
+      ],
+      [
+       {
+        "text": "CVAT",
+        "url": "https://docs.cvat.ai/docs/getting_started/overview/"
+       },
+       [
+        "可配置自动标注模型",
+        "Configurable auto-annotation"
+       ],
+       [
+        "多人分工、复核和返工",
+        "Assignment, review and corrections"
+       ]
+      ],
+      [
+       {
+        "text": "Label Studio",
+        "url": "https://labelstud.io/guide/ml"
+       },
+       [
+        "接入模型后端或导入预测",
+        "Model backend or imported predictions"
+       ],
+       [
+        "图像与文本一起审核",
+        "Reviewing images alongside text"
+       ]
+      ],
+      [
+       {
+        "text": "LabelMe",
+        "url": "https://github.com/wkentaro/labelme"
+       },
+       [
+        "支持手工及 AI 辅助标注",
+        "Manual and AI-assisted tools"
+       ],
+       [
+        "少量图片的框和多边形修订",
+        "Editing a small set of boxes or polygons"
+       ]
+      ],
+      [
+       {
+        "text": "LabelImg",
+        "url": "https://github.com/HumanSignal/labelImg"
+       },
+       [
+        "以手工画框为主",
+        "Primarily manual boxes"
+       ],
+       [
+        "维护旧数据，原仓库已归档",
+        "Legacy labels. The original repository is archived."
+       ]
+      ]
+     ],
+     "compact": false,
+     "ratings": [
+      5,
+      5,
+      4,
+      3,
+      2
+     ]
+    },
+    "2": {
+     "title": [
+      "五种模型的分工",
+      "Roles of the five model options"
+     ],
+     "headers": [
+      [
+       "模型",
+       "Model"
+      ],
+      [
+       "主要用途",
+       "Intended use"
+      ],
+      [
+       "人工复核重点",
+       "What to review"
+      ]
+     ],
+     "rows": [
+      [
+       "Grounding DINO + SAM 2",
+       [
+        "批量找物，再按需分割",
+        "Text-guided proposals and optional masks"
+       ],
+       [
+        "漏检、相邻物品粘连",
+        "Misses and merged objects"
+       ]
+      ],
+      [
+       "SAM 2.1 Large",
+       [
+        "点选或框选后细化轮廓",
+        "Refine a mask from clicks or a box"
+       ],
+       [
+        "低对比度边缘和孔洞",
+        "Low-contrast edges and holes"
+       ]
+      ],
+      [
+       "YOLOE",
+       [
+        "用新类别词快速试标",
+        "Try new classes with open-vocabulary detection"
+       ],
+       [
+        "同义词和相似物品混淆",
+        "Synonyms and similar items"
+       ]
+      ],
+      [
+       "YOLO11s",
+       [
+        "用审核过的数据训练，再预标下一批",
+        "Train on reviewed boxes and pre-label the next batch"
+       ],
+       [
+        "新房型漏检和重复框",
+        "Misses in new room types and duplicate boxes"
+       ]
+      ],
+      [
+       "PaddleOCR",
+       [
+        "读取标签、生产日期和有效期",
+        "Read labels, production dates and expiry dates"
+       ],
+       [
+        "日期字段、易混数字和反光",
+        "Date fields, ambiguous digits and glare"
+       ]
+      ]
+     ],
+     "compact": false,
+     "ratings": [
+      5,
+      5,
+      4,
+      5,
+      4
+     ]
+    },
+    "3": {
+     "title": [
+      "客房检查需要哪些标注",
+      "What to label for different room checks"
+     ],
+     "headers": [
+      [
+       "检查内容",
+       "Check"
+      ],
+      [
+       "怎么标、谁来辅助",
+       "Annotation and assistance"
+      ],
+      [
+       "训练或判定方案",
+       "Model or decision rule"
+      ]
+     ],
+     "rows": [
+      [
+       [
+        "浴巾数量",
+        "Bath towels"
+       ],
+       [
+        "Grounding DINO 找框，每条一框",
+        "Grounding DINO, one box per towel"
+       ],
+       [
+        "YOLO11s 计数",
+        "Count with YOLO11s"
+       ]
+      ],
+      [
+       [
+        "矿泉水数量",
+        "Water bottles"
+       ],
+       [
+        "Grounding DINO 找框，拆开并排的瓶子",
+        "Grounding DINO, split adjacent bottles"
+       ],
+       [
+        "YOLO11s 按区域计数",
+        "YOLO11s and zone counts"
+       ]
+      ],
+      [
+       [
+        "枕头与抱枕数量",
+        "Pillows and cushions"
+       ],
+       [
+        "Grounding DINO 找框，人工区分类别",
+        "Grounding DINO boxes, verify each class"
+       ],
+       [
+        "YOLO11s 分类别计数",
+        "YOLO11s counts by class"
+       ]
+      ],
+      [
+       [
+        "衣架数量",
+        "Hangers"
+       ],
+       [
+        "Grounding DINO 找框，核对重叠衣架",
+        "Grounding DINO boxes, review overlaps"
+       ],
+       [
+        "YOLO11s，遮挡严重时复核",
+        "YOLO11s, review heavy occlusion"
+       ]
+      ],
+      [
+       [
+        "地面垃圾",
+        "Floor litter"
+       ],
+       [
+        "Grounding DINO 定位，SAM 2 描轮廓",
+        "Grounding DINO boxes, SAM 2 masks"
+       ],
+       [
+        "只定位用 YOLO11s，需要轮廓用 YOLO11s-seg",
+        "YOLO11s for boxes, YOLO11s-seg for masks"
+       ]
+      ],
+      [
+       [
+        "床单污渍",
+        "Sheet stains"
+       ],
+       [
+        "圈出污渍，SAM 2 辅助，人工修边",
+        "Prompt SAM 2 on the stain, refine by hand"
+       ],
+       [
+        "YOLO11s-seg，核查阴影误报",
+        "YOLO11s-seg, check for shadows"
+       ]
+      ],
+      [
+       [
+        "毛发与细小异物",
+        "Hair and small debris"
+       ],
+       [
+        "局部放大，人工精标并保留原图坐标",
+        "Zoom in and label manually in original coordinates"
+       ],
+       [
+        "高分辨率缺陷检测",
+        "High-resolution defect detection"
+       ]
+      ],
+      [
+       [
+        "花洒朝向",
+        "Shower head direction"
+       ],
+       [
+        "人工标有序关键点或方向类别",
+        "Manually mark ordered points or a direction label"
+       ],
+       [
+        "YOLO11s-pose 或方向分类",
+        "YOLO11s-pose or a direction classifier"
+       ]
+      ],
+      [
+       [
+        "浴巾折叠",
+        "Towel folds"
+       ],
+       [
+        "对照标准图，人工标折叠属性",
+        "Assign fold attributes against a reference"
+       ],
+       [
+        "分类模型或视觉语言模型（VLM）",
+        "Classifier or vision-language model (VLM)"
+       ]
+      ],
+      [
+       [
+        "床铺平整度",
+        "Bed smoothness"
+       ],
+       [
+        "统一视角，人工标状态和不确定样本",
+        "Use a consistent view and flag ambiguous cases"
+       ],
+       [
+        "分类模型或 VLM",
+        "Classifier or VLM"
+       ]
+      ],
+      [
+       [
+        "消防面具有效期",
+        "Escape hood expiry"
+       ],
+       [
+        "PaddleOCR 提取文字框和文本，核对字段",
+        "Use PaddleOCR for text boxes and transcripts"
+       ],
+       [
+        "OCR 加日期规则，读不清则复核",
+        "OCR and date rules, review unreadable text"
+       ]
+      ],
+      [
+       [
+        "洗手液剩余量",
+        "Soap level"
+       ],
+       [
+        "SAM 2 辅助分割瓶身，标出可见液面",
+        "Segment the bottle with SAM 2 and mark the visible liquid line"
+       ],
+       [
+        "按瓶型标定液面高度与余量的关系",
+        "Calibrate level against volume for each bottle shape"
+       ]
+      ]
+     ],
+     "compact": false
+    },
+    "4": {
+     "title": [
+      "首批检测类别",
+      "Starter detection classes"
+     ],
+     "headers": [
+      [
+       "编号",
+       "ID"
+      ],
+      [
+       "标签",
+       "Label"
+      ],
+      [
+       "物品",
+       "Item"
+      ]
+     ],
+     "rows": [
+      [
+       "0",
+       "bath_towel",
+       [
+        "浴巾",
+        "Bath towel"
+       ]
+      ],
+      [
+       "1",
+       "hand_towel",
+       [
+        "面巾",
+        "Hand towel"
+       ]
+      ],
+      [
+       "2",
+       "pillow",
+       [
+        "枕头",
+        "Pillow"
+       ]
+      ],
+      [
+       "3",
+       "cushion",
+       [
+        "抱枕",
+        "Cushion"
+       ]
+      ],
+      [
+       "4",
+       "water_bottle",
+       [
+        "矿泉水",
+        "Water bottle"
+       ]
+      ],
+      [
+       "5",
+       "slippers",
+       [
+        "拖鞋",
+        "Slipper"
+       ]
+      ],
+      [
+       "6",
+       "hanger",
+       [
+        "衣架",
+        "Hanger"
+       ]
+      ],
+      [
+       "7",
+       "cup",
+       [
+        "水杯",
+        "Cup"
+       ]
+      ],
+      [
+       "8",
+       "remote_control",
+       [
+        "遥控器",
+        "Remote control"
+       ]
+      ],
+      [
+       "9",
+       "electric_kettle",
+       [
+        "热水壶",
+        "Electric kettle"
+       ]
+      ],
+      [
+       "10",
+       "trash_can",
+       [
+        "垃圾桶",
+        "Trash can"
+       ]
+      ],
+      [
+       "11",
+       "shower_head",
+       [
+        "花洒",
+        "Shower head"
+       ]
+      ]
+     ],
+     "compact": true
+    }
+   },
+   "figureAt": 0,
+   "metrics": [],
+   "links": [
+    [
+     "X-AnyLabeling · 项目主页",
+     "X-AnyLabeling · Repository",
+     "https://github.com/CVHub520/X-AnyLabeling"
+    ],
+    [
+     "使用文档",
+     "User guide",
+     "https://github.com/CVHub520/X-AnyLabeling/blob/main/docs/en/user_guide.md"
+    ],
+    [
+     "软件下载",
+     "Releases",
+     "https://github.com/CVHub520/X-AnyLabeling/releases"
+    ],
+    [
+     "模型清单",
+     "Model catalog",
+     "https://github.com/CVHub520/X-AnyLabeling/blob/main/anylabeling/configs/models.yaml"
+    ],
+    [
+     "GroundingSAM2 组合配置",
+     "GroundingSAM2 configuration",
+     "https://github.com/CVHub520/X-AnyLabeling/blob/main/anylabeling/configs/auto_labeling/groundingdino_swint_sam2_large.yaml"
+    ],
+    [
+     "Grounding DINO",
+     "Grounding DINO",
+     "https://github.com/IDEA-Research/GroundingDINO"
+    ],
+    [
+     "SAM 2 与 SAM 2.1",
+     "SAM 2 and SAM 2.1",
+     "https://github.com/facebookresearch/sam2"
+    ],
+    [
+     "YOLO11 模型与任务",
+     "YOLO11 models and tasks",
+     "https://docs.ultralytics.com/models/yolo11/"
+    ],
+    [
+     "YOLO 检测数据格式",
+     "YOLO detection format",
+     "https://docs.ultralytics.com/datasets/detect/"
+    ],
+    [
+     "PaddleOCR",
+     "PaddleOCR",
+     "https://github.com/PaddlePaddle/PaddleOCR"
+    ]
+   ]
+  },
+  {
    "id": "decision-prompts",
    "area": "llm",
    "relatedArticle": "research-prompts",

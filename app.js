@@ -804,19 +804,54 @@ function objectReplay(){
   <tbody>${rows.map(([name,...weights])=>`<tr><th scope="row">${name}</th>${weights.map(w=>`<td>${w}</td>`).join('')}</tr>`).join('')}</tbody>
  </table></object-replay>`
 }
-const guideFigures={'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
+function roomAnnotationFlow(){
+ const stage=(zh,eng)=>`<li>${t(zh,eng)}</li>`
+ return `<figure class="roomFlow">
+  <figcaption>${t('X-AnyLabeling · 从照片到查房验证','X-AnyLabeling · From photos to field checks')}</figcaption>
+  <ol>
+   ${stage('采集客房图片，按房间和批次分组','Collect photos and group by room and session')}
+   ${stage('Grounding DINO 按提示词找物体','Grounding DINO proposes boxes from text')}
+   <li class="branches">
+    <div><b>${t('识别与计数','Identify and count')}</b>${t('每件物品一个框','Keep one box per object')}</div>
+    <div><b>${t('需要精确边界','Trace the boundary')}</b>${t('SAM 2 生成轮廓','Generate masks with SAM 2')}</div>
+   </li>
+   ${stage('人工审核，导出 YOLO 数据','Correct annotations and export by task')}
+   <li class="branches"><div><b>YOLO11s</b>${t('用检测框训练','Train with boxes')}</div><div><b>YOLO11s-seg</b>${t('用分割多边形训练','Train with polygons')}</div></li>
+   ${stage('在机器人上复查数量、误报和漏检','Check counts, false alarms and misses on the robot')}
+  </ol>
+  <p>${t('用自训练模型预标下一批，再交人工审核。','Use the trained model to pre-label the next batch, then review it again.')}</p>
+ </figure>`
+}
+
+function articleTable(table){
+ const cell=v=>Array.isArray(v)?esc(txt(v)):typeof v==='string'?esc(v):linkOut(v.url,v.text)
+ const headers=table.headers.map(h=>esc(txt(h)))
+ const rating=i=>{
+  const n=table.ratings?.[i]
+  return n?'<span class="toolRating" role="img" aria-label="'+t('推荐度 '+n+'/5','Preference '+n+'/5')+'">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</span>':''
+ }
+ const row=([name,...values],i)=>`<tr><th scope="row">${cell(name)}${rating(i)}</th>${values.map((value,i)=>
+  `<td data-label="${headers[i+1]}">${cell(value)}</td>`).join('')}</tr>`
+ return `<table class="articleTable ${table.compact?'compact':'compare'}">
+  <caption>${esc(txt(table.title))}</caption>
+  <thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
+  <tbody>${table.rows.map(row).join('')}</tbody></table>`
+}
+const guideFigures={'room-annotation':roomAnnotationFlow,'object-segmentation':objectReplay,robotwin:benchmarkResults,'robotwin-coverage':coverageDemo,'action-clock':actionClock}
 function renderProjectGuide(entry){
  const sections=entry.body.map((pair,i)=>{
   const number=entry.id==='robotwin'&&i>entry.figureAt?i+2:i
   const heading=i?guideHeading(number,...entry.headings[i]):''
   const text=txt(pair).split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')
+  const table=entry.tables?.[i]
   const sample=entry.code?.[i]
-  const code=sample?`<button type="button" class="more" data-reference="snippet-${i}" aria-live="polite">${icon('link',15)}${entry.area==='llm'?t('复制提示词','Copy prompt'):t('复制代码','Copy code')}</button>
+  const copyLabel=entry.copyLabels?.[i]
+  const code=sample?`<button type="button" class="more" data-reference="snippet-${i}" aria-live="polite">${icon('link',15)}${copyLabel?esc(txt(copyLabel)):entry.area==='llm'?t('复制提示词','Copy prompt'):t('复制代码','Copy code')}</button>
   <pre${entry.area==='llm'?' class="promptText"':''}><code data-value="snippet-${i}">${esc(txt(sample))}</code></pre>`:''
   const rows=entry.examples?.[i]?.map(row=>row.map(value=>esc(txt(value))))
   const examples=rows?(entry.area==='llm'?guideQuestions(rows):guideChecks(rows)):''
   const figure=entry.figureAt===i?guideFigures[entry.id]?.(entry)||'':''
-  return heading+text+code+figure+examples
+  return heading+text+(table?articleTable(table):'')+code+figure+examples
  }).join('')
  const reference=byId[entry.relatedArticle||(entry.project==='leak'?'pipes':entry.project)]
  const project=entry.relatedArticle&&entry.project?byId[entry.project]:null
@@ -1350,7 +1385,7 @@ function setupDance(){
 }
 const related={
  g1:['g1-wave','vision','robotwin','arm'],arm:['robotwin','action-clock','robotwin-coverage','inspect'],
- vision:['greeting-agent','g1','inspect','zhonglu'],inspect:['robotwin','arm','vision'],
+ vision:['greeting-agent','g1','inspect','zhonglu'],inspect:['room-annotation','robotwin','arm','vision'],
  pipes:['hkust','transfer','fusion','iahr-sg','iahr-br','review','patent'],wsi:['fudan'],lattice:['percolation'],fault:['sichuan','wenchuan','california'],thesis:['phd','sun','karst'],zhonglu:['vision','g1','inspect','robotwin','arm'],hkust:['pipes','transfer','fusion','iahr-sg','iahr-br','review','patent'],sustech:['esg'],polyu:['finance'],fudan:['wsi','spectra'],phd:['thesis','fault','nlp','lattice','sun','karst','sichuan']
 }
 function relatedEntries(e){
@@ -1389,6 +1424,7 @@ function repositoryLinks(e,exampleSource=e){
  return {code:links.join(''),reference}
 }
 const guideLabels={
+ 'room-annotation':['87 项检查与 12 类标注','87 checks and 12 object classes'],
  'g1-wave':['G1 远程挥手教程','Remote waving on G1'],
  'greeting-agent':['迎宾 Agent 防重复问候','Avoiding repeat greetings'],
  robotwin:['RoboTwin 策略评测','RoboTwin evaluation'],
