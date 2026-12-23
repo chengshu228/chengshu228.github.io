@@ -1043,7 +1043,7 @@ const portfolio = {
    "body": [
     [
      "在计算地球动力学重点实验室，我师从中国科学院院士石耀霖，研究机器学习与深度学习、复杂系统建模、时空数据分析和多尺度时间序列预测。",
-     "At the Key Laboratory of Computational Geodynamics, I worked with Prof. Yaolin Shi, a member of the Chinese Academy of Sciences. My research covered machine learning and deep learning, complex systems modeling, spatiotemporal data analysis and multiscale time-series forecasting."
+     "At the Key Laboratory of Computational Geodynamics, I worked with Prof. **Yaolin Shi**, a member of the Chinese Academy of Sciences. My research covered machine learning and deep learning, complex systems modeling, spatiotemporal data analysis and multiscale time-series forecasting."
     ],
     [
      "《基于机器学习的时间序列分析：以太阳黑子、泉流量和地震预报为例》研究了不同预测任务需要多长的观测历史。我比较了卷积神经网络（CNN）、长短期记忆网络（LSTM）和支持向量回归在不同时间窗口下的表现，研究长期时间序列预测、多源数据融合与非线性建模。",
@@ -1155,7 +1155,9 @@ const portfolio = {
      "，发现仅用前一个月的流量就能较好地预测次月流量。我以第一作者发表了多篇论文，并于 2023 年公开了博士论文的 LaTeX 源码。"
     ],
     [
-     "With my doctoral advisor Yaolin Shi, I studied how the length of the observation record affected forecasts of sunspot activity, spring discharge and earthquakes. Using ",
+     "With my doctoral advisor ",
+     "Yaolin Shi",
+     ", I studied how the length of the observation record affected forecasts of sunspot activity, spring discharge and earthquakes. Using ",
      "32 years of rainfall and discharge records",
      " from Longzici Spring, I found that the previous month’s discharge alone was a good predictor of the next month’s flow. I published several first-author papers and released the LaTeX source for my dissertation in 2023."
     ]
