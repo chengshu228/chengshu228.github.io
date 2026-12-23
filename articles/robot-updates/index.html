@@ -45,5 +45,5 @@
 <span class="entryKeywords"><small>关键词</small><span>ROS 2</span><span>全量部署</span><span>单模块更新</span><span>版本回滚</span></span><p>用一次重复问候定位问题，在 ROS 2 工作空间验证改动，再用临时目录演练整套发布、单模块更新和回退。</p><h2>技术背景</h2><p>访客只停留一次，机器人却问候两遍。如何判断应该更新跟踪模块，还是连同下游程序一起发布？</p><h2>实现原理</h2><p>将设备的启动入口与版本目录分开。消息语义或共享依赖发生变化时，整套切换。接口兼容且模块独立时，可单独替换。</p><h2>操作步骤</h2><p>在开发工作空间构建并测试目标包，核对安装路径。保存旧版配置，在维护状态下切换版本并重启受影响的进程，最后回放相同输入。</p><h2>实验结果</h2><p>ROS 2 Jazzy 示例包通过 1 项基础测试。临时目录中的 5 次路径检查均通过，未在真机上发布。</p><h2>常见问题</h2><p>切换后仍在运行旧程序时，检查启动入口、实际进程和配置来源。重复问候则先对照目标 ID 与触发次数。</p></div></main>
 <footer><div class="wrap foot"><a href="./" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=633aa01ea1"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=b1c1980be7"></script>
+<script src="entries.js?v=6d0f693d1c"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=b1c1980be7"></script>
 </body></html>

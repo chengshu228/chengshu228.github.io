@@ -5075,6 +5075,804 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "paper-doorman",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "DoorMan｜人形机器人怎样从仿真学会开门？",
+    "DoorMan | Learning to open doors in simulation"
+   ],
+   "desc": [
+    "作者用带完整状态的教师策略训练人形机器人与铰接门交互，再让只依赖 RGB 视觉的学生策略学习，最后在仿真中用 GRPO 微调。整套策略在仿真中训练，并在真机上测试不同门型。",
+    "这篇论文值得看开门为何是长时程任务。机器人要靠近、操作门把手，并在门运动时协调身体和脚步。"
+   ],
+   "sub": [
+    "视觉 Sim-to-Real · 开门",
+    "Visual Sim-to-Real · Door opening"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "作者用带完整状态的教师策略训练人形机器人与铰接门交互，再让只依赖 RGB 视觉的学生策略学习，最后在仿真中用 GRPO 微调。整套策略在仿真中训练，并在真机上测试不同门型。",
+     "这篇论文值得看开门为何是长时程任务。机器人要靠近、操作门把手，并在门运动时协调身体和脚步。"
+    ],
+    [
+     "The authors train a teacher with access to full simulator state, transfer its behavior to an RGB-based student, and refine the student in simulation with GRPO. They test the resulting policy on real hardware across door types.",
+     "Door opening makes the value of whole-body coordination concrete. The robot has to approach, operate the handle and move as the door swings."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2512.01061"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-pi-rl",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "πRL｜给流匹配 VLA 做在线强化学习",
+    "πRL | Online reinforcement learning for flow-based VLAs"
+   ],
+   "desc": [
+    "流匹配能生成连续动作，但通常无法直接得到在线策略梯度需要的动作对数似然。论文提出两条路径，Flow-Noise 在去噪过程中引入可学习噪声，Flow-SDE 将去噪写为随机过程并用于探索。",
+    "读实验时可以比较两条路径各自如何引入随机性，以及在线交互能否改善分布外任务的表现。"
+   ],
+   "sub": [
+    "在线强化学习 · 流匹配",
+    "Online RL · Flow matching"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "流匹配能生成连续动作，但通常无法直接得到在线策略梯度需要的动作对数似然。论文提出两条路径，Flow-Noise 在去噪过程中引入可学习噪声，Flow-SDE 将去噪写为随机过程并用于探索。",
+     "读实验时可以比较两条路径各自如何引入随机性，以及在线交互能否改善分布外任务的表现。"
+    ],
+    [
+     "The paper studies online RL for flow-based action policies, where action log-likelihoods are hard to compute. Flow-Noise introduces learned noise during denoising, while Flow-SDE uses a stochastic formulation to support exploration.",
+     "Compare where each method adds randomness and how the online updates affect out-of-distribution evaluation."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2510.25889"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-smolvla",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "SmolVLA｜小型 VLA 的训练与异步推理",
+    "SmolVLA | Compact VLA training and asynchronous inference"
+   ],
+   "desc": [
+    "SmolVLA 利用社区采集的机器人数据训练轻量策略，目标是降低训练和部署成本。它按动作块生成控制指令，并把下一段动作的预测与当前动作的执行分开。",
+    "做低成本机械臂原型时，可关注异步推理如何减少等待，也可以核对不同硬件上推理耗时和控制连续性的取舍。"
+   ],
+   "sub": [
+    "轻量 VLA · 异步推理",
+    "Compact VLA · Asynchronous inference"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "SmolVLA 利用社区采集的机器人数据训练轻量策略，目标是降低训练和部署成本。它按动作块生成控制指令，并把下一段动作的预测与当前动作的执行分开。",
+     "做低成本机械臂原型时，可关注异步推理如何减少等待，也可以核对不同硬件上推理耗时和控制连续性的取舍。"
+    ],
+    [
+     "SmolVLA trains a compact policy with community-collected robot data. Its asynchronous stack can predict an upcoming action chunk while the robot executes the current one.",
+     "For a low-cost arm prototype, the useful comparison is how inference latency and action continuity change across hardware."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2506.01844"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-tinyvla",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "TinyVLA｜用轻量多模态主干做机器人操作",
+    "TinyVLA | A compact multimodal backbone for manipulation"
+   ],
+   "desc": [
+    "TinyVLA 从已有的轻量多模态模型出发，在机器人微调阶段接入扩散动作解码器。论文省去了额外的大规模机器人预训练阶段，在仿真和真机上研究推理速度、数据效率及泛化。",
+    "阅读重点是视觉语言主干与动作解码器如何分工，以及相同任务下速度和成功率如何一起比较。"
+   ],
+   "sub": [
+    "轻量 VLA · 扩散动作头",
+    "Compact VLA · Diffusion decoder"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "TinyVLA 从已有的轻量多模态模型出发，在机器人微调阶段接入扩散动作解码器。论文省去了额外的大规模机器人预训练阶段，在仿真和真机上研究推理速度、数据效率及泛化。",
+     "阅读重点是视觉语言主干与动作解码器如何分工，以及相同任务下速度和成功率如何一起比较。"
+    ],
+    [
+     "TinyVLA starts from a compact pretrained multimodal backbone and adds a diffusion action decoder during robot fine-tuning. The experiments examine latency, data efficiency and generalization without a separate large-scale robot pretraining stage.",
+     "Look at the division of work between the backbone and decoder, then compare speed and success under matching task conditions."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2409.12514"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-viral",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "VIRAL｜从仿真视觉训练到 G1 真机全身操作",
+    "VIRAL | From simulated vision to whole-body manipulation on G1"
+   ],
+   "desc": [
+    "VIRAL 先在仿真中用完整状态训练强化学习教师，再通过模仿和在线 DAgger 训练基于视觉的学生。团队随机化光照、材质、相机和延时，并针对手部和相机校准仿真，在宇树 G1 上进行零样本部署。",
+    "论文的消融可以帮助判断哪些差异要靠随机化覆盖，哪些来自需要专门对齐的硬件参数。"
+   ],
+   "sub": [
+    "人形机器人 · 教师学生训练",
+    "Humanoids · Teacher–student learning"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "VIRAL 先在仿真中用完整状态训练强化学习教师，再通过模仿和在线 DAgger 训练基于视觉的学生。团队随机化光照、材质、相机和延时，并针对手部和相机校准仿真，在宇树 G1 上进行零样本部署。",
+     "论文的消融可以帮助判断哪些差异要靠随机化覆盖，哪些来自需要专门对齐的硬件参数。"
+    ],
+    [
+     "VIRAL learns a privileged teacher in simulation and distills a visual student with imitation and online DAgger. The authors randomize appearance, camera settings and delays, align the simulated hands and cameras, and deploy on Unitree G1 without real-world fine-tuning.",
+     "The ablations help distinguish variation that randomization can cover from hardware parameters that benefit from explicit calibration."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2511.15200"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-halo",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "HALO｜把文字推理、视觉子目标和动作接起来",
+    "HALO | Connecting language reasoning, visual subgoals and action"
+   ],
+   "desc": [
+    "HALO 按任务推理、视觉子目标预测、动作生成三个步骤组织机器人策略。模型用不同的 Transformer 专家分工，并用自动生成的多模态推理数据训练。",
+    "重点看视觉子目标对长任务的作用，尤其是它在环境变化时如何帮助策略判断下一步。"
+   ],
+   "sub": [
+    "多模态推理 · 视觉预见",
+    "Multimodal reasoning · Visual foresight"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "HALO 按任务推理、视觉子目标预测、动作生成三个步骤组织机器人策略。模型用不同的 Transformer 专家分工，并用自动生成的多模态推理数据训练。",
+     "重点看视觉子目标对长任务的作用，尤其是它在环境变化时如何帮助策略判断下一步。"
+    ],
+    [
+     "HALO sequences textual task reasoning, visual subgoal prediction and action generation. Specialized Transformer experts handle the three functions and learn from synthesized multimodal reasoning data.",
+     "The experiments are useful for examining when an intermediate visual target helps in longer tasks and under unfamiliar conditions."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2602.21157"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-rdt2",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "RDT2｜用 UMI 示范研究跨本体泛化",
+    "RDT2 | Studying cross-embodiment transfer with UMI"
+   ],
+   "desc": [
+    "RDT2 使用增强版 UMI 采集超过一万小时示范，从 7B 视觉语言模型出发，通过残差向量量化、流匹配和蒸馏连接语义与连续控制。论文评估了新物体、新环境、新指令和不同机器人平台上的零样本表现。",
+    "值得对照采集接口与部署接口的差异。跨本体测试的结论要结合论文实际使用的机器人和任务来读。"
+   ],
+   "sub": [
+    "UMI 示范 · 零样本迁移",
+    "UMI demonstrations · Zero-shot transfer"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "RDT2 使用增强版 UMI 采集超过一万小时示范，从 7B 视觉语言模型出发，通过残差向量量化、流匹配和蒸馏连接语义与连续控制。论文评估了新物体、新环境、新指令和不同机器人平台上的零样本表现。",
+     "值得对照采集接口与部署接口的差异。跨本体测试的结论要结合论文实际使用的机器人和任务来读。"
+    ],
+    [
+     "RDT2 uses more than 10,000 hours of enhanced UMI demonstrations. It adapts a 7B vision-language backbone using residual vector quantization, flow matching and distillation, then evaluates zero-shot transfer across objects, scenes, instructions and hardware.",
+     "Read the transfer results alongside the tested robots and tasks, paying attention to how the demonstration interface relates to each deployment platform."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2602.03310"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-vlact",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "VLAct｜用持续预训练改善视觉与动作表征",
+    "VLAct | Improving visual-action representations with continued pretraining"
+   ],
+   "desc": [
+    "VLAct 在任务微调前，让视觉语言主干继续学习多种机器人的动作数据。它保留已有的视觉语言知识，通过部分统一的动作布局和多动作头监督学习共享表征，并允许下游任务使用专用动作头。",
+    "读结果时可关注相同微调协议下的对照，尤其是新本体只提供少量轨迹时，预训练表征能带来什么帮助。"
+   ],
+   "sub": [
+    "持续预训练 · 跨本体表征",
+    "Continued pretraining · Cross-embodiment representations"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "VLAct 在任务微调前，让视觉语言主干继续学习多种机器人的动作数据。它保留已有的视觉语言知识，通过部分统一的动作布局和多动作头监督学习共享表征，并允许下游任务使用专用动作头。",
+     "读结果时可关注相同微调协议下的对照，尤其是新本体只提供少量轨迹时，预训练表征能带来什么帮助。"
+    ],
+    [
+     "VLAct continues training a vision-language backbone on robot data from multiple embodiments. A partially shared action layout and multiple supervised action heads encourage transfer while allowing task-specific heads at fine-tuning time.",
+     "Pay particular attention to matched fine-tuning comparisons where the new embodiment has limited demonstration data."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2608.27550"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-pi06",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "π₀.₆*｜让 VLA 从真机执行经验中学习",
+    "π₀.₆* | Learning from real robot experience"
+   ],
+   "desc": [
+    "论文介绍 RECAP，用示范、策略自身执行的轨迹和专家接管的数据继续训练 VLA。方法先做离线强化学习，再通过真机采集经验适配具体任务，测试包括叠衣、组装盒子与制作咖啡。",
+    "这里的星号指经过经验学习的 π₀.₆*。可以关注失败轨迹和人类纠正如何进入训练，以及实验怎样衡量任务完成与执行效率。"
+   ],
+   "sub": [
+    "RECAP · 真机强化学习",
+    "RECAP · Real-world reinforcement learning"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "论文介绍 RECAP，用示范、策略自身执行的轨迹和专家接管的数据继续训练 VLA。方法先做离线强化学习，再通过真机采集经验适配具体任务，测试包括叠衣、组装盒子与制作咖啡。",
+     "这里的星号指经过经验学习的 π₀.₆*。可以关注失败轨迹和人类纠正如何进入训练，以及实验怎样衡量任务完成与执行效率。"
+    ],
+    [
+     "RECAP trains a VLA using demonstrations, on-policy rollouts and expert interventions. Offline RL is followed by task-specific collection on real robots, with evaluations including laundry folding, box assembly and espresso preparation.",
+     "The paper uses the starred name π₀.₆* for the experience-trained model. Read how failures and human corrections enter training and how the experiments measure completion and execution efficiency."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2511.14759"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-qwen-robotmanip",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "Qwen-RobotManip｜如何对齐多来源操作数据",
+    "Qwen-RobotManip | Aligning manipulation data across sources"
+   ],
+   "desc": [
+    "Qwen-RobotManip 是 Qwen-Robot 系列中的操作模型，使用开放机器人数据和第一人称人类视频预训练。论文关注如何将异构数据对齐到可共训的表示，并在多种真机平台测试新场景、语言指令和干扰下的表现。",
+    "比较跨本体结果时，可先查清每个平台使用的输入、动作空间和任务范围。"
+   ],
+   "sub": [
+    "操作基础模型 · 数据对齐",
+    "Manipulation foundation model · Data alignment"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "Qwen-RobotManip 是 Qwen-Robot 系列中的操作模型，使用开放机器人数据和第一人称人类视频预训练。论文关注如何将异构数据对齐到可共训的表示，并在多种真机平台测试新场景、语言指令和干扰下的表现。",
+     "比较跨本体结果时，可先查清每个平台使用的输入、动作空间和任务范围。"
+    ],
+    [
+     "Qwen-RobotManip is the manipulation model in the Qwen-Robot suite. Its report describes aligning open robot datasets and first-person human videos and evaluates the resulting policy across real robots, new scenes, instructions and perturbations.",
+     "To interpret cross-embodiment results, check the observations, controls and tasks used on each platform."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2606.17846"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-robotwin-2",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "RoboTwin 2.0｜双臂操作的数据生成与评测基准",
+    "RoboTwin 2.0 | Data generation and evaluation for bimanual manipulation"
+   ],
+   "desc": [
+    "RoboTwin 2.0 是仿真数据生成和统一评测框架，覆盖 50 项双臂任务和五种机器人本体。框架生成专家轨迹，并改变场景与物体条件，用于评估策略对环境变化的鲁棒性。",
+    "比较不同论文的分数时，应先对齐任务集合、场景设置和评测回合，尤其要区分全部任务和部分任务的平均值。"
+   ],
+   "sub": [
+    "双臂操作 · 域随机化",
+    "Bimanual manipulation · Domain randomization"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "RoboTwin 2.0 是仿真数据生成和统一评测框架，覆盖 50 项双臂任务和五种机器人本体。框架生成专家轨迹，并改变场景与物体条件，用于评估策略对环境变化的鲁棒性。",
+     "比较不同论文的分数时，应先对齐任务集合、场景设置和评测回合，尤其要区分全部任务和部分任务的平均值。"
+    ],
+    [
+     "RoboTwin 2.0 provides simulation data generation and common evaluation protocols across 50 bimanual tasks and five embodiments. It generates expert trajectories and varies scene conditions to test policy robustness.",
+     "Align task sets, scene settings and trial counts before comparing scores, especially if one model reports results on only part of the suite."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2506.18088"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-uniwam",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "UniWAM｜让移动机器人停在合适的操作位置",
+    "UniWAM | Learning where to stop for mobile manipulation"
+   ],
+   "desc": [
+    "UniWAM 用共享主干连接导航和操作，并给两类动作配置各自的编码与输出。操作锚点姿态（MAP）为导航环节提供停靠位置和朝向的监督，让机器人到达后更容易进入抓取状态。",
+    "这篇报告把「到了目标附近」拆得更细。读评测时，可对照到站位置误差、朝向误差与实际操作结果。"
+   ],
+   "sub": [
+    "世界动作模型 · 移动操作",
+    "World-action model · Mobile manipulation"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "UniWAM 用共享主干连接导航和操作，并给两类动作配置各自的编码与输出。操作锚点姿态（MAP）为导航环节提供停靠位置和朝向的监督，让机器人到达后更容易进入抓取状态。",
+     "这篇报告把「到了目标附近」拆得更细。读评测时，可对照到站位置误差、朝向误差与实际操作结果。"
+    ],
+    [
+     "UniWAM shares a backbone between navigation and manipulation while keeping stream-specific action encoders and heads. Manipulation Anchor Pose supervision teaches the navigation stream where to stop and how to face the object.",
+     "Read position and heading errors alongside manipulation outcomes to see how the stopping pose affects what the robot can do next."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2609.39388"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-pi05",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "π₀.₅｜把已学到的操作迁移到陌生环境",
+    "π₀.₅ | Transferring manipulation to unfamiliar environments"
+   ],
+   "desc": [
+    "π₀.₅ 在 π₀ 基础上混合使用多机器人操作、网络数据和高层语义任务进行共训。策略先根据环境和指令选择语义子任务，再生成低层动作。论文在训练未覆盖的真实家庭环境中测试多步操作。",
+    "重点看未见环境的划分，以及高层子任务与底层策略对长任务各自起什么作用。"
+   ],
+   "sub": [
+    "开放环境泛化 · 异构数据",
+    "Open-world generalization · Heterogeneous data"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "π₀.₅ 在 π₀ 基础上混合使用多机器人操作、网络数据和高层语义任务进行共训。策略先根据环境和指令选择语义子任务，再生成低层动作。论文在训练未覆盖的真实家庭环境中测试多步操作。",
+     "重点看未见环境的划分，以及高层子任务与底层策略对长任务各自起什么作用。"
+    ],
+    [
+     "π₀.₅ co-trains on data from multiple robots, web examples and semantic tasks. It predicts a high-level subtask before generating low-level actions and is evaluated on multi-step manipulation in held-out homes.",
+     "Check how the authors split unseen environments and how the high-level and low-level components contribute to longer tasks."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2504.16054"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
+   "id": "paper-pi0",
+   "area": "frontier-science",
+   "relatedArticle": "robot-paper-list",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "image": 10,
+   "title": [
+    "π₀｜用流匹配生成连续机器人动作",
+    "π₀ | Generating continuous robot actions with flow matching"
+   ],
+   "desc": [
+    "π₀ 将预训练视觉语言模型与流匹配动作模块结合。视觉、语言和机器人状态共同条件化连续动作块，训练数据覆盖多个机器人平台和操作任务，之后可针对具体技能微调。",
+    "可从这篇论文理解动作块生成，再继续阅读 π₀.₅ 的环境泛化与 π₀.₆* 的真机经验学习。"
+   ],
+   "sub": [
+    "VLA 基础模型 · 动作块",
+    "VLA foundation model · Action chunks"
+   ],
+   "keywords": [
+    [
+     "论文导读",
+     "Paper notes"
+    ]
+   ],
+   "body": [
+    [
+     "π₀ 将预训练视觉语言模型与流匹配动作模块结合。视觉、语言和机器人状态共同条件化连续动作块，训练数据覆盖多个机器人平台和操作任务，之后可针对具体技能微调。",
+     "可从这篇论文理解动作块生成，再继续阅读 π₀.₅ 的环境泛化与 π₀.₆* 的真机经验学习。"
+    ],
+    [
+     "π₀ combines a pretrained vision-language backbone with a flow-matching action module. Images, language and robot state condition continuous action chunks. The policy trains across robot platforms and can be fine-tuned for particular skills.",
+     "It offers a starting point for reading the later π₀.₅ work on generalization and π₀.₆* work on learning from experience."
+    ]
+   ],
+   "headings": [
+    [
+     "",
+     ""
+    ],
+    [
+     "阅读要点",
+     "What to look for"
+    ]
+   ],
+   "links": [
+    [
+     "论文原文 · arXiv",
+     "Original paper · arXiv",
+     "https://arxiv.org/abs/2410.24164"
+    ]
+   ],
+   "from": "2026-12"
+  },
+  {
    "id": "vla-wam-compute",
    "area": "vla-wam",
    "relatedArticle": "robotwin",
