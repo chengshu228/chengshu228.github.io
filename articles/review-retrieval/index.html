@@ -56,7 +56,7 @@ Row 5 | Ensemble TL-1D-CNN | ACC 97.5%</code></pre>
 <p>Start a fresh conversation, remove the row 4 extract from the prompt and keep the question unchanged. If the answer still gives 7.32 percentage points, check whether the model reused earlier context or drew on material outside the extract. Then restore both rows and reverse their order. The complete input should give the same answer in either order. With a row missing, the answer should identify the missing setup.</p>
 <dl class="guideChecks"><div><dt>What would a good answer look like with only row 5?</dt><dd>The ensemble achieved 97.5% accuracy. The extract lacks the accuracy for Case 1, so the difference cannot be calculated.</dd></div><div><dt>Both rows were retrieved. Why is “7.32% higher” misleading?</dt><dd>Subtraction gives percentage points. For a relative increase, divide the difference by the baseline. Here 7.32 ÷ 90.18 is about 8.12%.</dd></div><div><dt>Would a live network see the same gain?</dt><dd>Both E4 and E5 say numerical. Answering a question about field performance would require matching field results.</dd></div></dl>
 <h2>Related research</h2>
-<a href="projects/pipes/#review">Hong Kong ITF Smart Pipes · Review of water network leak detection methods</a>
+<a href="projects/pipes/">Hong Kong ITF Smart Pipes</a>
 <p><a href="papers/review/">Review paper and citation</a></p>
 <p><a href="https://github.com/chengshu228/Challenges-in-Leak-Detection/blob/9fc726b3371b1af097ed3c52c77b157f3ec7b700/Table%20S8.%20Transfer%20Learning.xlsx">Table S8 · Transfer learning</a></p>
 <p><a href="https://arxiv.org/abs/2005.11401">RAG paper</a></p>
@@ -86,12 +86,12 @@ S8 · Sheet1 · zhou2021pipeline
 <p>另开一段对话，删掉提示词中第 4 行的摘录，问题保持不变。如果回答仍能算出 7.32 个百分点，就检查模型是否沿用了旧对话或引入了表外信息。恢复两行，交换顺序后再测一次。完整输入的答案应当保持一致，缺行时则应点明缺少哪个配置。</p>
 <dl class="guideChecks"><div><dt>只给第 5 行，怎样回答才算合格？</dt><dd>能确认集成模型的准确率为 97.5%。摘录中缺少 Case 1 的准确率，无法计算差值。</dd></div><div><dt>两行都找到了，模型却说高了 7.32%，问题在哪？</dt><dd>直接相减得到的是百分点。若问相对增幅，还要用差值除以基准值，7.32 ÷ 90.18 约为 8.12%。</dd></div><div><dt>这能说明现场管网也会有同样的提升吗？</dt><dd>E4 和 E5 都标为 numerical。要回答现场表现，还需要对应的现场试验记录。</dd></div></dl>
 <h2>相关研究</h2>
-<a href="projects/pipes/#review">香港 ITF 智能管道项目 · 管网泄漏检测方法综述</a>
+<a href="projects/pipes/">香港 ITF 智能管道项目</a>
 <p><a href="papers/review/">综述论文与引用</a></p>
 <p><a href="https://github.com/chengshu228/Challenges-in-Leak-Detection/blob/9fc726b3371b1af097ed3c52c77b157f3ec7b700/Table%20S8.%20Transfer%20Learning.xlsx">综述附表 S8 · 迁移学习</a></p>
 <p><a href="https://arxiv.org/abs/2005.11401">检索增强生成论文</a></p>
 </article></main>
 <footer><div class="wrap foot"><a href="index.html#home" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
 <dialog id="demo" aria-labelledby="demoHeading"></dialog>
-<script src="entries.js?v=730e2f9346"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=e0dfdbd8d3"></script>
+<script src="entries.js?v=c5517582c3"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=59e9674165"></script><script src="articles/robot-updates/guide.js?v=60eb027cf6"></script><script src="app.js?v=3d1987b351"></script>
 </body></html>
