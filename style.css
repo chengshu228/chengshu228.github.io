@@ -490,6 +490,16 @@ figcaption{font-size:13px;color:var(--quiet);margin-top:8px}
 .wavePath i{display:inline-block;font-style:normal}
 @container project (max-width:620px){.wavePath i{transform:rotate(90deg)}}
 /* Keep the full biography accessible without pushing the two project links below it. */
+/* Bilingual profile on the home and about pages. */
+.intro p strong{color:#f0f5ff;font-weight:640}
+.about .pageHead strong{color:var(--ink);font-weight:640}
+.about .backgroundNote{margin-top:12px}
+.about .backgroundNote summary{display:inline-flex;align-items:center;gap:9px;color:var(--brand);font-size:15px;font-weight:600;padding:5px 0;min-height:38px;list-style:none}
+.about .backgroundNote p:first-of-type{margin-top:6px}
+@media(min-width:971px){
+ .hero picture{max-height:min(64vw,920px);mask-image:linear-gradient(#000 76%,transparent)}
+ .hero picture img{object-position:65% 46%}
+}
 .intro .backgroundNote{width:56%;margin-top:8px}
 .intro .backgroundNote summary{display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:4px 0;color:#95c6ff;font-size:14px;font-weight:550;list-style:none}
 .backgroundNote summary::-webkit-details-marker{display:none}
