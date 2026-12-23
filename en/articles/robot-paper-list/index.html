@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../../../">
+<title>Robot Paper List · Shu Cheng</title>
+<meta name="description" content="An ongoing robotics reading list. Signal 01 looks at how Spark-0, FACT, PanTact and Natura-1 use human demonstrations to learn contact and force.">
+<meta name="theme-color" content="#070e1a">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chengshu228.github.io/en/articles/robot-paper-list/">
+<link rel="alternate" hreflang="zh-CN" href="https://chengshu228.github.io/articles/robot-paper-list/">
+<link rel="alternate" hreflang="en" href="https://chengshu228.github.io/en/articles/robot-paper-list/">
+<link rel="alternate" hreflang="x-default" href="https://chengshu228.github.io/articles/robot-paper-list/">
+<meta property="og:site_name" content="Shu Cheng">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://chengshu228.github.io/en/articles/robot-paper-list/">
+<meta property="og:title" content="Robot Paper List · Shu Cheng">
+<meta property="og:description" content="An ongoing robotics reading list. Signal 01 looks at how Spark-0, FACT, PanTact and Natura-1 use human demonstrations to learn contact and force.">
+<meta property="og:image" content="https://chengshu228.github.io/assets/previews/en/articles-robot-paper-list.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Robot Paper List · Shu Cheng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robot Paper List · Shu Cheng">
+<meta name="twitter:description" content="An ongoing robotics reading list. Signal 01 looks at how Spark-0, FACT, PanTact and Natura-1 use human demonstrations to learn contact and force.">
+<meta name="twitter:image" content="https://chengshu228.github.io/assets/previews/en/articles-robot-paper-list.jpg">
+<meta name="twitter:image:alt" content="Robot Paper List · Shu Cheng">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://chengshu228.github.io/en/articles/robot-paper-list/#main","url":"https://chengshu228.github.io/en/articles/robot-paper-list/","name":"Robot Paper List · Shu Cheng","description":"An ongoing robotics reading list. Signal 01 looks at how Spark-0, FACT, PanTact and Natura-1 use human demonstrations to learn contact and force.","image":"https://chengshu228.github.io/assets/previews/en/articles-robot-paper-list.jpg","inLanguage":"en","headline":"Robot Paper List","author":{"@type":"Person","@id":"https://chengshu228.github.io/#shu-cheng","name":"Shu Cheng","alternateName":"程术","url":"https://chengshu228.github.io/","sameAs":["https://github.com/chengshu228","https://www.linkedin.com/in/shu-cheng-06986b335/"]}}</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=85c2c22672">
+<link rel="stylesheet" href="articles/robot-updates/guide.css?v=bc2169136e">
+<script>try{if(localStorage.getItem('shu-technical-theme')==='light')document.documentElement.removeAttribute('data-dark')}catch{}</script>
+</head>
+<body data-route="articles/robot-paper-list">
+<header><div class="wrap bar">
+<a class="brand" href="en/"><img src="assets/mark.svg" alt="" width="36" height="36">Shu Cheng</a>
+<nav id="nav" aria-label="Main navigation"><a href="en/">Home</a><a href="en/experience/">Experience</a><a href="en/projects/">Projects</a><a href="en/papers/">Research</a><a href="en/articles/">Articles</a><a href="en/about/">About</a></nav>
+<div class="tools"><a id="octo" aria-label="GitHub" href="https://github.com/chengshu228"></a><i></i><button id="language" aria-label="简体中文"></button><button id="theme" aria-label="Light mode"></button></div>
+</div></header>
+<main id="main" tabindex="-1"><article class="wrap page"><h1>Robot Paper List</h1><article id="projectPanel" class="tutorial articleDetail waveGuide">
+ <div class="meta"><time datetime="2026-12">Dec 2026</time><span class="articleArea">Frontier Science Research</span><span>Research notes · Ongoing series</span>
+ </div>
+
+ <span class="entryKeywords" role="group" aria-label="Keywords"><span>Robot papers</span><span>Tactile supervision</span><span>Contact forces</span><span>Human demonstrations</span><span>Dexterous manipulation</span></span>
+
+ <div class="articleBody"><h3 class="guideBackground">Background</h3><p>This ongoing reading list groups robotics papers and projects by theme. Each installment records the methods, experimental settings and results, with links to the original sources.</p>
+<h3>Signal 01 | How contact and force in human demonstrations become training data</h3>
+<p>Spark-0 uses contact maps from tactile gloves to supervise visual representations. FACT trains on forces measured during human manipulation and predicts forces to refine actions. <a href="https://arxiv.org/abs/2610.12558">PanTact</a> records where and when the body makes contact. Nature Will’s <a href="https://www.naturewill.com/blog/natura-1?lang=en">Natura-1</a> starts from large-scale first-person experience and demonstrates how human data can support multi-step dexterous manipulation.</p>
+<p>The studies tackle different tasks with different supervision and evaluation setups, so each result needs its own context. Hand trajectories capture only part of an interaction. Supporting a soft object, regulating pressure and detecting slip also depend on <strong>where and when contact occurs and how much force is applied</strong>.</p>
+<h4 class="paperListHeading">01 Spark-0 | Tactile learning for visual representations and hand control</h4>
+<p><time datetime="2026-10-15">Oct 15, 2026</time> · <a href="https://arxiv.org/abs/2610.22342">arXiv preprint</a></p>
+<p>Images alone give limited information about finger contact and slip. Spark-0 uses glove-derived contact maps to supervise visual representations during pretraining. On robots equipped with tactile sensors, it also uses tactile history to help generate actions. The visual policy can run without tactile inputs.</p>
+<p>The authors assembled HumanTouch, a <strong>1,000-hour</strong> dataset of full-hand tactile demonstrations, and released SparkArena with vision-only simulation and tactile real-robot tracks. In the <a href="https://arxiv.org/html/2610.22342#S6.T4">pretraining ablation</a>, retaining all tactile data increased mean success from <strong>52.5% to 71.7%</strong> on vision-only Ego Humanoid and from <strong>44.0% to 52.0%</strong> on SparkArena-Real, relative to discarding touch in visual pretraining. The real-robot variants all used touch during fine-tuning and execution, so that comparison concerns the effect of adding touch during pretraining.</p>
+<h4 class="paperListHeading">07 FACT | Learning dexterous control from forces in human demonstrations</h4>
+<p><time datetime="2026-10-13">Oct 13, 2026</time> · <a href="https://arxiv.org/abs/2610.19155">arXiv preprint</a></p>
+<p>Human videos are easy to collect, but rarely capture interaction forces. FACT pretrains on EgoForce, a dataset of human demonstrations with tactile and force measurements, mixed with robot demonstrations. At execution time it generates a coarse action from visual predictions and tracks, then predicts future forces while refining that action.</p>
+<p>The authors evaluated <strong>10 real-robot contact tasks</strong>, including tool use and laboratory procedures. Their fine-tuning mixture for each task used <strong>10 robot trajectories and 90 human demonstrations</strong>. On test-tube cap opening, FACT reached 80% success against 20% for T-Rex, a gain of <strong>60 percentage points</strong>. A pretraining ablation also found that force supervision from human data improved downstream robot performance.</p><h3>Related article</h3>
+ <div class="waveRefs"><a href="https://chengshu228.github.io/en/articles/embodied-data/">Collecting data for embodied AI at scale<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+ </div></div>
+
+ </article></article></main>
+<footer><div class="wrap foot"><a href="en/" class="brand"><img src="assets/mark.svg" width="28" height="28" alt="">Shu Cheng</a><span>© 2026 Shu Cheng</span><button id="toplink"></button></div></footer>
+<dialog id="demo" aria-labelledby="demoHeading"></dialog>
+<script src="entries.js?v=4cbc3072e1"></script><script src="icons.js?v=f117142e13"></script><script src="g1-wave.js?v=4274486335"></script><script src="articles/robot-updates/guide.js?v=3300e5dfc5"></script><script src="app.js?v=508912e234"></script>
+</body></html>

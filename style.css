@@ -1363,3 +1363,14 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .projectReader[data-section=articles] .articleDetail>.chapterPicker svg:first-child{display:none}
  .projectReader[data-section=articles] .articleDetail>.chapterPicker select{padding-left:10px}
 }
+
+.articleBody .paperListHeading {
+ margin: 24px 0 4px;
+ font-size: clamp(16px, 2.6cqw, 18px);
+ line-height: 1.5;
+}
+.articleBody:has(.paperListHeading) p a {
+ color: var(--brand);
+ text-decoration: underline;
+ text-underline-offset: .2em;
+}

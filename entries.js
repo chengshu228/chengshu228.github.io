@@ -5075,6 +5075,57 @@ const portfolio = {
  ],
  "articles": [
   {
+   "id": "robot-paper-list",
+   "area": "frontier-science",
+   "relatedArticle": "embodied-data",
+   "group": "articles",
+   "kind": [
+    "技术文章",
+    "Technical article"
+   ],
+   "from": "2026-12",
+   "image": 10,
+   "title": [
+    "Robot Paper List",
+    "Robot Paper List"
+   ],
+   "desc": [
+    "持续更新的机器人论文笔记。Signal 01 从 Spark-0、FACT、PanTact 和 Natura-1 看人类示范中的触觉、力和接触信息如何用于训练。",
+    "An ongoing robotics reading list. Signal 01 looks at how Spark-0, FACT, PanTact and Natura-1 use human demonstrations to learn contact and force."
+   ],
+   "sub": [
+    "论文笔记 · 持续更新",
+    "Research notes · Ongoing series"
+   ],
+   "keywords": [
+    [
+     "机器人论文",
+     "Robot papers"
+    ],
+    [
+     "触觉监督",
+     "Tactile supervision"
+    ],
+    [
+     "接触力",
+     "Contact forces"
+    ],
+    [
+     "人类示范",
+     "Human demonstrations"
+    ],
+    [
+     "灵巧操作",
+     "Dexterous manipulation"
+    ]
+   ],
+   "richBody": [
+    "<p>这份论文清单持续更新，按主题整理机器人研究与项目资料。每一期记录方法、实验设置和结果，便于回到原文核对。</p>\n<h3>Signal 01｜人类示范不再只提供画面，接触和力也能成为训练材料</h3>\n<p>Spark-0 用触觉手套的接触图监督视觉表征。FACT 把人类操作的力信息用于训练，再用力预测细化动作。<a href=\"https://arxiv.org/abs/2610.12558\">PanTact</a> 记录全身接触的位置和时机。Nature Will 的 <a href=\"https://www.naturewill.com/blog/natura-1\">Natura-1</a> 从大规模第一人称经验起步，展示了人类数据如何支撑多步骤灵巧操作。</p>\n<p>这些工作的任务、训练信号和评测设置各不相同，结果需要分别解读。手的运动轨迹只能提供部分信息。托住软物、控制压力或感知滑脱，还取决于<strong>接触发生在哪里、何时发生，以及施加了多大力</strong>。</p>\n<h4 class=\"paperListHeading\">01 Spark-0｜让触觉参与表征学习和灵巧手控制</h4>\n<p><time datetime=\"2026-10-15\">2026 年 10 月 15 日</time> · <a href=\"https://arxiv.org/abs/2610.22342\">arXiv 预印本</a></p>\n<p>仅凭图像很难判断手指何时接触物体、是否打滑。Spark-0 在预训练阶段用触觉手套生成的接触图监督视觉表征。在有触觉传感器的真机上，模型还利用触觉历史辅助生成动作。视觉策略也能在没有触觉输入的条件下运行。</p>\n<p>团队构建了 <strong>1,000 小时</strong>的人类全手触觉数据集 HumanTouch，并发布了包含纯视觉仿真和真机触觉赛道的 SparkArena。在<a href=\"https://arxiv.org/html/2610.22342#S6.T4\">预训练消融对照</a>中，保留全部触觉数据的版本相较于舍弃触觉的视觉预训练版本，Ego Humanoid 纯视觉任务的平均成功率由 <strong>52.5% 升至 71.7%</strong>，SparkArena-Real 由 <strong>44.0% 升至 52.0%</strong>。真机组在微调和执行时均使用触觉，因此这组差异反映的是预训练阶段纳入触觉的影响。</p>\n<h4 class=\"paperListHeading\">07 FACT｜用人类操作中的力信息训练灵巧手</h4>\n<p><time datetime=\"2026-10-13\">2026 年 10 月 13 日</time> · <a href=\"https://arxiv.org/abs/2610.19155\">arXiv 预印本</a></p>\n<p>人类操作视频容易收集，却通常没有力信息。FACT 把含有触觉与力信息的人类数据 EgoForce 与机器人示范一起用于预训练。执行时，模型先根据视觉预测与轨迹生成粗略动作，再联合预测未来作用力并细化动作。</p>\n<p>论文评估了 <strong>10 项</strong>真机接触任务，包括工具使用和实验室操作。每项任务的微调数据含 <strong>10 条机器人轨迹和 90 条人类示范</strong>。在试管开盖这一任务上，FACT 的成功率为 80%，T-Rex 为 20%，相差 <strong>60 个百分点</strong>。预训练消融结果也显示，人类数据中的力监督有助于真机操作。</p>",
+    "<p>This ongoing reading list groups robotics papers and projects by theme. Each installment records the methods, experimental settings and results, with links to the original sources.</p>\n<h3>Signal 01 | How contact and force in human demonstrations become training data</h3>\n<p>Spark-0 uses contact maps from tactile gloves to supervise visual representations. FACT trains on forces measured during human manipulation and predicts forces to refine actions. <a href=\"https://arxiv.org/abs/2610.12558\">PanTact</a> records where and when the body makes contact. Nature Will’s <a href=\"https://www.naturewill.com/blog/natura-1?lang=en\">Natura-1</a> starts from large-scale first-person experience and demonstrates how human data can support multi-step dexterous manipulation.</p>\n<p>The studies tackle different tasks with different supervision and evaluation setups, so each result needs its own context. Hand trajectories capture only part of an interaction. Supporting a soft object, regulating pressure and detecting slip also depend on <strong>where and when contact occurs and how much force is applied</strong>.</p>\n<h4 class=\"paperListHeading\">01 Spark-0 | Tactile learning for visual representations and hand control</h4>\n<p><time datetime=\"2026-10-15\">Oct 15, 2026</time> · <a href=\"https://arxiv.org/abs/2610.22342\">arXiv preprint</a></p>\n<p>Images alone give limited information about finger contact and slip. Spark-0 uses glove-derived contact maps to supervise visual representations during pretraining. On robots equipped with tactile sensors, it also uses tactile history to help generate actions. The visual policy can run without tactile inputs.</p>\n<p>The authors assembled HumanTouch, a <strong>1,000-hour</strong> dataset of full-hand tactile demonstrations, and released SparkArena with vision-only simulation and tactile real-robot tracks. In the <a href=\"https://arxiv.org/html/2610.22342#S6.T4\">pretraining ablation</a>, retaining all tactile data increased mean success from <strong>52.5% to 71.7%</strong> on vision-only Ego Humanoid and from <strong>44.0% to 52.0%</strong> on SparkArena-Real, relative to discarding touch in visual pretraining. The real-robot variants all used touch during fine-tuning and execution, so that comparison concerns the effect of adding touch during pretraining.</p>\n<h4 class=\"paperListHeading\">07 FACT | Learning dexterous control from forces in human demonstrations</h4>\n<p><time datetime=\"2026-10-13\">Oct 13, 2026</time> · <a href=\"https://arxiv.org/abs/2610.19155\">arXiv preprint</a></p>\n<p>Human videos are easy to collect, but rarely capture interaction forces. FACT pretrains on EgoForce, a dataset of human demonstrations with tactile and force measurements, mixed with robot demonstrations. At execution time it generates a coarse action from visual predictions and tracks, then predicts future forces while refining that action.</p>\n<p>The authors evaluated <strong>10 real-robot contact tasks</strong>, including tool use and laboratory procedures. Their fine-tuning mixture for each task used <strong>10 robot trajectories and 90 human demonstrations</strong>. On test-tube cap opening, FACT reached 80% success against 20% for T-Rex, a gain of <strong>60 percentage points</strong>. A pretraining ablation also found that force supervision from human data improved downstream robot performance.</p>"
+   ],
+   "links": []
+  },
+  {
    "id": "pico-g1-teleoperation",
    "area": "practice",
    "relatedArticle": "embodied-data",
