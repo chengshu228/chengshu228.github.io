@@ -350,13 +350,14 @@ function setupShowcase(){
  }
 }
 const technologyTopics=[
-  ['chip','具身智能基础模型','Foundation models for embodied AI',['VLA','WAM','World Model','VLM'],'robotwin'],
-  ['network','机器人学习','Robot learning',['Reinforcement Learning','Imitation Learning','Motion Tracking'],'g1'],
+  ['chip','具身智能基础模型','Foundation models for embodied AI',['VLA','WAM','World Model','VLM','π0.5','GR00T'],'robotwin'],
+  ['network','机器人学习','Robot learning',['Reinforcement Learning','Imitation Learning','Motion Tracking','PPO'],'g1'],
   ['chart','模型评测与选型','Model evaluation & selection',['RoboTwin 2.0','Policy Evaluation','Generalization','GPU Profiling'],'robotwin'],
-  ['arm','运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim'],'g1'],
-  ['focus','机器人视觉感知','Robot vision',['OpenCV','OpenCV DNN','Object Detection','YOLO','Instance Segmentation','Pose Estimation'],'vision'],
+  ['atom','运动控制','Motion control',['Motion Retargeting','Whole-Body Control','Sim-to-Sim'],'g1'],
+  ['arm','机械臂操作与抓取','Robotic manipulation and grasping',['Robotic Manipulation','Single-arm Grasping','Contact Modeling'],'arm'],
+  ['focus','机器人视觉感知','Robot vision',['OpenCV','OpenCV DNN','Object Detection','YOLO','Instance Segmentation','Pose Estimation','Camera Calibration'],'vision'],
   ['layers','多模态感知与理解','Multimodal perception & understanding',['Qwen3-VL','SAM 2.1','Sensor Fusion'],'vision'],
-  ['project','物理仿真与迁移学习','Physics simulation & transfer learning',['Isaac Lab','Isaac Sim','MuJoCo','Sim-to-Real','Transfer Learning'],'pipes'],
+  ['project','物理仿真与迁移学习','Physics simulation & transfer learning',['Isaac Lab','Isaac Sim','MuJoCo','Sim-to-Real','Transfer Learning','Domain Randomization'],'pipes'],
   ['terminal','机器人系统与部署','Robotic systems & deployment',['ROS 2','ONNX','ONNX Runtime','Linux','SSH','Git','CMake','colcon','Docker'],'g1-wave']
  ]
 function coreTechnologies(){
@@ -1413,7 +1414,7 @@ function render(reset=false){
  document.documentElement.lang=t('zh-CN','en')
  const summary=item?.outcome?txt(item.outcome).join(''):item?txt(item.desc):hasReader()?readerSummary():({
   home:t("程术，具身智能算法工程师，中国科学院大学博士，先后在复旦大学、香港理工大学和香港科技大学从事博士后研究。现于上海研发服务机器人的视觉感知与运动控制算法，负责迎宾机器人舞蹈控制与查房机器人垃圾识别、定位和单臂抓取。","Shu Cheng develops visual perception and motion control algorithms for service robots in Shanghai. He earned his PhD at the University of Chinese Academy of Sciences and conducted postdoctoral research at Fudan University, The Hong Kong Polytechnic University and the Hong Kong University of Science and Technology."),
-  about:t('程术的研究与工程经历、八个核心技术方向及联系方式。','Research, engineering experience, eight core technology areas and contact details for Shu Cheng.'),
+  about:t(`程术的研究与工程经历、${technologyTopics.length} 个核心技术方向及联系方式。`,`Research, engineering experience, ${technologyTopics.length} core technology areas and contact details for Shu Cheng.`),
   experience:t('程术的工作经历、博士后研究与教育背景。','Shu Cheng’s work experience, postdoctoral research and education.')
  })[k]
  $('meta[property="og:title"]').content=document.title
