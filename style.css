@@ -1458,3 +1458,12 @@ html[lang=en] .intro .backgroundNote p{max-width:100%}
  .searchHit strong{font-size:15px}
  .searchHelp{display:none}
 }
+
+@media (min-width:701px) {
+ .phoneWriting{border-top:1px solid var(--line);padding:36px 0}
+ .phoneWriting .sectionHead{margin-bottom:12px}
+ .recentPost{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:20px;align-items:center;border-top:1px solid var(--line);padding:18px 0}
+ .recentPost span,.recentPost:is(:hover,:focus-visible){color:var(--brand)}
+ .recentPost span{font-size:14px}
+ .recentPost h3{font-size:18px;line-height:1.5;margin:0}
+}

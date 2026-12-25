@@ -54,6 +54,7 @@ module.exports=async function catalog(){
   const title=titles[key]||sections[key]
   let body=key==='home'?profileIntroduction()+motto:key==='about'?about():'<p>'+esc(summaries[key])+'</p>'
   if(key==='home')body+='<h2>'+esc(label('featured'))+'</h2>'+list([...projects,byId.pipes])
+  if(key==='home')body+='<h2>'+esc(label('articles'))+'</h2>'+list(articles.slice().sort((a,b)=>b.from.localeCompare(a.from)).slice(0,3))
   if(key==='papers')body+='<h2>'+esc(t('科研经历','Research experience'))+'</h2>'+list(studyDetails)+'<h2>'+esc(t('学术成果','Publications'))+'</h2>'+list(research)
   else if(key==='articles'){
    const frontier=articles.filter(entry=>entry.area==='frontier-science')

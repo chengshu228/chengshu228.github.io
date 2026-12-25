@@ -459,7 +459,7 @@ function coreTechnologies(){
  </section>`
 }
 function home(){
- const sections=mobilePortfolio.matches?selectedProjects()+mobileExpertise()+recentArticles():coreTechnologies()+selectedProjects()
+ const sections=mobilePortfolio.matches?selectedProjects()+mobileExpertise()+recentArticles():coreTechnologies()+selectedProjects()+recentArticles()
  return hero()+sections+`
  <section class="wrap history" id="history">${tools('home')}<div id="results"></div></section>`}
 function titleBlock(k){return `<div class="pageHead"><span class="kicker">${({projects:'PROJECTS',experience:'EXPERIENCE',papers:'RESEARCH',articles:'WRITING',about:'ABOUT ME'})[k]}</span><h1>${label(k)}</h1></div>`}
